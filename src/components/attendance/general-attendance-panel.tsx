@@ -774,7 +774,7 @@ export function GeneralAttendancePanel({
             >
               <PopoverTrigger asChild>
                 <Button
-                  ref={dateTriggerRef}
+                  ref={dateTriggerRef} data-register-date-filter data-register-filter-active={Boolean(params.startDate || params.endDate)}
                   disableTooltip
                   type="button"
                   variant="outline"

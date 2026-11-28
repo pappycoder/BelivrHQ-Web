@@ -460,7 +460,7 @@ export default function EventsListPage() {
             setDateOpen(open);
           }}>
             <PopoverTrigger asChild>
-              <Button ref={dateTriggerRef} disableTooltip type="button" variant="outline" size="sm" aria-label={fromDate || toDate ? `Date range, ${fromDate || "any start"} to ${toDate || "any end"}` : "Date range"}
+              <Button ref={dateTriggerRef} data-register-date-filter data-register-filter-active={Boolean(fromDate || toDate)} disableTooltip type="button" variant="outline" size="sm" aria-label={fromDate || toDate ? `Date range, ${fromDate || "any start"} to ${toDate || "any end"}` : "Date range"}
                 className={`events-list-tour-dates h-9 max-w-full gap-2 rounded-full border-line text-sm ${fromDate || toDate ? "bg-brand/10 text-brand" : "bg-card"}`}>
                 <CalendarDays className="size-3.5" />
                 <span className="min-w-0 truncate">{fromDate || toDate ? `${fromDate || "Any start"} → ${toDate || "Any end"}` : "Date range"}</span>

@@ -44,7 +44,7 @@ export function ContextBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const themeLabel = dark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line/70 bg-background/80 px-4 backdrop-blur-xl md:px-7">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line/70 bg-background/80 px-4 backdrop-blur-xl md:px-[5%]">
       <Link href="/home" aria-label="BelivrHQ home" className="grid size-11 shrink-0 place-items-center md:hidden">
         <span className="grid size-9 place-items-center rounded-[11px] bg-ink text-paper dark:bg-paper dark:ring-1 dark:ring-line">
           <BrandLogo variant="mark" emblemClassName="size-7 brightness-0 invert" />

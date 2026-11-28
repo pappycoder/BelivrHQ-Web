@@ -352,7 +352,7 @@ export default function AttendanceRecordsPage() {
             setDateOpen(open);
           }}>
             <PopoverTrigger asChild>
-              <Button ref={dateTriggerRef} disableTooltip type="button" variant="outline" size="sm" aria-label={startDate || endDate ? `Date range, ${startDate || "any start"} to ${endDate || "any end"}` : "Date range"}
+              <Button ref={dateTriggerRef} data-register-date-filter data-register-filter-active={Boolean(startDate || endDate)} disableTooltip type="button" variant="outline" size="sm" aria-label={startDate || endDate ? `Date range, ${startDate || "any start"} to ${endDate || "any end"}` : "Date range"}
                 className={`h-9 max-w-full gap-2 rounded-full border-line text-sm ${startDate || endDate ? "bg-brand/10 text-brand" : "bg-card"}`}>
                 <CalendarDays className="size-3.5" />
                 <span className="min-w-0 truncate">{startDate || endDate ? `${startDate || "Any start"} → ${endDate || "Any end"}` : "Date range"}</span>

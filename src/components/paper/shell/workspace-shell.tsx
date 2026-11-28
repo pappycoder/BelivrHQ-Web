@@ -52,7 +52,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           <ContextBar onOpenSearch={() => setSearchOpen(true)} />
           <main
             id="main-content"
-            className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-6 md:px-8 md:pb-20 md:pt-8"
+            className="mx-auto w-full px-4 pb-28 pt-6 md:w-[90%] md:px-0 md:pb-20 md:pt-8"
           >
             <PermissionRouteGate>
               <BillingNotice expiredOnly />

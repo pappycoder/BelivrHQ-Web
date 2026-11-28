@@ -106,7 +106,7 @@
 .workspace-search { background: var(--background); border: 1px solid var(--border); border-radius: .7rem; }
 .workspace-main { padding: 2rem; }
 .workspace-content, .workspace-surface { min-width: 0; width: 100%; }
-.workspace-content { max-width: 100rem; margin-inline: auto; }
+.workspace-content { margin-inline: auto; }
 
 /* Shared page grammar: every module consumes the same surfaces and controls. */
 [data-workspace-root] .workspace-page-header { margin-bottom: 1.75rem; gap: 1rem; }
@@ -202,3 +202,9 @@
 [data-workspace-root] [data-table-body] a:hover { color: var(--primary); text-decoration: underline; }
 [data-workspace-root] :is([data-dashboard-chart], [data-giving-chart], [data-attendance-chart], [data-workspace-chart]) > [data-slot="card-content"] { min-height: 13.5rem; }
 :root:has([data-workspace-root]) [data-workspace-editor] [data-slot="dialog-close"] { width: 2.75rem; height: 2.75rem; top: 1rem; right: 1rem; }
+
+/* Keep desktop workspaces fluid, with equal percentage gutters at every width. */
+@media (min-width: 768px) {
+  .workspace-main { width: 90%; margin-inline: auto; padding-inline: 0; }
+  .workspace-topbar { padding-inline: 5%; }
+}

@@ -380,12 +380,14 @@ export function IntakeRegister({
   }
   return (
     <Tabs value={tab} onValueChange={setTab} className="space-y-5">
-      <TabsList>
-        <TabsTrigger value="records">Records</TabsTrigger>
-        <TabsTrigger value="pending">
-          Pending registrations{count.data ? ` (${count.data.meta.total})` : ""}
-        </TabsTrigger>
-      </TabsList>
+      <div data-register-intake-switch>
+        <TabsList aria-label="Records and pending registrations">
+          <TabsTrigger value="records">Records</TabsTrigger>
+          <TabsTrigger value="pending">
+            Pending registrations{count.data ? ` (${count.data.meta.total})` : ""}
+          </TabsTrigger>
+        </TabsList>
+      </div>
       <TabsContent value="records" className="space-y-6">
         {children}
       </TabsContent>

@@ -253,3 +253,14 @@ Configured column widths remain a floor for the scrollable table; a legacy modul
 - Preview evidence uses browser fixtures; no backend records are written.
 
 Run the three `register-*-audit`/`register-reference-design` browser suites with the standard Playwright configuration to reproduce the visual review.
+
+
+## Readability and desktop width follow-up
+
+Registers use 14px body/control text and 13px column headings while retaining the main app font families. Filter controls are 36px high; date-range buttons share the same border, radius, typography and applied-filter state as the other filters. The Paper shell and alternate workspace shell use 90% of the available desktop content width with equal percentage gutters, rather than a fixed maximum width. Mobile gutters remain unchanged.
+
+`register-readability.e2e.ts` covers fluid desktop widths at 1440, 1920 and 2560px, date-filter consistency on Events, Attendance and Giving at desktop/mobile sizes, and opening/clearing the date popover.
+
+The Records / Pending registrations tabs for members and visitors use the Table / Cards segmented-switch styling, retaining tab roles and keyboard navigation. Final follow-up verification: production build, lint, source/test types, UI-contract audit and 68 browser checks pass; all registry desktop/mobile previews were refreshed.
+
+The pinned Actions column keeps a 72px minimum at every width preset so the larger header stays inside its cell on mobile. The focused renderer/adapter unit suite also passes (9 tests).

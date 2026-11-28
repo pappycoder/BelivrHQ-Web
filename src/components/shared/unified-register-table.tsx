@@ -198,8 +198,10 @@ export function UnifiedRegisterTable<T>({
     {renderCard && onViewChange && <div role="group" aria-label="Register view">{(["table", "card"] as const).map(value => <Button key={value} size="sm" variant={view === value ? "default" : "outline"} aria-pressed={view === value} onClick={() => onViewChange(value)}>{value === "table" ? "Table" : "Cards"}</Button>)}</div>}
   </>;
   function width(column: RegisterColumn<T>) {
+    // Keep the larger Actions heading inside its pinned cell at every density.
+    if (column.fixed === "right") return Math.max(72, column.width ?? 72);
     const scale = widthPreset === "narrow" ? .84 : widthPreset === "wide" ? 1.24 : 1;
-    const requested = widths[column.id] ?? Math.round((column.width ?? (column.fixed === "right" ? 56 : 165)) * scale);
+    const requested = widths[column.id] ?? Math.round((column.width ?? 165) * scale);
     return column.id === identity?.id && viewportWidth > 0 && viewportWidth < 640 ? Math.min(requested, Math.max(110, Math.floor(viewportWidth * .42))) : requested;
   }
   const resizeCleanup = React.useRef<(() => void) | undefined>(undefined);
