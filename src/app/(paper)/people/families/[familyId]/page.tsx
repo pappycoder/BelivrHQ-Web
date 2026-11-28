@@ -1,39 +1,39 @@
 "use client";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailHeading,DetailNavigation } from "@/components/paper/section";
 
-import * as React from "react";
-import Link from "next/link";
-import {
-  ArrowLeft,
-  Crown,
-  Home,
-  PencilLine,
-  UserRoundPlus,
-  Users,
-  UserX,
-} from "lucide-react";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  DataList,
-  EmptyState,
-  FieldRow,
-  PersonAvatar,
-  RowActions,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { FamilyFormDialog } from "@/components/families/family-form-dialog";
-import { DeleteFamilyDialog } from "@/components/families/delete-family-dialog";
 import { AddFamilyMemberDialog } from "@/components/families/add-family-member-dialog";
+import { DeleteFamilyDialog } from "@/components/families/delete-family-dialog";
+import { FamilyFormDialog } from "@/components/families/family-form-dialog";
 import { RemoveFamilyMemberDialog } from "@/components/families/remove-family-member-dialog";
+import {
+DataList,
+EmptyState,
+FieldRow,
+PersonAvatar,
+RowActions,
+} from "@/components/paper/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { Button } from "@/components/ui/button";
+import { useFamily,type FamilyMemberInfo } from "@/hooks/use-families";
 import { usePermissions } from "@/hooks/use-permissions";
-import { useFamily, type FamilyMemberInfo } from "@/hooks/use-families";
+import {
+ArrowLeft,
+Crown,
+Home,
+PencilLine,
+UserRoundPlus,
+Users,
+UserX,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 function formatDate(value?: string) {
   return formatRecordDate(value);
@@ -142,14 +142,9 @@ export default function FamilyDetailPage({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <StaggerGroup className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-          <div data-tour-family-roster className="rule-label px-5 py-2.5">Family members</div>
-          {f.members.length ? (
-            f.members.map((member) => (
-              <StaggerItem key={member.id}>
-                <div className="group flex items-center gap-3 px-5 py-3">
-                  <PersonAvatar name={`${member.firstName} ${member.lastName}`} size="sm" />
-                  <div className="min-w-0 flex-1">
+        <UnifiedRegisterTable extraFields tableId={"family-member-roster"} label="Family members" mode="server" embedded records={f.members} recordId={(member) => String(member.id)} columns={[{ id: "member", label: "Member", fixed: "left", cell: (member) => {
+return (<div className="flex min-w-0 items-center gap-2"><PersonAvatar name={`${member.firstName} ${member.lastName}`} size="sm" />
+<div className="min-w-0 flex-1">
                     <Link
                       href={`/people/members/${member.memberId}`}
                       className="block truncate text-sm font-semibold hover:text-brand"
@@ -160,13 +155,15 @@ export default function FamilyDetailPage({
                       {member.relationship.replace(/[_-]/g, " ")}
                       {member.isHead ? " · head of household" : ""}
                     </p>
-                  </div>
-                  {member.isHead ? (
+                  </div></div>); } },
+{ id: "head-of-household", label: "Head of household", cell: (member) => {
+return (<div className="flex min-w-0 items-center gap-2">{member.isHead ? (
                     <span className="flex items-center gap-1 text-xs text-gold">
                       <Crown className="size-3" /> head
                     </span>
-                  ) : null}
-                  <RowActions
+                  ) : null}</div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (member) => {
+return (<div className="flex min-w-0 items-center gap-2"><RowActions
                     actions={[
                       canUpdate && {
                         label: `Remove ${member.firstName} ${member.lastName}`,
@@ -175,18 +172,7 @@ export default function FamilyDetailPage({
                         onSelect: () => setRemoveTarget(member),
                       },
                     ]}
-                  />
-                </div>
-              </StaggerItem>
-            ))
-          ) : (
-            <StaggerItem>
-              <p className="px-5 py-10 text-center text-sm text-ink-soft">
-                No members linked to this household yet.
-              </p>
-            </StaggerItem>
-          )}
-        </StaggerGroup>
+                  /></div>); } }]} />
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <div className="paper-card rounded-2xl p-4">

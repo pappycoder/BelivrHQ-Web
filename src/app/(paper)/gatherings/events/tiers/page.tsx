@@ -1,9 +1,10 @@
 "use client";
 import { SearchNoResults } from "@/components/shared/search-no-results";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { useListSearch } from "@/hooks/use-list-search";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
@@ -14,9 +15,9 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { EventPicker, useEventPickerEvents } from "@/components/events/event-picker";
+import { EventPicker,useEventPickerEvents } from "@/components/events/event-picker";
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -26,38 +27,37 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
-import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
-import { Coins, PencilLine, Plus, Ticket, Trash2 } from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader, SectionCard } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, FilterChip, RowActions } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState,FilterChip,RowActions } from "@/components/paper/primitives";
+import { PageHeader,SectionCard } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatNaira } from "@/hooks/use-analytics";
 import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useEventTiers,
-  useCreateTier,
-  useUpdateTier,
-  useDeleteTier,
-  useAllTickets,
-  type EventTicketTier,
+useAllTickets,
+useCreateTier,
+useDeleteTier,
+useEventTiers,
+useUpdateTier,
+type EventTicketTier,
 } from "@/hooks/use-events";
 import { formatDate } from "@/hooks/use-media";
-import { formatNaira } from "@/hooks/use-analytics";
+import { usePermissions } from "@/hooks/use-permissions";
 import { number } from "@/lib/paper/format";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { Coins,PencilLine,Plus,Ticket,Trash2 } from "lucide-react";
+import { useRouter,useSearchParams } from "next/navigation";
+import * as React from "react";
+import { Suspense } from "react";
 
 function TiersInner() {
   const router = useRouter();
@@ -143,24 +143,21 @@ function TiersInner() {
                 ) : null}
               </div>
             ) : (
-              <StaggerGroup className="divide-y divide-line/70">
-                {rows.map((tier) => (
-                  <StaggerItem key={tier.id}>
-                    <div className="group flex items-center gap-4 px-5 py-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold-soft text-gold"><Ticket className="size-3.5" /></span>
-                      <span className="min-w-0 flex-1">
+              <UnifiedRegisterTable extraFields tableId={"event-tiers"} label="Event ticket tiers" mode="server" embedded records={rows} recordId={(tier) => String(tier.id)} columns={[{ id: "tier", label: "Tier", fixed: "left", cell: (tier) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold-soft text-gold"><Ticket className="size-3.5" /></span>
+<span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold">{tier.name}</span>
                         <span className="block truncate text-xs text-ink-faint">{tier.description || "No description"}</span>
-                        <span className="mt-1 flex flex-wrap gap-x-2 text-xs text-ink-soft md:hidden">
-                          <span className="num font-semibold sm:hidden">{formatNaira(tier.price)}</span>
-                          <span>{tier.capacity != null ? `${number(tier.capacity)} ${collectionLabel(tier.capacity, "seats")}` : "Uncapped seats"}</span>
-                        </span>
-                      </span>
-                      <span className="num hidden w-24 text-right text-sm font-semibold sm:block">{formatNaira(tier.price)}</span>
-                      <span className="num hidden w-28 text-right text-sm text-ink-soft md:block">
+
+                      </span></div>); } },
+{ id: "price", label: "Price", valueType: "currency", align: "right", cell: (tier) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num w-24 text-right text-sm font-semibold">{formatNaira(tier.price)}</span></div>); } },
+{ id: "capacity", label: "Capacity", valueType: "number", align: "right", cell: (tier) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num w-28 text-right text-sm text-ink-soft">
                         {tier.capacity != null ? <>{number(tier.capacity)} {collectionLabel(tier.capacity, "seats")}</> : "uncapped seats"}
-                      </span>
-                      {(canUpdate || canDelete) && paidEvent && tierDataReady ? (
+                      </span></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (tier) => {
+return (<div className="flex min-w-0 items-center gap-2">{(canUpdate || canDelete) && paidEvent && tierDataReady ? (
                         <RowActions
                           actions={[
                             canUpdate && {
@@ -176,11 +173,7 @@ function TiersInner() {
                             },
                           ]}
                         />
-                      ) : null}
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGroup>
+                      ) : null}</div>); } }]} />
             )}
           </SectionCard>
 
@@ -201,22 +194,14 @@ function TiersInner() {
             ) : tickets.isPending ? (
               <div className="space-y-2 p-5">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-10 rounded-xl" />)}</div>
             ) : (
-              <div className="divide-y divide-line/70">
-                {visibleTicketRows.map((t) => (
-                    <div key={t.ticketId ?? t.code} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-5 py-3 text-sm sm:flex sm:items-center">
-                      <span className="col-start-1 row-start-1 min-w-0 font-medium [overflow-wrap:anywhere] sm:flex-1 sm:truncate">{t.memberName ?? t.visitorName ?? "Unassigned"}</span>
-                      <span className="col-start-1 row-start-2 min-w-0 break-all font-mono text-xs text-ink-faint sm:order-first sm:w-40 sm:shrink-0 sm:truncate">{t.code}</span>
-                      <span className="col-start-1 row-start-3 min-w-0 text-xs text-ink-faint [overflow-wrap:anywhere] sm:max-w-[35%] sm:truncate">{t.tierName ?? "Not available"} · {formatDate(t.createdAt)}</span>
-                      <Tag className="col-start-2 row-start-1 self-start sm:order-last sm:shrink-0 sm:self-center" tone={t.usedAt ? "moss" : "neutral"} dot>{formatStatusLabel(t.usedAt ? "used" : "open")}</Tag>
-                    </div>
-                  ))}
-                {!visibleTicketRows.length && ticketQuery.trim() ? <SearchNoResults onClear={clearTicketSearch} /> : !visibleTicketRows.length ? (
-                  <div role="status" className="space-y-3 px-5 py-8 text-center">
-                    <p className="text-sm text-ink-faint">{ticketRows.length ? `No ${ticketFilter === "used" ? "used" : "unused"} tickets in this recent list.` : "No tickets issued for this event yet."}</p>
-                    {ticketRows.length ? <Button size="sm" variant="outline" className="rounded-full" onClick={() => setTicketFilter("")}>Show all tickets</Button> : null}
-                  </div>
-                ) : null}
-              </div>
+              <UnifiedRegisterTable extraFields tableId={"issued-tickets"} label="Issued tickets" hasActiveFilters={Boolean(ticketQuery.trim() || ticketFilter)} empty={ticketQuery.trim() ? <SearchNoResults onClear={clearTicketSearch} /> : <p>{ticketRows.length ? `No ${ticketFilter === "used" ? "used" : "unused"} tickets in this recent list.` : "No tickets issued for this event yet."}</p>} onReset={() => { clearTicketSearch(); setTicketFilter(""); }} mode="server" embedded records={visibleTicketRows} recordId={(t) => String(t.ticketId ?? t.code)} columns={[{ id: "holder", label: "Holder", fixed: "left", cell: (t) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="col-start-1 row-start-1 min-w-0 font-medium [overflow-wrap:anywhere] sm:flex-1 sm:truncate">{t.memberName ?? t.visitorName ?? "Unassigned"}</span></div>); } },
+{ id: "code", label: "Code", cell: (t) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="col-start-1 row-start-2 min-w-0 break-all font-mono text-xs text-ink-faint sm:order-first sm:w-40 sm:shrink-0 sm:truncate">{t.code}</span></div>); } },
+{ id: "tier-and-issued", label: "Tier and issued", cell: (t) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="col-start-1 row-start-3 min-w-0 text-xs text-ink-faint [overflow-wrap:anywhere] sm:max-w-[35%] sm:truncate">{t.tierName ?? "Not available"} · {formatDate(t.createdAt)}</span></div>); } },
+{ id: "status", label: "Status", cell: (t) => {
+return (<div className="flex min-w-0 items-center gap-2"><Tag className="col-start-2 row-start-1 self-start sm:order-last sm:shrink-0 sm:self-center" tone={t.usedAt ? "moss" : "neutral"} dot>{formatStatusLabel(t.usedAt ? "used" : "open")}</Tag></div>); } }]} />
             )}
             <div className="border-t border-line px-5 py-2.5 text-xs text-ink-faint">
               Ticket PDFs and claims live with the event page and the check-in desk.

@@ -1,5 +1,6 @@
 "use client";
-import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
+import { RecordTabsList,RecordTabsTrigger } from "@/components/shared/record-tabs";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { formatMoney } from "@/lib/money";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
@@ -10,51 +11,50 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailHeading,DetailNavigation } from "@/components/paper/section";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import * as React from "react";
-import Link from "next/link";
+import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
+import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { TrendChart } from "@/components/paper/charts";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowLeft,
-  CalendarCheck,
-  HandCoins,
-  Home,
-  Mail,
-  PencilLine,
-  Phone,
-  StickyNote,
-  UserRound,
-} from "lucide-react";
-import { toast, getToastErrorMessage } from "@/lib/toast";
+DataList,
+FieldRow,
+PersonAvatar,
+} from "@/components/paper/primitives";
 import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import {
-  DataList,
-  FieldRow,
-  PersonAvatar,
-} from "@/components/paper/primitives";
-import { TrendChart } from "@/components/paper/charts";
 import { Button } from "@/components/ui/button";
+import { Tabs,TabsContent } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { MemberFormDialog } from "@/components/members/member-form-dialog";
-import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
+import {
+useAddMemberNote,
+useArchiveMember,
+useMember,
+useMemberAttendanceHistory,
+useMemberGivingHistory,
+useRestoreArchiveMember,
+type Member,
+type MemberStatus,
+} from "@/hooks/use-members";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
+import { getToastErrorMessage,toast } from "@/lib/toast";
 import {
-  useArchiveMember,
-  useRestoreArchiveMember,
-  useMember,
-  useMemberGivingHistory,
-  useMemberAttendanceHistory,
-  useAddMemberNote,
-  type Member,
-  type MemberStatus,
-} from "@/hooks/use-members";
+Archive,
+ArchiveRestore,
+ArrowLeft,
+CalendarCheck,
+HandCoins,
+Mail,
+PencilLine,
+Phone,
+StickyNote,
+UserRound
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const STATUS_TONES: Record<MemberStatus, "moss" | "neutral" | "rose" | "sky"> = {
   active: "moss",
@@ -348,45 +348,30 @@ export default function MemberDetail({
               </SectionCard>
             ) : null}
             <SectionCard eyebrow="Ledger" title="Every gift on record" bodyClassName="p-0">
-              <div className="divide-y divide-line/70">
-                {(giving.data?.data ?? []).map((record) => (
-                  <div key={record.id} className="flex items-center gap-3 px-5 py-3">
-                    <HandCoins className="size-3.5 shrink-0 text-ink-faint" />
-                    <span className="num w-24 shrink-0 text-sm font-semibold">
+              <UnifiedRegisterTable extraFields tableId={"member-giving-history"} label="Member giving history" loading={giving.isLoading} error={giving.isError ? "Giving history could not be loaded." : undefined} onRetry={() => void giving.refetch()} mode="server" embedded records={(giving.data?.data ?? [])} recordId={(record) => String(record.id)} columns={[{ id: "amount", label: "Amount", valueType: "currency", align: "right", fixed: "left", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><HandCoins className="size-3.5 shrink-0 text-ink-faint" />
+<span className="num w-24 shrink-0 text-sm font-semibold">
                       {formatMoney(record.amount, record.currency)}
-                    </span>
-                    <span className="text-sm text-ink-soft">{formatDate(record.givingDate ?? record.createdAt)}</span>
-                    <span className="ml-auto">
+                    </span></div>); } },
+{ id: "date", label: "Date", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="text-sm text-ink-soft">{formatDate(record.givingDate ?? record.createdAt)}</span></div>); } },
+{ id: "status", label: "Status", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="ml-auto">
                       <Tag tone={record.status === "success" ? "moss" : record.status === "pending" ? "gold" : "rose"}>{formatStatusLabel(record.status)}</Tag>
-                    </span>
-                  </div>
-                ))}
-                {!giving.data?.data?.length ? (
-                  <p className="px-5 py-10 text-center text-sm text-ink-faint">No gifts recorded for this member yet.</p>
-                ) : null}
-              </div>
+                    </span></div>); } }]} />
             </SectionCard>
           </TabsContent>
         ) : null}
 
         <TabsContent value="attendance" className="mt-4">
           <SectionCard eyebrow="Gathering" title="Check-in history" bodyClassName="p-0">
-            <div className="divide-y divide-line/70">
-              {attendanceRows.map((record) => (
-                <div key={record.id} className="flex items-center gap-3 px-5 py-3 text-sm">
-                  <CalendarCheck className="size-3.5 shrink-0 text-ink-faint" />
-                  <span className="min-w-0 flex-1 truncate font-medium">{record.serviceName}</span>
-                  <span className="num text-sm text-ink-soft">{formatDate(record.checkInAt)}</span>
-                  <Tag tone={record.source === "self" ? "sky" : "neutral"}>{record.source === "self" ? "Checked in" : record.source}</Tag>
-                </div>
-              ))}
-              {!attendanceRows.length ? (
-                <p className="flex flex-col items-center gap-1.5 px-5 py-10 text-center text-sm text-ink-faint">
-                  <Home className="size-4" />
-                  No check-ins yet. The first one starts a story.
-                </p>
-              ) : null}
-            </div>
+            <UnifiedRegisterTable extraFields tableId={"member-attendance-history"} label="Member attendance history" loading={attendance.isLoading} error={attendance.isError ? "Attendance history could not be loaded." : undefined} onRetry={() => void attendance.refetch()} mode="server" embedded records={attendanceRows} recordId={(record) => String(record.id)} columns={[{ id: "gathering", label: "Gathering", fixed: "left", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><CalendarCheck className="size-3.5 shrink-0 text-ink-faint" />
+<span className="min-w-0 flex-1 truncate font-medium">{record.serviceName}</span></div>); } },
+{ id: "check-in", label: "Check-in", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num text-sm text-ink-soft">{formatDate(record.checkInAt)}</span></div>); } },
+{ id: "source", label: "Source", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><Tag tone={record.source === "self" ? "sky" : "neutral"}>{record.source === "self" ? "Checked in" : record.source}</Tag></div>); } }]} />
           </SectionCard>
         </TabsContent>
       </Tabs>

@@ -9,36 +9,36 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import Link from "next/link";
-import { ArrowUpDown, CalendarDays, TriangleAlert } from "lucide-react";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  meetingAttendanceRows,
-  type AttendanceSort,
-} from "@/lib/meeting-attendance-register";
-import { useMemo, type ReactNode } from "react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+EmptyState,
+ListPaginationFooter,
+PersonAvatar,
+SearchField,
+SortDirectionToggle,
+} from "@/components/paper/primitives";
 import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  PersonAvatar,
-  SearchField,
-  SortDirectionToggle,
-} from "@/components/paper/primitives";
-import { ListTable } from "@/components/shared/list-table";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { CellGroupAttendanceRecord } from "@/hooks/use-admin";
+import { usePermissions } from "@/hooks/use-permissions";
+import {
+meetingAttendanceRows,
+type AttendanceSort,
+} from "@/lib/meeting-attendance-register";
+import { ArrowUpDown,CalendarDays,TriangleAlert } from "lucide-react";
+import Link from "next/link";
+import { useMemo,type ReactNode } from "react";
 
 export function MeetingAttendanceTable({
   records,
@@ -280,7 +280,7 @@ export function MeetingAttendanceTable({
         />
       ) : (
         <>
-          <ListTable
+          <RegisterListAdapter embedded
             label={title}
             tableId={tableId}
             records={paged}
@@ -345,7 +345,7 @@ export function MeetingAttendanceTable({
                 </span>
               </div>
             ))}
-          </ListTable>
+          </RegisterListAdapter>
           <ListPaginationFooter
             page={effectivePage}
             perPage={perPage}

@@ -1,20 +1,22 @@
 "use client";
 
-import { AppInstallBanner } from "@/components/install/app-install";
 import { BillingNotice } from "@/components/billing/billing-notice";
-import * as React from "react";
-import { usePathname } from "next/navigation";
+import { AppInstallBanner } from "@/components/install/app-install";
+import { PermissionRouteGate } from "@/components/shared/permission-route-gate";
+import { SupportChatTrigger } from "@/components/support/support-chat-trigger";
+import { RegisterPageSurface } from "@/components/shared/register-page-surface";
 import { TableColumnsProvider } from "@/contexts/table-columns-context";
+import { RegisterPreferenceScopeProvider } from "@/hooks/use-register-preferences";
 import { motion } from "motion/react";
-import { NavRail } from "./nav-rail";
+import { usePathname } from "next/navigation";
+import * as React from "react";
+import { CommandPalette } from "./command-palette";
 import { ContextBar } from "./context-bar";
 import { Inspector } from "./inspector";
-import { MobileNav } from "./mobile-nav";
-import { SupportChatTrigger } from "@/components/support/support-chat-trigger";
-import { CommandPalette } from "./command-palette";
 import { InspectorProvider } from "./inspector-provider";
+import { MobileNav } from "./mobile-nav";
+import { NavRail } from "./nav-rail";
 import { usePaperNav } from "./use-paper-nav";
-import { PermissionRouteGate } from "@/components/shared/permission-route-gate";
 
 /**
  * Abide "Dock + Stage" shell — replaces the fixed sidebar for all new
@@ -59,7 +61,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <TableColumnsProvider key={pathname}>{children}</TableColumnsProvider>
+                <RegisterPreferenceScopeProvider><TableColumnsProvider key={pathname}><RegisterPageSurface>{children}</RegisterPageSurface></TableColumnsProvider></RegisterPreferenceScopeProvider>
               </motion.div>
             </PermissionRouteGate>
           </main>

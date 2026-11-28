@@ -1,41 +1,41 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { PermissionLink } from "@/components/shared/permission-link";
-import { useRouter } from "next/navigation";
-import { Archive, ArchiveRestore, ArrowUpRight, Boxes, Download, Plus, QrCode } from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
+import { AssetDetailDrawer } from "@/components/assets/asset-detail-drawer";
+import { StatusBadge } from "@/components/assets/status-badge";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState,FilterChip,ListPaginationFooter,ManageHeading,RowActions,SearchField } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, FilterChip, ListPaginationFooter, ManageHeading, RowActions, SearchField } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ErrorState } from "@/components/shared/error-state";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { PermissionLink } from "@/components/shared/permission-link";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { StatusBadge } from "@/components/assets/status-badge";
-import { AssetDetailDrawer } from "@/components/assets/asset-detail-drawer";
-import { ErrorState } from "@/components/shared/error-state";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useArchiveAsset,
-  useRestoreAsset,
-  useAssetsList,
-  useAssetStats,
-  useAssetCategories,
-  ASSET_STATUS_LABELS,
-  ASSET_CONDITION_LABELS,
-  type Asset,
-  type AssetStatus,
-} from "@/hooks/use-assets";
 import { formatNaira } from "@/hooks/use-analytics";
+import {
+ASSET_CONDITION_LABELS,
+ASSET_STATUS_LABELS,
+useArchiveAsset,
+useAssetCategories,
+useAssetsList,
+useAssetStats,
+useRestoreAsset,
+type Asset,
+type AssetStatus,
+} from "@/hooks/use-assets";
+import { usePermissions } from "@/hooks/use-permissions";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { Archive,ArchiveRestore,ArrowUpRight,Boxes,Download,Plus,QrCode } from "lucide-react";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -172,7 +172,7 @@ export default function AssetsPage() {
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[760px]" tableId="operations-assets-1" records={rows ?? []} recordKey="id">
+            <RegisterListAdapter className="min-w-[760px]" tableId="operations-assets-1" records={rows ?? []} recordKey="id">
               <div className="rule-label grid grid-cols-[minmax(0,1.8fr)_0.9fr_0.9fr_1fr_0.8fr_0.8fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Asset</span>
                 <span>Category</span>
@@ -214,7 +214,7 @@ export default function AssetsPage() {
                   </StaggerItem>
                 ))}
               </StaggerGroup>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}

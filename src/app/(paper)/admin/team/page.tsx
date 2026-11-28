@@ -1,55 +1,55 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { PageQueryError } from "@/components/shared/page-query-error";
 
-import { formatRecordDateTime } from "@/lib/record-date";
 import { UserStatusBadge } from "@/components/users/user-status-badge";
+import { formatRecordDateTime } from "@/lib/record-date";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpRight,
-  LayoutGrid,
-  Mail,
-  PauseCircle,
-  Rows3,
-  ShieldCheck,
-  Trash2,
-  UserPlus,
-  Users,
-} from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  ViewToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { UserFormDialog } from "@/components/users/user-form-dialog";
 import { DeleteUserDialog } from "@/components/users/delete-user-dialog";
+import { UserFormDialog } from "@/components/users/user-form-dialog";
 import { usePermissions } from "@/hooks/use-permissions";
-import { useRoleLabelMap, resolveRoleLabel } from "@/hooks/use-roles";
-import { useUsers, useDeleteUser, useDeactivateUser, type UserProfile } from "@/hooks/use-users";
+import { resolveRoleLabel,useRoleLabelMap } from "@/hooks/use-roles";
+import { useDeactivateUser,useDeleteUser,useUsers,type UserProfile } from "@/hooks/use-users";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import {
+ArrowUpRight,
+LayoutGrid,
+Mail,
+PauseCircle,
+Rows3,
+ShieldCheck,
+Trash2,
+UserPlus,
+Users,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 12;
 
@@ -216,7 +216,7 @@ export default function AdminTeamPage() {
           {view === "table" ? (
             <div className="paper-card overflow-hidden rounded-2xl">
               <div className="overflow-x-auto">
-                <ListTable className="min-w-[720px]" tableId="admin-team-1" records={rows ?? []} recordKey="profileId">
+                <RegisterListAdapter className="min-w-[720px]" tableId="admin-team-1" records={rows ?? []} recordKey="profileId">
                   <div className="rule-label grid grid-cols-[minmax(0,1.8fr)_minmax(0,1.1fr)_1fr_0.9fr_0.9fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                     <span>Person</span>
                     <span>Roles</span>
@@ -252,7 +252,7 @@ export default function AdminTeamPage() {
                       </div>
                     ))}
                   </div>
-                </ListTable>
+                </RegisterListAdapter>
               </div>
             </div>
           ) : (

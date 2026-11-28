@@ -1,44 +1,44 @@
 "use client";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { LoadingState } from "@/components/shared/loading-state";
 
-import * as React from "react";
-import Link from "next/link";
+import { EmptyState,FilterChip,ListPaginationFooter,ManageHeading,RowActions,SearchField } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { EmptyState, FilterChip, ListPaginationFooter, ManageHeading, RowActions, SearchField } from "@/components/paper/primitives";
 import { StatCard } from "@/components/paper/stat";
-import { ListToolbar } from "@/components/shared/list-toolbar";
-import { ListTable } from "@/components/shared/list-table";
-import { VisibleDataExport } from "@/components/shared/visible-data-export";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { ArrowUpRight, RotateCcw, Wrench } from "lucide-react";
-import { formatRecordDate } from "@/lib/record-date";
 import { ErrorState } from "@/components/shared/error-state";
-import { Input } from "@/components/ui/input";
+import { ListToolbar } from "@/components/shared/list-toolbar";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { VisibleDataExport } from "@/components/shared/visible-data-export";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
+Dialog,
+DialogContent,
+DialogDescription,
+DialogHeader,
+DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { formatRecordDate } from "@/lib/record-date";
+import { ArrowUpRight,RotateCcw,Wrench } from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useAssetsList,
-  useAssetWorklist,
-  type Asset,
-  type AssetWorklistRecord,
+useAssetsList,
+useAssetWorklist,
+type Asset,
+type AssetWorklistRecord,
 } from "@/hooks/use-assets";
-import { StatusBadge } from "./status-badge";
+import { usePermissions } from "@/hooks/use-permissions";
 import { LoanFormDialog } from "./loan-form-dialog";
 import { MaintenanceFormDialog } from "./maintenance-form-dialog";
 import { ReturnLoanDialog } from "./return-loan-dialog";
+import { StatusBadge } from "./status-badge";
 
 function date(value?: string) {
   return formatRecordDate(value);
@@ -165,7 +165,7 @@ export function AssetWorklist({ kind, heading }: { kind: "loans" | "maintenance"
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div ref={tableRoot} className="overflow-x-auto">
-            <ListTable tableId={`asset-${kind}`} className="min-w-[880px]" records={query.data.data} recordKey="id" recordType="assetWorklist">
+            <RegisterListAdapter tableId={`asset-${kind}`} className="min-w-[880px]" records={query.data.data} recordKey="id" recordType="assetWorklist">
               <div className="rule-label grid grid-cols-[minmax(0,1.8fr)_1.2fr_0.9fr_0.9fr_0.8fr_auto] items-center gap-4 border-b border-line px-5 py-2.5"><span>Asset</span><span>{isLoan ? "Borrower" : "Work / provider"}</span><span>{isLoan ? "Loan date" : "Scheduled"}</span><span>{isLoan ? "Expected return" : "Completed"}</span><span>Status</span><ManageHeading /></div>
               <div className="divide-y divide-line/70">
                 {query.data.data.map((record) => {
@@ -185,7 +185,7 @@ export function AssetWorklist({ kind, heading }: { kind: "loans" | "maintenance"
                   </div>;
                 })}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter page={page} perPage={limit} total={query.data.meta.total} onPageChange={setPage} onPerPageChange={(size) => { setLimit(size); setPage(1); }} itemName={isLoan ? "loans" : "jobs"} pending={query.isFetching} />
         </div>

@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
@@ -10,69 +10,69 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { IntakeRegister, PublicRegistrationLink } from "@/components/intake/intake-register";
-import Link from "next/link";
-import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  LayoutGrid,
-  Mail,
-  PencilLine,
-  Phone,
-  Rows3,
-  UserRoundPlus,
-  UserRoundX,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FieldRow,
-  DataList,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { IntakeRegister,PublicRegistrationLink } from "@/components/intake/intake-register";
 import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
+import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import {
+DataList,
+EmptyState,
+FieldRow,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
 import { useInspector } from "@/components/paper/shell/inspector-provider";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useMembersList,
-  useDeleteMember,
-  useArchiveMember,
-  useRestoreArchiveMember,
-  type Member,
-  type MemberStatus,
-  type ListMembersParams,
+useArchiveMember,
+useDeleteMember,
+useMembersList,
+useRestoreArchiveMember,
+type ListMembersParams,
+type Member,
+type MemberStatus,
 } from "@/hooks/use-members";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+LayoutGrid,
+Mail,
+PencilLine,
+Phone,
+Rows3,
+UserRoundPlus,
+UserRoundX,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -450,7 +450,7 @@ export default function PeopleMembersPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[720px]" tableId="people-members-1" records={rows ?? []} recordKey="memberId">
+            <RegisterListAdapter className="min-w-[720px]" tableId="people-members-1" records={rows ?? []} recordKey="memberId">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                 <span>Person</span>
                 <span>Status</span>
@@ -488,7 +488,7 @@ export default function PeopleMembersPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}

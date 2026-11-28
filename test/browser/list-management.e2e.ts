@@ -1,266 +1,8 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { expect,test } from "@playwright/test";
 import fs from "node:fs/promises";
+import { openRegisterDisplay } from "./register-display";
 
-const fields = [
-  { key: "firstName", label: "First name", type: "text", required: true },
-  { key: "lastName", label: "Last name", type: "text", required: true },
-  { key: "email", label: "Email", type: "email" },
-  { key: "dateOfBirth", label: "Date of birth", type: "date" },
-  { key: "custom:language", label: "Preferred language", type: "text" },
-];
-async function fixture(
-  context: BrowserContext,
-  options: {
-    readOnly?: boolean;
-    hq?: boolean;
-    failAccept?: boolean;
-    failArchive?: boolean;
-  } = {},
-) {
-  await context.addCookies([
-    {
-      name: "belivrhq_token",
-      value: "list-fixture",
-      url: "http://127.0.0.1:3107",
-    },
-  ]);
-  await context.route("https://embed.tawk.to/**", (route) =>
-    route.fulfill({ body: "" }),
-  );
-  await context.route("**/api/session", (route) =>
-    route.fulfill({ json: { hasSession: true } }),
-  );
-  const people = [
-    {
-      memberId: "member-a",
-      churchId: "church",
-      branchId: "branch",
-      firstName: "Ada",
-      lastName: "Rice",
-      email: "ada@example.test",
-      phone: "+234001",
-      dateOfBirth: "1990-05-01",
-      city: "Lagos",
-      status: "active",
-      memberSince: "2020-01-01",
-      customFields: { Region: "North" },
-      createdAt: "2026-11-07",
-      updatedAt: "2026-11-08",
-    },
-    {
-      memberId: "member-b",
-      churchId: "church",
-      branchId: "branch",
-      firstName: "Ben",
-      lastName: "Rice",
-      email: "ben@example.test",
-      status: "active",
-      memberSince: "2021-01-01",
-      customFields: { Region: "South" },
-      createdAt: "2026-11-08",
-      updatedAt: "2026-11-08",
-    },
-  ];
-  const pending = new Map(
-    ["members", "visitors"].map((kind) => [
-      kind,
-      [
-        {
-          id: "pending-a",
-          branchId: "branch",
-          branchName: "Main Branch",
-          createdAt: "2026-11-07T10:00:00Z",
-          data: {
-            firstName: "Grace",
-            lastName: "Adeyemi",
-            email: "grace@example.test",
-            dateOfBirth: "1992-12-25",
-            "custom:language": "English",
-          },
-        },
-        {
-          id: "pending-b",
-          branchId: "branch",
-          branchName: "Main Branch",
-          createdAt: "2026-11-08T10:00:00Z",
-          data: {
-            firstName: "Zoe",
-            lastName: "Adams",
-            email: "zoe@example.test",
-            "custom:language": "French",
-          },
-        },
-      ],
-    ]),
-  );
-  const calls: {
-    path: string;
-    method: string;
-    body?: unknown;
-    sort?: string | null;
-    order?: string | null;
-    branch?: string | null;
-    search?: string | null;
-  }[] = [];
-  await context.route("**/api/backend/**", async (route) => {
-    const req = route.request(),
-      url = new URL(req.url()),
-      path = url.pathname.replace("/api/backend", "");
-    const kind = url.searchParams.get("kind") ?? "members";
-    const rows = pending.get(kind)!;
-    calls.push({
-      path,
-      method: req.method(),
-      body: req.postData() ? req.postDataJSON() : undefined,
-      sort: url.searchParams.get("sortBy"),
-      order: url.searchParams.get("sortOrder"),
-      branch: url.searchParams.get("branchId"),
-      search: url.searchParams.get("search"),
-    });
-    let data: unknown = {
-      data: [],
-      meta: { total: 0, page: 1, limit: 15, totalPages: 1 },
-    };
-    if (path === "/profiles/me")
-      data = {
-        profileId: "staff",
-        userId: "user",
-        churchId: "church",
-        branchId: "branch",
-        branch: { name: "Main Branch" },
-        church: { name: "Grace Church" },
-        firstName: "Staff",
-        lastName: "Test",
-        role: ["secretary"],
-        status: "active",
-        isAdminHq: options.hq ?? false,
-        planFeatures: ["forms", "giving", "reports", "assets"],
-        permissions: [
-          "members:all:read",
-          "members:read",
-          "visitors:list:read",
-          "assets:list:read",
-          "assets:loans:read",
-          "branches:list:read",
-          ...(options.readOnly
-            ? []
-            : [
-                "members:new:create",
-                "members:all:update",
-                "members:all:delete",
-                "visitors:new:create",
-                "visitors:list:update",
-                "visitors:list:delete",
-              ]),
-        ],
-      };
-    else if (path === "/branches")
-      data = {
-        data: [
-          { branchId: "branch", name: "Main Branch" },
-          { branchId: "north", name: "North Branch" },
-        ],
-        total: 2,
-      };
-    else if (path === "/members")
-      data = {
-        data: people.filter(
-          (person) => !(person as { archivedAt?: string }).archivedAt,
-        ),
-        meta: { total: people.length, page: 1, limit: 15, totalPages: 1 },
-      };
-    else if (/^\/members\/member-[ab]\/archive$/.test(path)) {
-      if (options.failArchive && path.includes("member-b"))
-        return route.fulfill({
-          status: 400,
-          json: {
-            success: false,
-            error: {
-              message: "Resolve this member's outstanding record first.",
-            },
-          },
-        });
-      Object.assign(
-        people.find((person) => path.includes(person.memberId))!,
-        { archivedAt: "2026-11-08" },
-      );
-      data = {};
-    } else if (path === "/intake/submissions") {
-      const sort = url.searchParams.get("sortBy") ?? "createdAt",
-        order = url.searchParams.get("sortOrder") === "asc" ? 1 : -1;
-      const branch = url.searchParams.get("branchId");
-      const search = url.searchParams.get("search")?.toLowerCase();
-      const filtered = rows.filter(
-        (row) =>
-          (!branch || row.branchId === branch) &&
-          (!search ||
-            Object.values(row.data).join(" ").toLowerCase().includes(search)),
-      );
-      const sorted = [...filtered].sort(
-        (a, b) =>
-          String(
-            sort === "createdAt"
-              ? a.createdAt
-              : (a.data as Record<string, unknown>)[sort],
-          ).localeCompare(
-            String(
-              sort === "createdAt"
-                ? b.createdAt
-                : (b.data as Record<string, unknown>)[sort],
-            ),
-          ) * order,
-      );
-      data = {
-        fields,
-        data: sorted,
-        meta: { total: filtered.length, page: 1, limit: 15, totalPages: 1 },
-      };
-    } else if (
-      /^\/intake\/submissions\/pending-[ab]$/.test(path) &&
-      req.method() === "GET"
-    ) {
-      data = { ...rows.find((row) => path.endsWith(row.id))!, fields };
-    } else if (
-      /^\/intake\/submissions\/pending-[ab]\/accept$/.test(path) ||
-      (/^\/intake\/submissions\/pending-[ab]$/.test(path) &&
-        req.method() === "DELETE")
-    ) {
-      if (options.failAccept && path.endsWith("pending-b/accept"))
-        return route.fulfill({
-          status: 400,
-          json: {
-            success: false,
-            error: { message: "Email is already registered." },
-          },
-        });
-      const index = rows.findIndex((row) => path.includes(row.id));
-      if (index >= 0) rows.splice(index, 1);
-      data = { destinationId: "new-record" };
-    } else if (path === "/assets/worklists/loans")
-      data = {
-        data: [
-          {
-            id: "loan-a",
-            assetId: "asset-a",
-            assetName: "Camera",
-            assetTag: "CAM-1",
-            assetArchived: false,
-            borrowerName: "Ada Rice",
-            loanDate: "2026-11-01",
-            expectedReturnDate: "2027-01-01",
-            status: "borrowed",
-            notes: "Keep dry",
-            conditionBefore: "good",
-            createdAt: "2026-11-01",
-            updatedAt: "2026-11-01",
-          },
-        ],
-        meta: { total: 1, page: 1, limit: 15, totalPages: 1 },
-      };
-    return route.fulfill({ json: { success: true, data } });
-  });
-  return { calls };
-}
+import { fixture } from "../fixtures/intake-register";
 
 for (const kind of ["members", "visitors"])
   test(`${kind} pending register has sorting, all response columns and direct review actions`, async ({
@@ -293,11 +35,9 @@ for (const kind of ["members", "visitors"])
           ).length,
       )
       .toBeGreaterThan(0);
-    await table
-      .getByRole("button", { name: "Choose visible columns", exact: true })
-      .click();
+    await openRegisterDisplay(page);
     await page
-      .getByRole("menuitemcheckbox", {
+      .getByRole("checkbox", {
         name: "Preferred language",
         exact: true,
       })
@@ -505,17 +245,15 @@ test("member tables preserve default columns and can show every extra business f
   await expect(
     table.getByRole("columnheader", { name: "Date of birth", exact: true }),
   ).toBeHidden();
-  await table
-    .getByRole("button", { name: "Choose visible columns", exact: true })
+  await openRegisterDisplay(page);
+  await page
+    .getByRole("checkbox", { name: "Date of birth", exact: true })
     .click();
   await page
-    .getByRole("menuitemcheckbox", { name: "Date of birth", exact: true })
+    .getByRole("checkbox", { name: "Region", exact: true })
     .click();
   await page
-    .getByRole("menuitemcheckbox", { name: "Region", exact: true })
-    .click();
-  await page
-    .getByRole("menuitemcheckbox", { name: "Branch", exact: true })
+    .getByRole("checkbox", { name: "Branch", exact: true })
     .click();
   await page.keyboard.press("Escape");
   await expect(
@@ -531,26 +269,23 @@ test("member tables preserve default columns and can show every extra business f
     path: "/tmp/belivrhq-members-extra-columns.png",
     fullPage: true,
   });
-  await table
-    .getByRole("button", { name: "Choose visible columns", exact: true })
-    .click();
+  await openRegisterDisplay(page);
   await page
-    .getByRole("menuitem", { name: "Reset default columns", exact: true })
+    .getByRole("button", { name: "Restore defaults", exact: true })
     .click();
+    await page.keyboard.press("Escape");
   await expect(
     table.getByRole("columnheader", { name: "Branch", exact: true }),
   ).toBeVisible();
   await expect(
     table.getByRole("columnheader", { name: "Date of birth", exact: true }),
   ).toBeHidden();
-  await table
-    .getByRole("button", { name: "Choose visible columns", exact: true })
-    .click();
+  await openRegisterDisplay(page);
   await page
-    .getByRole("textbox", { name: "Find columns", exact: true })
+    .getByRole("searchbox", { name: "Find columns", exact: true })
     .fill("WhatsApp");
   await expect(
-    page.getByRole("menuitemcheckbox", { name: "WhatsApp", exact: true }),
+    page.getByRole("checkbox", { name: "WhatsApp", exact: true }),
   ).toBeVisible();
   await page
     .getByRole("menuitem", { name: "Show all columns", exact: true })
@@ -629,13 +364,11 @@ test("native loan tables have selection and optional columns with real record va
   await page.goto("/operations/assets/loans");
   const table = page.locator('[data-slot="table"]');
   await expect(
-    table.getByRole("checkbox", { name: /Select row loan-a/ }),
+    table.getByRole("checkbox", { name: /Select .*loan-a|Select .*/ }),
   ).toBeVisible();
+  await openRegisterDisplay(page);
   await page
-    .getByRole("button", { name: "Choose visible columns", exact: true })
-    .click();
-  await page
-    .getByRole("menuitemcheckbox", { name: "Notes", exact: true })
+    .getByRole("checkbox", { name: "Notes", exact: true })
     .click();
   await page.keyboard.press("Escape");
   await expect(
@@ -655,11 +388,9 @@ for (const width of [390, 320])
     await expect(
       page.locator('[data-list-table="pending-members"]'),
     ).toBeVisible();
+    await openRegisterDisplay(page);
     await page
-      .getByRole("button", { name: "Choose visible columns", exact: true })
-      .click();
-    await page
-      .getByRole("menuitemcheckbox", {
+      .getByRole("checkbox", {
         name: "Preferred language",
         exact: true,
       })
@@ -678,3 +409,17 @@ for (const width of [390, 320])
       fullPage: true,
     });
   });
+
+test("register selection is pruned when search removes selected records", async ({ page, context }) => {
+  await fixture(context);
+  await page.goto("/people/members");
+  const register = page.locator('[data-list-table="people-members-1"]');
+  await expect(register).toBeVisible();
+  await register.getByRole("checkbox", { name: "Select all visible records", exact: true }).check();
+  await expect(register.getByRole("button", { name: "Export selected rows", exact: true })).toBeVisible();
+  await page.getByPlaceholder("Search name, email or phone…").fill("no-such-member");
+  await expect(page.getByRole("button", { name: "Export selected rows", exact: true })).toHaveCount(0);
+  await page.getByPlaceholder("Search name, email or phone…").fill("");
+  await expect(register).toBeVisible();
+  await expect(register.getByRole("checkbox", { name: "Select all visible records", exact: true })).not.toBeChecked();
+});

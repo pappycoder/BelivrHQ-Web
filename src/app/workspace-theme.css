@@ -122,9 +122,6 @@
 [data-workspace-root] [data-slot="table-cell"] { padding: 1rem; font-size: .875rem; line-height: 1.5; }
 [data-workspace-root] [data-slot="table"][data-compact-rows="true"] tbody td { padding-block: .6rem; }
 [data-workspace-root] [data-slot="table-row"]:hover { background: color-mix(in srgb, var(--primary) 3%, var(--card)); }
-[data-workspace-root] [data-slot="table-row"] [data-row-actions] > *, [data-workspace-root] [data-slot="table-row"] [data-size^="icon"] { opacity: 1; }
-[data-workspace-root] [data-slot="table"] [data-pinned-column] { background: var(--card); }
-[data-workspace-root] [data-slot="table"] thead [data-pinned-column] { background: var(--background); }
 [data-workspace-root] [data-table-card] { gap: 0; overflow: hidden; }
 [data-workspace-root] [data-table-card] > [data-slot="card-header"] { padding-bottom: 1.25rem; }
 [data-workspace-root] [data-table-toolbar] { padding-bottom: 1.25rem; }
@@ -163,7 +160,6 @@
   [data-workspace-root] [data-slot="card-header"], [data-workspace-root] [data-slot="card-content"], [data-workspace-root] [data-slot="card-footer"] { padding-inline: 1rem; }
   [data-workspace-root] [data-slot="card"]:not(.py-0) { padding-block: 1.25rem; }
   [data-workspace-root] [data-slot="table-head"], [data-workspace-root] [data-slot="table-cell"] { padding-inline: .875rem; }
-  [data-workspace-root] [data-slot="table"] [data-pinned-column] { position: static; max-width: none; }
   [data-workspace-root] [data-table-card] > [data-slot="card-content"] { padding-inline: 0; }
   [data-workspace-root] [data-table-card] > [data-slot="card-content"] > :not([data-table-body]) { margin-inline: 1rem; }
   [data-workspace-root] .workspace-page-header { margin-bottom: 1.25rem; }

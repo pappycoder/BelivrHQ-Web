@@ -1,45 +1,44 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatStatusLabel } from "@/lib/status-label";
 
 
-import * as React from "react";
-import Link from "next/link";
 import {
-  Activity,
-  ArrowLeft,
-  HeartPulse,
-  PhoneCall,
-  RefreshCw,
-  Sparkles,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  PersonAvatar,
-  SearchField,
+EmptyState,
+FilterChip,
+PersonAvatar,
+SearchField,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { MemberScoringDialog } from "@/components/pastoral/member-scoring-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MemberScoringDialog } from "@/components/pastoral/member-scoring-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useRiskScoresAll,
-  useRecalculateScores,
-  RISK_LEVEL_LABELS,
-  RISK_FACTOR_LABELS,
-  type RiskLevel,
-  type RiskScore,
+RISK_LEVEL_LABELS,
+useRecalculateScores,
+useRiskScoresAll,
+type RiskLevel,
+type RiskScore
 } from "@/hooks/use-pastoral";
+import { usePermissions } from "@/hooks/use-permissions";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import {
+Activity,
+ArrowLeft,
+HeartPulse,
+PhoneCall,
+RefreshCw,
+Sparkles,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const LEVEL_TONES: Record<RiskLevel, "rose" | "gold" | "moss"> = {
   critical: "rose",
@@ -157,14 +156,8 @@ export default function RiskRadarPage() {
           description="Either everyone is well-tended, or scores haven&apos;t been calculated yet."
         />
       ) : (
-        <StaggerGroup className="space-y-3">
-          {rows.map((row) => {
-            const name = `${row.memberFirstName} ${row.memberLastName}`;
-            return (
-              <StaggerItem key={row.id}>
-                <div data-tour-records className="paper-card lift rounded-2xl p-4">
-                  <div className="flex flex-wrap items-center gap-4">
-                    <button type="button" onClick={() => setScoring(row)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+        <UnifiedRegisterTable extraFields tableId={"pastoral-risk"} label="Pastoral risk" mode="server" embedded records={rows} recordId={(row) => String(row.id)} columns={[{ id: "member", label: "Member", fixed: "left", cell: (row) => { const name = `${row.memberFirstName} ${row.memberLastName}`;
+return (<div className="flex min-w-0 items-center gap-2"><button type="button" onClick={() => setScoring(row)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                       <PersonAvatar name={name} size="md" />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold">{name}</p>
@@ -172,8 +165,9 @@ export default function RiskRadarPage() {
                           {formatStatusLabel(row.memberStatus, "Member")} · last calculated {formatDate(row.calculatedAt)}
                         </p>
                       </div>
-                    </button>
-                    <div className="flex w-48 shrink-0 items-center gap-2">
+                    </button></div>); } },
+{ id: "risk-score", label: "Risk score", cell: (row) => {
+return (<div className="flex min-w-0 items-center gap-2"><div className="flex w-48 shrink-0 items-center gap-2">
                       <div className="flex-1">
                         <div className="flex justify-between text-xs">
                           <span className={cn("num font-semibold", row.level === "critical" || row.level === "high" ? "text-rose" : row.level === "medium" ? "text-gold" : "text-moss")}>
@@ -192,38 +186,22 @@ export default function RiskRadarPage() {
                         </div>
                       </div>
                       <Tag tone={LEVEL_TONES[row.level]} dot>{RISK_LEVEL_LABELS[row.level]}</Tag>
-                    </div>
-                    <div className="hidden shrink-0 gap-2 md:flex">
-                      <Button size="sm" variant="outline" className="h-8 rounded-full border-line text-sm" onClick={() => setScoring(row)}>
+                    </div></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (row) => {
+return (<div className="flex min-w-0 items-center gap-2"><div className="flex shrink-0 gap-1">
+                      <Button size="sm" variant="outline" className="h-8 rounded-full border-line px-1.5 text-xs" onClick={() => setScoring(row)}>
                         Why
                       </Button>
                       <Button
-                        size="sm"
-                        className="h-8 gap-1.5 rounded-full text-sm"
+                        size="icon"
+                        aria-label="Reach out"
+                        title="Reach out"
+                        className="size-8 rounded-full"
                         onClick={() => toast(`Suggested: a ten-minute walk with ${row.memberFirstName}, no agenda.`)}
                       >
-                        <PhoneCall className="size-3.5" /> Reach out
+                        <PhoneCall className="size-3.5" />
                       </Button>
-                    </div>
-                  </div>
-                  {Object.keys(row.factors ?? {}).length ? (
-                    <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line/70 pt-3">
-                      {Object.entries(row.factors)
-                        .filter(([, value]) => Number(value) > 0)
-                        .slice(0, 5)
-                        .map(([key, value]) => (
-                          <span key={key} className="rounded-full bg-muted px-2 py-0.5 text-xs text-ink-soft">
-                            {RISK_FACTOR_LABELS[key] ?? key}
-                            <span className="num ml-1 text-ink-faint">+{Math.round(Number(value))}</span>
-                          </span>
-                        ))}
-                    </div>
-                  ) : null}
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
+                    </div></div>); } }]} />
       )}
 
       <p className="mx-auto flex max-w-2xl items-start gap-2 rounded-xl border border-dashed border-line p-4 text-sm leading-relaxed text-ink-soft">

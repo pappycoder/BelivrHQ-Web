@@ -1,8 +1,10 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
+import { expect,test,type BrowserContext } from "@playwright/test";
+import { openRegisterDisplay, chooseRegisterControl } from "./register-display";
 
 test.use({ serviceWorkers: "block", timezoneId: "Africa/Lagos" });
 
 async function fixture(context: BrowserContext, manage = false) {
+  await context.addInitScript(() => { const get = Storage.prototype.getItem; Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : get.call(this, key); }; });
   const reads: URL[] = [];
   const writes: { path: string; method: string }[] = [];
   const services = Array.from({ length: 35 }, (_, index) => ({
@@ -62,12 +64,12 @@ for (const width of [320, 1280]) {
     await expect(table.getByRole("row")).toHaveCount(16);
     await page.screenshot({ path: `/tmp/services-register-${width}.png`, fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.getByRole("button", { name: "Choose visible columns", exact: true }).click();
-    await page.getByRole("menuitemcheckbox", { name: "Start Time", exact: true }).click();
+    await openRegisterDisplay(page);
+    await page.getByRole("checkbox", { name: "Start Time", exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(table.getByRole("columnheader", { name: "Start Time", exact: true })).toBeVisible();
-    await page.getByRole("checkbox", { name: "Select all visible records", exact: true }).check();
-    await expect(page.getByText("15 selected on this page", { exact: true })).toBeVisible();
+    await page.getByRole("checkbox", { name: "Select all visible rows", exact: true }).check();
+    await expect(page.getByText("15 selected", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Archive selected services", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Delete selected services permanently", exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Clear selection", exact: true }).click();
@@ -82,7 +84,7 @@ test("service filters and sorting compose on the server and reset paging", async
   await page.goto("/gatherings/attendance/services");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   const filters = page.getByRole("group", { name: "Service list filters", exact: true });
-  await filters.getByRole("button", { name: "Paused", exact: true }).click();
+  await chooseRegisterControl(page, "Service status", "Paused");
   await expect.poll(() => state.reads.some(url => url.searchParams.get("isActive") === "false" && url.searchParams.get("page") === "1")).toBe(true);
   const table = page.getByRole("table", { name: "Service register", exact: true });
   await expect(table.getByRole("cell", { name: "Active", exact: true })).toHaveCount(0);
@@ -90,7 +92,7 @@ test("service filters and sorting compose on the server and reset paging", async
   await page.getByRole("option", { name: "Sunday", exact: true }).click();
   await filters.getByRole("combobox", { name: "Sort services", exact: true }).click();
   await page.getByRole("option", { name: "Name", exact: true }).click();
-  await filters.getByRole("button", { name: "Sort descending", exact: true }).click();
+  await chooseRegisterControl(page, "Sort direction", "Descending");
   await expect.poll(() => state.reads.some(url => url.searchParams.get("isActive") === "false" && url.searchParams.get("dayOfWeek") === "0" && url.searchParams.get("sortBy") === "name" && url.searchParams.get("sortOrder") === "desc")).toBe(true);
   await filters.getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(filters.getByRole("combobox", { name: "Service weekday", exact: true })).toHaveText("All weekdays");

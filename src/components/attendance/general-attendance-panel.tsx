@@ -6,65 +6,66 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
-import { ListTable } from "@/components/shared/list-table";
 import { LoadingState } from "@/components/shared/loading-state";
+import { ListToolbar } from "@/components/shared/list-toolbar";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 
-import * as React from "react";
 import {
-  PencilLine,
-  CalendarDays,
-  ChevronDown,
-  TriangleAlert,
-} from "lucide-react";
-import styles from "./general-attendance-panel.module.css";
-import { format } from "date-fns";
-import {
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  EmptyState,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
 } from "@/components/paper/primitives";
-import { cn } from "@/lib/utils";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import {
-  useGeneralAttendance,
-  useSaveGeneralAttendance,
-  fetchGeneralAttendance,
-  attendanceSessionPermissions,
-  type AttendanceSessionContext,
-  type ChurchService,
-  type GeneralAttendanceCounts,
-  type GeneralAttendanceRecord,
-  type GeneralAttendanceParams,
-} from "@/hooks/use-attendance";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { BranchFilter } from "@/components/shared/branch-filter";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { Button } from "@/components/ui/button";
+import {
+Card,
+CardContent,
+CardDescription,
+CardHeader,
+CardTitle,
+} from "@/components/ui/card";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
+Popover,
+PopoverContent,
+PopoverTrigger,
 } from "@/components/ui/popover";
 import {
-  Dialog,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { BranchFilter } from "@/components/shared/branch-filter";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { toast, getToastErrorMessage } from "@/lib/toast";
+attendanceSessionPermissions,
+fetchGeneralAttendance,
+useGeneralAttendance,
+useSaveGeneralAttendance,
+type AttendanceSessionContext,
+type ChurchService,
+type GeneralAttendanceCounts,
+type GeneralAttendanceParams,
+type GeneralAttendanceRecord,
+} from "@/hooks/use-attendance";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { fetchAllPages } from "@/lib/export-all";
-import { defaultServiceDate, serviceOccursOn } from "@/lib/schedule-occurrence";
+import { defaultServiceDate,serviceOccursOn } from "@/lib/schedule-occurrence";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import {
+CalendarDays,
+ChevronDown,
+PencilLine,
+TriangleAlert,
+} from "lucide-react";
+import * as React from "react";
+import styles from "./general-attendance-panel.module.css";
 
 const countFields = [
   ["total", "Total attendance"],
@@ -703,11 +704,11 @@ export function GeneralAttendancePanel({
     );
   }
   return (
-    <Card
+    <Card data-register-section-card={showRecords ? "true" : undefined}
       className={`${styles.panel} paper-card rounded-2xl bg-card py-4`}
       style={{ backgroundColor: "var(--card)" }}
     >
-      <CardHeader className="px-4">
+      <CardHeader data-register-section-header className="px-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle className="text-lg">
             {inline
@@ -715,8 +716,9 @@ export function GeneralAttendancePanel({
               : entryMode === "hidden"
                 ? "Reported headcount records"
                 : "Headcount"}
+            {showRecords && <span data-register-section-count />}
           </CardTitle>
-          <div className="flex gap-2">
+          <div className="flex gap-2"><div data-register-local-header-tools />
             {canRead && showRecords && (
               <ExportDropdown
                 columns={columns}
@@ -756,11 +758,7 @@ export function GeneralAttendancePanel({
       )}
       {canRead && showRecords && (
         <CardContent className="space-y-3 px-4">
-          <div
-            className="flex flex-wrap items-center gap-3"
-            role="group"
-            aria-label="Headcount record filters"
-          >
+          <ListToolbar role="group" aria-label="Headcount record filters">
             <Popover
               open={dateFilterOpen}
               onOpenChange={(value) => {
@@ -914,7 +912,7 @@ export function GeneralAttendancePanel({
                 />
               </div>
             )}
-          </div>
+          </ListToolbar>
           {query.isError ? (
             <EmptyState
               icon={<TriangleAlert />}
@@ -975,9 +973,9 @@ export function GeneralAttendancePanel({
           ) : (
             <>
               <div className="paper-card overflow-x-auto rounded-2xl bg-card">
-                <ListTable
+                <RegisterListAdapter embedded
                   className="min-w-[760px]"
-                  tableId="attendance-general-attendance-panel-1"
+                  tableId="attendance-general-attendance-panel-1" label="Reported headcount records"
                   recordType="generalAttendance"
                   records={rows ?? []}
                   recordKey="id"
@@ -1047,7 +1045,7 @@ export function GeneralAttendancePanel({
                       </div>
                     ))}
                   </div>
-                </ListTable>
+                </RegisterListAdapter>
               </div>
               <ListPaginationFooter
                 page={page}

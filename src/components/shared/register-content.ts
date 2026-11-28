@@ -2,7 +2,7 @@ import * as React from "react";
 import { ListPaginationFooter } from "./list-pagination";
 
 /** Lift pagination out of the scrolling grid without rewriting record keys. */
-export function splitListPagination(content: React.ReactNode) {
+export function splitRegisterPagination(content: React.ReactNode) {
   const pagination: React.ReactElement[] = [];
   function strip(node: React.ReactNode): React.ReactNode {
     if (Array.isArray(node)) {

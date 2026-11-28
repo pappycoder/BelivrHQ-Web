@@ -1,58 +1,8 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.use({ serviceWorkers: "block", timezoneId: "Africa/Lagos" });
 
-async function fixture(context: BrowserContext, readOnly = false, options: { savedHeadcount?: boolean; noUpdate?: boolean; memberCount?: number; conflict?: boolean } = {}) {
-  let savedHeadcount: Record<string, unknown> | null = options.savedHeadcount ? { id: "head", total: 88, adultCount: 60, childrenCount: 28, maleCount: 40, femaleCount: 48, branchId: "west", contextName: "Gathering" } : null;
-  const writes: { path: string; body: Record<string, unknown> }[] = [];
-  const person = { memberId: "ada", firstName: "Ada", lastName: "Rice", status: "active" };
-  const service = { serviceId: "second", name: "Evening service", branchId: "west", isActive: true, category: "mixed", recurrence: "weekly", dayOfWeek: 0 };
-  const event = { eventId: "second", title: "Leaders gathering", branchId: "west", isFree: true, recurrence: "weekly", startDate: "2026-11-08T09:00:00Z", registrationCount: 1 };
-  const group = { id: "second", name: "Welcome team", branchId: "west", leaderId: "ada", members: [person], createdAt: "2026-01-01" };
-  await context.addCookies([{ name: "belivrhq_token", value: "attendance-workspace", url: "http://127.0.0.1:3107" }]);
-  await context.route("https://**", route => route.abort());
-  await context.route("**/api/session", route => route.fulfill({ json: { hasSession: true } }));
-  await context.route("**/api/backend/**", async route => {
-    const request = route.request();
-    const url = new URL(request.url());
-    const path = url.pathname.replace("/api/backend", "");
-    if (request.method() !== "GET") writes.push({ path, body: request.postDataJSON() });
-    let data: unknown = [];
-    if (path === "/profiles/me") data = {
-      profileId: "staff", churchId: "church", branchId: "west", memberId: "ada", firstName: "Staff", lastName: "Test", role: ["secretary"], status: "active", isAdminHq: false,
-      church: { name: "Grace Church" }, planFeatures: ["attendance", "events", "groups"],
-      permissions: ["members:all:read", "attendance:services:read", "attendance:records:read", "events:list:read", "events:checkin:read", "events:registrations:read", "departments:read", "cell_groups:read", "cell_groups:details:read", ...(!readOnly ? ["attendance:checkin:create", ...(!options.noUpdate ? ["attendance:records:update"] : []), "events:checkin:create", ...(!options.noUpdate ? ["events:checkin:update"] : []), "departments:update", "cell_groups:create", "cell_groups:update"] : [])],
-    };
-    else if (path === "/services") data = { data: [{ ...service, serviceId: "first", name: "Morning service" }, service], meta: { total: 2 } };
-    else if (path === "/events") data = { data: [{ ...event, eventId: "first", title: "First event" }, event], total: 2 };
-    else if (path === "/members" || path === "/members/search") {
-      const allMembers = Array.from({ length: options.memberCount ?? 1 }, (_, index) => ({ ...person, memberId: index ? `person-${index}` : "ada", firstName: index ? `Person ${index}` : "Ada" }));
-      const term = (url.searchParams.get("search") ?? "").toLowerCase();
-      const members = allMembers.filter(member => `${member.firstName} ${member.lastName}`.toLowerCase().includes(term));
-      const page = Number(url.searchParams.get("page") ?? 1), limit = Number(url.searchParams.get("limit") ?? 100);
-      data = { data: members.slice((page - 1) * limit, page * limit), meta: { total: members.length, totalPages: Math.ceil(members.length / limit) } };
-    }
-    else if (path === "/attendance") data = { data: [], meta: { total: 0 } };
-    else if (path.endsWith("/registrations")) data = [{ registrationId: "registration", eventId: "second", memberId: "ada", memberName: "Ada Rice", checkedIn: false, ticketCode: "TICKET-1", paymentStatus: "paid", quantity: 1 }];
-    else if (path.endsWith("/attendance/bulk")) data = { recorded: (request.postDataJSON()?.records ?? request.postDataJSON()?.memberIds ?? []).length, skipped: 0 };
-    else if (path.endsWith("/check-in")) data = { checkedIn: 1, skipped: 0 };
-    else if (path === "/admin/departments/second" || path === "/admin/cell-groups/second") data = group;
-    else if (path === "/admin/cell-groups/second/members") data = [person];
-    else if (path.includes("attendance-sessions") || path.startsWith("/attendance/general")) {
-      if (request.method() === "GET") data = { data: savedHeadcount ? [{ ...savedHeadcount, attendanceDate: url.searchParams.get("startDate") ?? "2026-11-11" }] : [], meta: { total: savedHeadcount ? 1 : 0 } };
-      else {
-        if (options.conflict && request.method() === "POST") {
-          savedHeadcount = { id: "head", branchId: "west", total: 75, attendanceDate: request.postDataJSON().attendanceDate };
-          return route.fulfill({ status: 409, json: { success: false, error: { message: "Already recorded" } } });
-        }
-        savedHeadcount = { ...savedHeadcount, id: "head", ...request.postDataJSON() };
-        data = savedHeadcount;
-      }
-    }
-    return route.fulfill({ json: { success: true, data } });
-  });
-  return writes;
-}
+import { fixture } from "../fixtures/attendance-register";
 
 for (const kind of ["service", "event"] as const) {
   test(`${kind}: independent methods, draft protection and correct gathering writes`, async ({ page, context }) => {

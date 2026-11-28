@@ -1,11 +1,12 @@
 "use client";
 
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { formatStatusLabel } from "@/lib/status-label";
 
 import { PersonAvatar } from "@/components/paper/primitives";
 import { Tag } from "@/components/paper/stat";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export interface AttendanceRosterRow {
   id: string;
@@ -70,9 +71,10 @@ export function AttendanceRosterTable({
       !allSelected,
     );
   return (
-    <div className="min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
+    <div data-register-section-card className="min-w-0">
+      <div data-register-section-header className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
         <div>
+          <h2 className="font-display text-lg font-semibold">Attendance roster<span data-register-section-count /></h2>
           <p className="text-sm font-semibold">
             {editable ? "Edit mode" : "View mode"}
           </p>
@@ -117,90 +119,25 @@ export function AttendanceRosterTable({
           )}
         </div>
       </div>
-      <div
-        role="region"
-        aria-label="Scrollable attendance roster"
-        tabIndex={0}
-        className="max-h-[52vh] overflow-auto overscroll-contain rounded-b-xl"
-      >
-        <table
-          className="w-full text-left text-sm"
-          aria-label="Individual attendance roster"
-        >
-          <thead className="sticky top-0 z-10 border-b border-line bg-card text-xs uppercase tracking-wider text-ink-muted">
-            <tr>
-              <th className="w-11 p-3 font-medium">
-                <Checkbox
-                  aria-label="Select all visible people"
-                  disabled={!editable || busy || !available.length}
-                  checked={
-                    allSelected ? true : anySelected ? "indeterminate" : false
-                  }
-                  onCheckedChange={selectVisible}
-                />
-              </th>
-              <th className="px-2 py-3 font-medium">Person</th>
-              <th className="w-24 px-3 py-3 text-right font-medium">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line/70">
-            {rows.map((row) => (
-              <tr
-                key={row.id}
-                className={
-                  selected.has(row.id) ? "bg-brand/5" : "hover:bg-muted/30"
-                }
-              >
-                <td className="p-3">
-                  <Checkbox
-                    aria-label={`Select ${row.name}`}
-                    disabled={!editable || busy || row.recorded}
-                    checked={selected.has(row.id) || !!row.recorded}
-                    onCheckedChange={() => onToggle(row.id)}
-                  />
-                </td>
-                <td className="min-w-0 px-2 py-3">
-                  <div className="flex items-center gap-2.5">
-                    <PersonAvatar name={row.name} src={row.avatar} size="xs" />
-                    <span className="min-w-0 break-words">
-                      <span className="block font-medium">{row.name}</span>
-                      {row.detail && (
-                        <span className="mt-0.5 block break-all text-xs text-ink-faint">
-                          {row.detail}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-3 py-3 text-right">
-                  <Tag
-                    tone={
-                      row.recorded
-                        ? "moss"
-                        : selected.has(row.id)
-                          ? "sky"
-                          : "neutral"
-                    }
-                  >
-                    {row.recorded
-                      ? "Saved"
-                      : selected.has(row.id)
-                        ? "Selected"
-                        : formatStatusLabel(row.status, "Ready")}
-                  </Tag>
-                </td>
-              </tr>
-            ))}
-            {!rows.length && (
-              <tr>
-                <td colSpan={3} className="p-6 text-center text-ink-muted">
-                  No people match this roster.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <UnifiedRegisterTable
+        tableId="individual-attendance-roster"
+        label="Individual attendance roster"
+        embedded
+        mode="server"
+        records={rows}
+        selectable={false}
+        recordId={row => row.id}
+        recordLabel={row => row.name}
+        columns={[
+          { id: "draft-selection", label: "", hideable: false, width: 44,
+            header: <Checkbox aria-label="Select all visible people" disabled={!editable || busy || !available.length} checked={allSelected ? true : anySelected ? "indeterminate" : false} onCheckedChange={selectVisible} />,
+            cell: row => <Checkbox aria-label={`Select ${row.name}`} disabled={!editable || busy || row.recorded} checked={selected.has(row.id) || !!row.recorded} onCheckedChange={() => onToggle(row.id)} /> },
+          { id: "person", label: "Person", fixed: "left", width: 260,
+            cell: row => <div className="flex min-w-0 items-center gap-2.5"><PersonAvatar name={row.name} src={row.avatar} size="xs" /><span className="min-w-0 break-words"><span className="block font-medium">{row.name}</span>{row.detail && <span className="mt-0.5 block break-all text-xs text-ink-faint">{row.detail}</span>}</span></div> },
+          { id: "status", label: "Status", align: "right", width: 120,
+            cell: row => <Tag tone={row.recorded ? "moss" : selected.has(row.id) ? "sky" : "neutral"}>{row.recorded ? "Saved" : selected.has(row.id) ? "Selected" : formatStatusLabel(row.status, "Ready")}</Tag> },
+        ]}
+      />
     </div>
   );
 }

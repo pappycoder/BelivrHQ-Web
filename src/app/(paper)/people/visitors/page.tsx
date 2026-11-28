@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
@@ -9,70 +9,70 @@ import { formatRecordDate } from "@/lib/record-date";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { IntakeRegister, PublicRegistrationLink } from "@/components/intake/intake-register";
-import Link from "next/link";
+import { IntakeRegister,PublicRegistrationLink } from "@/components/intake/intake-register";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  CalendarDays,
-  HandCoins,
-  LayoutGrid,
-  PencilLine,
-  RefreshCw,
-  Rows3,
-  Search,
-  Trash2,
-  UserRoundCheck,
-  UserRoundPlus,
-  Users,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  DataList,
-  EmptyState,
-  FieldRow,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
+DataList,
+EmptyState,
+FieldRow,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { useInspector } from "@/components/paper/shell/inspector-provider";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useVisitorsList,
-  useVisitorsStats,
-  useUpdateVisitorById,
-  useDeleteVisitor,
-  useArchiveVisitor,
-  useRestoreArchiveVisitor,
-  type Visitor,
-  type FollowUpStatus,
-  type ListVisitorsParams,
-} from "@/hooks/use-visitors";
-import { VisitorFormDialog } from "@/components/visitors/visitor-form-dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ConvertVisitorDialog } from "@/components/visitors/convert-visitor-dialog";
 import { DeleteVisitorDialog } from "@/components/visitors/delete-visitor-dialog";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
+import { VisitorFormDialog } from "@/components/visitors/visitor-form-dialog";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import {
+useArchiveVisitor,
+useDeleteVisitor,
+useRestoreArchiveVisitor,
+useUpdateVisitorById,
+useVisitorsList,
+useVisitorsStats,
+type FollowUpStatus,
+type ListVisitorsParams,
+type Visitor,
+} from "@/hooks/use-visitors";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+CalendarDays,
+HandCoins,
+LayoutGrid,
+PencilLine,
+RefreshCw,
+Rows3,
+Search,
+Trash2,
+UserRoundCheck,
+UserRoundPlus,
+Users,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -380,7 +380,7 @@ export default function VisitorsPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[680px]" tableId="people-visitors-1" records={rows ?? []} recordKey="id">
+            <RegisterListAdapter className="min-w-[680px]" tableId="people-visitors-1" records={rows ?? []} recordKey="id">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                 <span>Guest</span>
                 <span>Status</span>
@@ -405,7 +405,7 @@ export default function VisitorsPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}

@@ -1,23 +1,24 @@
 "use client";
 
-import * as React from "react";
-import { ArrowUpRight, UserRoundX, Users } from "lucide-react";
-import { SectionCard } from "@/components/paper/section";
 import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
 } from "@/components/paper/primitives";
+import { ListToolbar } from "@/components/shared/list-toolbar";
+import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import { ListTable } from "@/components/shared/list-table";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { Skeleton } from "@/components/ui/skeleton";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
-import { usePermissions } from "@/hooks/use-permissions";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { DepartmentMember } from "@/hooks/use-admin";
+import { usePermissions } from "@/hooks/use-permissions";
+import { ArrowUpRight,UserRoundX,Users } from "lucide-react";
+import * as React from "react";
 
 export function GroupMemberRoster({
   members,
@@ -77,8 +78,7 @@ export function GroupMemberRoster({
         </>
       }
     >
-      <div className="p-4">
-        <SearchField
+      <ListToolbar search={<SearchField
           value={search}
           onChange={(value) => {
             setSearch(value);
@@ -86,8 +86,7 @@ export function GroupMemberRoster({
           }}
           placeholder="Search roster…"
           className="w-full max-w-xs"
-        />
-      </div>
+        />} />
       {loading ? (
         <div className="space-y-2 p-5">
           {Array.from({ length: 4 }, (_, i) => (
@@ -113,7 +112,7 @@ export function GroupMemberRoster({
         />
       ) : (
         <>
-          <ListTable
+          <RegisterListAdapter embedded
             tableId={tableId}
             records={paged}
             recordKey="id"
@@ -180,7 +179,7 @@ export function GroupMemberRoster({
                 />
               </div>
             ))}
-          </ListTable>
+          </RegisterListAdapter>
           <ListPaginationFooter
             page={effectivePage}
             perPage={perPage}

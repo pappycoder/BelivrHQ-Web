@@ -11,7 +11,7 @@ import {
 import * as React from "react";
 import { isRecordOpenLabel } from "@/lib/record-row-navigation";
 import Link from "next/link";
-import { ChevronDown, MoreHorizontal, Search, X } from "lucide-react";
+import { ArrowDown, ArrowUp, MoreHorizontal, Search, X } from "lucide-react";
 import { IdentityImage } from "@/components/shared/identity-image";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -45,7 +45,8 @@ export function PersonAvatar({
   src?: string;
 }) {
   return (
-    <span className={cn("inline-block shrink-0 overflow-hidden rounded-full", sizes[size], ring && "ring-2 ring-card", className)}>
+    <span data-register-avatar className={cn("inline-block shrink-0 overflow-hidden rounded-full", sizes[size], ring && "ring-2 ring-card", className)}>
+      {!src && <span data-register-initials aria-hidden="true">{name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()}</span>}
       <IdentityImage src={src} alt={name} />
     </span>
   );
@@ -326,13 +327,7 @@ export function SortDirectionToggle({
   onToggle: () => void;
   className?: string;
 }) {
-  return <label className={cn("relative inline-flex min-w-0 items-center rounded-lg border border-line bg-card",className)}>
-    <ChevronDown aria-hidden="true" className={cn("pointer-events-none absolute left-3 size-3.5 text-ink-soft",ascending && "rotate-180")} />
-    <span className="sr-only">Sort order</span>
-    <select aria-label="Sort order" value={ascending ? "asc" : "desc"} onChange={event => { if ((event.target.value === "asc") !== ascending) onToggle(); }} className="h-9 max-w-full rounded-lg bg-transparent py-1 pl-9 pr-7 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <option value="asc">Ascending</option><option value="desc">Descending</option>
-    </select>
-  </label>;
+  return <button type="button" data-register-sort-direction className={className} aria-label={`Sort direction: ${ascending ? "Ascending" : "Descending"}`} title={ascending ? "Ascending (A→Z / Low→High)" : "Descending (Z→A / High→Low)"} onClick={onToggle}>{ascending ? <ArrowUp aria-hidden="true" className="size-3.5" /> : <ArrowDown aria-hidden="true" className="size-3.5" />}</button>;
 }
 
 export function FilterChip({
@@ -404,7 +399,7 @@ export function ViewToggle<T extends string>({
                 : "hover:bg-muted hover:text-ink",
             )}
           >
-            {option.icon}<span>{viewCaption(option.value,option.label)}</span>
+            {option.icon}<span>{["table", "rows", "list"].includes(option.value) ? "Table" : ["cards", "card", "grid"].includes(option.value) ? "Cards" : option.label}</span>
           </button>
         </ActionTooltip>
       ))}

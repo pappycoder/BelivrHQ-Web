@@ -6,62 +6,62 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { retryPage } from "@/lib/retry-page";
 
-import { AuthFormWrapper } from "@/components/shared/auth-form-wrapper";
 import { RegistrationCheckout } from "@/components/billing/registration-checkout";
-import { LoadingState } from "@/components/shared/loading-state";
-import { showCheckoutLoading } from "@/lib/checkout-loading";
+import {
+SubscriptionCurrencySwitcher,
+SubscriptionPrice,
+} from "@/components/billing/subscription-currency";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
+import { launchPlans } from "@/components/marketing/plans";
+import {
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+} from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-} from "@/components/paper/primitives";
-import { ListTable } from "@/components/shared/list-table";
-import { cn } from "@/lib/utils";
+import { AuthFormWrapper } from "@/components/shared/auth-form-wrapper";
+import { LoadingState } from "@/components/shared/loading-state";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { SupportChatButton } from "@/components/support/support-chat-button";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ArrowLeft,
-  Building2,
-  Check,
-  CreditCard,
-  AlertCircle,
-  ReceiptText,
-  RefreshCcw,
-  ShieldCheck,
-  SlidersHorizontal,
-  UserRound,
-  UsersRound,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useBillingStatus } from "@/hooks/use-billing";
-import { api } from "@/lib/api";
-import { subscriptionCheckoutUrl } from "@/lib/subscription-checkout";
-import { paymentOutcome } from "@/lib/payment-confirmation";
-import { publishPaymentHint, subscribePaymentHints } from "@/lib/payment-sync";
-import { Button } from "@/components/ui/button";
 import {
-  SubscriptionCurrencySwitcher,
-  SubscriptionPrice,
-} from "@/components/billing/subscription-currency";
-import {
-  useSubscriptionPricing,
-  subscriptionMoney,
+subscriptionMoney,
+useSubscriptionPricing,
 } from "@/hooks/use-subscription-pricing";
-import { launchPlans } from "@/components/marketing/plans";
+import { api } from "@/lib/api";
+import { showCheckoutLoading } from "@/lib/checkout-loading";
+import { paymentOutcome } from "@/lib/payment-confirmation";
+import { publishPaymentHint,subscribePaymentHints } from "@/lib/payment-sync";
+import { subscriptionCheckoutUrl } from "@/lib/subscription-checkout";
+import { cn } from "@/lib/utils";
 import type {
-  BillingStatus,
-  BillingQuote,
-  SubscriptionPlan,
-  BillingCycle,
-  SubscriptionGateway,
+BillingCycle,
+BillingQuote,
+BillingStatus,
+SubscriptionGateway,
+SubscriptionPlan,
 } from "@/types/billing";
+import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
+import {
+AlertCircle,
+ArrowLeft,
+Building2,
+Check,
+CreditCard,
+ReceiptText,
+RefreshCcw,
+ShieldCheck,
+SlidersHorizontal,
+UserRound,
+UsersRound,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 const order = ["essentials", "community", "network", "enterprise"];
 const date = (value?: string | null) =>
   value
@@ -1273,7 +1273,7 @@ export default function SubscriptionPage() {
               />
             ) : (
               <>
-                <ListTable
+                <RegisterListAdapter
                   tableId="subscription-payments"
                   label="Subscription payments"
                   records={pagedPayments}
@@ -1345,7 +1345,7 @@ export default function SubscriptionPage() {
                       />
                     </div>
                   ))}
-                </ListTable>
+                </RegisterListAdapter>
                 <ListPaginationFooter
                   page={paymentPage}
                   perPage={10}

@@ -1,13 +1,13 @@
-import { createElement, type ReactNode } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { BillingStatus } from "@/types/billing";
 import SettingsBillingPage from "@/app/(paper)/settings/billing/page";
+import type { BillingStatus } from "@/types/billing";
+import { createElement,type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach,describe,expect,it,vi } from "vitest";
 
 const state = vi.hoisted(() => ({ data: null as BillingStatus | null, isError: false }));
 vi.mock("@/hooks/use-billing", () => ({ useBillingStatus: () => ({ accessReady: true, allowed: true, isLoading: false, canPay: false, data: state.data, isError: state.isError }) }));
 vi.mock("@/components/tours/navigation-page-tour", () => ({ NavigationPageTour: () => null }));
-vi.mock("@/components/shared/list-table", () => ({ ListTable: ({ children }: { children: ReactNode }) => createElement("div", null, children) }));
+vi.mock("@/components/shared/register-list-adapter", () => ({ RegisterListAdapter: ({ children }: { children: ReactNode }) => createElement("div", null, children) }));
 vi.mock("@/components/paper/motion/primitives", () => ({
   StaggerGroup: ({ children }: { children: ReactNode }) => createElement("div", null, children),
   StaggerItem: ({ children }: { children: ReactNode }) => createElement("div", null, children),

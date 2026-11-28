@@ -7,57 +7,57 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import * as React from "react";
 import {
-  CheckCheck,
-  Eye,
-  Inbox,
-  LayoutGrid,
-  Rows3,
-  XCircle,
-} from "lucide-react";
-import { ListTable } from "@/components/shared/list-table";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
 } from "@/components/paper/primitives";
-import { SubmissionStatusBadge } from "./submission-status-badge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
-import { SubmissionDetailDialog } from "./submission-detail-dialog";
-import { SubmissionStatusDialog } from "./submission-status-dialog";
-import { SubmissionRespondent } from "./submission-respondent";
-import { usePermissions } from "@/hooks/use-permissions";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
 import {
-  useFormSubmissions,
-  useUpdateSubmissionStatus,
-  SUBMISSION_STATUS_LABELS,
-  type Form,
-  type FormSubmission,
-  type SubmissionStatus,
-  type ListSubmissionsParams,
-  type PaginatedResponse,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+SUBMISSION_STATUS_LABELS,
+useFormSubmissions,
+useUpdateSubmissionStatus,
+type Form,
+type FormSubmission,
+type ListSubmissionsParams,
+type PaginatedResponse,
+type SubmissionStatus,
 } from "@/hooks/use-forms";
-import { submissionRespondent } from "@/lib/submission-respondent";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
 import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import { submissionRespondent } from "@/lib/submission-respondent";
 import { toast } from "@/lib/toast";
+import {
+CheckCheck,
+Eye,
+Inbox,
+LayoutGrid,
+Rows3,
+XCircle,
+} from "lucide-react";
+import * as React from "react";
+import { SubmissionDetailDialog } from "./submission-detail-dialog";
+import { SubmissionRespondent } from "./submission-respondent";
+import { SubmissionStatusBadge } from "./submission-status-badge";
+import { SubmissionStatusDialog } from "./submission-status-dialog";
 
 const EXPORT_COLUMNS = [
   { key: "respondent", label: "Respondent" },
@@ -228,18 +228,19 @@ export function SubmissionsRegister({ form }: { form: Form }) {
     );
   return (
     <section
+      data-register-section-card
       aria-label={`${form.title} submissions register`}
       className="min-w-0 space-y-4"
     >
       {dialog}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div data-register-section-header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-semibold">Submissions</h2>
+          <h2 className="font-display text-lg font-semibold">Submissions<span data-register-section-count /></h2>
           <p className="mt-1 text-sm text-ink-soft">
             {total} matching {collectionLabel(total, "responses")} · {form.title}
           </p>
         </div>
-        <ExportDropdown
+        <div className="flex items-center gap-2"><div data-register-local-header-tools /><ExportDropdown
           columns={EXPORT_COLUMNS}
           data={rows.map(exportRow)}
           title={`Answers: ${form.title}`}
@@ -258,7 +259,7 @@ export function SubmissionsRegister({ form }: { form: Form }) {
               )
             ).map(exportRow)
           }
-        />
+        /></div>
       </div>
       <ListToolbar role="group" aria-label="Submission list controls"
  search={<SearchField
@@ -367,7 +368,7 @@ export function SubmissionsRegister({ form }: { form: Form }) {
           }
         />
       ) : view === "table" ? (
-        <ListTable
+        <RegisterListAdapter
           key={`${page}:${perPage}:${search}:${status}:${source}:${sortBy}:${ascending}`}
           tableId={`form-submissions-${form.id}`}
           label="Form submissions"
@@ -424,7 +425,7 @@ export function SubmissionsRegister({ form }: { form: Form }) {
               </div>
             );
           })}
-        </ListTable>
+        </RegisterListAdapter>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((row) => (

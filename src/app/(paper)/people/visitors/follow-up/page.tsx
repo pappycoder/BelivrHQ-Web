@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
@@ -10,56 +10,56 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
 import {
-  DndContext,
-  DragOverlay,
-  KeyboardSensor,
-  PointerSensor,
-  pointerWithin,
-  useDraggable,
-  useDroppable,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-  type DragStartEvent,
-} from "@dnd-kit/core";
-import {
-  ArrowLeft,
-  Check,
-  Columns3,
-  GripVertical,
-  Phone,
-  Rows3,
-  UserRoundPlus,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  PersonAvatar,
-  SearchField,
-  ViewToggle,
+EmptyState,
+PersonAvatar,
+SearchField,
+ViewToggle,
 } from "@/components/paper/primitives";
-import { ActionTooltip } from "@/components/ui/tooltip";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { VisitorFormDialog } from "@/components/visitors/visitor-form-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useVisitorsList,
-  useVisitorsStats,
-  useUpdateVisitorById,
-  FOLLOW_UP_STATUSES,
-  type FollowUpStatus,
-  type Visitor,
-} from "@/hooks/use-visitors";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import {
+FOLLOW_UP_STATUSES,
+useUpdateVisitorById,
+useVisitorsList,
+useVisitorsStats,
+type FollowUpStatus,
+type Visitor,
+} from "@/hooks/use-visitors";
+import { toast } from "@/lib/toast";
+import {
+DndContext,
+DragOverlay,
+KeyboardSensor,
+PointerSensor,
+pointerWithin,
+useDraggable,
+useDroppable,
+useSensor,
+useSensors,
+type DragEndEvent,
+type DragStartEvent,
+} from "@dnd-kit/core";
+import {
+ArrowLeft,
+Check,
+Columns3,
+GripVertical,
+Phone,
+Rows3,
+UserRoundPlus,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const FOLLOW_UP_TOUR_STEPS: TourStep[] = [
   { target: ".follow-up-tour-heading", title: "Plan the next hello", description: "Follow-up organises the guests your account can access by their current stage. Use the board for an overview or switch to a list. This tour explains the controls without changing guest records." },
@@ -231,7 +231,7 @@ export default function VisitorFollowUpBoardPage() {
         </div>
       ) : view === "list" ? (
         <div className="overflow-x-auto">
-        <ListTable className="paper-card min-w-[680px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="people-visitors-follow-up-1" records={rows ?? []} recordKey="id">
+        <RegisterListAdapter className="paper-card min-w-[680px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="people-visitors-follow-up-1" records={rows ?? []} recordKey="id">
           <div className="rule-label grid grid-cols-[minmax(0,2.2fr)_1.2fr_1fr_150px] items-center gap-3 border-b border-line px-5 py-2.5">
             <span>Guest</span>
             <span>Assigned</span>
@@ -262,7 +262,7 @@ export default function VisitorFollowUpBoardPage() {
               </select>
             </div>
           ))}
-        </ListTable>
+        </RegisterListAdapter>
         <p className="mt-2 text-xs text-ink-faint">Changes are shared with the board. Switch views whenever it helps.</p>
         </div>
       ) : (

@@ -1,9 +1,9 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { searchListRecords } from "@/lib/list-search";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
+import { searchListRecords } from "@/lib/list-search";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
@@ -13,60 +13,60 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import { ListTable } from "@/components/shared/list-table";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover,PopoverContent,PopoverTrigger } from "@/components/ui/popover";
 
-import * as React from "react";
-import { givingSource } from "@/lib/giving-source";
 import { GivingSourceIdentity } from "@/components/giving/giving-source-identity";
-import {
-  CalendarDays,
-  ChevronDown,
-  Download,
-  FileDown,
-  HandCoins,
-  Mail,
-  MoreHorizontal,
-  Send,
-} from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-} from "@/components/paper/primitives";
-import {
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { ActionTooltip } from "@/components/ui/tooltip";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { RecordCashDialog } from "@/components/giving/record-cash-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useGivingTransactions,
-  useGivingCategories,
-  useSendReceipt,
-  type GivingTransaction,
+StaggerGroup,
+StaggerItem,
+} from "@/components/paper/motion/primitives";
+import {
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { Button } from "@/components/ui/button";
+import {
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
+import { formatNaira } from "@/hooks/use-analytics";
+import {
+useGivingCategories,
+useGivingTransactions,
+useSendReceipt,
+type GivingTransaction,
 } from "@/hooks/use-giving";
 import { formatDate } from "@/hooks/use-media";
-import { formatNaira } from "@/hooks/use-analytics";
+import { usePermissions } from "@/hooks/use-permissions";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { givingSource } from "@/lib/giving-source";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import {
+CalendarDays,
+ChevronDown,
+Download,
+FileDown,
+HandCoins,
+Mail,
+MoreHorizontal,
+Send,
+} from "lucide-react";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -447,7 +447,7 @@ export default function GivingDonationsPage() {
           description="Recording the Sunday plate is where the season's story starts."
         />)
       ) : (
-        <ListTable
+        <RegisterListAdapter
           className="paper-card min-w-[900px] divide-y divide-line/70 rounded-2xl"
           tableId="giving-donations-1"
           primaryColumn="Giving source"
@@ -532,7 +532,7 @@ export default function GivingDonationsPage() {
               pending={transactions.isFetching}
             />
           </StaggerGroup>
-        </ListTable>
+        </RegisterListAdapter>
       )}
 
       <p className="flex items-center justify-center gap-1.5 text-xs text-ink-faint">

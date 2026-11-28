@@ -186,7 +186,7 @@ test("installed app launches the workspace through the normal session gate", asy
   // The login form itself is exercised by the existing browser login regression.
   const launch = await page.request.get(manifest.start_url, { maxRedirects: 0 });
   expect(launch.status()).toBe(307);
-  const destination = new URL(launch.headers()["location"]);
+  const destination = new URL(launch.headers()["location"], launch.url());
   expect(["http://127.0.0.1:3107", "http://localhost:3107"]).toContain(destination.origin);
   expect(destination.pathname).toBe("/login");
   expect(destination.searchParams.get("returnTo")).toBe("/home");
@@ -251,6 +251,7 @@ for (const outcome of ["dismissed", "error"] as const) test(`native install ${ou
   await expect(installIcon).toHaveCount(0);
   if (outcome === "error") {
     await expect(page.getByText("The install prompt couldn't open. Reload the page to try again.")).toBeVisible();
+    await page.getByRole("button", { name: "Close toast", exact: true }).click();
   }
   await expect(page.getByRole("dialog", { name: "Install BelivrHQ", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Account menu", exact: true }).click();
@@ -325,7 +326,7 @@ for (const hq of [false, true]) test(`dashboard-only giving works without transa
 test("asset list and details remain readable without maintenance, loans or write grants", async ({ page, context }) => {
   await installReadOnlySession(context, ["assets:list:read", "branches:read"]);
   await page.goto("/operations/assets");
-  await expect(page.getByRole("heading", { name: "Everything we hold in trust.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Asset Register", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Read-only Asset/ }).click();
   await expect(page.getByRole("heading", { name: "Asset Details", exact: true })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Maintenance", exact: true })).toHaveCount(0);
@@ -365,7 +366,7 @@ test("granular form readers can fill a published form without form management gr
 test("submission-only readers can open submissions without an unrelated form-list grant", async ({ page, context }) => {
   await installReadOnlySession(context, ["forms:submissions:read"]);
   await page.goto("/library/forms/submissions");
-  await expect(page.getByRole("heading", { name: "Every answer, one inbox.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Form Submissions Register", exact: true })).toBeVisible();
   await expect(page.getByText("Form directory access is required", { exact: true })).toHaveCount(0);
   await page.getByRole("combobox", { name: "Form picker" }).click();
   await page.getByRole("option", { name: "Read-only Form", exact: true }).click();
@@ -378,11 +379,12 @@ test("submission-only readers can open submissions without an unrelated form-lis
 for (const action of ["create", "update", "delete"] as const) test(`ticket tier ${action} grant does not expose unrelated write actions`, async ({ page, context }) => {
   await installReadOnlySession(context, ["events:tickets:read", `events:tickets:${action}`, "events:list:read"]);
   await page.goto("/gatherings/events/tiers?event=event-a");
-  await expect(page.getByRole("heading", { name: "Pricing and capacity, decided kindly.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Event Ticket Tiers & Issued Tickets", exact: true })).toBeVisible();
   await expect(page.getByText("Standard", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "New tier", exact: true })).toHaveCount(action === "create" ? 1 : 0);
-  await expect(page.getByRole("button", { name: "Edit Standard", exact: true })).toHaveCount(action === "update" ? 1 : 0);
-  await expect(page.getByRole("button", { name: "Delete Standard", exact: true })).toHaveCount(action === "delete" ? 1 : 0);
+  if (action !== "create") await page.getByRole("table", { name: "Event ticket tiers", exact: true }).getByRole("button", { name: "Row actions", exact: true }).click();
+  await expect(page.getByRole("menuitem", { name: "Edit Standard", exact: true })).toHaveCount(action === "update" ? 1 : 0);
+  await expect(page.getByRole("menuitem", { name: "Delete Standard", exact: true })).toHaveCount(action === "delete" ? 1 : 0);
   const calls = await page.evaluate(() => (window as unknown as { auditCalls: string[] }).auditCalls);
   expect(calls.every((call) => call.startsWith("GET "))).toBe(true);
 });
@@ -400,8 +402,9 @@ test("read-only user administrators can view accounts without edit controls", as
 test("asset editors may archive without permanent-delete permission", async ({ page, context }) => {
   await installReadOnlySession(context, ["assets:list:read", "assets:list:update", "branches:read"]);
   await page.goto("/operations/assets");
-  await expect(page.getByRole("button", { name: "Archive asset", exact: true })).toBeVisible();
+  await page.locator("[data-unified-register] tbody tr").first().getByRole("button", { name: "Row actions", exact: true }).click();
+  await expect(page.getByRole("menuitem", { name: "Archive asset", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Archive asset", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Archive asset", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });

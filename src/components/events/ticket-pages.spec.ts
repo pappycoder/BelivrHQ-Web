@@ -1,8 +1,8 @@
-import { createElement, type ReactNode } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
 import TicketsPage from "@/app/(paper)/gatherings/events/tickets/page";
 import TiersPage from "@/app/(paper)/gatherings/events/tiers/page";
+import { createElement,type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach,describe,expect,it,vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   eventError: false, ticketError: false, tierError: false,
@@ -19,7 +19,7 @@ vi.mock("@/components/paper/primitives", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/components/paper/primitives")>(),
   RowActions: () => null,
 }));
-vi.mock("@/components/shared/list-table", () => ({ ListTable: ({ children }: { children: ReactNode }) => createElement("div", null, children) }));
+vi.mock("@/components/shared/register-list-adapter", () => ({ RegisterListAdapter: ({ children }: { children: ReactNode }) => createElement("div", null, children) }));
 vi.mock("@/components/paper/motion/primitives", () => ({
   StaggerGroup: ({ children }: { children: ReactNode }) => createElement("div", null, children),
   StaggerItem: ({ children }: { children: ReactNode }) => createElement("div", null, children),

@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -9,70 +9,70 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  Crown,
-  Home,
-  LayoutGrid,
-  PencilLine,
-  Rows3,
-  Trash2,
-  UserRoundPlus,
-  Users,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  AvatarStack,
-  DataList,
-  EmptyState,
-  FieldRow,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { FamilyFormDialog } from "@/components/families/family-form-dialog";
-import { DeleteFamilyDialog } from "@/components/families/delete-family-dialog";
 import { AddFamilyMemberDialog } from "@/components/families/add-family-member-dialog";
+import { DeleteFamilyDialog } from "@/components/families/delete-family-dialog";
+import { FamilyFormDialog } from "@/components/families/family-form-dialog";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import {
+AvatarStack,
+DataList,
+EmptyState,
+FieldRow,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
 import { useInspector } from "@/components/paper/shell/inspector-provider";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useFamiliesList,
-  useDeleteFamily,
-  useArchiveFamily,
-  useRestoreArchiveFamily,
-  type Family,
-  type ListFamiliesParams,
+useArchiveFamily,
+useDeleteFamily,
+useFamiliesList,
+useRestoreArchiveFamily,
+type Family,
+type ListFamiliesParams,
 } from "@/hooks/use-families";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+Crown,
+Home,
+LayoutGrid,
+PencilLine,
+Rows3,
+Trash2,
+UserRoundPlus,
+Users,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -426,7 +426,7 @@ export default function FamiliesPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[680px]" tableId="people-families-1" records={families ?? []} recordKey="familyId">
+            <RegisterListAdapter className="min-w-[680px]" tableId="people-families-1" records={families ?? []} recordKey="familyId">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_1.2fr_1fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                 <span>Household</span>
                 <span>People</span>
@@ -458,7 +458,7 @@ export default function FamiliesPage() {
                   );
                 })}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}

@@ -1,8 +1,9 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
@@ -10,54 +11,42 @@ import { PageQueryError } from "@/components/shared/page-query-error";
 
 import { PageHeader } from "@/components/paper/section";
 
-import * as React from "react";
-import Link from "next/link";
 import {
-  ArrowLeft,
-  Bell,
-  BellOff,
-  Cake,
-  Gift,
-  Plus,
-  Trash2,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  PersonAvatar,
+EmptyState,
+FilterChip,
+PersonAvatar,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { LifeEventFormDialog } from "@/components/pastoral/life-event-form-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { LifeEventFormDialog } from "@/components/pastoral/life-event-form-dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useLifeEvents,
-  useDeleteLifeEvent,
-  LIFE_EVENT_TYPES,
-  type LifeEvent,
-  type LifeEventType,
+LIFE_EVENT_TYPES,
+useDeleteLifeEvent,
+useLifeEvents,
+type LifeEvent,
+type LifeEventType,
 } from "@/hooks/use-pastoral";
+import { usePermissions } from "@/hooks/use-permissions";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import {
+ArrowLeft,
+Bell,
+BellOff,
+Cake,
+Gift,
+Plus,
+Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 function formatDate(value: string) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
   return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
-}
-
-function groupLabel(value: string) {
-  const target = new Date(value);
-  const now = new Date();
-  const diff = Math.round((target.getTime() - now.getTime()) / 86_400_000);
-  if (Number.isNaN(diff)) return "Undated";
-  if (diff < 0) return "Recently passed";
-  if (diff <= 7) return "This week";
-  if (diff <= 30) return "Next thirty days";
-  return "Further ahead";
 }
 
 export default function LifeEventsPage() {
@@ -81,14 +70,6 @@ export default function LifeEventsPage() {
   });
 
   const { rows, query: listQuery, clearSearch, search: listSearch } = useListSearch(React.useMemo(() => events.data?.data ?? [], [events.data]), "query", "Search loaded life events…");
-  const grouped = React.useMemo(() => {
-    const map = new Map<string, LifeEvent[]>();
-    for (const event of rows) {
-      const key = groupLabel(event.date);
-      map.set(key, [...(map.get(key) ?? []), event]);
-    }
-    return [...map.entries()];
-  }, [rows]);
 
   const upcomingSoon = rows.filter((e) => {
     const diff = (new Date(e.date).getTime() - Date.now()) / 86_400_000;
@@ -138,7 +119,7 @@ export default function LifeEventsPage() {
         <div className="space-y-2">
           {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl" />)}
         </div>
-      ) : grouped.length === 0 ? (
+      ) : rows.length === 0 ? (
         (listQuery.trim() ? <SearchNoResults onClear={clearSearch} /> : <EmptyState
           icon={<Cake />}
           title="No milestones recorded"
@@ -146,15 +127,9 @@ export default function LifeEventsPage() {
           action={canCreate ? <Button variant="outline" size="sm" className="rounded-full border-line text-sm" onClick={() => setFormOpen(true)}>Add the first</Button> : undefined}
         />)
       ) : (
-        <div className="space-y-6">
-          {grouped.map(([label, items]) => (
-            <section data-tour-records key={label}>
-              <p className="rule-label mb-2">{label}</p>
-              <StaggerGroup className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-                {items.map((event) => (
-                  <StaggerItem key={event.id}>
-                    <div className="flex flex-wrap items-center gap-3 px-5 py-3.5">
-                      <span className={cn(
+        <section data-tour-records>
+              <UnifiedRegisterTable extraFields tableId="pastoral-life-events" label="Life events" mode="server" embedded records={rows} recordId={(event) => String(event.id)} columns={[{ id: "milestone", label: "Milestone", fixed: "left", cell: (event) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className={cn(
                         "grid size-9 shrink-0 place-items-center rounded-xl",
                         event.type === "birthday" || event.type === "anniversary" ? "bg-gold-soft text-gold"
                           : event.type === "death" ? "bg-muted text-ink-soft"
@@ -162,7 +137,7 @@ export default function LifeEventsPage() {
                       )}>
                         {event.notified ? <Bell className="size-3.5" /> : <BellOff className="size-3.5" />}
                       </span>
-                      <div className="min-w-0 flex-1">
+<div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="truncate text-sm font-semibold capitalize">{event.type.replace(/[_-]/g, " ")}</p>
                           <Tag tone={event.notified ? "moss" : "neutral"}>{event.notified ? "Noted" : "To acknowledge"}</Tag>
@@ -173,9 +148,11 @@ export default function LifeEventsPage() {
                             {event.memberFirstName} {event.memberLastName}
                           </Link>
                         </div>
-                      </div>
-                      <span className="num shrink-0 text-sm text-ink-soft">{formatDate(event.date)}</span>
-                      {canDelete ? (
+                      </div></div>); } },
+{ id: "date", label: "Date", cell: (event) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num shrink-0 text-sm text-ink-soft">{formatDate(event.date)}</span></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (event) => {
+return (<div className="flex min-w-0 items-center gap-2">{canDelete ? (
                         <button
                           type="button"
                           aria-label="Remove milestone"
@@ -184,14 +161,8 @@ export default function LifeEventsPage() {
                         >
                           <Trash2 className="size-3.5" />
                         </button>
-                      ) : null}
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGroup>
-            </section>
-          ))}
-        </div>
+                      ) : null}</div>); } }]} />
+        </section>
       )}
 
       <LifeEventFormDialog open={formOpen} onOpenChange={setFormOpen} />

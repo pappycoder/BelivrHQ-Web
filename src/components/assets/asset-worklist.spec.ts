@@ -1,7 +1,8 @@
+import type { AssetWorklistRecord } from "@/hooks/use-assets";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { AssetWorklistRecord } from "@/hooks/use-assets";
+import { beforeEach,describe,expect,it,vi } from "vitest";
+import { AssetWorklist } from "./asset-worklist";
 
 const state = vi.hoisted(() => ({
   records: [] as AssetWorklistRecord[],
@@ -16,12 +17,11 @@ vi.mock("@/hooks/use-permissions", () => ({ usePermissions: () => ({ ready: true
 vi.mock("@/hooks/use-profile", () => ({ useCurrentProfile: () => ({ data: { isAdminHq: true } }) }));
 vi.mock("@/components/tours/navigation-page-tour", () => ({ NavigationPageTour: () => null }));
 vi.mock("@/components/shared/visible-data-export", () => ({ VisibleDataExport: () => null }));
-vi.mock("@/components/shared/list-table", () => ({ ListTable: ({ children }: { children: import("react").ReactNode }) => createElement("div", null, children) }));
+vi.mock("@/components/shared/register-list-adapter", () => ({ RegisterListAdapter: ({ children }: { children: import("react").ReactNode }) => createElement("div", null, children) }));
 vi.mock("@/components/paper/primitives", async (original) => ({
   ...await original<typeof import("@/components/paper/primitives")>(),
   RowActions: ({ actions }: { actions: Array<false | null | undefined | { label: string }> }) => createElement("div", null, actions.filter((action) => !!action).map((action) => createElement("button", { key: action!.label }, action!.label))),
 }));
-import { AssetWorklist } from "./asset-worklist";
 
 const loan = (id: string, status: "borrowed" | "returned", archived = false): AssetWorklistRecord => ({
   id, assetId: `asset-${id}`, assetName: `Equipment ${id}`, assetTag: id, assetArchived: archived,

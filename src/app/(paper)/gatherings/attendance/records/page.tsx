@@ -1,65 +1,65 @@
 "use client";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
 import {
-  CalendarDays,
-  ChevronDown,
-  ArrowUpDown,
-  Download,
-  LogIn,
-  Undo2,
-  UserRound,
-  Users,
-} from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
 } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover,PopoverContent,PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useAttendanceRecords,
-  useAttendanceServices,
-  useDeleteAttendance,
-  ATTENDANCE_CATEGORIES,
-  attendanceCategoryLabel,
-  type AttendanceRecord,
-  type AttendanceCategory,
+ATTENDANCE_CATEGORIES,
+attendanceCategoryLabel,
+useAttendanceRecords,
+useAttendanceServices,
+useDeleteAttendance,
+type AttendanceCategory,
+type AttendanceRecord,
 } from "@/hooks/use-attendance";
-
+import { usePermissions } from "@/hooks/use-permissions";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { toast } from "@/lib/toast";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+ArrowUpDown,
+CalendarDays,
+ChevronDown,
+Download,
+LogIn,
+Undo2,
+UserRound,
+Users,
+} from "lucide-react";
+import * as React from "react";
+
 import { Button } from "@/components/ui/button";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
 import { useBranchesList } from "@/hooks/use-branches";
+import { useCurrentProfile } from "@/hooks/use-profile";
 
 const PAGE_SIZE = 20;
 
@@ -343,8 +343,7 @@ export default function AttendanceRecordsPage() {
                 ))}
               </SelectContent>
             </Select>
-</ListToolbar>
-        <div className="flex flex-wrap items-center gap-3">
+<div className="flex flex-wrap items-center gap-3">
           <Popover open={dateOpen} onOpenChange={open => {
             if (open) {
               restoreDateFocus.current = false;
@@ -395,29 +394,9 @@ export default function AttendanceRecordsPage() {
               </div>
             </PopoverContent>
           </Popover>
-          {(query ||
-            serviceId !== "all" ||
-            category !== "all" ||
-            branchId !== "all" ||
-            startDate ||
-            endDate) && (
-            <button
-              className="text-sm text-ink-soft underline underline-offset-4"
-              onClick={() => {
-                setQuery("");
-                setSearch("");
-                setServiceId("all");
-                setCategory("all");
-                setBranchId("all");
-                setStartDate("");
-                setEndDate("");
-                setPage(1);
-              }}
-            >
-              Clear filters
-            </button>
-          )}
+
         </div>
+</ListToolbar>
         {services.isError && (
           <button
             className="text-sm text-ink-soft underline"
@@ -462,7 +441,7 @@ export default function AttendanceRecordsPage() {
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable
+            <RegisterListAdapter
               className="min-w-[620px]"
               tableId="gatherings-attendance-records-1"
               records={rows ?? []}
@@ -537,7 +516,7 @@ export default function AttendanceRecordsPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}

@@ -1,51 +1,51 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
-import * as React from "react";
-import Link from "next/link";
-import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  CalendarClock,
-  Heart,
-  MapPin,
-  PencilLine,
-  Plus,
-  Trash2,
-  Users,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  PersonAvatar,
-  RowActions,
-  ManageHeading,
-} from "@/components/paper/primitives";
-import { ListTable } from "@/components/shared/list-table";
-import {
-  GroupRegisterControls,
-  useGroupRegister,
-} from "@/components/departments/group-register-controls";
-import { AvatarStack } from "@/components/paper/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { CellGroupFormDialog } from "@/components/departments/cell-group-form-dialog";
 import { DeleteCellGroupDialog } from "@/components/departments/delete-cell-group-dialog";
+import {
+GroupRegisterControls,
+useGroupRegister,
+} from "@/components/departments/group-register-controls";
+import {
+AvatarStack,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+useArchiveCellGroup,
+useCellGroupsList,
+useDeleteCellGroup,
+useRestoreArchiveCellGroup,
+type CellGroup,
+} from "@/hooks/use-admin";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
+import { toast } from "@/lib/toast";
 import {
-  useCellGroupsList,
-  useDeleteCellGroup,
-  useArchiveCellGroup,
-  useRestoreArchiveCellGroup,
-  type CellGroup,
-} from "@/hooks/use-admin";
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+CalendarClock,
+Heart,
+MapPin,
+PencilLine,
+Plus,
+Trash2,
+Users,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 export default function CellGroupsPage() {
   const { can, ready } = usePermissions();
@@ -327,7 +327,7 @@ export default function CellGroupsPage() {
         />
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
-          <ListTable
+          <RegisterListAdapter
             tableId="cell-groups-list"
             records={paged}
             recordKey="id"
@@ -379,7 +379,7 @@ export default function CellGroupsPage() {
                 />
               </div>
             ))}
-          </ListTable>
+          </RegisterListAdapter>
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

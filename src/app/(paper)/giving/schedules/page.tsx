@@ -2,8 +2,8 @@
 import { SearchNoResults } from "@/components/shared/search-no-results";
 import { useListSearch } from "@/hooks/use-list-search";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { monthlyGivingEstimate } from "@/lib/recurring-giving";
@@ -12,28 +12,28 @@ import { PageQueryError } from "@/components/shared/page-query-error";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { Ban, CalendarClock, Pause, PlayCircle, Repeat, ShieldOff } from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
+import { RecurringGivingDialog } from "@/components/giving/recurring-giving-dialog";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState,FilterChip,ListPaginationFooter,ManageHeading,PersonAvatar,RowActions } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, FilterChip, ListPaginationFooter, ManageHeading, PersonAvatar, RowActions } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { RecurringGivingDialog } from "@/components/giving/recurring-giving-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
+import { formatNaira } from "@/hooks/use-analytics";
 import {
-  useRecurringGiving,
-  usePauseRecurringGiving,
-  useResumeRecurringGiving,
-  useCancelRecurringGiving,
-  type RecurringGiving,
+useCancelRecurringGiving,
+usePauseRecurringGiving,
+useRecurringGiving,
+useResumeRecurringGiving,
+type RecurringGiving,
 } from "@/hooks/use-giving";
 import { formatDate } from "@/hooks/use-media";
-import { formatNaira } from "@/hooks/use-analytics";
+import { usePermissions } from "@/hooks/use-permissions";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { Ban,CalendarClock,Pause,PlayCircle,Repeat,ShieldOff } from "lucide-react";
+import * as React from "react";
 
 
 const PAGE_SIZE = 15;
@@ -116,7 +116,7 @@ export default function GivingSchedulesPage() {
           description="Recurring gifts help your church plan ahead."
         />)
       ) : (
-        <ListTable className="paper-card min-w-[1040px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="giving-schedules-1" records={rows ?? []} recordKey="id"><StaggerGroup className="divide-y divide-line/70">
+        <RegisterListAdapter className="paper-card min-w-[1040px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="giving-schedules-1" records={rows ?? []} recordKey="id"><StaggerGroup className="divide-y divide-line/70">
           <div className="rule-label grid grid-cols-[minmax(0,1.6fr)_1fr_0.9fr_1fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
             <span>Giver</span>
             <span>Fund</span>
@@ -181,7 +181,7 @@ export default function GivingSchedulesPage() {
             itemName="schedules"
             pending={recurring.isFetching}
           />
-        </StaggerGroup></ListTable>
+        </StaggerGroup></RegisterListAdapter>
       )}
 
       <RecurringGivingDialog open={dialogOpen} onOpenChange={setDialogOpen} />

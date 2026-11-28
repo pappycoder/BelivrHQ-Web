@@ -3,6 +3,7 @@
 @import "./theme.css";
 @import "./workspace-theme.css";
 @import "./paper-tokens.css";
+@import "./register-table.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -262,11 +263,6 @@ select:has(option[value=""]:checked), option[value=""] { font-style: italic; }
   .form-date-dialog { animation: none !important; }
 }
 
-/* Grid registers share the native-table selection and column controls. */
-.list-table-cell > .truncate { display: block; }
-.list-table-cell > button.flex { width: 100%; }
-[role="row"][data-row-selected="true"] { background: color-mix(in srgb,var(--primary) 6%,transparent); }
-
 /* Lift date content without moving the calendar grid or its hit targets. */
 button[data-calendar-day] { position: relative; transition: background-color 180ms ease, box-shadow 180ms ease; }
 button[data-calendar-day] > span { transform-origin: left center; transition: transform 180ms ease-out; }
@@ -287,24 +283,6 @@ button[data-calendar-day]:focus-visible span { font-weight: 650; }
 [data-row-clickable="true"] { cursor: pointer; }
 [data-row-clickable="true"]:hover { background-color: color-mix(in srgb, var(--primary) 5%, transparent); }
 [data-row-clickable="true"]:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-
-/* Column headings determine alignment for native and Paper register cells. */
-[data-column-align="left"] { --column-text-align: left; --column-justify: flex-start; --column-margin-start: 0; --column-margin-end: auto; }
-[data-column-align="right"] { --column-text-align: right; --column-justify: flex-end; --column-margin-start: auto; --column-margin-end: 0; }
-[data-column-align="center"] { --column-text-align: center; --column-justify: center; --column-margin-start: auto; --column-margin-end: auto; }
-[data-column-align="start"] { --column-text-align: start; --column-justify: start; --column-margin-start: 0; --column-margin-end: auto; }
-[data-column-align="end"] { --column-text-align: end; --column-justify: end; --column-margin-start: auto; --column-margin-end: 0; }
-[data-column-align="justify"] { --column-text-align: justify; --column-justify: start; --column-margin-start: 0; --column-margin-end: auto; }
-:is(td, .list-table-cell)[data-column-align] { text-align: var(--column-text-align) !important; }
-:is(td, .list-table-cell)[data-column-align] > *,
-[data-column-align] > [data-slot="table-cell-content"] > * {
-  text-align: var(--column-text-align) !important;
-  justify-content: var(--column-justify) !important;
-}
-[data-column-align] > [data-slot="table-cell-content"] {
-  margin-inline-start: var(--column-margin-start);
-  margin-inline-end: var(--column-margin-end);
-}
 
 /* Keep dropdown arrows comfortably inset, including compact filter controls. */
 [data-slot="select-trigger"] { padding-inline-end: 1.25rem !important; }
@@ -331,7 +309,4 @@ select.app-field[data-field-icon]:dir(rtl):not([data-field-prefix="existing"]):n
   select:not([multiple]):not([size]), select:not([multiple])[size="1"] { appearance: auto; background-image: none !important; }
 }
 
-/* Logical flex alignment must still respect explicitly physical left/right headings. */
-[data-column-align="right"]:dir(rtl) { --column-justify: flex-start; --column-margin-start: 0; --column-margin-end: auto; }
-[data-column-align="left"]:dir(rtl) { --column-justify: flex-end; --column-margin-start: auto; --column-margin-end: 0; }
 [data-slot="select-trigger"] > [data-slot="select-value"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
