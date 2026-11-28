@@ -3,6 +3,7 @@ import { LegalNavigation } from "@/components/legal/legal-navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { FormHeadingPortal } from "./form-presentation";
 
 interface AuthFormWrapperProps {
   heading: string;
@@ -34,7 +35,7 @@ export function AuthFormWrapper({
         />
         BelivrHQ
       </Link>
-      <div className="space-y-3">
+      <FormHeadingPortal><div className="space-y-3">
         <div className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-[.18em] text-muted-foreground">
           <span className="h-px w-6 bg-primary/40" />
           YOUR CHURCH, CONNECTED
@@ -45,7 +46,7 @@ export function AuthFormWrapper({
         <p className="text-sm leading-relaxed text-muted-foreground">
           {subtitle}
         </p>
-      </div>
+      </div></FormHeadingPortal>
       {children}
       {footer && <div className="pt-2 text-center text-sm text-muted-foreground">{footer}</div>}
       <LegalNavigation className="justify-center pt-3 text-muted-foreground" />

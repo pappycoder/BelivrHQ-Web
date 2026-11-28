@@ -1,4 +1,6 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
@@ -58,7 +60,7 @@ function PasswordCard() {
   };
 
   return (
-    <div data-tour-security-password><SectionCard eyebrow="Password" title="Something you'd never type aloud">
+    <PageForm><div data-tour-security-password><SectionCard eyebrow="Password" title="Something you'd never type aloud">
       <div className="grid gap-4 sm:grid-cols-2">
           <RequiredFieldsNotice className="col-span-full" />
         <div className="space-y-1.5">
@@ -121,7 +123,7 @@ function PasswordCard() {
         </div>
       </div>
       <BotProtection path="/auth/password" method="PUT" authenticated />
-      <div className="mt-4 flex justify-end">
+      <FormActions className="mt-4 flex justify-end">
         <Button
           className="h-9 gap-1.5 rounded-full text-sm"
           disabled={!canSubmit || change.isPending || !captchaReady}
@@ -130,8 +132,8 @@ function PasswordCard() {
           <ShieldCheck className="size-3.5" />{" "}
           {change.isPending ? "Updating…" : "Update password"}
         </Button>
-      </div>
-    </SectionCard></div>
+      </FormActions>
+    </SectionCard></div></PageForm>
   );
 }
 
@@ -213,7 +215,7 @@ function TwoFactorCard() {
   }
 
   return (
-    <SectionCard
+    <PageForm><SectionCard
       eyebrow="Second factor"
       title="Two-step verification"
       actions={
@@ -367,7 +369,7 @@ function TwoFactorCard() {
             : "One missed phone is all it takes; second factors exist for that Monday."}
         </p>
       ) : null}
-    </SectionCard>
+    </SectionCard></PageForm>
   );
 }
 

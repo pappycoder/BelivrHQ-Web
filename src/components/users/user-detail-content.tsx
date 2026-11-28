@@ -1,4 +1,6 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { formatStatusLabel } from "@/lib/status-label";
@@ -143,12 +145,12 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
   };
 
   return (
-    <div className="space-y-4">
+    <PageForm><div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg">Account Information</CardTitle>
           {editing && canUpdate ? (
-            <div className="flex gap-2">
+            <FormActions className="flex gap-2">
               <Button
                 size="sm"
                 variant="outline"
@@ -166,7 +168,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
                 )}
                 Save
               </Button>
-            </div>
+            </FormActions>
           ) : canUpdate ? (
             <Button size="sm" variant="outline" onClick={() => setEditing(true)}>
               <Pencil className="h-4 w-4 mr-1" />
@@ -297,7 +299,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
           </CardContent>
         </Card>
       )}
-    </div>
+    </div></PageForm>
   );
 }
 
@@ -456,19 +458,19 @@ function RolePermissionsTab({ user }: RolePermissionsTabProps) {
   const grantedCount = user.effectivePermissions?.length ?? 0;
 
   return (
-    <div className="space-y-4">
+    <PageForm isDirty={dirty}><div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg">Assigned Roles</CardTitle>
           {dirty && canManageRoles && (
-            <Button size="sm" onClick={handleSave} disabled={updateUserRoles.isPending}>
+            <FormActions><Button size="sm" onClick={handleSave} disabled={updateUserRoles.isPending}>
               {updateUserRoles.isPending ? (
                 <Loader2 className="h-4 w-4 mr-1 animate-spin" />
               ) : (
                 <Save className="h-4 w-4 mr-1" />
               )}
               Save Roles
-            </Button>
+            </Button></FormActions>
           )}
         </CardHeader>
         <CardContent className="space-y-3">
@@ -565,7 +567,7 @@ function RolePermissionsTab({ user }: RolePermissionsTabProps) {
           )}
         </CardContent>
       </Card>
-    </div>
+    </div></PageForm>
   );
 }
 

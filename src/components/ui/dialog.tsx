@@ -6,11 +6,14 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { FormFooterPortal } from "@/components/shared/form-presentation"
+
+export const DialogController = React.createContext<((open: boolean) => void) | undefined>(undefined)
 
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  return <DialogController.Provider value={props.onOpenChange}><DialogPrimitive.Root data-slot="dialog" {...props} /></DialogController.Provider>
 }
 
 function DialogTrigger({
@@ -100,7 +103,7 @@ function DialogFooter({
   showCloseButton?: boolean
 }) {
   return (
-    <div
+    <FormFooterPortal><div
       data-slot="dialog-footer"
       className={cn(
         "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:flex-wrap sm:justify-end",
@@ -114,7 +117,7 @@ function DialogFooter({
           <Button variant="outline">Close</Button>
         </DialogPrimitive.Close>
       )}
-    </div>
+    </div></FormFooterPortal>
   )
 }
 

@@ -1,0 +1,62 @@
+import { test, expect } from "@playwright/test";
+import { registerVisualSession } from "../fixtures/register-visual-session";
+
+test("paper modal preserves submission, inline discard and mobile containment", async ({page, context}, testInfo) => {
+  await registerVisualSession(context);
+  const writes: unknown[] = [];
+  let allowResponse!: () => void;
+  const responseAllowed = new Promise<void>(resolve => { allowResponse = resolve; });
+  await context.route("**/api/backend/families", async route => {
+    if (route.request().method() !== "POST") return route.fallback();
+    const body = route.request().postDataJSON(); writes.push(body);
+    await responseAllowed;
+    await route.fulfill({json: {success: true, data: {familyId: "new-family", ...body}}});
+  });
+  await page.goto("/people/families");
+  await page.getByRole("button", {name: "New household", exact: true}).click();
+  const dialog = page.getByRole("dialog");
+  const name = dialog.getByLabel("Family Name", {exact: false});
+  await dialog.getByRole("button", {name: "Add Family", exact: true}).click();
+  await expect(dialog.locator("[data-paper-error-summary]")).toContainText(/required/i);
+  expect(writes).toHaveLength(0);
+  await page.screenshot({path: testInfo.outputPath("validation.png"), animations: "disabled"});
+  await name.fill("Paper household");
+  await page.keyboard.press("Escape");
+  await expect(dialog.locator("[data-paper-discard]")).toContainText("unsaved changes");
+  await page.screenshot({path: testInfo.outputPath("dirty-close.png"), animations: "disabled"});
+  await dialog.getByRole("button", {name: "Keep editing", exact: true}).click();
+  await expect(name).toHaveValue("Paper household");
+  expect(writes).toHaveLength(0);
+  await page.setViewportSize({width: 390, height: 844});
+  await expect.poll(async () => { const rect = await dialog.boundingBox(); return !!rect && rect.x >= -0.5 && rect.x + rect.width <= 390.5; }).toBe(true);
+  const bounds = await dialog.boundingBox();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(391);
+  const submit = dialog.getByRole("button", {name: "Add Family", exact: true});
+  expect(await submit.evaluate(button => (button as HTMLButtonElement).form?.tagName)).toBe("FORM");
+  await submit.click();
+  await expect.poll(() => writes.length).toBe(1);
+  expect(writes[0]).toMatchObject({name: "Paper household"});
+  await expect(dialog.locator('button[type="submit"]')).toBeDisabled();
+  await dialog.getByRole("button", {name: "Close", exact: true}).click();
+  await expect(dialog).toBeVisible();
+  await page.screenshot({path: testInfo.outputPath("pending.png"), animations: "disabled"});
+  allowResponse();
+  await expect(dialog).toHaveCount(0);
+});
+
+test("paper page back navigation keeps a draft until discard is confirmed", async ({page, context}, testInfo) => {
+  await registerVisualSession(context);
+  await page.goto("/people/members/new");
+  const firstName = page.getByLabel("First name", {exact: false}).first();
+  await firstName.fill("Unsaved member");
+  const back = page.locator('[data-paper-page-header] a[href="/people/members"]');
+  await back.click();
+  await expect(page.locator('[data-paper-discard]')).toContainText("Unsaved form changes");
+  await page.screenshot({path: testInfo.outputPath("page-draft.png"), animations: "disabled"});
+  await page.getByRole("button", {name: "Keep editing", exact: true}).click();
+  await expect(firstName).toHaveValue("Unsaved member");
+  await back.click();
+  await page.getByRole("button", {name: "Leave page", exact: true}).click();
+  await expect(page).toHaveURL(/\/people\/members$/);
+});

@@ -45,7 +45,7 @@ export function FormSettingsCard({
   );
 
   return (
-    <div className="space-y-4">
+    <div data-paper-form-fields className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor={`${id}-status`} className="text-sm">Status</Label>
         <Select

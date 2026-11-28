@@ -28,7 +28,8 @@ export default function NewAssetPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <AssetFormDialog heading={<PageHeader
         eyebrow={
           <Link href="/operations/assets" className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Operations · Assets
@@ -41,8 +42,7 @@ export default function NewAssetPage() {
             <Link href="/operations/assets">Cancel</Link>
           </Button>
         }
-      />
-      <AssetFormDialog
+      />}
         presentation="page"
         open
         onOpenChange={() => {

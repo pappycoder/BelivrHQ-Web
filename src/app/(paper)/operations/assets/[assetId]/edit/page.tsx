@@ -62,7 +62,8 @@ export default function EditAssetPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <AssetFormDialog heading={<PageHeader
         eyebrow={
           <Link href={`/operations/assets/${assetId}`} className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Operations · Assets
@@ -70,8 +71,7 @@ export default function EditAssetPage({
         }
         title={`Amend ${asset.data.name}.`}
         description="Value, custodian, condition and care schedule. The audit trail keeps every change."
-      />
-      <AssetFormDialog
+      />}
         presentation="page"
         open
         asset={asset.data}

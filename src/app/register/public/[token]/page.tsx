@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -98,7 +99,7 @@ function Registration({ token }: { token: string }) {
       </PublicFormFrame>
     );
   return (
-    <PublicFormFrame
+    <PageForm><PublicFormFrame
       churchName={form.data.churchName}
       churchLogoUrl={form.data.churchLogoUrl}
       eyebrow={form.data.branchName}
@@ -169,6 +170,6 @@ function Registration({ token }: { token: string }) {
           </ValidatedForm>
         </>
       )}
-    </PublicFormFrame>
+    </PublicFormFrame></PageForm>
   );
 }

@@ -116,7 +116,7 @@ export function ReturnLoanDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent className="sm:max-w-[480px]">
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending} className="sm:max-w-[480px]">
         <DialogHeader>
           <DialogTitle>Return {assetName}</DialogTitle>
           <DialogDescription>

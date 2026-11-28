@@ -3,6 +3,7 @@ import { useRegisterSurface } from "@/components/shared/register-page-surface";
 import * as React from "react";
 import { NavigationPageTour } from "@/components/tours/navigation-page-tour";
 import { cn } from "@/lib/utils";
+import { FormHeadingPortal } from "@/components/shared/form-presentation";
 
 export function DetailHeading({ className, ...props }: React.ComponentProps<"h1">) {
   return <h1 {...props} className={cn("min-w-0 max-w-full [overflow-wrap:anywhere] font-display text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.1] font-semibold tracking-tight text-balance", className)} />;
@@ -37,7 +38,7 @@ export function PageHeader({
 }) {
   const register = useRegisterSurface();
   return (
-    <header data-register-header={register ? "true" : undefined} className={cn("flex flex-col gap-4", className)}>
+    <FormHeadingPortal><header data-register-header={register ? "true" : undefined} className={cn("flex flex-col gap-4", className)}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 max-w-full space-y-1.5">
           {!register && eyebrow ? (
@@ -62,7 +63,7 @@ export function PageHeader({
         </div>
       </div>
       {children}
-    </header>
+    </header></FormHeadingPortal>
   );
 }
 

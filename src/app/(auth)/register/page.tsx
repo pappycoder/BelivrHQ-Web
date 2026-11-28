@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredIndicator } from "@/components/ui/required-fields";
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -190,7 +191,7 @@ export default function RegisterPage() {
       </AuthFormWrapper>
     );
   return (
-    <AuthFormWrapper
+    <PageForm><AuthFormWrapper
       heading="Create your workspace"
       subtitle="One connected home for your people, teams and ministry."
       footer={
@@ -569,6 +570,6 @@ export default function RegisterPage() {
           Your account details stay private.
         </p>
       </ValidatedForm>
-    </AuthFormWrapper>
+    </AuthFormWrapper></PageForm>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -56,7 +57,7 @@ export default function AcceptInvitationPage() {
     );
   };
   return (
-    <AuthFormWrapper
+    <PageForm><AuthFormWrapper
       heading={
         accept.isSuccess
           ? "You’re ready to join your team"
@@ -129,6 +130,6 @@ export default function AcceptInvitationPage() {
           </p>
         </ValidatedForm>
       )}
-    </AuthFormWrapper>
+    </AuthFormWrapper></PageForm>
   );
 }

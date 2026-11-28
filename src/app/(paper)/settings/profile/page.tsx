@@ -1,4 +1,6 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
@@ -150,7 +152,7 @@ export default function SettingsProfilePage() {
   const shownName = photoPreview ? null : p.avatarUrl;
 
   return (
-    <div className="space-y-6">
+    <PageForm isDirty={dirty}><div className="space-y-6">
       {heading}
       <div className="paper-card flex flex-wrap items-center gap-4 rounded-2xl p-5">
         <div className="relative">
@@ -223,7 +225,7 @@ export default function SettingsProfilePage() {
           actions={
             <div className="flex gap-2">
               {dirty ? (
-                <>
+                <FormActions>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -247,7 +249,7 @@ export default function SettingsProfilePage() {
                     <Check className="size-3" />{" "}
                     {update.isPending ? "Saving…" : "Save"}
                   </Button>
-                </>
+                </FormActions>
               ) : (
                 <Button
                   size="sm"
@@ -379,6 +381,6 @@ export default function SettingsProfilePage() {
           </SectionCard>
         </aside>
       </div>
-    </div>
+    </div></PageForm>
   );
 }

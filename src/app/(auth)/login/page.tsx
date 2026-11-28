@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -135,7 +136,7 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthFormWrapper
+    <PageForm><AuthFormWrapper
       heading={
         recoverySession
           ? "Save Recovery Codes"
@@ -378,6 +379,6 @@ export default function LoginPage() {
           )}
         </AnimatePresence>
       )}
-    </AuthFormWrapper>
+    </AuthFormWrapper></PageForm>
   );
 }

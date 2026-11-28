@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import * as React from "react";
 import { Check, Monitor, Moon, Palette, RotateCcw, Sun } from "lucide-react";
@@ -42,7 +43,7 @@ export default function SettingsAppearancePage() {
   const isDefault = brand.presetId === "teal";
 
   return (
-    <div data-tour-appearance className="space-y-6">
+    <PageForm><div data-tour-appearance className="space-y-6">
       <PageHeader
         eyebrow="Settings · Appearance"
         title="The light you work in, the colour you lead with."
@@ -165,6 +166,6 @@ export default function SettingsAppearancePage() {
           whatever accent you choose to wear.
         </p>
       </div>
-    </div>
+    </div></PageForm>
   );
 }

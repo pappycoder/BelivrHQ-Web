@@ -1,4 +1,6 @@
 "use client";
+import { FormDialogContent } from "@/components/shared/form-dialog";
+
 
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
@@ -16,7 +18,7 @@ import { VisibleDataExport } from "@/components/shared/visible-data-export";
 import { Button } from "@/components/ui/button";
 import {
 Dialog,
-DialogContent,
+
 DialogDescription,
 DialogHeader,
 DialogTitle,
@@ -191,7 +193,7 @@ export function AssetWorklist({ kind, heading }: { kind: "loans" | "maintenance"
         </div>
       )}
       <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
-        <DialogContent>
+        <FormDialogContent>
           <DialogHeader>
             <DialogTitle>Choose equipment</DialogTitle>
             <DialogDescription>
@@ -206,7 +208,7 @@ export function AssetWorklist({ kind, heading }: { kind: "loans" | "maintenance"
               }}
             />
           )}
-        </DialogContent>
+        </FormDialogContent>
       </Dialog>
       {isLoan && asset && (
         <LoanFormDialog open assetId={asset.id} onOpenChange={close} />

@@ -305,7 +305,7 @@ export default function MemberDetail({
               </p>
             )}
             {canUpdate ? (
-              <div className="mt-3 space-y-2">
+              <div data-paper-form-fields className="mt-3 space-y-2">
                 <Textarea
                   rows={3}
                   value={noteDraft}

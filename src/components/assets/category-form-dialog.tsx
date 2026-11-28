@@ -111,7 +111,7 @@ export function CategoryFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending}
         onCloseAutoFocus={
           returnFocusRef
             ? (event) => {

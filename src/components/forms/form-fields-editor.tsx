@@ -57,7 +57,7 @@ export function FormFieldsEditor({
   };
 
   return (
-    <div data-tour-form-editor className="space-y-3">
+    <div data-paper-form-fields data-tour-form-editor className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Choose a question to edit. Drag the handle to reorder, or use Move up and Move down.
       </p>

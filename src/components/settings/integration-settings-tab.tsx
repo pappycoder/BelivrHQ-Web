@@ -1,4 +1,6 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { formatStatusLabel } from "@/lib/status-label";
 
@@ -944,7 +946,7 @@ function ChannelSettings({
     }
   }
   return (
-    <section
+    <PageForm isDirty={dirty}><section
       id={`channel-${channel}`}
       data-settings-section
       className="paper-card min-w-0 space-y-5 rounded-2xl p-5 sm:p-6"
@@ -1131,7 +1133,7 @@ function ChannelSettings({
             </>
           )}
           {canManage && (
-            <Button
+            <FormActions><Button
               type="submit"
               className="h-9 rounded-full text-sm"
               loading={busy}
@@ -1145,7 +1147,7 @@ function ChannelSettings({
               }
             >
               Save {label.toLowerCase()} settings
-            </Button>
+            </Button></FormActions>
           )}
         </fieldset>
       </ValidatedForm>
@@ -1225,6 +1227,6 @@ function ChannelSettings({
           {notice}
         </p>
       )}
-    </section>
+    </section></PageForm>
   );
 }

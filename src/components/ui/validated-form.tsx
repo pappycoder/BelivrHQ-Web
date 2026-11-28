@@ -11,6 +11,7 @@ export function ValidatedForm({ children, onSubmit, onChange, schemaValidation =
   return (
     <form
       {...props}
+      data-paper-form-fields
       noValidate
       onChange={(event) => {
         setError("");

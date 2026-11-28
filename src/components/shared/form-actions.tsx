@@ -4,11 +4,13 @@ import { cn } from "@/lib/utils";
 import { FormPreviewContext } from "./create-preview";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
+import { FormFooterPortal, FormPresentationContext } from "./form-presentation";
 
-/** A consistent action stack beside create/edit previews. */
+/** Inline action rows in shared footers; stacked actions in standalone preview sidebars. */
 export function FormActions({ className, children, ...props }: ComponentProps<"div">) {
   const openPreview = useContext(FormPreviewContext);
-  return <div {...props} data-form-actions className={cn("flex min-w-0 flex-col gap-2", className)}>
+  const presentation = useContext(FormPresentationContext);
+  return <FormFooterPortal><div {...props} data-form-actions className={cn("flex min-w-0 gap-2", presentation ? "flex-row flex-wrap items-center justify-end" : "flex-col", className)}>
     {openPreview && <Button data-mobile-preview type="button" variant="outline" className="lg:hidden" onClick={openPreview}><Eye className="size-4" />Preview</Button>}{children}
-  </div>;
+  </div></FormFooterPortal>;
 }

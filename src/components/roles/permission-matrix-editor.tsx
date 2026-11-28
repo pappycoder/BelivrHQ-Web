@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import * as React from "react";
 import { Check, Minus } from "lucide-react";
@@ -147,7 +148,7 @@ export function PermissionMatrixEditor({
   }
 
   return (
-    <div className="space-y-4">
+    <PageForm><div className="space-y-4">
       <Input
         aria-label="Search permission resources"
         placeholder="Find a permission resource…"
@@ -162,6 +163,6 @@ export function PermissionMatrixEditor({
       <div className="grid min-w-0 grid-cols-1 gap-4 2xl:grid-cols-2">
         {columns.map(renderColumn)}
       </div>
-    </div>
+    </div></PageForm>
   );
 }

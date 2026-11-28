@@ -60,14 +60,14 @@ for (const width of [1440, 390]) {
       const pending = tabs.getByRole("tab", { name: /^Pending registrations/ });
       await expect(records).toHaveAttribute("aria-selected", "true");
       await expect(tabs).toHaveCSS("border-radius", "8px");
-      await expect(records).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(records).toHaveCSS("background-color", "rgb(15, 118, 110)");
       const bounds = await tabs.boundingBox();
       const main = await page.locator("#main-content").boundingBox();
       expect(bounds!.width).toBeLessThan(main!.width);
       await records.focus();
       await records.press("ArrowRight");
       await expect(pending).toHaveAttribute("aria-selected", "true");
-      await expect(pending).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(pending).toHaveCSS("background-color", "rgb(15, 118, 110)");
       await expect(page.locator("[data-unified-register] table")).toBeVisible();
       await page.screenshot({ path: `/tmp/register-audit/readability-intake-${kind}-${width}.png`, fullPage: true });
       await records.click();

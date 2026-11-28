@@ -112,7 +112,7 @@ export function LifeEventFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent className="sm:max-w-[560px] max-h-[90vh] overflow-y-auto">
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={createMutation.isPending} className="sm:max-w-[560px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add Life Event</DialogTitle>
           <DialogDescription>

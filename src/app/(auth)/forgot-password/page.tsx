@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -37,7 +38,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <AuthFormWrapper
+    <PageForm><AuthFormWrapper
       heading="Forgot Password?"
       subtitle="A fresh start is one email away. Enter your account email and we’ll help you get back in."
     >
@@ -80,6 +81,6 @@ export default function ForgotPasswordPage() {
           </div>
         </ValidatedForm>
       )}
-    </AuthFormWrapper>
+    </AuthFormWrapper></PageForm>
   );
 }

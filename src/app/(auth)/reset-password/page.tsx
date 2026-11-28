@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -85,7 +86,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <AuthFormWrapper
+    <PageForm><AuthFormWrapper
       heading="Reset Password"
       subtitle={
         !token
@@ -204,7 +205,7 @@ function ResetPasswordForm() {
           </MotionForm>
         )}
       </AnimatePresence>
-    </AuthFormWrapper>
+    </AuthFormWrapper></PageForm>
   );
 }
 

@@ -194,7 +194,7 @@ export function MemberFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={requestClose}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending}
         data-workspace-editor={isEdit ? "member" : undefined}
         onCloseAutoFocus={returnFocusRef ? event => {
           if (returnFocusRef.current) {

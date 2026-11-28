@@ -495,7 +495,7 @@ export function IntakeRegister({
           }
         }}
       >
-        <DialogContent className="max-h-[85svh] overflow-y-auto">
+        <FormDialogContent className="max-h-[85svh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Review registration</DialogTitle>
             <DialogDescription>
@@ -534,7 +534,7 @@ export function IntakeRegister({
               Approve registration
             </Button>
           </DialogFooter>
-        </DialogContent>
+        </FormDialogContent>
       </Dialog>
       <Dialog
         open={!!confirm}

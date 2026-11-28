@@ -5,6 +5,7 @@
 import * as React from "react";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { FormHeadingPortal } from "@/components/shared/form-presentation";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import {
@@ -31,7 +32,7 @@ export function SettingsSection({
       data-settings-section=""
       className="scroll-mt-28 border-b border-border pb-6 [&:not(:first-child)]:pt-6"
     >
-      <h3 className="mb-4 text-lg font-medium">{title}</h3>
+      <FormHeadingPortal><h3 className="text-lg font-medium">{title}</h3></FormHeadingPortal>
       {children}
     </section>
   );

@@ -110,6 +110,7 @@ test("form status changes confirm in cards, list and details; failure retains th
   await choose(page, "New status", "Published");
   expect(state.writes).toEqual([]);
   await page.getByRole("dialog").getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Discard & close", exact: true }).click();
   expect(state.writes).toEqual([]);
   await page.getByRole("button", { name: "Change form status", exact: true }).click();
   await choose(page, "New status", "Published");

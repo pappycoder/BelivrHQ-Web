@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -123,7 +124,7 @@ function PublicFormContent({ token }: { token: string }) {
   }
 
   return (
-    <div data-paper-root className="min-h-svh bg-background text-foreground">
+    <PageForm><div data-paper-root className="min-h-svh bg-background text-foreground">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
         {isPending ? <Skeleton className="h-12 w-48" /> : form ? <ChurchFormBranding churchName={form.churchName} churchLogoUrl={form.churchLogoUrl} /> : <span>Community forms</span>}
         <span className="flex items-center gap-2 rounded-full border border-current/10 bg-white/60 px-3 py-2 text-xs dark:bg-card">
@@ -310,6 +311,6 @@ function PublicFormContent({ token }: { token: string }) {
       <footer className="pb-7 text-center text-xs text-muted-foreground">
         Made for your community · Powered by BelivrHQ
       </footer>
-    </div>
+    </div></PageForm>
   );
 }

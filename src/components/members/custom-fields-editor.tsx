@@ -63,7 +63,7 @@ export function CustomFieldsEditor({
   };
 
   return (
-    <div className="space-y-2">
+    <div data-paper-form-fields className="space-y-2">
       {rows.length > 0 && (
         <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
           <p className="text-sm font-medium text-muted-foreground px-1">Label</p>

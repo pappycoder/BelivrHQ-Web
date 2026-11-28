@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -474,7 +475,7 @@ export function PeopleImportPage({
     );
 
   return (
-    <div
+    <PageForm><div
       className={cn(
         "space-y-4",
         kind === "members" && peopleWorkspaceClass,
@@ -882,6 +883,6 @@ export function PeopleImportPage({
           </CardContent>
         </Card>
       )}
-    </div>
+    </div></PageForm>
   );
 }

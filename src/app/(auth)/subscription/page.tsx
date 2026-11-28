@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { PaymentStateCard } from "@/components/billing/payment-state-card";
 
@@ -613,7 +614,7 @@ export default function SubscriptionPage() {
     launchPlans.find((item) => item.id === data?.subscription?.plan)?.name ??
     "Choose your plan";
   return (
-    <div className="min-w-0 space-y-6">
+    <PageForm><div className="min-w-0 space-y-6">
       {heading}
       {status.isPending && (
         <LoadingState label="Loading subscription" variant="cards" rows={3} />
@@ -1367,6 +1368,6 @@ export default function SubscriptionPage() {
           )}
         </>
       )}
-    </div>
+    </div></PageForm>
   );
 }
