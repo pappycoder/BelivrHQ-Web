@@ -1,8 +1,10 @@
 "use client";
+import { useDetailPresentation } from "@/components/details/detail-context";
+import { Switch } from "@/components/ui/switch";
 import { PageForm } from "@/components/shared/page-form";
 
 import * as React from "react";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, Lock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -37,6 +39,7 @@ export function PermissionMatrixEditor({
   blockedFromRemovalIds,
   onToggle,
 }: PermissionMatrixEditorProps) {
+  const detail = useDetailPresentation();
   const [search, setSearch] = React.useState("");
   const { resources, actionsByResource } = React.useMemo(() => {
     const byResource = new Map<string, Map<string, Permission>>();
@@ -137,6 +140,14 @@ export function PermissionMatrixEditor({
       </div>
     </div>
   );
+
+  if (detail) {
+    const rows=allPermissions.filter(permission=>`${permission.name} ${getResourceLabel(permission.resource)}`.toLowerCase().includes(search.trim().toLowerCase()));
+    return <div className="space-y-4"><Input aria-label="Search permission resources" placeholder="Find a permission…" value={search} onChange={event=>setSearch(event.target.value)}/><div className="space-y-2">{rows.map(permission=>{
+      const selected=selectedIds.has(permission.id);const protectedGrant=selected&&blockedFromRemovalIds?.has(permission.id)===true;
+      return <div data-permission-row key={permission.id} className="flex min-w-0 items-center justify-between gap-4 rounded-lg border border-line bg-card p-4"><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="text-sm font-medium">{getResourceLabel(permission.resource)} · {permission.action}</p>{protectedGrant&&<span className="inline-flex items-center gap-1 text-xs text-ink-faint"><Lock className="size-3"/>Protected</span>}</div><p className="mt-0.5 break-all font-mono text-xs text-ink-faint">{permission.name}</p></div><Switch aria-label={permission.name} checked={selected} disabled={locked||protectedGrant} onCheckedChange={next=>onToggle?.(permission,next)}/></div>;
+    })}{!rows.length&&<p className="py-6 text-sm text-ink-faint">No permissions match this search.</p>}</div></div>;
+  }
 
   if (resources.length === 0) {
     return (

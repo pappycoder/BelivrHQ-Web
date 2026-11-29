@@ -16,9 +16,9 @@
   --register-ink: var(--foreground); --register-soft: var(--muted-foreground); --register-faint: var(--ink-faint, var(--muted-foreground));
   --register-line: var(--border); --register-border: var(--border); --register-control: var(--input);
   --register-paper: var(--background); --register-head: var(--muted); --register-white: var(--card); --register-hover: var(--accent);
-  --register-danger: #f2a29a; --register-danger-wash: #34201e; --register-danger-border: #743f3a;
+  --register-danger: #f2a29a; --register-danger-wash: var(--dark-muted); --register-danger-border: #743f3a;
   --register-moss-wash: color-mix(in srgb, #9cbd96 12%, var(--register-white)); --register-moss-border: color-mix(in srgb, #9cbd96 30%, var(--register-white)); --register-moss-ink: #9cbd96;
-  --register-gold-wash: color-mix(in srgb, #dfbf7c 12%, var(--register-white)); --register-gold-border: color-mix(in srgb, #dfbf7c 30%, var(--register-white)); --register-gold-ink: #dfbf7c;
+  --register-gold-wash: var(--dark-muted); --register-gold-border: color-mix(in srgb, #dfbf7c 30%, var(--register-white)); --register-gold-ink: #dfbf7c;
   --register-sky-wash: color-mix(in srgb, #94bdd3 12%, var(--register-white)); --register-sky-border: color-mix(in srgb, #94bdd3 30%, var(--register-white)); --register-sky-ink: #94bdd3;
   --register-rose-wash: color-mix(in srgb, #e4a2a6 12%, var(--register-white)); --register-rose-border: color-mix(in srgb, #e4a2a6 30%, var(--register-white)); --register-rose-ink: #e4a2a6;
   --register-brand-wash: color-mix(in srgb, var(--brand) 12%, var(--register-white)); --register-brand-border: color-mix(in srgb, var(--brand) 30%, var(--register-white)); --register-brand-ink: var(--brand);

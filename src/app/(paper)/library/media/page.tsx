@@ -1,4 +1,5 @@
 "use client";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
@@ -32,7 +33,6 @@ import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import {
 Dialog,
-DialogContent,
 DialogDescription,
 DialogHeader,
 DialogTitle,

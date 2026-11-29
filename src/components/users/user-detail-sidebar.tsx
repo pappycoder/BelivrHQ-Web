@@ -1,6 +1,6 @@
 import { UserStatusBadge } from "@/components/users/user-status-badge";
 import { formatRecordDate } from "@/lib/record-date";
-import { DetailHeading } from "@/components/paper/section";
+
 import { Tag } from "@/components/paper/stat";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -60,9 +60,9 @@ export function UserDetailSidebar({ user }: UserDetailSidebarProps) {
           photoUrl={user.avatarUrl ?? user.member?.photoUrl}
           className="mx-auto size-14"
         />
-        <DetailHeading className="mt-2">
+        <h2 className="mt-2 font-display text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.1] font-semibold tracking-tight">
           {user.firstName} {user.lastName}
-        </DetailHeading>
+        </h2>
         <div className="flex flex-wrap justify-center gap-2 mt-1">
           <UserStatusBadge status={user.status} />
           {user.mfaEnabled && <Badge variant="secondary">MFA Enabled</Badge>}

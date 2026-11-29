@@ -1,4 +1,5 @@
 "use client";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 
 import { formatRecordDateTime } from "@/lib/record-date";
 
@@ -11,7 +12,6 @@ import {
 } from "lucide-react";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,

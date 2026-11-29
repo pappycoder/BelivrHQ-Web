@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
@@ -6,7 +7,7 @@ import { isMissingRecordError } from "@/lib/record-query-error";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailHeading,DetailNavigation } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
 import { AddFamilyMemberDialog } from "@/components/families/add-family-member-dialog";
 import { DeleteFamilyDialog } from "@/components/families/delete-family-dialog";
@@ -87,7 +88,7 @@ export default function FamilyDetailPage({
   const head = f.members.find((m) => m.isHead);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <DetailNavigation><Link
         href="/people/families"
         className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"
@@ -95,42 +96,7 @@ export default function FamilyDetailPage({
         <ArrowLeft className="size-3" /> People · Families
       </Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <span className="grid size-14 place-items-center rounded-2xl bg-brand-soft text-brand">
-              <Home className="size-6" />
-            </span>
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <DetailHeading>{f.name}</DetailHeading>
-                {f.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-              </div>
-              <p className="text-sm text-ink-soft">
-                {f.members.length} {f.members.length === 1 ? "person" : "people"}
-                {head ? ` · headed by ${head.firstName} ${head.lastName}` : " · no head assigned"}
-              </p>
-            </div>
-          </div>
-          <div data-tour-actions className="flex flex-wrap gap-2">
-            {canUpdate ? (
-              <>
-                <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" onClick={() => setEditOpen(true)}>
-                  <PencilLine className="size-3.5" /> Edit
-                </Button>
-                <Button size="sm" className="h-8 gap-1.5 rounded-full text-sm" onClick={() => setAddOpen(true)}>
-                  <UserRoundPlus className="size-3.5" /> Add member
-                </Button>
-              </>
-            ) : null}
-            {canDelete && !f.archivedAt ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm text-destructive" onClick={() => setDeleteOpen(true)}>
-                <UserX className="size-3.5" /> Delete
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <DetailHeader title={f.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Home className="size-6"/></span>} badges={f.archivedAt&&<Tag tone="neutral">Archived</Tag>} subtitle={`${f.members.length} ${f.members.length===1?"person":"people"}${head?` · headed by ${head.firstName} ${head.lastName}`:" · no head assigned"}`} primary={[canUpdate&&{id:"add",label:"Add member",intent:"primary",icon:<UserRoundPlus/>,onSelect:()=>setAddOpen(true)},canUpdate&&{id:"edit",label:"Edit",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)}]} overflow={[canDelete&&!f.archivedAt&&{id:"delete",label:"Delete",intent:"destructive",icon:<UserX/>,onSelect:()=>setDeleteOpen(true)}]}/>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="People together" value={f.members.length} tone="brand" icon={<Users className="size-4" />} />
@@ -145,12 +111,12 @@ export default function FamilyDetailPage({
         <UnifiedRegisterTable extraFields tableId={"family-member-roster"} label="Family members" mode="server" embedded records={f.members} recordId={(member) => String(member.id)} columns={[{ id: "member", label: "Member", fixed: "left", cell: (member) => {
 return (<div className="flex min-w-0 items-center gap-2"><PersonAvatar name={`${member.firstName} ${member.lastName}`} size="sm" />
 <div className="min-w-0 flex-1">
-                    <Link
+{member.memberId ?                     <Link
                       href={`/people/members/${member.memberId}`}
                       className="block truncate text-sm font-semibold hover:text-brand"
                     >
                       {member.firstName} {member.lastName}
-                    </Link>
+                    </Link> : <span className="block truncate text-sm font-semibold">{member.firstName} {member.lastName}</span>}
                     <p className="text-xs capitalize text-ink-faint">
                       {member.relationship.replace(/[_-]/g, " ")}
                       {member.isHead ? " · head of household" : ""}

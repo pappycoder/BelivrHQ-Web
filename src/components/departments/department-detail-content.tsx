@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { DialogFooter, DialogClose } from "@/components/ui/dialog";
 
@@ -26,7 +27,7 @@ import { toast } from "@/lib/toast";
 import { DepartmentAttendancePanel } from "./department-attendance-panel";
 import { ArrowLeft, UserPlus, PencilLine, Users } from "lucide-react";
 import Link from "next/link";
-import { PageHeader, SectionCard } from "@/components/paper/section";
+import { DetailNavigation, SectionCard } from "@/components/paper/section";
 import { StatCard, Tag } from "@/components/paper/stat";
 import { DataList, FieldRow, EmptyState } from "@/components/paper/primitives";
 import { GroupMemberRoster } from "./group-member-roster";
@@ -150,43 +151,8 @@ export function DepartmentDetailContent({
 
   ];
   return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Gatherings · Departments"
-        title={department.name}
-        description={
-          department.description ||
-          "Members, meeting attendance and department details in one place."
-        }
-        actions={
-          <>
-            <Button
-              asChild
-              variant="outline"
-              className="h-9 rounded-full text-sm"
-            >
-              <Link href="/gatherings/groups">
-                <ArrowLeft className="size-3.5" /> Departments
-              </Link>
-            </Button>
-            {canManage && (
-              <Button
-                variant="outline"
-                className="h-9 rounded-full text-sm"
-                onClick={() => setEditing(true)}
-              >
-                <PencilLine className="size-3.5" /> Edit department
-              </Button>
-            )}
-          </>
-        }
-      >
-        <div className="flex flex-wrap gap-2">
-          <Tag tone="sky">{department.branchName || "Unassigned branch"}</Tag>
-          {department.archivedAt && <Tag>Archived</Tag>}
-          {isOwnDepartment && <Tag tone="moss">Your department</Tag>}
-        </div>
-      </PageHeader>
+    <div className="space-y-4">
+      <><DetailNavigation><Link href="/gatherings/groups" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"><ArrowLeft className="size-3.5"/>Back to departments</Link></DetailNavigation><DetailHeader title={department.name} subtitle={department.description||"Members, meeting attendance and department details in one place."} badges={<><Tag tone="sky">{department.branchName||"Unassigned branch"}</Tag>{department.archivedAt&&<Tag>Archived</Tag>}{isOwnDepartment&&<Tag tone="moss">Your department</Tag>}</>} primary={[canManage&&{id:"edit",label:"Edit department",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditing(true)}]}/></>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard
           label="Members"

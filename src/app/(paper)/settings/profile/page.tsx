@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
@@ -15,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader, SectionCard } from "@/components/paper/section";
+import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
 import { UserStatusBadge } from "@/components/users/user-status-badge";
 import { formatRecordDate } from "@/lib/record-date";
@@ -118,10 +119,9 @@ export default function SettingsProfilePage() {
   };
 
   const heading = (
-    <PageHeader
-      eyebrow="Settings · Profile"
+    <DetailHeader
       title="My profile"
-      description="Your photo, contact details and place in the church team."
+      subtitle="Your photo, contact details and place in the church team."
     />
   );
   if (profile.isError)

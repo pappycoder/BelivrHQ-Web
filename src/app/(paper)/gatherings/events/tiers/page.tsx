@@ -231,7 +231,7 @@ return (<div className="flex min-w-0 items-center gap-2"><Tag className="col-sta
         open={!!deleteTarget}
         onOpenChange={(value) => !value && setDeleteTarget(null)}
         title="Delete this tier?"
-        description={deleteTarget ? `${deleteTarget.name} disappears from checkout. Sold tickets keep their code; the backend refuses deletion while registrations still point at it.` : ""}
+        description={deleteTarget ? `${deleteTarget.name} disappears from checkout. Sold tickets keep their code. Tiers with existing registrations cannot be deleted.` : ""}
         confirmLabel="Delete"
         pending={del.isPending}
         pendingLabel="Deleting…"

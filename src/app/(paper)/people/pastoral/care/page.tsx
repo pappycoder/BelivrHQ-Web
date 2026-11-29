@@ -9,9 +9,7 @@ import {
   CalendarHeart,
   Cake,
   Gift,
-  PhoneCall,
 } from "lucide-react";
-import { toast } from "@/lib/toast";
 import { PageHeader } from "@/components/paper/section";
 import { StatCard, Tag } from "@/components/paper/stat";
 import { EmptyState, PersonAvatar } from "@/components/paper/primitives";
@@ -164,14 +162,7 @@ export default function CareCalendarPage() {
                           {label(event.date)}
                         </Link>
                       </div>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-8 shrink-0 gap-1.5 rounded-full border-line bg-card text-sm"
-                        onClick={() => toast(`Care prompt drafted for ${event.memberFirstName}.`)}
-                      >
-                        <PhoneCall className="size-3.5" /> Reach out
-                      </Button>
+
                     </div>
                   </StaggerItem>
                 ))}

@@ -33,7 +33,6 @@ import {
 Activity,
 ArrowLeft,
 HeartPulse,
-PhoneCall,
 RefreshCw,
 Sparkles,
 } from "lucide-react";
@@ -192,15 +191,7 @@ return (<div className="flex min-w-0 items-center gap-2"><div className="flex sh
                       <Button size="sm" variant="outline" className="h-8 rounded-full border-line px-1.5 text-xs" onClick={() => setScoring(row)}>
                         Why
                       </Button>
-                      <Button
-                        size="icon"
-                        aria-label="Reach out"
-                        title="Reach out"
-                        className="size-8 rounded-full"
-                        onClick={() => toast(`Suggested: a ten-minute walk with ${row.memberFirstName}, no agenda.`)}
-                      >
-                        <PhoneCall className="size-3.5" />
-                      </Button>
+
                     </div></div>); } }]} />
       )}
 

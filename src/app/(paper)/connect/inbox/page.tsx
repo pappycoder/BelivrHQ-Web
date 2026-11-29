@@ -204,7 +204,7 @@ export default function SharedInboxPage() {
           )}
         </div>
 
-        <div className={cn("flex min-w-0 flex-col", !hasSelection && "hidden md:flex")}>
+        <div data-detail-reader className={cn("flex min-w-0 flex-col", !hasSelection && "hidden md:flex")}>
           {!hasSelection ? (
             <div className="flex flex-1 flex-col items-center justify-center bg-muted/15 px-8 py-16 text-center">
               <span aria-hidden="true" className="mb-5 grid size-16 place-items-center rounded-2xl border border-line bg-card text-brand shadow-sm"><MailOpen className="size-7 stroke-[1.5]" /></span>

@@ -36,7 +36,7 @@ export const visitorStatusTones: Record<FollowUpStatus, string> = {
   contacted:
     "border-teal-500/20 bg-teal-500/8 text-teal-700 dark:text-teal-200",
   follow_up_scheduled:
-    "border-amber-500/20 bg-amber-500/8 text-amber-800 dark:text-amber-200",
+    "border-amber-500/20 bg-amber-500/8 dark:bg-muted text-amber-800 dark:text-amber-200",
   interested:
     "border-violet-500/20 bg-violet-500/8 text-violet-700 dark:text-violet-200",
   converted:

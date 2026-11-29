@@ -1,11 +1,12 @@
 "use client";
+import { DetailHeader, DetailField } from "@/components/details/detail-page";
 
 import { AssetTimeline } from "./asset-timeline";
 import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { formatStatusLabel } from "@/lib/status-label";
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailHeading } from "@/components/paper/section";
+
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
@@ -16,7 +17,7 @@ import { UrlTabs } from "@/components/shared/url-tabs";
 import { ContentImage } from "@/components/shared/content-image";
 
 import * as React from "react";
-import Link from "next/link";
+
 import { getToastErrorMessage, toast } from "@/lib/toast";
 import QRCode from "qrcode";
 import { Boxes, RefreshCw } from "lucide-react";
@@ -56,12 +57,7 @@ function formatDate(value: string | undefined) {
 }
 
 function InfoRow({ label, value }: { label: string; value?: React.ReactNode }) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-1.5 text-sm">
-      <span className="text-muted-foreground shrink-0">{label}</span>
-      <span className="text-right font-medium">{value ?? "Not available"}</span>
-    </div>
-  );
+  return <DetailField label={label} value={value}/>;
 }
 
 interface AssetDetailDrawerProps {
@@ -138,7 +134,7 @@ export function AssetDetailDrawer({
   const nextMaintenance = canReadMaintenance && !maintenanceQuery.isError ? [...(maintenanceQuery.data??[])].filter(item=>item.status==="scheduled"||item.status==="in_progress").sort((a,b)=>a.scheduledDate.localeCompare(b.scheduledDate))[0] : undefined;
 
   const content = (
-    <div className="min-w-0 [overflow-wrap:anywhere] px-6 pb-6">
+    <div className={presentation === "page" ? "min-w-0 space-y-4 [overflow-wrap:anywhere]" : "min-w-0 [overflow-wrap:anywhere] px-6 pb-6"}>
       {dialog}
       {assetQuery.isLoading ? (
         <div className="space-y-4 pt-4">
@@ -152,25 +148,7 @@ export function AssetDetailDrawer({
         <p className="pt-4 text-sm text-muted-foreground">Asset not found.</p>
       ) : (
         <>
-          <div className="asset-summary-hero mb-5">
-            <span className="asset-summary-art" aria-hidden="true"><Boxes className="size-10"/></span><div className="min-w-0 space-y-2">
-            {presentation === "page" ? <DetailHeading>{asset.name}</DetailHeading> : <p className="text-lg font-semibold">{asset.name}</p>}
-            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <Badge variant="outline" className="font-mono">
-                {asset.assetTag}
-              </Badge>
-              {asset.brand && asset.model
-                ? `${asset.brand} · ${asset.model}`
-                : (asset.brand ?? asset.model ?? "")}
-            </div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <StatusBadge kind="status" value={asset.status} />
-              <StatusBadge kind="condition" value={asset.condition} />
-            </div>
-            {presentation === "drawer" && <Button asChild variant="outline" className="mt-3 min-h-11"><Link href={`/operations/assets/${asset.id}`}>Open full record →</Link></Button>}
-            </div>
-            {nextMaintenance&&<div className="asset-next-maintenance"><p className="rule-label">NEXT MAINTENANCE</p><p className="mt-2 font-display text-xl">{formatDate(nextMaintenance.scheduledDate)}</p><p className="mt-2 text-xs text-ink-faint">{formatStatusLabel(nextMaintenance.type)}</p></div>}
-          </div>
+          <DetailHeader primary={[presentation==="page"&&can("assets:list","update")&&{id:"edit",label:"Edit asset",intent:"primary",href:`/operations/assets/${asset.id}/edit`}]} title={asset.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Boxes className="size-6"/></span>} subtitle={[asset.brand,asset.model].filter(Boolean).join(" · ")} badges={<><StatusBadge kind="status" value={asset.status}/><StatusBadge kind="condition" value={asset.condition}/></>} meta={<><Badge variant="outline" className="font-mono">{asset.assetTag}</Badge>{nextMaintenance&&<span>Next maintenance: {formatDate(nextMaintenance.scheduledDate)} · {formatStatusLabel(nextMaintenance.type)}</span>}</>}/>
 
           <AssetTabs
             page={presentation === "page"}

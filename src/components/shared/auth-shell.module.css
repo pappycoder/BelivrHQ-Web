@@ -350,3 +350,18 @@
   height: 48px;
   border-radius: 12px;
 }
+
+:global(.dark) .story { background: var(--dark-canvas); color: var(--dark-ink); }
+:global(.dark) .storyContent > p { color: var(--dark-secondary); }
+
+:global(.dark) .story::before { display: none; }
+:global(.dark) .preview { background: var(--dark-surface); color: var(--dark-ink); border-color: var(--dark-border); box-shadow: 0 24px 65px #00000050; }
+:global(.dark) .previewTop, :global(.dark) .barChart { border-color: var(--dark-border); }
+:global(.dark) .people > span { border-color: var(--dark-surface); background: var(--dark-muted); }
+:global(.dark) .people p strong { color: var(--dark-ink); }
+:global(.dark) .previewBottom, :global(.dark) .people p, :global(.dark) .storyFooter { color: var(--dark-secondary); }
+:global(.dark) .barChart span:nth-child(3n), :global(.dark) .note > span { background: var(--dark-hover); color: var(--dark-ink); }
+:global(.dark) .note { background: var(--dark-muted); border-color: var(--dark-border); color: var(--dark-ink); box-shadow: 0 8px 25px #00000015; }
+
+:global(.dark) .previewIcon { background: var(--dark-muted); color: var(--dark-ink); }
+:global(.dark) .previewTop div > span, :global(.dark) .previewTop > svg, :global(.dark) .previewLabel { color: var(--dark-secondary); }

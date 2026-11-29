@@ -53,20 +53,20 @@
 }
 
 .dark {
-  --paper: #14130f;
-  --paper-deep: #1b1914;
-  --ink: #f3eee1;
-  --ink-soft: #b3ac9c;
-  --ink-faint: #9b9384;
-  --line: #2e2a22;
-  --card-paper: #1c1a15;
-  --popover-paper: #201e18;
+  --paper: var(--dark-canvas);
+  --paper-deep: var(--dark-raised);
+  --ink: var(--dark-ink);
+  --ink-soft: var(--dark-secondary);
+  --ink-faint: var(--dark-faint);
+  --line: var(--dark-border);
+  --card-paper: var(--dark-surface);
+  --popover-paper: var(--dark-popover);
   --brand: #5ed5be;           /* readable teal in dark (matches workspace-theme) */
   --brand-soft: #163a37;
   --moss: #8ba173;
   --moss-soft: #26301d;
   --gold: #d8b26a;
-  --gold-soft: #342a17;
+  --gold-soft: var(--dark-muted);
   --sky: #7fb0c2;
   --sky-soft: #1d2c31;
   --rose: #d98a97;
@@ -105,9 +105,9 @@
 
 .dark:has([data-paper-root]) {
   --primary-foreground: #07251f;
-  --muted: #24211a;
-  --accent: #2a261e;
-  --input: #3a352b;
+  --muted: var(--dark-muted);
+  --accent: var(--dark-hover);
+  --input: var(--dark-input);
   --ring: #5ed5be66;
 }
 
@@ -226,6 +226,12 @@
     z-index: 100;
     opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .dark .grain-overlay::before {
+    content: none;
+    display: none;
+    background-image: none;
   }
 
   .no-scrollbar {
@@ -450,4 +456,11 @@
 :root:has(input:not([type=checkbox]):not([type=radio]):focus, textarea:focus, [contenteditable=true]:focus) [data-app-install-dock] * {
   visibility: hidden;
   transition: none;
+}
+
+/* Report previews follow the workspace theme; print remains a paper document. */
+[data-report-page-preview] { --report-paper: #fcfaf4; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #efeade; }
+.dark [data-report-page-preview] { --report-paper: var(--dark-surface); --report-ink: var(--dark-ink); --report-muted: var(--dark-faint); --report-soft: var(--dark-secondary); --report-line: var(--dark-border); --report-head: var(--dark-muted); }
+@media print {
+  :root [data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #efeade; }
 }

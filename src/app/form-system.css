@@ -14,8 +14,8 @@
   --form-border: var(--border); --form-control-border: var(--input);
   --form-ink: var(--foreground); --form-soft: var(--muted-foreground);
   --form-hover: var(--accent); --form-disabled: var(--muted); --form-control-hover: var(--muted-foreground);
-  --form-danger: #f2a29a; --form-danger-border: #743f3a; --form-danger-wash: #34201e;
-  --form-warning: #e8bf77; --form-warning-border: #705a34; --form-warning-wash: #302719;
+  --form-danger: #f2a29a; --form-danger-border: #743f3a; --form-danger-wash: var(--dark-muted);
+  --form-warning: #e8bf77; --form-warning-border: #705a34; --form-warning-wash: var(--dark-muted);
 }
 
 
@@ -238,3 +238,5 @@
 
 :root [data-form-actions][data-form-actions-full] { width: 100%; }
 :root [data-form-actions][data-form-actions-full] > [data-slot="button"] { width: 100% !important; }
+
+:root.dark [data-slot="dialog-overlay"]:has(+ [data-paper-form="modal"]) { background: rgb(0 0 0 / .6); }

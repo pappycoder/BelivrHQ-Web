@@ -1,5 +1,6 @@
 "use client";
 
+import { useDetailPresentation } from "@/components/details/detail-context";
 import { useRef, useState, type ReactNode } from "react";
 import { FormErrorSummary, FormPresentationContext } from "./form-presentation";
 import { DiscardChangesDialog } from "./discard-changes-dialog";
@@ -13,6 +14,7 @@ export function PageForm({ heading, navigation, footer, children, isDirty }: {
   footer?: ReactNode;
   children: ReactNode;
 }) {
+  const detail = useDetailPresentation();
   const body = useRef<HTMLDivElement>(null);
   const [footerHost, setFooter] = useState<HTMLDivElement | null>(null);
   const [headingHost, setHeading] = useState<HTMLDivElement | null>(null);
@@ -20,7 +22,7 @@ export function PageForm({ heading, navigation, footer, children, isDirty }: {
   const interacted = useRef(false);
   const [leave, setLeave] = useState<(() => void) | null>(null);
   const confirmed = useRef(false);
-  return <div data-paper-form="page" data-paper-form-dirty={(isDirty ?? dirty) || undefined} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onResetCapture={() => setDirty(false)} onClickCapture={event => {
+  return <div data-detail-embedded-form={detail || undefined} data-paper-form="page" data-paper-form-dirty={(isDirty ?? dirty) || undefined} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onResetCapture={() => setDirty(false)} onClickCapture={event => {
     if (confirmed.current || !(isDirty ?? dirty)) return;
     const action = (event.target as HTMLElement).closest<HTMLButtonElement | HTMLAnchorElement>('a[href],button');
     if (!action || action.closest('[data-paper-discard],[data-form-step-navigation]') || (action instanceof HTMLAnchorElement && (action.target === '_blank' || action.hasAttribute('download'))) || (action instanceof HTMLButtonElement && !/^(cancel|close|back(?: .*)?)$/i.test(action.textContent?.trim() || ''))) return;

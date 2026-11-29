@@ -1,4 +1,5 @@
 "use client";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 
 import { formatRecordDateTime } from "@/lib/record-date";
 
@@ -8,7 +9,7 @@ import { useCurrentProfile } from "@/hooks/use-profile";
 import { usePermissions } from "@/hooks/use-permissions";
 import { toast } from "@/lib/toast";
 import { notificationContext, notificationLabel, notificationLink } from "@/lib/notification-details";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";

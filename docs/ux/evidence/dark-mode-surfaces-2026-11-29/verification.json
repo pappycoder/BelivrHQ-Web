@@ -1,0 +1,53 @@
+{
+  "build": "passed",
+  "types": "passed",
+  "scopedLint": "passed",
+  "uiContractAudit": "passed",
+  "unitTests": {
+    "verified": 922,
+    "initial": {
+      "passed": 920,
+      "failed": 2
+    },
+    "resolved": "Shared-token contrast resolver updated; unchanged whole-source JSX assertions given a 15-second scan budget. Both affected files passed (18 checks)."
+  },
+  "browser": {
+    "finalVerifiedChecks": 42,
+    "workspaceRouteChecks": 176,
+    "workspaceRoutes": 88,
+    "authenticationRoutes": 6,
+    "standaloneRoutes": 9,
+    "widths": [
+      390,
+      1440
+    ],
+    "rawRunStats": {
+      "final-dark-results": {
+        "startTime": "2026-11-29T18:04:39.915Z",
+        "duration": 1053501.504,
+        "expected": 33,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "final-dark-pages-results": {
+        "startTime": "2026-11-29T18:12:16.269Z",
+        "duration": 627255.778,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "final-dark-followup-results": {
+        "startTime": "2026-11-29T18:20:29.466Z",
+        "duration": 246689.951,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "resolution": "Expanded integration/dashboard/billing fixture contracts and waited for public redirects to settle. Successful targeted reruns replace initial fixture failures."
+  },
+  "data": "Isolated fixtures; no live record writes"
+}

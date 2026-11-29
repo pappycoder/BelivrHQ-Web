@@ -1,0 +1,11 @@
+{
+  "checks": "TypeScript, scoped lint and four fixture-browser scenarios passed; branch/event/service at 390px and 1440px, light and dark.",
+  "captures": 12,
+  "sourceHashes": {
+    "src/components/gatherings/gathering-workspace.tsx": "89e0d8cf6d4dc5f80599cf388231f361f17754e03a4585695ceac94b3f738880",
+    "src/components/details/detail-page.tsx": "c9bf72d6a1009c6dc84a42cfa3eb58d48fb2e635bbf95f952d1028fd7aff135a",
+    "src/app/(paper)/admin/locations/[branchId]/page.tsx": "bfd200f2024b161f9f1d5b70b51a09f4988143e29c685caa02696eefe4aca597",
+    "src/app/(paper)/gatherings/events/[eventId]/page.tsx": "8f009f47b6c1121eb5ed648ca521af97596e9e340d5c86ad5b952ecebbe120be",
+    "src/app/(paper)/gatherings/attendance/services/[serviceId]/page.tsx": "bd1ec8d6d3f0b710992ea57fa9b8406e1e5065f29e24f4a47598f45d58c9d329"
+  }
+}

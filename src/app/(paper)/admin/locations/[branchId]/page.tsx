@@ -1,31 +1,19 @@
 "use client";
+import { DetailHeader, DetailMetrics } from "@/components/details/detail-page";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Building2,
-  MapPin,
-  MoreHorizontal,
-  PencilLine,
-  Phone,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, Building2, PencilLine, Users } from "lucide-react";
 import { toast } from "@/lib/toast";
 import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
 import { DataList, EmptyState, FieldRow, PersonAvatar } from "@/components/paper/primitives";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ActionTooltip } from "@/components/ui/tooltip";
+
+
 import { ArchiveConfirmDialog, type ArchiveDialogKind } from "@/components/shared/archive-confirm-dialog";
 import { BranchFormDialog } from "@/components/branches/branch-form-dialog";
 import { usePermissions } from "@/hooks/use-permissions";
@@ -87,87 +75,15 @@ export default function BranchDetailPage({
   const mutation = archiveState === "restore" ? restore : archiveState === "purge" ? del : archive;
 
   return (
-    <div className="space-y-6">
-      <DetailNavigation>
-        <Link href="/admin/locations" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
-          <ArrowLeft className="size-3" /> Admin · Locations
-        </Link>
-        {canUpdate || canDelete ? (
-          <div className="flex gap-2">
-            {canUpdate ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" onClick={() => setEditOpen(true)}>
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            <DropdownMenu>
-              <ActionTooltip label="Manage branch">
-                <DropdownMenuTrigger asChild>
-                  <button type="button" aria-label="Manage branch" className="grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-ink-faint hover:text-ink">
-                    <MoreHorizontal className="size-3.5" />
-                  </button>
-                </DropdownMenuTrigger>
-              </ActionTooltip>
-              <DropdownMenuContent align="end" className="w-44">
-                {!branch.archivedAt && canDelete ? (
-                  <DropdownMenuItem className="text-sm" onClick={() => setArchiveState("archive")}>Archive branch</DropdownMenuItem>
-                ) : null}
-                {branch.archivedAt && canUpdate ? (
-                  <DropdownMenuItem className="text-sm" onClick={() => setArchiveState("restore")}>Restore branch</DropdownMenuItem>
-                ) : null}
-                {branch.archivedAt && canDelete ? (
-                  <DropdownMenuItem className="text-sm text-rose" onClick={() => setArchiveState("purge")}>Delete forever</DropdownMenuItem>
-                ) : null}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        ) : null}
-      </DetailNavigation>
+    <div className="space-y-4">
+      <DetailNavigation><Link href="/admin/locations" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"><ArrowLeft className="size-3"/>Back to locations</Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-center gap-4">
-          <PersonAvatar name={branch.name} size="lg" />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <DetailHeading>{branch.name}</DetailHeading>
-              {branch.isHeadquarters ? <Tag tone="gold">Headquarters</Tag> : null}
-              {branch.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-            </div>
-            <p className="flex items-center gap-1.5 text-sm text-ink-soft">
-              <MapPin className="size-3" />
-              {[branch.address, branch.city, branch.state, branch.country].filter(Boolean).join(", ") || "No address on file"}
-            </p>
-          </div>
-          <div className="num rounded-xl bg-muted/40 px-5 py-3 text-center">
-            <p className="font-display text-xl font-semibold">{number(branch.memberCount ?? 0)}</p>
-            <p className="text-xs uppercase tracking-wider text-ink-faint">members</p>
-          </div>
-        </div>
-      </div>
+      <DetailHeader title={branch.name} avatar={<PersonAvatar name={branch.name} size="lg"/>} subtitle={[branch.address,branch.city,branch.state,branch.country].filter(Boolean).join(", ")||"No address on file"} badges={<>{branch.isHeadquarters&&<Tag tone="brand">Headquarters</Tag>}<Tag tone={branch.archivedAt?"neutral":"moss"}>{branch.archivedAt?"Archived":"Active"}</Tag></>} meta={<span className="inline-flex items-center gap-1.5"><Users className="size-3.5"/>{number(branch.memberCount??0)} assigned members</span>} primary={[canUpdate&&{id:"edit",label:"Edit branch",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)}]} overflow={[!branch.archivedAt&&canDelete&&{id:"archive",label:"Archive branch",onSelect:()=>setArchiveState("archive")},branch.archivedAt&&canUpdate&&{id:"restore",label:"Restore branch",onSelect:()=>setArchiveState("restore")},branch.archivedAt&&canDelete&&{id:"purge",label:"Delete forever",intent:"destructive",onSelect:()=>setArchiveState("purge")}]} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <SectionCard eyebrow="Contact" title="How the branch answers">
-          <DataList>
-            <FieldRow label="Email">{branch.email || "Not available"}</FieldRow>
-            <FieldRow label="Phone">{branch.phone || "Not available"}</FieldRow>
-            <FieldRow label="City">{branch.city || "Not available"}</FieldRow>
-            <FieldRow label="State">{branch.state || "Not available"}</FieldRow>
-            <FieldRow label="Country">{branch.country || "Not available"}</FieldRow>
-          </DataList>
-        </SectionCard>
-
-        <SectionCard eyebrow="Record" title="On the register">
-          <DataList>
-            <FieldRow label="Members"><span className="flex items-center gap-1.5"><Users className="size-3" />{number(branch.memberCount ?? 0)} assigned</span></FieldRow>
-            <FieldRow label="Role">{branch.isHeadquarters ? "Headquarters (church-wide access)" : "Gathering place"}</FieldRow>
-            <FieldRow label="Opened">{formatDate(branch.createdAt)}</FieldRow>
-            <FieldRow label="Last changed">{formatDate(branch.updatedAt)}</FieldRow>
-          </DataList>
-          <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-faint">
-            <Phone className="mt-0.5 size-3 shrink-0" />
-            Branch scope is enforced everywhere. Staff see their branch&apos;s people, Admin HQ reads across all of them.
-          </p>
-        </SectionCard>
-      </div>
+      <DetailMetrics items={[{id:"members",label:"Assigned members",value:number(branch.memberCount??0)},{id:"hq",label:"Headquarters scope",value:branch.isHeadquarters?"Yes":"No"},{id:"changed",label:"Last changed",value:formatDate(branch.updatedAt)}]}/>
+      <SectionCard title="Contact & location record" description="Address, contact channels and branch record metadata.">
+        <DataList><FieldRow label="Branch name">{branch.name}</FieldRow><FieldRow label="Scope role">{branch.isHeadquarters?"Headquarters (church-wide access)":"Gathering place"}</FieldRow><FieldRow label="Email">{branch.email||"Not available"}</FieldRow><FieldRow label="Phone">{branch.phone||"Not available"}</FieldRow><FieldRow label="Street address">{branch.address||"Not available"}</FieldRow><FieldRow label="City / State">{[branch.city,branch.state].filter(Boolean).join(", ")||"Not available"}</FieldRow><FieldRow label="Country">{branch.country||"Not available"}</FieldRow><FieldRow label="Assigned members">{number(branch.memberCount??0)}</FieldRow><FieldRow label="Opened">{formatDate(branch.createdAt)}</FieldRow><FieldRow label="Last changed">{formatDate(branch.updatedAt)}</FieldRow></DataList>
+      </SectionCard>
 
       <BranchFormDialog open={editOpen} onOpenChange={setEditOpen} branch={branch} onSaved={() => { setEditOpen(false); toast("Branch updated."); }} />
       <ArchiveConfirmDialog

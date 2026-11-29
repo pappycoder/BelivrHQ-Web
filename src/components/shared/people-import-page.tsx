@@ -701,7 +701,7 @@ export function PeopleImportPage({
               </p>
             )}
             {rowIssues.length > 0 && (
-              <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950 p-3 text-sm">
+              <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-muted p-3 text-sm">
                 <p className="font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                   <AlertTriangle className="h-4 w-4" />
                   {rowIssues.length} {collectionLabel(rowIssues.length, "rows")} with data issues

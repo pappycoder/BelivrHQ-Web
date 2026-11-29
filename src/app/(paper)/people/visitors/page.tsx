@@ -1,4 +1,6 @@
 "use client";
+import { VisitorKanbanBoard } from "@/components/visitors/visitor-kanban-board";
+import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
@@ -42,6 +44,7 @@ import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
 import {
 useArchiveVisitor,
+useUpdateVisitorById,
 useDeleteVisitor,
 useRestoreArchiveVisitor,
 useVisitorsList,
@@ -56,6 +59,7 @@ Archive,
 ArchiveRestore,
 ArrowUpRight,
 CalendarDays,
+Columns3,
 HandCoins,
 LayoutGrid,
 PencilLine,
@@ -79,9 +83,9 @@ const VISITORS_TOUR_STEPS: TourStep[] = [
   { target: ".visitors-tour-search", title: "Find a guest", description: "After the tour, type a name, email address or phone number. The register updates after a short pause and returns to page one. Search combines with the status and Archived filters." },
   { target: ".visitors-tour-status", title: "Filter by follow-up stage", description: "Choose New, Contacted, Scheduled, Interested, Converted or Dropped off to narrow the register. These buttons filter the list; they do not update anyone's status. All clears only the stage filter." },
   { target: ".visitors-tour-archive", title: "Review archived guests", description: "Archived switches to archived guest records. Turn it off to return to the regular register. Archiving retains a record for restoration; deleting a guest is permanent. Available actions depend on your account." },
-  { target: ".visitors-tour-display", title: "Arrange the register", description: "Sort by First name, Last name, First visit, Status or Date added, then reverse the order with the Sort order dropdown. List view and Card view show the same filtered guests. Cards are useful on small screens; tables can scroll horizontally." },
+  { target: ".visitors-tour-display", title: "Arrange the register", description: "Sort by First name, Last name, First visit, Status or Date added, then reverse the order with the Sort order dropdown. Kanban is the default and groups the current page of filtered guests by follow-up stage. Table and Cards show those same guests. Scroll the board horizontally on smaller screens. Use a stage dropdown or drag a card to propose a status change, then confirm before saving." },
   { target: "[data-list-table='people-visitors-1'] > [data-export-ignore]", title: "Columns and selected guests", description: "Columns chooses the fields shown in List view. Checkboxes select guests on this page and reveal available bulk actions and exports. Selection alone changes nothing. Review the confirmation carefully before applying any action." },
-  { target: ".visitors-tour-preview", title: "Preview a guest", description: "After the tour, select a guest's name for a side preview of their first visit, contact details and assignment. Full record opens the detailed page. Mark contacted, Edit and Convert are separate actions that can change records; opening the preview does not." },
+  { target: ".visitors-tour-preview", title: "Open a guest", description: "Select a guest's name to open their detailed record, including their first visit, contact details and assignment. Mark contacted, Edit and Convert are separate actions that can change records; opening the record does not." },
   { target: ".visitors-tour-manage", title: "Understand the guest actions", description: "In List view, hover a row or focus its controls to reveal actions. Manage offers Open guest record. Your account may also offer Edit, Convert to member, Archive, Restore or Delete. Conversion creates an active member and removes the visitor from this register. Archive keeps the guest for restoration; Delete permanently removes it. The tour performs none of these actions." },
   { target: ".visitors-tour-empty", title: "When no guests match", description: "Try a different search or loosen the filters. Clear filters resets the search, follow-up stage and Archived view and returns to page one. Your account's access restrictions still apply." },
   { target: ".visitors-tour-intake [aria-label='Pending registration summary']", title: "Read the review queue", description: "Awaiting review counts pending visitor registrations in the selected branch scope. On this page counts the responses currently displayed. A pending response is not yet a guest record; return to Records to view existing guests." },
@@ -127,6 +131,8 @@ function fullName(v: Visitor) {
 }
 
 export default function VisitorsPage() {
+  const { confirm, dialog, isOpen: confirmationOpen } = useManageConfirmation();
+  const updateVisitor = useUpdateVisitorById();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canCreate = ready && can("visitors:new", "create");
@@ -141,7 +147,7 @@ export default function VisitorsPage() {
   const [archivedView, setArchivedView] = useListFilterState("archivedView", false);
   const [page, setPage] = useListFilterState("page", 1);
   const [perPage, setPerPage] = useListFilterState("perPage", PAGE_SIZE);
-  const [view, setView] = useListFilterState<"table" | "cards">("view", "table");
+  const [view, setView] = useListFilterState<"board" | "table" | "cards">("view", "board");
   const [formOpen, setFormOpen] = React.useState(false);
   const [editTarget, setEditTarget] = React.useState<Visitor | null>(null);
   const [convertTarget, setConvertTarget] = React.useState<Visitor | null>(null);
@@ -219,15 +225,24 @@ export default function VisitorsPage() {
   ];
 
 
+  const moveVisitor = (visitor: Visitor, next: FollowUpStatus) => {
+    if (!canUpdate || visitor.archivedAt || visitor.followUpStatus === next) return;
+    confirm({ title: "Update follow-up status?", subject: fullName(visitor), description: `Change follow-up status to ${label(next)}?`, onConfirm: () => updateVisitor.mutateAsync(
+      { visitorId: visitor.id, input: { followUpStatus: next } },
+      { onSuccess: () => toast(`${visitor.firstName} moved to ${label(next)}.`), onError: () => toast.error("Couldn't update the follow-up status.") },
+    ) });
+  };
+
   return (
     <div className="space-y-6">
+      {dialog}
       <PageHeader
         className="visitors-tour-heading"
         eyebrow="People · Visitors"
         title="Guests in the room."
         description="Every first-time guest, their follow-up status, and who&apos;s carrying the conversation."
         actions={<>
-          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget} steps={VISITORS_TOUR_STEPS} />
+          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget && !confirmationOpen} steps={VISITORS_TOUR_STEPS} />
           <div className="visitors-tour-public inline-flex"><PublicRegistrationLink kind="visitors" /></div>{canCreate ? (
             <Button className="visitors-tour-add h-9 gap-1.5 rounded-full text-sm" onClick={() => { setEditTarget(null); setFormOpen(true); }}>
               <UserRoundPlus className="size-3.5" /> Add a guest
@@ -269,6 +284,7 @@ export default function VisitorsPage() {
             value={view}
             onChange={setView}
             options={[
+              { value: "board", label: "Kanban", icon: <Columns3 /> },
               { value: "table", label: "Table", icon: <Rows3 /> },
               { value: "cards", label: "Cards", icon: <LayoutGrid /> },
             ]}
@@ -304,6 +320,12 @@ export default function VisitorsPage() {
           description={archivedView ? "Nothing archived under these filters." : "Try a different name, or loosen the filter."}
           action={<Button variant="outline" size="sm" className="rounded-full border-line text-sm" onClick={() => { setSearchInput(""); setSearch(""); setStatus("all"); setArchivedView(false); setPage(1); }}>Clear filters</Button>}
         />
+        </div>
+      ) : view === "board" ? (
+        <div className="space-y-3">
+          <p className="text-sm text-ink-faint">Guests on this page, grouped by follow-up stage. Use the page controls to see more guests.</p>
+          <VisitorKanbanBoard totalCount={total} visitors={rows} canUpdate={canUpdate && !archivedView && !updateVisitor.isPending} onMove={moveVisitor} renderActions={visitor => <RowActions reveal={false} actions={manageActions(visitor)} />} />
+          <ListPaginationFooter page={page} perPage={perPage} total={total} onPageChange={setPage} onPerPageChange={setPerPage} itemName="guests" pending={list.isFetching} />
         </div>
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">

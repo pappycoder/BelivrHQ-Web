@@ -633,7 +633,7 @@ export default function SubscriptionPage() {
       {data?.accessReview && (
         <div
           role="alert"
-          className="rounded-2xl border border-gold/30 bg-gold/5 p-5 text-sm text-ink"
+          className="rounded-2xl border border-gold/30 bg-gold/5 dark:bg-muted p-5 text-sm text-ink"
         >
           A payment has a partial refund or an open dispute. Access funded by
           that payment is held for BelivrHQ review. Other paid periods remain

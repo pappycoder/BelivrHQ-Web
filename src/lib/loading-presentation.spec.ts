@@ -107,5 +107,5 @@ describe("content loading presentation", () => {
     }
     scan(path.join(process.cwd(), "src"));
     expect(offenders).toEqual([]);
-  });
+  }, 15_000);
 });

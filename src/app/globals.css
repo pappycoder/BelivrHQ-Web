@@ -4,6 +4,7 @@
 @import "./workspace-theme.css";
 @import "./paper-tokens.css";
 @import "./register-table.css";
+@import "./detail-pages.css";
 
 @custom-variant dark (&:is(.dark *));
 

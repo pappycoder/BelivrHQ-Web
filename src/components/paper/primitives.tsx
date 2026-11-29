@@ -1,4 +1,5 @@
 "use client";
+import { useDetailPresentation } from "@/components/details/detail-context";
 
 import {
   useBulkRowActions,
@@ -456,6 +457,8 @@ export function FieldRow({
   children: React.ReactNode;
   className?: string;
 }) {
+  const detail = useDetailPresentation();
+  if (detail) return <div data-detail-field className={className}><dt className="text-sm text-ink-faint">{label}</dt><dd className="text-sm font-medium text-ink">{children}</dd></div>;
   return (
     <div
       className={cn("flex items-start justify-between gap-4 py-2.5", className)}
@@ -475,6 +478,8 @@ export function DataList({
   children: React.ReactNode;
   className?: string;
 }) {
+  const detail = useDetailPresentation();
+  if (detail) return <dl data-detail-fields className={className}>{children}</dl>;
   return (
     <div className={cn("divide-y divide-line/70", className)}>{children}</div>
   );

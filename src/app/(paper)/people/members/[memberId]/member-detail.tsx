@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 import { FormActions } from "@/components/shared/form-actions";
 import { RecordTabsList,RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
@@ -12,9 +13,9 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailHeading,DetailNavigation } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
-import { useManageConfirmation } from "@/components/shared/manage-confirmation";
+
 
 import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
 import { MemberFormDialog } from "@/components/members/member-form-dialog";
@@ -69,7 +70,7 @@ export default function MemberDetail({
 }: {
   params: Promise<{ memberId: string }>;
 }) {
-  const { confirm, dialog } = useManageConfirmation();
+
   const { memberId } = React.use(params);
   const { can, canAny, ready } = usePermissions();
   const member = useMember(memberId);
@@ -124,23 +125,22 @@ export default function MemberDetail({
   const givingCurrency = giving.data?.data?.[0]?.currency;
   const attendanceRows = attendance.data?.data ?? [];
 
-  const giftTrend = Array.from({ length: 6 }).map((_, monthIndex) => {
-    const rows = (giving.data?.data ?? []).filter((g) => {
-      const d = g.givingDate ?? g.createdAt;
-      const date = new Date(d);
-      return date.getMonth() === monthIndex && date.getFullYear() === 2026;
+  const givingCurrencies = new Set((giving.data?.data ?? []).map(g => g.currency));
+  const singleCurrency = givingCurrencies.size <= 1;
+  const currentMonth = new Date();
+  const giftTrend = Array.from({ length: 6 }, (_, index) => {
+    const month = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 5 + index, 1);
+    const rows = (giving.data?.data ?? []).filter(g => {
+      const date = new Date(g.givingDate ?? g.createdAt);
+      return date.getMonth() === month.getMonth() && date.getFullYear() === month.getFullYear();
     });
-    return {
-      label: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"][monthIndex],
-      total: rows.reduce((sum, row) => sum + row.amount, 0),
-    };
+    return { label: month.toLocaleDateString("en-GB", {month:"short",year:"2-digit"}), total: rows.reduce((sum,row)=>sum+row.amount,0) };
   });
 
   const customEntries = Object.entries(data.customFields ?? {});
 
   return (
-    <div className="space-y-6">
-      {dialog}
+    <div className="space-y-4">
       <DetailNavigation><Link
         href="/people/members"
         className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"
@@ -148,71 +148,9 @@ export default function MemberDetail({
         <ArrowLeft className="size-3" /> People · Members
       </Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <PersonAvatar name={fullName} src={data.photoUrl} size="xl" />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <DetailHeading>
-                  {fullName}
-                </DetailHeading>
-                <Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>
-                {data.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-              </div>
-              <p className="text-sm text-ink-soft">
-                Member since {formatRecordDate(data.memberSince)}
-                {data.city ? ` · ${data.city}` : ""}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {customEntries.slice(0, 3).map(([key, value]) => (
-                  <Tag key={key} tone="gold">{key}: {String(value)}</Tag>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {data.email ? (
-              <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                <a href={`mailto:${data.email}`}>
-                  <Mail className="size-3.5" /> Email
-                </a>
-              </Button>
-            ) : null}
-            {data.phone ? (
-              <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                <a href={`tel:${data.phone.replace(/[^\d+]/g, "")}`}>
-                  <Phone className="size-3.5" /> Call
-                </a>
-              </Button>
-            ) : null}
-            {canUpdate && !data.archivedAt ? (
-              <Button size="sm" className="h-8 gap-1.5 rounded-full text-sm" onClick={() => setEditOpen(true)}>
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 gap-1.5 rounded-full border-line bg-card text-sm"
-                disabled={archive.isPending || restoreArchive.isPending}
-                onClick={() => confirm({ title: data.archivedAt ? "Restore member?" : "Archive member?", subject: fullName, onConfirm: () => data.archivedAt
-                    ? restoreArchive.mutateAsync(data.memberId, { onSuccess: () => toast(`${data.firstName} is back in the active register.`) })
-                    : archive.mutateAsync(data.memberId, { onSuccess: () => toast(`${data.firstName} archived. Their records are kept.`) }) })}
-              >
-                {data.archivedAt ? <ArchiveRestore className="size-3.5" /> : <Archive className="size-3.5" />}
-                {data.archivedAt ? "Restore" : "Archive"}
-              </Button>
-            ) : null}
-            {canDelete && !data.archivedAt ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm text-destructive hover:text-destructive" onClick={() => setDeactivateOpen(true)}>
-                Deactivate
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <DetailHeader title={fullName} avatar={<PersonAvatar name={fullName} src={data.photoUrl} size="xl" />} badges={<><Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>{data.archivedAt && <Tag tone="neutral">Archived</Tag>}</>} subtitle={`Member since ${formatRecordDate(data.memberSince)}${data.city ? ` · ${data.city}` : ""}`} meta={customEntries.slice(0,3).map(([key,value])=><Tag key={key} tone="gold">{key}: {String(value)}</Tag>)}
+primary={[canUpdate && !data.archivedAt && {id:"edit",label:"Edit",intent:"primary",icon:<PencilLine className="size-4"/>,onSelect:()=>setEditOpen(true)},data.email && {id:"email",label:"Email",icon:<Mail className="size-4"/>,href:`mailto:${data.email}`}]}
+overflow={[data.phone && {id:"call",label:"Call",icon:<Phone className="size-4"/>,href:`tel:${data.phone.replace(/[^\d+]/g,"")}`},canUpdate && {id:"archive",label:data.archivedAt?"Restore":"Archive",icon:data.archivedAt?<ArchiveRestore/>:<Archive/>,pending:archive.isPending||restoreArchive.isPending,confirmation:{title:data.archivedAt?"Restore member?":"Archive member?",subject:fullName},onSelect:()=>data.archivedAt?restoreArchive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} is back in the active register.`)}):archive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} archived. Their records are kept.`)})},canDelete&&!data.archivedAt&&{id:"deactivate",label:"Deactivate",intent:"destructive",onSelect:()=>setDeactivateOpen(true)}]} />
 
       <div className="grid gap-3 md:grid-cols-3">
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
@@ -222,7 +160,7 @@ export default function MemberDetail({
               {giving.data?.data?.length ?? 0}
             </p>
             <p className="num mt-1.5 text-sm text-ink-soft">
-              {givingTotal > 0
+              {!singleCurrency ? "Multiple currencies recorded" : givingTotal > 0
                 ? `${formatMoney(givingTotal, givingCurrency ?? "NGN")} total`
                 : canSeeGiving ? "No giving yet" : "Giving is hidden for your role"}
             </p>
@@ -339,8 +277,8 @@ export default function MemberDetail({
 
         {canSeeGiving ? (
           <TabsContent value="giving" className="mt-4 space-y-4">
-            {giftTrend.some((month) => month.total > 0) ? (
-              <SectionCard eyebrow="Pattern" title="Giving across 2026">
+            {singleCurrency && giftTrend.some((month) => month.total > 0) ? (
+              <SectionCard eyebrow="Pattern" title="Recent giving" description="Based on the gifts shown below; earlier gifts may not be included.">
                 <TrendChart
                   data={giftTrend}
                   series={[{ key: "total", label: "Given", color: "var(--chart-1)" }]}
@@ -348,7 +286,7 @@ export default function MemberDetail({
                 />
               </SectionCard>
             ) : null}
-            <SectionCard eyebrow="Ledger" title="Every gift on record" bodyClassName="p-0">
+            <SectionCard eyebrow="Ledger" title="Giving history" bodyClassName="p-0">
               <UnifiedRegisterTable extraFields tableId={"member-giving-history"} label="Member giving history" loading={giving.isLoading} error={giving.isError ? "Giving history could not be loaded." : undefined} onRetry={() => void giving.refetch()} mode="server" embedded records={(giving.data?.data ?? [])} recordId={(record) => String(record.id)} columns={[{ id: "amount", label: "Amount", valueType: "currency", align: "right", fixed: "left", cell: (record) => {
 return (<div className="flex min-w-0 items-center gap-2"><HandCoins className="size-3.5 shrink-0 text-ink-faint" />
 <span className="num w-24 shrink-0 text-sm font-semibold">

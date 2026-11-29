@@ -15,6 +15,7 @@ for (const width of [390, 1440])
       await registerVisualSession(context);
       await page.setViewportSize({ width, height: 1000 });
       await page.goto("/" + registry);
+      if (registry === "people/visitors") await page.getByRole("button", { name: "List view", exact: true }).click();
       const record = page.locator("[data-unified-register] tbody tr").first();
       await expect(record).toBeVisible();
       const link = record.locator(`a[href="/${registry}/${id}"]`).first();
