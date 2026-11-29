@@ -1,5 +1,6 @@
 "use client";
 
+import { useDetailPresentation } from "@/components/details/detail-context";
 import * as React from "react";
 import { CountUp } from "./motion/primitives";
 
@@ -10,6 +11,7 @@ export function StatValue({ value, decimals, prefix = "", suffix = "" }: {
   prefix?: string;
   suffix?: string;
 }) {
+  const detail = useDetailPresentation();
   const container = React.useRef<HTMLDivElement>(null);
   const ruler = React.useRef<HTMLSpanElement>(null);
   const [scale, setScale] = React.useState(1);
@@ -35,7 +37,7 @@ export function StatValue({ value, decimals, prefix = "", suffix = "" }: {
     <div ref={container} data-slot="stat-value" className="relative min-w-0 font-display text-[1.9rem] font-semibold leading-none tracking-tight">
       <span ref={ruler} aria-hidden="true" className="num invisible absolute left-0 top-0 inline-block whitespace-nowrap">{formatted}</span>
       <span className="block [overflow-wrap:anywhere]" style={{ fontSize: `${1.9 * scale}rem` }}>
-        <CountUp value={value} decimals={decimals} prefix={prefix} suffix={suffix} />
+        {detail ? formatted : <CountUp value={value} decimals={decimals} prefix={prefix} suffix={suffix} />}
       </span>
     </div>
   );

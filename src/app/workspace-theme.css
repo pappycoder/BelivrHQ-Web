@@ -1,7 +1,7 @@
 /* Authenticated workspace only. Root tokens also reach Radix body portals. */
 :root:has([data-workspace-root]) {
   --radius: .75rem;
-  --background: #f5f7f8;
+  --background: var(--light-canvas);
   --foreground: #182d30;
   --card: #ffffff;
   --card-foreground: #182d30;
@@ -29,7 +29,7 @@
   --chart-4: #b77d28;
   --chart-5: #4c9b88;
   --chart-6: #c47767;
-  --sidebar: #fcfdfd;
+  --sidebar: var(--light-surface);
   --sidebar-foreground: #425d60;
   --sidebar-primary: #0f766e;
   --sidebar-primary-foreground: #ffffff;
@@ -41,22 +41,22 @@
   --workspace-shadow: 0 2px 8px #183b4004, 0 12px 30px #183b4003;
 }
 :root.dark:has([data-workspace-root]) {
-  --background: #101c20;
-  --foreground: #e4eeee;
-  --card: #16262b;
-  --card-foreground: #e4eeee;
-  --popover: #1b2d33;
-  --popover-foreground: #e4eeee;
+  --background: var(--dark-canvas);
+  --foreground: var(--dark-ink);
+  --card: var(--dark-surface);
+  --card-foreground: var(--dark-ink);
+  --popover: var(--dark-popover);
+  --popover-foreground: var(--dark-ink);
   --primary: #5ed5be;
   --primary-foreground: #092f2b;
-  --secondary: #22353a;
-  --secondary-foreground: #d0e2e2;
-  --muted: #203137;
-  --muted-foreground: #9bb1b5;
-  --accent: #213f40;
-  --accent-foreground: #86e6d2;
-  --border: #2b4147;
-  --input: #405a61;
+  --secondary: var(--dark-raised);
+  --secondary-foreground: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --muted-foreground: var(--dark-secondary);
+  --accent: var(--dark-hover);
+  --accent-foreground: var(--dark-ink);
+  --border: var(--dark-border);
+  --input: var(--dark-input);
   --ring: #5ed5be;
   --workspace-accent: #5ed5be;
   --workspace-accent-foreground: #092f2b;
@@ -69,15 +69,15 @@
   --chart-4: #dbb470;
   --chart-5: #8dc4b5;
   --chart-6: #e2a190;
-  --sidebar: #132328;
-  --sidebar-foreground: #b7cbce;
+  --sidebar: var(--dark-surface);
+  --sidebar-foreground: var(--dark-secondary);
   --sidebar-primary: #5ed5be;
   --sidebar-primary-foreground: #092f2b;
-  --sidebar-accent: #213f40;
-  --sidebar-accent-foreground: #86e6d2;
-  --sidebar-border: #2b4147;
+  --sidebar-accent: var(--dark-hover);
+  --sidebar-accent-foreground: var(--dark-ink);
+  --sidebar-border: var(--dark-border);
   --sidebar-ring: #5ed5be;
-  --workspace-rail: #0b292d;
+  --workspace-rail: var(--dark-canvas);
   --workspace-shadow: 0 2px 8px #00000008;
 }
 
@@ -106,7 +106,7 @@
 .workspace-search { background: var(--background); border: 1px solid var(--border); border-radius: .7rem; }
 .workspace-main { padding: 2rem; }
 .workspace-content, .workspace-surface { min-width: 0; width: 100%; }
-.workspace-content { max-width: 100rem; margin-inline: auto; }
+.workspace-content { margin-inline: auto; }
 
 /* Shared page grammar: every module consumes the same surfaces and controls. */
 [data-workspace-root] .workspace-page-header { margin-bottom: 1.75rem; gap: 1rem; }
@@ -122,9 +122,6 @@
 [data-workspace-root] [data-slot="table-cell"] { padding: 1rem; font-size: .875rem; line-height: 1.5; }
 [data-workspace-root] [data-slot="table"][data-compact-rows="true"] tbody td { padding-block: .6rem; }
 [data-workspace-root] [data-slot="table-row"]:hover { background: color-mix(in srgb, var(--primary) 3%, var(--card)); }
-[data-workspace-root] [data-slot="table-row"] [data-row-actions] > *, [data-workspace-root] [data-slot="table-row"] [data-size^="icon"] { opacity: 1; }
-[data-workspace-root] [data-slot="table"] [data-pinned-column] { background: var(--card); }
-[data-workspace-root] [data-slot="table"] thead [data-pinned-column] { background: var(--background); }
 [data-workspace-root] [data-table-card] { gap: 0; overflow: hidden; }
 [data-workspace-root] [data-table-card] > [data-slot="card-header"] { padding-bottom: 1.25rem; }
 [data-workspace-root] [data-table-toolbar] { padding-bottom: 1.25rem; }
@@ -163,7 +160,6 @@
   [data-workspace-root] [data-slot="card-header"], [data-workspace-root] [data-slot="card-content"], [data-workspace-root] [data-slot="card-footer"] { padding-inline: 1rem; }
   [data-workspace-root] [data-slot="card"]:not(.py-0) { padding-block: 1.25rem; }
   [data-workspace-root] [data-slot="table-head"], [data-workspace-root] [data-slot="table-cell"] { padding-inline: .875rem; }
-  [data-workspace-root] [data-slot="table"] [data-pinned-column] { position: static; max-width: none; }
   [data-workspace-root] [data-table-card] > [data-slot="card-content"] { padding-inline: 0; }
   [data-workspace-root] [data-table-card] > [data-slot="card-content"] > :not([data-table-body]) { margin-inline: 1rem; }
   [data-workspace-root] .workspace-page-header { margin-bottom: 1.25rem; }
@@ -206,3 +202,9 @@
 [data-workspace-root] [data-table-body] a:hover { color: var(--primary); text-decoration: underline; }
 [data-workspace-root] :is([data-dashboard-chart], [data-giving-chart], [data-attendance-chart], [data-workspace-chart]) > [data-slot="card-content"] { min-height: 13.5rem; }
 :root:has([data-workspace-root]) [data-workspace-editor] [data-slot="dialog-close"] { width: 2.75rem; height: 2.75rem; top: 1rem; right: 1rem; }
+
+/* Keep desktop workspaces fluid, with equal percentage gutters at every width. */
+@media (min-width: 768px) {
+  .workspace-main { width: 90%; margin-inline: auto; padding-inline: 0; }
+  .workspace-topbar { padding-inline: 5%; }
+}

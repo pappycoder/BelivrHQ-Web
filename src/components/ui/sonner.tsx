@@ -18,23 +18,26 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={resolvedTheme as ToasterProps["theme"]}
       position="top-right"
       closeButton
+      duration={3000}
       gap={12}
       offset={24}
       mobileOffset={16}
       toastOptions={{ className: "app-toast" }}
       className="toaster group"
       icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
+        success: <CircleCheckIcon className="size-5" />,
+        info: <InfoIcon className="size-5" />,
+        warning: <TriangleAlertIcon className="size-5" />,
+        error: <OctagonXIcon className="size-5" />,
         loading: <Loader2Icon className="size-4 animate-spin" />,
       }}
       style={
         {
           // Keep the application viewport anchored even if modal/page CSS
           // overrides Sonner's injected positioning stylesheet.
+          "--width": "440px",
           position: "fixed",
+          pointerEvents: "auto",
           top: "var(--app-toast-top, 24px)",
           right: "var(--app-toast-right, 24px)",
           left: "var(--app-toast-left, auto)",

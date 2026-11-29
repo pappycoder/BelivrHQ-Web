@@ -75,7 +75,8 @@ export default function EditFormPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <FormForm heading={<PageHeader
         eyebrow={
           <Link href={`/library/forms/${formId}`} className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Library · Forms
@@ -88,8 +89,7 @@ export default function EditFormPage({
             <Link href={`/library/forms/${formId}`}>Back to the form</Link>
           </Button>
         }
-      />
-      <FormForm withPreview form={form.data} onSubmit={onSubmit} submitLabel="Save changes" />
+      />} withPreview form={form.data} onSubmit={onSubmit} submitLabel="Save changes" />
     </div>
   );
 }

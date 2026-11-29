@@ -1,0 +1,50 @@
+{
+  "build": "passed",
+  "typescript": "passed during production build",
+  "scopedLint": "passed",
+  "uiAudit": "passed, no issues",
+  "browser": {
+    "fullSweep": {
+      "startTime": "2026-11-29T17:27:23.294Z",
+      "duration": 400310.75399999996,
+      "expected": 68,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "givingRecheck": {
+      "startTime": "2026-11-29T17:34:03.859Z",
+      "duration": 4170.000999999999,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "dragCheck": {
+      "startTime": "2026-11-29T17:32:39.027Z",
+      "duration": 7547.036,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "finalVerifiedChecks": 70,
+    "finalFailures": 0,
+    "resolution": "The giving-menu assertion expected the generic Row actions caption; corrected it to accept the existing Giving actions for gift of \u2026 accessible name. Its focused rerun passed."
+  },
+  "detailSurfaces": 15,
+  "registerRoutes": 36,
+  "viewports": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "data": "Isolated fixtures; no live writes",
+  "captures": {
+    "details": 98,
+    "cleanupAndRegisters": 97
+  }
+}

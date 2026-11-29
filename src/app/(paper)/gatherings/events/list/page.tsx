@@ -1,68 +1,68 @@
 "use client";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDateTime } from "@/lib/record-date";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpDown,
-  ArrowUpRight,
-  CalendarDays,
-  ChevronDown,
-  PencilLine,
-  Plus,
-  Rows3,
-  Trash2,
-} from "lucide-react";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
+type RowAction,
 } from "@/components/paper/primitives";
-import { ListTable } from "@/components/shared/list-table";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Popover,PopoverContent,PopoverTrigger } from "@/components/ui/popover";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  EVENT_TYPES,
-  EVENT_TYPE_MAP,
-  useArchiveEvent,
-  useDeleteEvent,
-  useEventsList,
-  useRestoreArchiveEvent,
-  type EventItem,
-  type EventType,
-  type ListEventsParams,
+EVENT_TYPES,
+EVENT_TYPE_MAP,
+useArchiveEvent,
+useDeleteEvent,
+useEventsList,
+useRestoreArchiveEvent,
+type EventItem,
+type EventType,
+type ListEventsParams,
 } from "@/hooks/use-events";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
 import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpDown,
+ArrowUpRight,
+CalendarDays,
+ChevronDown,
+PencilLine,
+Plus,
+Rows3,
+Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import { useEffect,useRef,useState } from "react";
 
 const EVENTS_LIST_TOUR_STEPS: TourStep[] = [
   { target: ".events-list-tour-heading", title: "Explore the event register", description: "Find event schedules, branches and registration counts in one register. This guide explains the controls without changing any event. Replay it anytime with Take a tour." },
@@ -451,8 +451,7 @@ export default function EventsListPage() {
                 ))}
               </SelectContent>
             </Select>
-</ListToolbar>
-        <div className="flex flex-wrap items-center gap-3 text-sm text-ink-faint">
+<div className="flex flex-wrap items-center gap-3 text-sm text-ink-faint">
           <Popover open={dateOpen} onOpenChange={open => {
             if (open) {
               restoreDateFocus.current = false;
@@ -461,7 +460,7 @@ export default function EventsListPage() {
             setDateOpen(open);
           }}>
             <PopoverTrigger asChild>
-              <Button ref={dateTriggerRef} disableTooltip type="button" variant="outline" size="sm" aria-label={fromDate || toDate ? `Date range, ${fromDate || "any start"} to ${toDate || "any end"}` : "Date range"}
+              <Button ref={dateTriggerRef} data-register-date-filter data-register-filter-active={Boolean(fromDate || toDate)} disableTooltip type="button" variant="outline" size="sm" aria-label={fromDate || toDate ? `Date range, ${fromDate || "any start"} to ${toDate || "any end"}` : "Date range"}
                 className={`events-list-tour-dates h-9 max-w-full gap-2 rounded-full border-line text-sm ${fromDate || toDate ? "bg-brand/10 text-brand" : "bg-card"}`}>
                 <CalendarDays className="size-3.5" />
                 <span className="min-w-0 truncate">{fromDate || toDate ? `${fromDate || "Any start"} → ${toDate || "Any end"}` : "Date range"}</span>
@@ -503,17 +502,9 @@ export default function EventsListPage() {
               </div>
             </PopoverContent>
           </Popover>
-          {hasFilters && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-8 rounded-full text-sm"
-              onClick={clearFilters}
-            >
-              Clear filters
-            </Button>
-          )}
+
         </div>
+</ListToolbar>
       </div>
       {list.isError ? (
         <EmptyState
@@ -539,7 +530,7 @@ export default function EventsListPage() {
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-          <ListTable
+          <RegisterListAdapter
             tableId="events-list"
             label="Event register"
             recordType="event"
@@ -598,7 +589,7 @@ export default function EventsListPage() {
                 </div>
               ))}
             </div>
-          </ListTable>
+          </RegisterListAdapter>
           </div>
             {!rows.length && (
               <div className="events-list-tour-empty p-6">

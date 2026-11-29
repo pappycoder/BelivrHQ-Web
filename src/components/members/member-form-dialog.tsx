@@ -188,13 +188,13 @@ export function MemberFormDialog({
 
   const pending = createMutation.isPending || updateMutation.isPending;
 
-  const requestClose = (next: boolean) => {
-    if (next || !form.formState.isDirty || confirmDiscardChanges()) onOpenChange(next);
+  const requestClose = async (next: boolean) => {
+    if (next || !form.formState.isDirty || await confirmDiscardChanges()) onOpenChange(next);
   };
 
   return (
     <Dialog open={open} onOpenChange={requestClose}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending}
         data-workspace-editor={isEdit ? "member" : undefined}
         onCloseAutoFocus={returnFocusRef ? event => {
           if (returnFocusRef.current) {

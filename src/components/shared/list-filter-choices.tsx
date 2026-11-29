@@ -21,7 +21,7 @@ function groupLabel(chips: ReactElement<ChipProps>[], label?: string) {
 function Choice({chips,label}: {chips: ReactElement<ChipProps>[]; label?: string}) {
   const active = chips.findIndex(chip => chip.props.active);
   const value = active >= 0 ? String(active) : /^(all|any)\b/i.test(text(chips[0].props.children)) ? "0" : "";
-  return <label className="list-drawer-field w-full"><span>{groupLabel(chips,label)}</span><select value={value} onChange={event => chips[Number(event.target.value)]?.props.onClick?.()} className="h-9 w-full rounded-lg border border-line bg-paper px-3 text-sm"><option value="" disabled>Choose a filter</option>{chips.map((chip,index) => <option key={index} value={String(index)}>{text(chip.props.children)}{chip.props.count !== undefined ? ` (${chip.props.count})` : ""}</option>)}</select></label>;
+  return <label data-register-filter-active={active > 0} className="list-drawer-field w-full"><span>{groupLabel(chips,label)}</span><select aria-label={groupLabel(chips,label)} value={value} onChange={event => chips[Number(event.target.value)]?.props.onClick?.()} className="h-9 w-full rounded-lg border border-line bg-paper px-3 text-sm"><option value="" disabled>Choose a filter</option>{chips.map((chip,index) => <option key={index} value={String(index)}>{/^(all|any)\b/i.test(text(chip.props.children)) ? `${groupLabel(chips,label)}: ${text(chip.props.children)}` : text(chip.props.children)}{chip.props.count !== undefined ? ` (${chip.props.count})` : ""}</option>)}</select></label>;
 }
 /** Single-choice chip groups keep their original handlers and become compact selects. */
 export function compactFilterChoices(nodes: ReactNode, label?: string): ReactNode {

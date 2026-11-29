@@ -10,7 +10,7 @@ import { BrandLogo } from "@/components/shared/brand-logo";
  */
 export function PublicPaperShell({ children }: { children: React.ReactNode }) {
   return (
-    <div data-paper-root className="flex min-h-svh flex-col bg-background text-foreground">
+    <div data-paper-root data-public-page="information" className="flex min-h-svh flex-col bg-background text-foreground">
       <div className="print:hidden">
         <MarketingNavigation paper />
       </div>
@@ -19,7 +19,7 @@ export function PublicPaperShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-line print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-7">
           <span className="flex items-center gap-2.5">
-            <BrandLogo variant="mark" emblemClassName="size-8" />
+            <BrandLogo variant="mark" emblemClassName="size-8 dark:brightness-0 dark:invert" />
             <span className="text-xs uppercase tracking-wider text-ink-faint">
               BelivrHQ church management
             </span>

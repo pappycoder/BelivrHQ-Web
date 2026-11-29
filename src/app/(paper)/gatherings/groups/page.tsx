@@ -1,50 +1,50 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
+import { DeleteDepartmentDialog } from "@/components/departments/delete-department-dialog";
+import { DepartmentFormDialog } from "@/components/departments/department-form-dialog";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  CalendarPlus,
-  Layers,
-  PencilLine,
-  Plus,
-  Trash2,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
+GroupRegisterControls,
+useGroupRegister,
+} from "@/components/departments/group-register-controls";
 import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
+AvatarStack,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
 } from "@/components/paper/primitives";
-import { AvatarStack } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DepartmentFormDialog } from "@/components/departments/department-form-dialog";
-import { DeleteDepartmentDialog } from "@/components/departments/delete-department-dialog";
+import {
+useArchiveDepartment,
+useDeleteDepartment,
+useDepartmentsList,
+useRestoreArchiveDepartment,
+type Department,
+} from "@/hooks/use-admin";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
-import {
-  useDepartmentsList,
-  useDeleteDepartment,
-  useArchiveDepartment,
-  useRestoreArchiveDepartment,
-  type Department,
-} from "@/hooks/use-admin";
-import {
-  GroupRegisterControls,
-  useGroupRegister,
-} from "@/components/departments/group-register-controls";
 import { number } from "@/lib/paper/format";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+CalendarPlus,
+Layers,
+PencilLine,
+Plus,
+Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 export default function DepartmentsPage() {
   const { can, ready } = usePermissions();
@@ -308,7 +308,7 @@ export default function DepartmentsPage() {
           }
         />
       ) : view === "table" ? (
-        <ListTable
+        <RegisterListAdapter
           className="paper-card min-w-[840px] divide-y divide-line/70 overflow-hidden rounded-2xl"
           tableId="gatherings-groups-1"
           records={paged ?? []}
@@ -435,7 +435,7 @@ export default function DepartmentsPage() {
               </div>
             );
           })}
-        </ListTable>
+        </RegisterListAdapter>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {paged.map(renderCard)}

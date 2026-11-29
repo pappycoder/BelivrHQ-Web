@@ -23,23 +23,23 @@
   --color-rose-soft: var(--rose-soft);
 }
 
-/* Public introductions keep white copy legible even when the workspace accent
-   becomes brighter in dark mode or a custom palette is selected. */
+/* Public introductions share the same neutral, theme-aware card surface. */
 .public-form-panel {
-  background-color: color-mix(in srgb, var(--brand) 35%, #10231f);
-  color: #fff;
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
 }
 
 /* Light "Paper" values — safe at :root because no existing rule reads them. */
 :root {
-  --paper: #f7f4ec;
-  --paper-deep: #efeade;
-  --ink: #191813;
-  --ink-soft: #56514a;
-  --ink-faint: #716b60;
-  --line: #e2dbcb;
-  --card-paper: #fdfbf6;
-  --popover-paper: #fffdf8;
+  --paper: var(--light-canvas);
+  --paper-deep: var(--light-surface);
+  --ink: var(--light-ink);
+  --ink-soft: var(--light-secondary);
+  --ink-faint: var(--light-faint);
+  --line: var(--light-border);
+  --card-paper: var(--light-surface);
+  --popover-paper: var(--light-surface);
   --brand: #0f766e;          /* BelivrHQ teal — default workspace accent */
   --brand-soft: #d8eae7;
   --moss: #4c5f3d;
@@ -53,20 +53,20 @@
 }
 
 .dark {
-  --paper: #14130f;
-  --paper-deep: #1b1914;
-  --ink: #f3eee1;
-  --ink-soft: #b3ac9c;
-  --ink-faint: #9b9384;
-  --line: #2e2a22;
-  --card-paper: #1c1a15;
-  --popover-paper: #201e18;
+  --paper: var(--dark-canvas);
+  --paper-deep: var(--dark-raised);
+  --ink: var(--dark-ink);
+  --ink-soft: var(--dark-secondary);
+  --ink-faint: var(--dark-faint);
+  --line: var(--dark-border);
+  --card-paper: var(--dark-surface);
+  --popover-paper: var(--dark-popover);
   --brand: #5ed5be;           /* readable teal in dark (matches workspace-theme) */
   --brand-soft: #163a37;
   --moss: #8ba173;
   --moss-soft: #26301d;
   --gold: #d8b26a;
-  --gold-soft: #342a17;
+  --gold-soft: var(--dark-muted);
   --sky: #7fb0c2;
   --sky-soft: #1d2c31;
   --rose: #d98a97;
@@ -88,13 +88,13 @@
   --primary-foreground: #f2fbf9;
   --secondary: var(--paper-deep);
   --secondary-foreground: var(--ink);
-  --muted: #f0ebdf;
+  --muted: var(--light-hover);
   --muted-foreground: var(--ink-soft);
-  --accent: #eee7d7;
+  --accent: var(--light-hover);
   --accent-foreground: var(--ink);
   --destructive: var(--rose);
   --border: var(--line);
-  --input: #d9d1bf;
+  --input: var(--light-input);
   --ring: #0f766e66;
   --chart-1: var(--brand);
   --chart-2: var(--moss);
@@ -105,9 +105,9 @@
 
 .dark:has([data-paper-root]) {
   --primary-foreground: #07251f;
-  --muted: #24211a;
-  --accent: #2a261e;
-  --input: #3a352b;
+  --muted: var(--dark-muted);
+  --accent: var(--dark-hover);
+  --input: var(--dark-input);
   --ring: #5ed5be66;
 }
 
@@ -120,30 +120,6 @@
 /* Registers share the member directory's white surface, header and row rhythm.
    Native tables keep sticky identifiers, without the old cream header blocks. */
 [data-paper-root] [data-register-table] { background: var(--card); }
-[data-paper-root] [data-list-table] [role="table"],
-[data-paper-root] [data-list-table] [role="row"] { column-gap: 1rem; }
-[data-paper-root] [data-list-table] [role="row"] { padding-inline: 1.25rem; }
-[data-paper-root] [data-list-table] [role="row"]:has([role="columnheader"]) { padding-block: .625rem; }
-[data-paper-root] [data-list-table] [role="row"]:not(:has([role="columnheader"])) { padding-block: .75rem; font-size: .875rem; line-height: 1.25rem; border-width: 0; border-style: solid; border-color: color-mix(in srgb, var(--line) 70%, transparent); }
-[data-paper-root] [data-list-table] [role="row"]:not(:has([role="columnheader"])) + [role="row"]:not(:has([role="columnheader"])) { border-top-width: 1px; }
-[data-paper-root] [data-slot="table-head"] {
-  height: auto;
-  padding: .625rem 1.25rem;
-  font-size: .75rem;
-  line-height: 1.625;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  background: var(--card);
-}
-[data-paper-root] [data-slot="table-cell"] { padding: .75rem 1.25rem; font-size: .875rem; line-height: 1.25rem; }
-[data-paper-root] [data-slot="table"] thead :is([data-pinned-column], [data-pinned-selection="true"]) { background: var(--card); }
-[data-paper-root] [data-slot="table"] tbody tr:is(:hover, :focus-within),
-[data-paper-root] [data-slot="table"] tbody tr:is(:hover, :focus-within, :has([data-state="open"])) :is([data-pinned-column], [data-pinned-selection="true"]) { background: color-mix(in srgb, var(--muted) 40%, var(--card)); }
-[data-paper-root] [data-slot="table"] [data-selection-column] { width: 40px; min-width: 40px; padding-inline: calc((40px - 1rem) / 2); }
-[data-paper-root] [data-list-table][data-compact-rows="true"] [role="row"]:not(:has([role="columnheader"])),
-[data-paper-root] [data-slot="table"][data-compact-rows="true"] [data-slot="table-cell"] { padding-block: .6rem; }
 
 @layer utilities {
   [data-paper-root],
@@ -181,14 +157,6 @@
   [data-paper-root] [data-slot="form-item"] [data-slot="select-trigger"],
   [data-paper-root] [data-slot="form-item"] button[role="combobox"] {
     width: 100%;
-  }
-
-  [data-paper-root] [data-list-table][data-compact-rows="true"] [role="row"]:not(.rule-label) {
-    padding-block: .6rem;
-  }
-
-  [data-paper-root] [data-slot="table"][data-compact-rows="true"] [data-slot="table-cell"] {
-    padding-block: .6rem;
   }
 
   .rule-label {
@@ -250,15 +218,8 @@
     }
   }
 
-  .grain-overlay::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  /* Both themes use clean, solid surfaces. Keep the class for existing hosts. */
+  .grain-overlay::before { content:none; display:none; background-image:none; }
 
   .no-scrollbar {
     scrollbar-width: none;
@@ -390,13 +351,6 @@
 [data-paper-root] .compact-list-summary .lift { transform: none; }
 [data-paper-root] .compact-list-summary [data-tour-stat] > :first-child > :last-child:not(:first-child) { display: none; }
 [data-paper-root] .compact-list-summary .summary-expand { display: none; }
-[data-paper-root] [data-list-table] [data-list-primary="true"],
-[data-paper-root] [data-list-table] [data-list-selection] { position: sticky; z-index: 2; background: var(--card); }
-[data-paper-root] [data-list-table] [data-list-selection] { left: 0; }
-[data-paper-root] [data-list-table] [data-list-primary="true"] { left: 40px; box-shadow: 1px 0 0 var(--line); padding-right: .75rem; }
-[data-paper-root] [data-list-table] [role="columnheader"][data-list-primary="true"],
-[data-paper-root] [data-list-table] [role="columnheader"][data-list-selection] { z-index: 3; background: var(--paper-deep); }
-[data-paper-root] [data-list-table] [data-row-selected="true"] [data-list-primary="true"] { background: var(--brand-soft); }
 @media(max-width:639px) {
   [data-paper-root] .compact-list-summary > :not(.summary-expand) { flex: 1 1 calc(50% - 2rem); }
   [data-paper-root] .compact-list-summary[data-expanded="false"] > :nth-child(n+3):not(.summary-expand) { display: none; }
@@ -417,12 +371,7 @@
   [data-create-sidebar] > [data-form-actions] { left: 72px; bottom: 0; }
 }
 :root:has([data-paper-root]) [data-form-dialog] [data-slot=dialog-footer] { position: sticky; bottom: -.01rem; z-index: 3; }
-[data-paper-root] [data-slot=table] [data-pinned-identity] { background: var(--card-paper); box-shadow: 1px 0 0 var(--line); }
-[data-paper-root] [data-slot=table] th[data-pinned-identity] { background: var(--paper-deep); }
-[data-paper-root] [data-slot=table] [data-selection-column] { position: sticky; left: 0; z-index: 2; width: 40px; min-width: 40px; background: var(--card-paper); }
 [data-paper-root] .compact-list-summary .paper-card { padding: 1rem; gap: .45rem; border: 0; border-radius: 0; box-shadow: none; }
-[data-paper-root] [data-list-table] :is([data-list-primary="true"],[data-list-selection]) { align-self: stretch; display: flex; align-items: center; }
-[data-paper-root] [data-list-table] [data-list-primary="true"] > button { width: 100%; }
 @media(max-width:767px) {
   [data-support-error] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
   :root:has([data-create-sidebar] [data-form-actions]) [data-support-error] { bottom: calc(10rem + env(safe-area-inset-bottom)); }
@@ -432,17 +381,7 @@
   [data-paper-root] .compact-list-summary { position: relative; display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; padding-right: 3rem; }
   [data-paper-root] .compact-list-summary .summary-expand { position: absolute; inset: 0 0 0 auto; width: 3rem; min-width: 3rem; border-left: 1px solid var(--line); }
 }
-[data-paper-root] [data-list-table] [role=row]:has(>[role=columnheader]) { background: var(--paper-deep); }
 
-/* Pinned cells must paint the very same opaque surface as their row. */
-[data-paper-root] [data-list-table] [data-row-selected],
-[data-paper-root] [data-slot=table] tbody tr { --register-row-bg: var(--card); background: var(--register-row-bg); }
-[data-paper-root] [data-list-table] [data-row-selected="true"],
-[data-paper-root] [data-slot=table] tbody tr[data-state=selected] { --register-row-bg: var(--brand-soft); }
-[data-paper-root] [data-list-table] [data-row-selected]:is(:hover,:focus-within,:has([data-state=open])),
-[data-paper-root] [data-slot=table] tbody tr:is(:hover,:focus-within,:has([data-state=open])) { --register-row-bg: color-mix(in srgb, var(--muted) 40%, var(--card)); background: var(--register-row-bg); }
-[data-paper-root] [data-list-table] [data-row-selected] :is([data-list-selection],[data-list-primary="true"]),
-[data-paper-root] [data-slot=table] tbody tr :is([data-pinned-identity],[data-selection-column],[data-pinned-column],[data-pinned-selection="true"]) { background: inherit; }
 [data-list-filter-drawer] .list-drawer-section { border: 1px solid var(--line); border-radius: .8rem; background: var(--card); padding: .85rem; }
 [data-list-filter-drawer] .list-drawer-section > header { display: flex; align-items: flex-start; gap: .65rem; padding-bottom: .65rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
 [data-list-filter-drawer] .list-drawer-section h3 { font-weight: 600; font-size: .875rem; }
@@ -504,4 +443,11 @@
 :root:has(input:not([type=checkbox]):not([type=radio]):focus, textarea:focus, [contenteditable=true]:focus) [data-app-install-dock] * {
   visibility: hidden;
   transition: none;
+}
+
+/* Report previews follow the workspace theme; print remains a paper document. */
+[data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #fff; }
+.dark [data-report-page-preview] { --report-paper: var(--dark-surface); --report-ink: var(--dark-ink); --report-muted: var(--dark-faint); --report-soft: var(--dark-secondary); --report-line: var(--dark-border); --report-head: var(--dark-muted); }
+@media print {
+  :root [data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #fff; }
 }

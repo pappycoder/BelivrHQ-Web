@@ -1,4 +1,6 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { FormSection } from "@/components/shared/form-section";
 
@@ -227,7 +229,7 @@ function ChurchSection({ church }: { church: ChurchProfile }) {
   const locked = true; // Name/Denomination are fixed at registration.
 
   return (
-    <SettingsSection id="church" title="Church">
+    <PageForm isDirty={form.formState.isDirty}><SettingsSection id="church" title="Church">
       <LogoTile church={church} />
       <Form {...form}>
         <ValidatedForm schemaValidation onSubmit={form.handleSubmit(handleSave)}>
@@ -297,7 +299,7 @@ function ChurchSection({ church }: { church: ChurchProfile }) {
             </div>
           </div>
           {canManage && (
-            <div className="mt-6 flex items-center justify-end gap-2">
+            <FormActions className="mt-6 flex items-center justify-end gap-2">
               <Button
                 type="button"
                 variant="outline"
@@ -319,11 +321,11 @@ function ChurchSection({ church }: { church: ChurchProfile }) {
                   "Save Changes"
                 )}
               </Button>
-            </div>
+            </FormActions>
           )}
         </ValidatedForm>
       </Form>
-    </SettingsSection>
+    </SettingsSection></PageForm>
   );
 }
 
@@ -479,7 +481,7 @@ function PreferencesSection() {
   };
 
   return (
-    <SettingsSection id="preferences" title="Preferences">
+    <PageForm isDirty={isDirty}><SettingsSection id="preferences" title="Preferences">
       {configQuery.isLoading ? (
         <div className="space-y-3">
           <Skeleton className="h-9 w-full" />
@@ -526,7 +528,7 @@ function PreferencesSection() {
         </div>
       )}
       {canManage && configQuery.data && (
-        <div className="mt-4 flex items-center justify-end gap-2">
+        <FormActions className="mt-4 flex items-center justify-end gap-2">
           <Button
             type="button"
             size="sm"
@@ -542,22 +544,22 @@ function PreferencesSection() {
               "Save Preferences"
             )}
           </Button>
-        </div>
+        </FormActions>
       )}
-    </SettingsSection>
+    </SettingsSection></PageForm>
   );
 }
 
 // ─── Tab ────────────────────────────────────────────────────
 
-export function GeneralSettingsTab() {
+export function GeneralSettingsTab({ showHeading = true }: { showHeading?: boolean } = {}) {
   const churchQuery = useChurch();
 
   return (
     <>
-      <div className="border-b border-border pb-3">
+      {showHeading && <div className="border-b border-border pb-3">
         <h2 className="text-base font-semibold">General Settings</h2>
-      </div>
+      </div>}
 
       {churchQuery.isLoading ? (
         <div className="pt-6">

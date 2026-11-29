@@ -130,7 +130,14 @@ export default function NewEventPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+
+      {!canCreate ? (
+        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft">
+          Your role can view the calendar but not create events.
+        </p>
+      ) : (
+        <GuidedRecordForm heading={<PageHeader
         className="new-event-tour-heading"
         actions={<PageTour page="Create event" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && canCreate && !createEvent.isPending} steps={NEW_EVENT_TOUR_STEPS} />}
         eyebrow={
@@ -140,14 +147,7 @@ export default function NewEventPage() {
         }
         title="Plan something new."
         description="A few honest fields now, a calm week later."
-      />
-
-      {!canCreate ? (
-        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft">
-          Your role can view the calendar but not create events.
-        </p>
-      ) : (
-        <GuidedRecordForm onSubmit={submit}>
+      />} onSubmit={submit}>
           <div className="min-w-0 space-y-4">
             <SectionCard eyebrow="Details" title="What is it?">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export default function NewEventPage() {
                         aria-pressed={form.type === item.value}
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-sm transition-colors",
-                          form.type === item.value ? "border-ink/20 bg-ink text-paper" : "border-line bg-card text-ink-soft hover:border-ink/20",
+                          form.type === item.value ? "border-brand bg-brand text-primary-foreground" : "border-line bg-card text-ink-soft hover:border-ink/20",
                         )}
                       >
                         {item.label}
@@ -189,12 +189,13 @@ export default function NewEventPage() {
                     {EVENT_RECURRENCES.map((item) => (
                       <button
                         key={item}
+                        data-recurrence-option
                         type="button"
                         onClick={() => set("recurrence", item)}
                         aria-pressed={form.recurrence === item}
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-sm transition-colors",
-                          form.recurrence === item ? "border-ink/20 bg-ink text-paper" : "border-line bg-card text-ink-soft hover:border-ink/20",
+                          form.recurrence === item ? "border-brand bg-brand text-primary-foreground" : "border-line bg-card text-ink-soft hover:border-ink/20",
                         )}
                       >
                         {EVENT_RECURRENCE_LABELS[item]}
@@ -285,11 +286,11 @@ export default function NewEventPage() {
               </div>
             </CreatePreviewCard>
             <FormActions>
-              <Button type="submit" disabled={createEvent.isPending} className="new-event-tour-submit mt-4 h-10 w-full gap-2 rounded-lg text-sm">
-                <CalendarPlus className="size-4" /> {createEvent.isPending ? "Creating…" : "Create event"}
-              </Button>
               <Button asChild variant="ghost" className="new-event-tour-cancel mt-2 h-9 w-full rounded-lg text-sm text-ink-soft">
                 <Link href="/gatherings/events">Cancel</Link>
+              </Button>
+              <Button type="submit" disabled={createEvent.isPending} className="new-event-tour-submit mt-4 h-10 w-full gap-2 rounded-lg text-sm">
+                <CalendarPlus className="size-4" /> {createEvent.isPending ? "Creating…" : "Create event"}
               </Button>
             </FormActions>
           </CreatePreviewSidebar>

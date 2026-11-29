@@ -41,7 +41,8 @@ export default function NewFormPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <FormForm heading={<PageHeader
         eyebrow={
           <Link href="/library/forms" className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Library · Forms
@@ -54,8 +55,7 @@ export default function NewFormPage() {
             <Link href="/library/forms">Cancel</Link>
           </Button>
         }
-      />
-      <FormForm withPreview onSubmit={onSubmit} submitLabel="Create form" />
+      />} withPreview onSubmit={onSubmit} submitLabel="Create form" />
     </div>
   );
 }

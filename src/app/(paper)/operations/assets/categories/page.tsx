@@ -1,8 +1,9 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
@@ -10,34 +11,33 @@ import { PageQueryError } from "@/components/shared/page-query-error";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import * as React from "react";
-import Link from "next/link";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { MoreHorizontal, PencilLine, Plus } from "lucide-react";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, FilterChip } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { ActionTooltip } from "@/components/ui/tooltip";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
 import { CategoryFormDialog } from "@/components/assets/category-form-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
+import { EmptyState,FilterChip } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { Button } from "@/components/ui/button";
 import {
-  useAssetCategories,
-  useArchiveAssetCategory,
-  useRestoreAssetCategory,
-  useDeleteAssetCategory,
-  type AssetCategory,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
+import {
+useArchiveAssetCategory,
+useAssetCategories,
+useDeleteAssetCategory,
+useRestoreAssetCategory,
+type AssetCategory,
 } from "@/hooks/use-assets";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { MoreHorizontal,PencilLine,Plus } from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 export default function AssetCategoriesPage() {
   const { confirm, dialog } = useManageConfirmation();
@@ -98,19 +98,18 @@ export default function AssetCategoriesPage() {
           action={canCreate ? <Button size="sm" variant="outline" className="rounded-full border-line text-sm" onClick={() => setFormTarget({ open: true, category: null })}>Add a category</Button> : undefined}
         />)
       ) : (
-        <StaggerGroup className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-          {rows.map((category) => (
-            <StaggerItem key={category.id}>
-              <div className="group flex items-center gap-4 px-5 py-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand font-display text-sm font-semibold">
+        <UnifiedRegisterTable extraFields tableId={"asset-categories"} label="Asset categories" mode="server" embedded records={rows} recordId={(category) => String(category.id)} columns={[{ id: "category", label: "Category", fixed: "left", cell: (category) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand font-display text-sm font-semibold">
                   {category.name.slice(0, 1).toUpperCase()}
                 </span>
-                <span className="min-w-0 flex-1">
+<span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{category.name}</span>
                   <span className="block truncate text-xs text-ink-faint">{category.description || `Created ${formatDate(category.createdAt)}`}</span>
-                </span>
-                {category.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-                <div className="flex shrink-0 items-center gap-1">
+                </span></div>); } },
+{ id: "status", label: "Status", cell: (category) => {
+return (<div className="flex min-w-0 items-center gap-2">{category.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}</div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (category) => {
+return (<div className="flex min-w-0 items-center gap-2"><div className="flex shrink-0 items-center gap-1">
                   {canUpdate && !category.archivedAt ? (
                     <ActionTooltip label={`Edit ${category.name}`}>
                       <button type="button" onClick={() => setFormTarget({ open: true, category })} className="grid size-7 place-items-center rounded-full text-ink-faint hover:bg-muted hover:text-ink">
@@ -143,11 +142,7 @@ export default function AssetCategoriesPage() {
                       </DropdownMenuContent>
                     </DropdownMenu>
                   ) : null}
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+                </div></div>); } }]} />
       )}
 
       <CategoryFormDialog

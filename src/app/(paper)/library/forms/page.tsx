@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -8,67 +8,67 @@ import { collectionLabel } from "@/lib/collection-label";
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { FormStatusDialog } from "@/components/forms/form-status-dialog";
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { hasLivePublicFormLink } from "@/lib/public-form-link";
-import { useRouter } from "next/navigation";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpDown as ArrowUpDownIcon,
-  ClipboardList,
-  Inbox,
-  LayoutGrid,
-  PencilLine,
-  Plus,
-  Rows3,
-  Share2,
-  SlidersHorizontal,
-  Trash2,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import { api } from "@/lib/api";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useFormsList,
-  useDeleteForm,
-  useArchiveForm,
-  useRestoreForm,
-  FORM_STATUS_LABELS,
-  type Form,
-  type FormStatus,
-  type ListFormsParams,
-  type PaginatedResponse,
+FORM_STATUS_LABELS,
+useArchiveForm,
+useDeleteForm,
+useFormsList,
+useRestoreForm,
+type Form,
+type FormStatus,
+type ListFormsParams,
+type PaginatedResponse,
 } from "@/hooks/use-forms";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
 import { number } from "@/lib/paper/format";
+import { hasLivePublicFormLink } from "@/lib/public-form-link";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import {
+ArrowUpDown as ArrowUpDownIcon,
+ClipboardList,
+Inbox,
+LayoutGrid,
+PencilLine,
+Plus,
+Rows3,
+Share2,
+SlidersHorizontal,
+Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 12;
 
@@ -341,7 +341,7 @@ export default function FormsListPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[720px]" tableId="library-forms-1" records={rows ?? []} recordKey="id">
+            <RegisterListAdapter className="min-w-[720px]" tableId="library-forms-1" records={rows ?? []} recordKey="id">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.2fr)_repeat(3,minmax(0,0.7fr))_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Form</span>
                 <span>State</span>
@@ -378,7 +378,7 @@ export default function FormsListPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <div className="border-t border-line px-5 py-3">
             <ListPaginationFooter

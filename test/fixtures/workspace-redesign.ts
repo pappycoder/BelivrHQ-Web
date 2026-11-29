@@ -12,6 +12,13 @@ export async function workspaceFixture(
     empty?: boolean;
   } = {},
 ) {
+  // Register/workspace tests use returning accounts; onboarding is covered separately.
+  await context.addInitScript(() => {
+    const getStored = Storage.prototype.getItem;
+    Storage.prototype.getItem = function(key) {
+      return key.startsWith("belivrhq:tour:") ? "seen" : getStored.call(this, key);
+    };
+  });
   const calls: {
     path: string;
     method: string;

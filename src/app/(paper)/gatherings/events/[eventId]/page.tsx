@@ -71,16 +71,16 @@ export default function EventDetailPage({
   const { eventId } = React.use(params);
   const { can, ready } = usePermissions();
 
+  const canManageTickets = ready && can("events:tickets", "read");
   const event = useEvent(eventId);
   const stats = useEventStats(eventId);
   const registrations = useEventRegistrations(eventId);
   const attendance = useEventAttendance(eventId);
-  const tiers = useEventTiers(eventId);
+  const tiers = useEventTiers(canManageTickets ? eventId : "");
 
   const canSeeRegistrations = ready && can("events:registrations", "read");
   const canSeeAttendance = ready && can("events:checkin", "read");
   const canCheckIn = ready && can("events:checkin", "create");
-  const canManageTickets = ready && can("events:tickets", "read");
   const canEditEvent = ready && can("events", "update");
 
   if (event.isLoading) {
@@ -127,12 +127,12 @@ export default function EventDetailPage({
 
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <DetailNavigation><Link href="/gatherings/events" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
         <ArrowLeft className="size-3" /> Gatherings · Events
       </Link></DetailNavigation>
 
-      <GatheringWorkspace recordKey={`event:${e.eventId}`} title={e.title} kind={EVENT_TYPE_MAP[e.type]??e.type} date={fullDate(e.startDate)+(timeOf(e.startDate)?` · ${timeOf(e.startDate)}`:"")+(e.endDate&&timeOf(e.endDate)?` – ${timeOf(e.endDate)}`:"")+(recurrence!=="one_time"?` · ${recurrence==="weekly"?"Repeats weekly":"Daily gathering"}${nextDay?` · next ${fullDate(`${nextDay}T00:00:00`)}`:""}`:"")} location={e.location} description={e.description} capacity={e.capacity} registered={e.registrationCount} tags={<><Tag tone={upcoming?"gold":"moss"} dot>{upcoming?"Upcoming":"Past"}</Tag>{e.branchName&&<Tag tone="sky">{e.branchName}</Tag>}{e.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} actions={          <div data-tour-actions className="flex flex-wrap gap-2">
+      <GatheringWorkspace primaryActions={[canCheckIn&&{id:"checkin",label:"Check-in desk",intent:"primary",icon:<ScanLine/>,href:`/gatherings/events/check-in?event=${encodeURIComponent(e.eventId)}`},canEditEvent&&!e.archivedAt&&{id:"edit",label:"Edit",icon:<PencilLine/>,href:`/gatherings/events/${e.eventId}/edit`}]} overflowActions={[canManageTickets&&!e.isFree&&{id:"tiers",label:"Tiers",icon:<Ticket/>,href:`/gatherings/events/tiers?event=${encodeURIComponent(e.eventId)}`}]} title={e.title} kind={EVENT_TYPE_MAP[e.type]??e.type} date={fullDate(e.startDate)+(timeOf(e.startDate)?` · ${timeOf(e.startDate)}`:"")+(e.endDate&&timeOf(e.endDate)?` – ${timeOf(e.endDate)}`:"")+(recurrence!=="one_time"?` · ${recurrence==="weekly"?"Repeats weekly":"Daily gathering"}${nextDay?` · next ${fullDate(`${nextDay}T00:00:00`)}`:""}`:"")} location={e.location} description={e.description} capacity={e.capacity} registered={e.registrationCount} tags={<><Tag tone={upcoming?"gold":"moss"} dot>{upcoming?"Upcoming":"Past"}</Tag>{e.branchName&&<Tag tone="sky">{e.branchName}</Tag>}{e.archivedAt&&<Tag tone="rose">Archived</Tag>}<Tag tone={e.isFree?"moss":"gold"}>{e.isFree?"Free entry":e.price?`${e.price} / seat`:"Ticketed"}</Tag></>} actions={          <div data-tour-actions className="flex flex-wrap gap-2">
             {canCheckIn ? (
               <Button asChild size="sm" className="h-8 gap-1.5 rounded-full text-sm">
                 <Link href={`/gatherings/events/check-in?event=${encodeURIComponent(e.eventId)}`}>
@@ -155,13 +155,13 @@ export default function EventDetailPage({
               </Button>
             ) : null}
             {e.isFree ? <Tag tone="moss">Free entry</Tag> : <Tag tone="gold">{e.price ? `${e.price} / seat` : "Ticketed"}</Tag>}
-          </div>} overview={<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          </div>} overview={<div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Registered" value={stats.data.registered} tone="brand" icon={<Users className="size-4" />} />
         <StatCard label="Attended" value={stats.data.attended} tone="moss" />
         <StatCard label="Walk-ins" value={stats.data.walkIns} tone="gold" />
         <StatCard label="No-shows" value={stats.data.noShows} tone="sky" deltaLabel="to follow up" />
       </div>}>
-      <Tabs defaultValue="registrations">
+      <Tabs defaultValue={canSeeRegistrations ? "registrations" : canSeeAttendance ? "attendance" : canManageTickets && !e.isFree ? "tiers" : "unavailable"}>
         <TabsList className="h-9 rounded-full border border-line bg-card p-0.5">
           {canSeeRegistrations ? (
             <TabsTrigger value="registrations" className="rounded-full px-3.5 text-sm data-[state=active]:bg-ink data-[state=active]:text-paper">
@@ -173,7 +173,7 @@ export default function EventDetailPage({
               Attendance
             </TabsTrigger>
           ) : null}
-          {!e.isFree ? (
+          {canManageTickets && !e.isFree ? (
             <TabsTrigger value="tiers" className="rounded-full px-3.5 text-sm data-[state=active]:bg-ink data-[state=active]:text-paper">
               Ticket tiers
             </TabsTrigger>
@@ -256,7 +256,7 @@ export default function EventDetailPage({
           </TabsContent>
         ) : null}
 
-        {!e.isFree ? (
+        {canManageTickets && !e.isFree ? (
           <TabsContent value="tiers" className="mt-4 grid gap-3 sm:grid-cols-3">
             {tiers.data?.length ? (
               tiers.data.map((tier) => (
@@ -273,7 +273,7 @@ export default function EventDetailPage({
               ))
             ) : (
               <p className="col-span-full rounded-xl border border-dashed border-line py-8 text-center text-sm text-ink-faint">
-                No tiers yet. Manage them on the legacy tiers board.
+                No ticket tiers yet.
               </p>
             )}
           </TabsContent>

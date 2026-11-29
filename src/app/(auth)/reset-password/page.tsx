@@ -136,7 +136,7 @@ function ResetPasswordForm() {
             </Button>
           </motion.div>
         ) : (
-          <MotionForm
+          <MotionForm presentation="default"
             key="form"
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 12 }}

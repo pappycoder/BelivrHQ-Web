@@ -1,8 +1,9 @@
 "use client";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { useListSearch } from "@/hooks/use-list-search";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
@@ -10,34 +11,34 @@ import { PageQueryError } from "@/components/shared/page-query-error";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import * as React from "react";
-import { givingSource } from "@/lib/giving-source";
+import { BarSeries,CHART_COLORS,TrendChart } from "@/components/paper/charts";
 import {
-  Download,
-  HandCoins,
-  HeartHandshake,
-  Receipt,
-  Users,
-} from "lucide-react";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader, SectionCard } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  PersonAvatar,
+EmptyState,
+FilterChip,
+PersonAvatar,
 } from "@/components/paper/primitives";
-import { BarSeries, CHART_COLORS, TrendChart } from "@/components/paper/charts";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageHeader,SectionCard } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useGivingTransactionsAll,
-  useGivingCategories,
-} from "@/hooks/use-giving";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatNaira } from "@/hooks/use-analytics";
-import { monthYear, number, percent } from "@/lib/paper/format";
+import {
+useGivingCategories,
+useGivingTransactionsAll,
+} from "@/hooks/use-giving";
+import { usePermissions } from "@/hooks/use-permissions";
+import type { ExportColumn } from "@/lib/export-utils";
+import { givingSource } from "@/lib/giving-source";
+import { monthYear,number,percent } from "@/lib/paper/format";
 import { cn } from "@/lib/utils";
+import {
+Download,
+HandCoins,
+HeartHandshake,
+Receipt,
+Users,
+} from "lucide-react";
+import * as React from "react";
 
 type RangeKey = "month" | "quarter" | "year" | "lastYear" | "all";
 
@@ -352,35 +353,32 @@ export default function GivingStatementsPage() {
               title="The most faithful givers"
               bodyClassName="p-0"
             >
-              <div className="divide-y divide-line/70">
-                {totals.givers.slice(0, 7).map((giver, index) => (
-                  <div
-                    key={giver.name}
-                    className="flex items-center gap-3 px-5 py-2.5"
-                  >
-                    <span className="num w-5 text-xs text-ink-faint">
-                      {index + 1}
-                    </span>
-                    <PersonAvatar name={giver.name} size="xs" />
-                    <span className="min-w-0 flex-1">
+              <UnifiedRegisterTable extraFields tableId="statement-givers" label="Giving statement givers" mode="server" embedded records={totals.givers.slice(0, 7)} recordId={(giver) => String(giver.name)} columns={[{ id: "giver", label: "Giver", fixed: "left", cell: (giver) => {
+
+return (<div className="flex min-w-0 items-center gap-2"><PersonAvatar name={giver.name} size="xs" />
+<span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">
                         {giver.name}
                       </span>
                       <span className="block text-xs text-ink-faint">
                         {number(giver.count)} {collectionLabel(giver.count, "gifts")}
                       </span>
-                    </span>
-                    <span
+                    </span></div>); } },
+{ id: "rank", label: "Rank", valueType: "number", align: "right", cell: (giver) => {
+const index = totals.givers.slice(0, 7).indexOf(giver);
+return (<div className="flex min-w-0 items-center gap-2"><span className="num w-5 text-xs text-ink-faint">
+                      {index + 1}
+                    </span></div>); } },
+{ id: "total", label: "Total", valueType: "currency", align: "right", cell: (giver) => {
+
+return (<div className="flex min-w-0 items-center gap-2"><span
                       className={cn(
                         "num text-sm font-semibold",
                         range === "lastYear" && "text-moss",
                       )}
                     >
                       {formatNaira(giver.total)}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                    </span></div>); } }]} />
               <div className="flex items-center justify-between border-t border-line px-5 py-2.5 text-xs text-ink-faint">
                 <span>
                   Year-end statements for each giver open from the ledger rows.

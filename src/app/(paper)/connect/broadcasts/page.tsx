@@ -7,7 +7,7 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -17,51 +17,51 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
-import { CommunicationRegisterControls, useCommunicationRegister } from "@/components/communication/register-controls";
-import { ListTable } from "@/components/shared/list-table";
+import { CommunicationRegisterControls,useCommunicationRegister } from "@/components/communication/register-controls";
 import { BotProtection } from "@/components/shared/bot-protection";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { useBotProtectionReady } from "@/hooks/use-bot-protection";
 
-import * as React from "react";
-import Link from "next/link";
-import {
-  Ban,
-  CalendarClock,
-  Megaphone,
-  Plus,
-  Send,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
+import { EmptyState,ListPaginationFooter,ManageHeading,RowActions } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, ListPaginationFooter, ManageHeading, RowActions } from "@/components/paper/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useBroadcastsList,
-  useCreateBroadcast,
-  useCancelBroadcast,
-  BROADCAST_CHANNELS,
-  BROADCAST_CHANNEL_LABELS,
-  BROADCAST_STATUS_LABELS,
-  MEMBER_STATUS_LABELS,
-  type Broadcast,
-  type BroadcastChannel,
-  type BroadcastStatus,
-  type ListBroadcastsParams,
+BROADCAST_CHANNELS,
+BROADCAST_CHANNEL_LABELS,
+BROADCAST_STATUS_LABELS,
+MEMBER_STATUS_LABELS,
+useBroadcastsList,
+useCancelBroadcast,
+useCreateBroadcast,
+type Broadcast,
+type BroadcastChannel,
+type BroadcastStatus,
+type ListBroadcastsParams,
 } from "@/hooks/use-broadcasts";
-import { useTemplatesList, TEMPLATE_CHANNEL_LABELS, type TemplateChannel } from "@/hooks/use-templates";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { TEMPLATE_CHANNEL_LABELS,useTemplatesList,type TemplateChannel } from "@/hooks/use-templates";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import {
+Ban,
+CalendarClock,
+Megaphone,
+Plus,
+Send,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const STATUS_TONES: Record<string, "moss" | "gold" | "rose" | "sky" | "neutral"> = {
   sent: "moss",
@@ -227,7 +227,7 @@ export default function BroadcastsPage() {
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[640px]" label="Broadcasts" tableId="connect-broadcasts-1" records={filtered ?? []} recordKey="broadcastId">
+            <RegisterListAdapter className="min-w-[640px]" label="Broadcasts" tableId="connect-broadcasts-1" records={filtered ?? []} recordKey="broadcastId">
               <div className="rule-label grid grid-cols-[minmax(0,1.5fr)_1fr_1fr_0.8fr_1.1fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Broadcast</span>
                 <span>Template</span>
@@ -253,7 +253,7 @@ export default function BroadcastsPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-2.5 text-xs text-ink-faint">
             <span>Recipients are computed when a scheduled send runs, with branch and audience rules honoured at the server.</span>

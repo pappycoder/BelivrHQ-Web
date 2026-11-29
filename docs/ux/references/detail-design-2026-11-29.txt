@@ -1,0 +1,2239 @@
+import React, { useState, useMemo, useEffect } from 'react';
+import {
+  ArrowLeft,
+  MoreHorizontal,
+  Edit3,
+  Archive,
+  RotateCcw,
+  Trash2,
+  Bookmark,
+  Play,
+  Volume2,
+  Video,
+  Calendar,
+  MapPin,
+  Users,
+  ShieldAlert,
+  Lock,
+  CheckCircle2,
+  AlertCircle,
+  RefreshCw,
+  Monitor,
+  Smartphone,
+  Sun,
+  Moon,
+  Layers,
+  X,
+  Check,
+  Search,
+  ExternalLink,
+  Copy,
+  FileText,
+  Clock,
+  Info,
+} from 'lucide-react';
+
+// ============================================================================
+// 1. ACCENT & THEME TOKEN SYSTEM (Light Paper + Semantic Dark Slate/Obsidian)
+// ============================================================================
+
+const ACCENT_PALETTES = {
+  forest: {
+    id: 'forest',
+    name: 'Forest',
+    swatch: '#1E3A2F',
+    lightBg: '#1E3A2F',
+    lightHover: '#162C23',
+    lightSoftBg: '#EEF4F0',
+    lightSoftText: '#1A352A',
+    lightBorder: '#C3D7CC',
+    lightRing: 'rgba(30, 58, 47, 0.22)',
+    darkBg: '#3D7A62',
+    darkHover: '#4C8F75',
+    darkSoftBg: 'rgba(61, 122, 98, 0.18)',
+    darkSoftText: '#A8DEC8',
+    darkBorder: 'rgba(84, 152, 125, 0.38)',
+    darkRing: 'rgba(84, 152, 125, 0.35)',
+  },
+  cobalt: {
+    id: 'cobalt',
+    name: 'Cobalt',
+    swatch: '#1D4ED8',
+    lightBg: '#1D4ED8',
+    lightHover: '#1E40AF',
+    lightSoftBg: '#EFF6FF',
+    lightSoftText: '#1E3A8A',
+    lightBorder: '#BFDBFE',
+    lightRing: 'rgba(29, 78, 216, 0.22)',
+    darkBg: '#3B82F6',
+    darkHover: '#60A5FA',
+    darkSoftBg: 'rgba(59, 130, 246, 0.18)',
+    darkSoftText: '#BFDBFE',
+    darkBorder: 'rgba(96, 165, 250, 0.38)',
+    darkRing: 'rgba(96, 165, 250, 0.35)',
+  },
+  burgundy: {
+    id: 'burgundy',
+    name: 'Burgundy',
+    swatch: '#881337',
+    lightBg: '#881337',
+    lightHover: '#70102D',
+    lightSoftBg: '#FDF2F4',
+    lightSoftText: '#7F1233',
+    lightBorder: '#F5C6D2',
+    lightRing: 'rgba(136, 19, 55, 0.22)',
+    darkBg: '#BE2A56',
+    darkHover: '#D63867',
+    darkSoftBg: 'rgba(190, 42, 86, 0.2)',
+    darkSoftText: '#FBCFE8',
+    darkBorder: 'rgba(214, 56, 103, 0.42)',
+    darkRing: 'rgba(214, 56, 103, 0.35)',
+  },
+  amber: {
+    id: 'amber',
+    name: 'Amber',
+    swatch: '#9A3412',
+    lightBg: '#9A3412',
+    lightHover: '#7C2D12',
+    lightSoftBg: '#FFF7ED',
+    lightSoftText: '#7C2D12',
+    lightBorder: '#FED7AA',
+    lightRing: 'rgba(154, 52, 18, 0.22)',
+    darkBg: '#C85A26',
+    darkHover: '#DC6B35',
+    darkSoftBg: 'rgba(200, 90, 38, 0.2)',
+    darkSoftText: '#FED7AA',
+    darkBorder: 'rgba(220, 107, 53, 0.42)',
+    darkRing: 'rgba(220, 107, 53, 0.35)',
+  },
+};
+
+function getThemeTokens(isDark, accentKey) {
+  const pal = ACCENT_PALETTES[accentKey] || ACCENT_PALETTES.forest;
+  return {
+    isDark,
+    accentKey,
+    accentName: pal.name,
+    primaryBg: isDark ? pal.darkBg : pal.lightBg,
+    primaryHover: isDark ? pal.darkHover : pal.lightHover,
+    primaryText: '#FFFFFF',
+    softBg: isDark ? pal.darkSoftBg : pal.lightSoftBg,
+    softText: isDark ? pal.darkSoftText : pal.lightSoftText,
+    softBorder: isDark ? pal.darkBorder : pal.lightBorder,
+    ringColor: isDark ? pal.darkRing : pal.lightRing,
+    // Paper / Obsidian Surfaces
+    outerCanvas: isDark ? 'bg-[#0F1215]' : 'bg-[#F5F2EB]',
+    workspaceCanvas: isDark ? 'bg-[#14181D]' : 'bg-[#FAF8F4]',
+    cardSurface: isDark ? 'bg-[#1B2026]' : 'bg-[#FFFFFF]',
+    subSurface: isDark ? 'bg-[#161A20]' : 'bg-[#F7F4EC]',
+    borderRule: isDark ? 'border-[#2B323C]' : 'border-[#E3DDD0]',
+    subtleRule: isDark ? 'border-[#242A33]' : 'border-[#ECE7DC]',
+    inkPrimary: isDark ? 'text-[#F1F3F5]' : 'text-[#1A1917]',
+    inkSecondary: isDark ? 'text-[#A8B2BD]' : 'text-[#5E594F]',
+    inkMuted: isDark ? 'text-[#7C8691]' : 'text-[#7A7468]',
+  };
+}
+
+// ============================================================================
+// 2. COMPLETE AUDIT MATRIX DATA (13 Routed + 2 Singletons + 8 Surfaces)
+// ============================================================================
+
+const AUDIT_MATRIX_ITEMS = [
+  // 13 Routed Consumers
+  {
+    id: 'R01',
+    routeOrSurface: '/people/members/[memberId]',
+    family: 'Identity + History Tabs',
+    preset: 'Identity + Workspace Tabs',
+    notes: 'Overview & notes, permission-gated Giving (currency-aware, no hard-coded Jan-Jun 2026), Attendance history.',
+  },
+  {
+    id: 'R02',
+    routeOrSurface: '/people/visitors/[visitorId]',
+    family: 'Identity Record',
+    preset: 'Main + Supporting / Full-Width',
+    notes: 'Follow-up stage update, convert-to-member workflow, attendance:records:read gated visit history with error branch.',
+  },
+  {
+    id: 'R03',
+    routeOrSurface: '/people/families/[familyId]',
+    family: 'Identity + Roster',
+    preset: 'Main + Sticky Supporting Col',
+    notes: 'Household hero, member roster with safe memberId links, add/remove member & delete/archive confirmations.',
+  },
+  {
+    id: 'R04',
+    routeOrSurface: '/gatherings/attendance/services/[serviceId]',
+    family: 'Gathering Workspace',
+    preset: 'Workspace Tabs + Sticky Aside',
+    notes: 'Overview/People/Preparation tabs, separate attendanceCount vs recent rows, giving summary, local-only prep checklist.',
+  },
+  {
+    id: 'R05',
+    routeOrSurface: '/gatherings/events/[eventId]',
+    family: 'Gathering Workspace',
+    preset: 'Workspace Tabs + Sticky Aside',
+    notes: 'Recurrence & capacity meter, nested People (Registrations, Attendance, Tiers) & Preparation tabs, first-accessible tab.',
+  },
+  {
+    id: 'R06',
+    routeOrSurface: '/gatherings/groups/[deptId]',
+    family: 'Membership Workspace',
+    preset: 'Tabbed Full-Width Workspace',
+    notes: 'URL tabs with reported->attendance alias, own-head ownership guards, GroupMemberRoster & attendance panels.',
+  },
+  {
+    id: 'R07',
+    routeOrSurface: '/gatherings/groups/cell/[groupId]',
+    family: 'Membership Workspace',
+    preset: 'Tabbed Workspace + Nearby',
+    notes: 'Active-panel-only mounting for CellGroupGivingPanel, independent roster vs finance permissions, own-leader locks.',
+  },
+  {
+    id: 'R08',
+    routeOrSurface: '/operations/assets/[assetId]',
+    family: 'Asset Workspace',
+    preset: 'Tabbed Asset Workspace',
+    notes: 'Page presentation of asset detail (no drawer), Timeline/Overview/QR/Maintenance/Loans/Depreciation tabs, QR confirm.',
+  },
+  {
+    id: 'R09',
+    routeOrSurface: '/library/sermons/[sermonId]',
+    family: 'Media / Content Record',
+    preset: 'Main Media + Details Aside',
+    notes: 'Safe audio/embed/video playback, bookmark, archive/restore/delete, up to 6 related series items.',
+  },
+  {
+    id: 'R10',
+    routeOrSurface: '/library/forms/[formId]',
+    family: 'Content + Submissions',
+    preset: 'Full-Width + Submissions',
+    notes: 'Status, token share & confirmed regeneration, ordered schema fields, embedded SubmissionsRegister.',
+  },
+  {
+    id: 'R11',
+    routeOrSurface: '/admin/team/[profileId]',
+    family: 'Access Workspace',
+    preset: '280px Sidebar + Tab Workspace',
+    notes: 'Account/Role/Security tabs, permission provenance, staff_roles plan rule, Admin HQ self-change protection.',
+  },
+  {
+    id: 'R12',
+    routeOrSurface: '/admin/permissions/[roleName]',
+    family: 'Access / Editor Hybrid',
+    preset: 'Specialised Matrix + Save Bar',
+    notes: 'Locked super_admin, protected church_admin permissions, global additive-only rules, dirty save/discard bar.',
+  },
+  {
+    id: 'R13',
+    routeOrSurface: '/admin/locations/[branchId]',
+    family: 'Identity Record',
+    preset: 'Plain Full-Width Detail',
+    notes: 'HQ & Archived badges, contact/address fields, member count, Edit + overflow archive/restore/purge confirmations.',
+  },
+  // 2 Singleton Hybrids
+  {
+    id: 'S14',
+    routeOrSurface: '/settings/profile (Singleton)',
+    family: 'Singleton Account Hybrid',
+    preset: 'Shared Primitives + Profile Form',
+    notes: 'Preserves avatar upload (<=5MB), editable contact fields, read-only email & security/notification links.',
+  },
+  {
+    id: 'S15',
+    routeOrSurface: '/admin/church (Singleton)',
+    family: 'Singleton Settings Hybrid',
+    preset: 'Shared Primitives + Domain Tabs',
+    notes: 'Preserves separate save boundaries for church identity/logo, email, and timezone/currency preferences.',
+  },
+  // 8 Additional Surface Families
+  {
+    id: 'A16',
+    routeOrSurface: 'Appointment Detail (Dialog)',
+    family: 'Compact Reader Dialog',
+    preset: 'DetailDialog Host',
+    notes: '520px scrollable dialog displaying pastor/visitor/time/location/notes without mutating or owning parent actions.',
+  },
+  {
+    id: 'A17',
+    routeOrSurface: 'Notification Detail (Dialog)',
+    family: 'Compact Reader Dialog',
+    preset: 'DetailDialog Host (Owned Read)',
+    notes: 'Marks read only after owned detail loads successfully; preserves separate load/mark-read errors and link policy.',
+  },
+  {
+    id: 'A18',
+    routeOrSurface: 'Form Submission Detail (Dialog)',
+    family: 'Compact Reader Dialog',
+    preset: 'DetailDialog Host',
+    notes: '560px read-only answer & attachment viewer with schema labels, array chips, null handling, and rejection reason.',
+  },
+  {
+    id: 'A19',
+    routeOrSurface: 'Media Asset Preview (Dialog)',
+    family: 'Compact Media Dialog',
+    preset: 'DetailDialog + Media Body',
+    notes: '620px preview for image/audio/video/document with visibility & delete controls; no unverified deep route.',
+  },
+  {
+    id: 'A20',
+    routeOrSurface: 'Inbox Conversation (Reader)',
+    family: 'Conversation Workspace',
+    preset: 'Retained Split/Mobile Reader',
+    notes: 'Retains split/mobile thread reader, message selection fallback, truncation note, and compose/reply workflow.',
+  },
+  {
+    id: 'A21',
+    routeOrSurface: 'Pending Registration Review',
+    family: 'Review / Editor Workflow',
+    preset: 'Retained Intake Review Modal',
+    notes: 'Preserves prefilled answer correction, validation, and explicit approve/decline confirmation.',
+  },
+  {
+    id: 'A22',
+    routeOrSurface: 'Member Risk / Engagement',
+    family: 'Explanatory Dialog',
+    preset: 'DetailDialog + Score Bars',
+    notes: 'Displays normalized factor bars and disclaimer without inventing probabilities or predictive claims.',
+  },
+  {
+    id: 'A23',
+    routeOrSurface: 'Generated Report Document',
+    family: 'Print / Document Preview',
+    preset: 'Retained Document Canvas',
+    notes: 'Preserves physical paper/print geometry and report typography while theming surrounding app controls.',
+  },
+];
+
+// ============================================================================
+// 3. SHARED DETAIL SHELL PRIMITIVES
+// ============================================================================
+
+function DetailNavigation({ backLabel, onBack, tourHint, tokens }) {
+  return (
+    <div className="flex items-center justify-between gap-3 mb-4">
+      <button
+        type="button"
+        onClick={onBack}
+        className={`min-h-[44px] inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkSecondary} hover:${tokens.inkPrimary}`}
+      >
+        <ArrowLeft className="w-4 h-4 shrink-0" />
+        <span>{backLabel}</span>
+      </button>
+
+      {tourHint && (
+        <span
+          className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkMuted}`}
+        >
+          <Info className="w-3.5 h-3.5" />
+          {tourHint}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function DetailHeader({
+  title,
+  subtitle,
+  badges = [],
+  metaItems = [],
+  avatarNode,
+  primaryActions = [],
+  overflowActions = [],
+  tokens,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const visiblePrimary = primaryActions.filter((a) => a.visible !== false).slice(0, 2);
+  const visibleOverflow = overflowActions.filter((a) => a.visible !== false);
+  const standardOverflow = visibleOverflow.filter((a) => a.intent !== 'destructive');
+  const destructiveOverflow = visibleOverflow.filter((a) => a.intent === 'destructive');
+
+  return (
+    <header
+      className={`p-5 sm:p-6 rounded-xl border ${tokens.cardSurface} ${tokens.borderRule} shadow-2xs`}
+    >
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        {/* Identity + Badges + Metadata */}
+        <div className="flex items-start gap-3.5 min-w-0">
+          {avatarNode && <div className="shrink-0 mt-0.5">{avatarNode}</div>}
+
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1
+                style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                className={`text-xl sm:text-2xl font-semibold tracking-tight break-words ${tokens.inkPrimary}`}
+              >
+                {title}
+              </h1>
+              {badges.map((b, idx) => (
+                <span
+                  key={idx}
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
+                    b.tone === 'accent'
+                      ? `${tokens.softBg} ${tokens.softText} ${tokens.softBorder}`
+                      : b.tone === 'warn'
+                      ? tokens.isDark
+                        ? 'bg-amber-950/60 text-amber-200 border-amber-800/60'
+                        : 'bg-[#FDF6E9] text-[#8A5314] border-[#E8CF9F]'
+                      : b.tone === 'muted'
+                      ? `${tokens.subSurface} ${tokens.inkMuted} ${tokens.subtleRule}`
+                      : tokens.isDark
+                      ? 'bg-emerald-950/50 text-emerald-200 border-emerald-800/60'
+                      : 'bg-[#EEF4EE] text-[#2B5434] border-[#C9DEC9]'
+                  }`}
+                >
+                  {b.label}
+                </span>
+              ))}
+            </div>
+
+            {subtitle && (
+              <p className={`text-sm break-words ${tokens.inkSecondary}`}>{subtitle}</p>
+            )}
+
+            {metaItems.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs">
+                {metaItems.map((m, i) => (
+                  <span
+                    key={i}
+                    className={`inline-flex items-center gap-1.5 break-words ${tokens.inkMuted}`}
+                  >
+                    {m.icon}
+                    <span>{m.label}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 1-2 Primary Contextual Actions + Horizontal Three-Dot Overflow */}
+        {(visiblePrimary.length > 0 || visibleOverflow.length > 0) && (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {visiblePrimary.map((act) => {
+              const isPrimary = act.intent === 'primary';
+              return (
+                <button
+                  key={act.id}
+                  type="button"
+                  disabled={act.disabled || act.pending}
+                  onClick={act.onSelect}
+                  style={
+                    isPrimary
+                      ? {
+                          backgroundColor: tokens.primaryBg,
+                          color: tokens.primaryText,
+                        }
+                      : undefined
+                  }
+                  className={`min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors disabled:opacity-50 ${
+                    isPrimary
+                      ? 'border-transparent hover:opacity-95'
+                      : `${tokens.subSurface} ${tokens.borderRule} ${tokens.inkPrimary} hover:opacity-90`
+                  }`}
+                >
+                  {act.icon}
+                  <span>{act.pending ? 'Working...' : act.label}</span>
+                </button>
+              );
+            })}
+
+            {visibleOverflow.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label="More record actions"
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((o) => !o)}
+                  className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border transition-colors ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary} hover:opacity-90`}
+                >
+                  <MoreHorizontal className="w-4 h-4" />
+                </button>
+
+                {menuOpen && (
+                  <div
+                    role="menu"
+                    className={`absolute right-0 mt-1.5 w-52 rounded-xl border shadow-lg py-1.5 z-30 text-sm ${tokens.cardSurface} ${tokens.borderRule}`}
+                  >
+                    {standardOverflow.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        disabled={item.disabled}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          item.onSelect?.();
+                        }}
+                        className={`w-full px-3.5 py-2 text-left flex items-center gap-2.5 disabled:opacity-45 ${tokens.inkPrimary} hover:bg-black/5 dark:hover:bg-white/5`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+
+                    {standardOverflow.length > 0 && destructiveOverflow.length > 0 && (
+                      <div className={`my-1 border-t ${tokens.subtleRule}`} />
+                    )}
+
+                    {destructiveOverflow.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        disabled={item.disabled}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          item.onSelect?.();
+                        }}
+                        className={`w-full px-3.5 py-2 text-left flex items-center gap-2.5 disabled:opacity-45 ${
+                          tokens.isDark ? 'text-rose-300' : 'text-[#991B1B]'
+                        } hover:bg-rose-500/10`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
+
+function DetailMetrics({ metrics = [], tokens }) {
+  if (!metrics.length) return null;
+  return (
+    <div
+      aria-label="Record summary metrics"
+      className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+    >
+      {metrics.map((m) => (
+        <div
+          key={m.id}
+          className={`p-4 rounded-xl border ${tokens.cardSurface} ${tokens.borderRule} flex flex-col justify-between gap-2`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className={`text-xs font-medium ${tokens.inkSecondary}`}>{m.label}</span>
+            {m.scope && (
+              <span
+                className={`text-[11px] font-mono px-2 py-0.5 rounded border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkMuted}`}
+              >
+                {m.scope}
+              </span>
+            )}
+          </div>
+
+          <div className="min-h-[28px] flex items-center">
+            {m.state === 'loading' ? (
+              <div className="h-6 w-24 rounded bg-black/10 dark:bg-white/10 animate-pulse" />
+            ) : m.state === 'error' ? (
+              <span
+                className={`text-xs font-medium ${
+                  tokens.isDark ? 'text-rose-300' : 'text-[#991B1B]'
+                }`}
+              >
+                Failed to load metric
+              </span>
+            ) : m.state === 'unavailable' ? (
+              <span className={`text-xs italic ${tokens.inkMuted}`}>Not available</span>
+            ) : (
+              <div
+                className={`text-xl font-semibold tabular-nums tracking-tight ${tokens.inkPrimary}`}
+              >
+                {m.value}
+              </div>
+            )}
+          </div>
+
+          {m.help && <p className={`text-xs ${tokens.inkMuted}`}>{m.help}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DetailSection({ title, description, badge, rightSlot, children, tokens }) {
+  return (
+    <section
+      className={`p-5 sm:p-6 rounded-xl border ${tokens.cardSurface} ${tokens.borderRule} space-y-4`}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-inherit">
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className={`text-base font-semibold tracking-tight ${tokens.inkPrimary}`}>
+              {title}
+            </h2>
+            {badge && (
+              <span
+                className={`text-[11px] font-mono px-2 py-0.5 rounded border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkMuted}`}
+              >
+                {badge}
+              </span>
+            )}
+          </div>
+          {description && (
+            <p className={`text-xs sm:text-sm mt-0.5 ${tokens.inkSecondary}`}>
+              {description}
+            </p>
+          )}
+        </div>
+        {rightSlot}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * DetailFieldList: Renders semantic dl/dt/dd pairs with explicit handling
+ * for 0, false, null/undefined, arrays, and long strings.
+ */
+function DetailFieldList({ items = [], tokens }) {
+  const formatFieldValue = (val) => {
+    if (val === false) return <span className="font-mono text-xs">false (No)</span>;
+    if (val === 0) return <span className="font-mono tabular-nums">0</span>;
+    if (val === null || val === undefined || val === '') {
+      return <span className={`italic ${tokens.inkMuted}`}>Not provided</span>;
+    }
+    if (Array.isArray(val)) {
+      if (val.length === 0) {
+        return <span className={`italic ${tokens.inkMuted}`}>None</span>;
+      }
+      return (
+        <div className="flex flex-wrap gap-1.5">
+          {val.map((chip, idx) => (
+            <span
+              key={idx}
+              className={`px-2 py-0.5 rounded-md text-xs border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkPrimary}`}
+            >
+              {String(chip)}
+            </span>
+          ))}
+        </div>
+      );
+    }
+    return <span className="break-words">{val}</span>;
+  };
+
+  return (
+    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className={item.fullWidth ? 'sm:col-span-2' : 'min-w-0'}
+        >
+          <dt className={`text-xs font-medium mb-1 ${tokens.inkMuted}`}>{item.label}</dt>
+          <dd
+            className={`leading-relaxed break-words ${
+              item.mono ? 'font-mono tabular-nums text-xs sm:text-sm' : ''
+            } ${tokens.inkPrimary}`}
+          >
+            {formatFieldValue(item.value)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function DetailTabs({ tabs = [], activeTabId, onSelectTab, tokens }) {
+  const visibleTabs = tabs.filter((t) => t.visible !== false);
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Record workspace tabs"
+      className={`flex items-center gap-1.5 overflow-x-auto pb-1 border-b ${tokens.borderRule}`}
+    >
+      {visibleTabs.map((tab) => {
+        const isSelected = activeTabId === tab.id;
+        const isRestricted = tab.access === 'restricted';
+
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => onSelectTab(tab.id)}
+            style={
+              isSelected
+                ? {
+                    backgroundColor: tokens.primaryBg,
+                    color: tokens.primaryText,
+                    borderColor: tokens.primaryBg,
+                  }
+                : undefined
+            }
+            className={`min-h-[42px] px-3.5 py-2 rounded-t-lg text-sm font-medium whitespace-nowrap inline-flex items-center gap-2 border transition-colors ${
+              isSelected
+                ? ''
+                : `${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkSecondary} hover:${tokens.inkPrimary}`
+            }`}
+          >
+            {isRestricted && <Lock className="w-3.5 h-3.5 opacity-75 shrink-0" />}
+            <span>{tab.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function DetailStateView({ mode, onRetry, onBack, tokens }) {
+  if (mode === 'loading') {
+    return (
+      <div
+        aria-busy="true"
+        className={`p-6 rounded-xl border ${tokens.cardSurface} ${tokens.borderRule} space-y-4`}
+      >
+        <div className="h-6 w-56 rounded bg-black/10 dark:bg-white/10 animate-pulse" />
+        <div className="h-4 w-80 max-w-full rounded bg-black/10 dark:bg-white/10 animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div className="h-20 rounded-lg bg-black/10 dark:bg-white/10 animate-pulse" />
+          <div className="h-20 rounded-lg bg-black/10 dark:bg-white/10 animate-pulse" />
+          <div className="h-20 rounded-lg bg-black/10 dark:bg-white/10 animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
+  const config = {
+    forbidden: {
+      icon: ShieldAlert,
+      title: 'Access restricted (403)',
+      body: 'Your current role or branch assignment does not permit viewing this record.',
+      actionLabel: 'Return to register',
+      action: onBack,
+    },
+    notfound: {
+      icon: AlertCircle,
+      title: 'Record not found (404)',
+      body: 'This record may have been removed or the link identifier is no longer valid.',
+      actionLabel: 'Back to register',
+      action: onBack,
+    },
+    error: {
+      icon: RefreshCw,
+      title: 'Unable to load record',
+      body: 'A transient network or server issue interrupted loading. Retry without losing navigation context.',
+      actionLabel: 'Retry loading',
+      action: onRetry,
+    },
+  }[mode];
+
+  if (!config) return null;
+  const Icon = config.icon;
+
+  return (
+    <div
+      role="alert"
+      className={`p-8 rounded-xl border text-center max-w-lg mx-auto space-y-3 ${tokens.cardSurface} ${tokens.borderRule}`}
+    >
+      <div
+        className={`w-11 h-11 rounded-full mx-auto flex items-center justify-center border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkPrimary}`}
+      >
+        <Icon className="w-5 h-5" />
+      </div>
+      <h2
+        style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+        className={`text-xl font-semibold ${tokens.inkPrimary}`}
+      >
+        {config.title}
+      </h2>
+      <p className={`text-sm ${tokens.inkSecondary}`}>{config.body}</p>
+      <div className="pt-2">
+        <button
+          type="button"
+          onClick={config.action}
+          style={{ backgroundColor: tokens.primaryBg, color: tokens.primaryText }}
+          className="min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-2"
+        >
+          <span>{config.actionLabel}</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * DetailPage: Compositional shell supporting full-width, main+aside,
+ * and tabbed workspace layouts with shared states and bottom dock clearance.
+ */
+function DetailPage({
+  backLabel,
+  onBack,
+  tourHint,
+  recordState = 'ready',
+  onRetry,
+  header,
+  metrics = [],
+  tabs,
+  activeTabId,
+  onSelectTab,
+  mainContent,
+  asideContent,
+  footerBar,
+  tokens,
+}) {
+  return (
+    <div className="space-y-4 pb-16">
+      <DetailNavigation
+        backLabel={backLabel}
+        onBack={onBack}
+        tourHint={tourHint}
+        tokens={tokens}
+      />
+
+      {recordState !== 'ready' ? (
+        <DetailStateView
+          mode={recordState}
+          onRetry={onRetry}
+          onBack={onBack}
+          tokens={tokens}
+        />
+      ) : (
+        <>
+          {header}
+          <DetailMetrics metrics={metrics} tokens={tokens} />
+
+          {tabs && tabs.length > 0 && (
+            <DetailTabs
+              tabs={tabs}
+              activeTabId={activeTabId}
+              onSelectTab={onSelectTab}
+              tokens={tokens}
+            />
+          )}
+
+          {asideContent ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div className="lg:col-span-8 space-y-4 min-w-0">{mainContent}</div>
+              <aside className="lg:col-span-4 space-y-4 min-w-0 lg:sticky lg:top-20">
+                {asideContent}
+              </aside>
+            </div>
+          ) : (
+            <div className="space-y-4 min-w-0">{mainContent}</div>
+          )}
+
+          {footerBar}
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * DetailDialog: Compact modal host sharing detail primitives and scroll container.
+ */
+function DetailDialog({ open, onClose, title, badge, subtitle, tokens, children }) {
+  if (!open) return null;
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-dialog-heading"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55"
+    >
+      <div
+        className={`w-full max-w-lg max-h-[88vh] rounded-t-2xl sm:rounded-xl border shadow-2xl flex flex-col overflow-hidden ${tokens.cardSurface} ${tokens.borderRule}`}
+      >
+        <div
+          className={`px-5 py-4 border-b flex items-start justify-between gap-3 shrink-0 ${tokens.subSurface} ${tokens.subtleRule}`}
+        >
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              {badge && (
+                <span
+                  className={`text-[11px] font-mono px-2 py-0.5 rounded border ${tokens.softBg} ${tokens.softText} ${tokens.softBorder}`}
+                >
+                  {badge}
+                </span>
+              )}
+              <h2
+                id="detail-dialog-heading"
+                style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                className={`text-lg font-semibold ${tokens.inkPrimary}`}
+              >
+                {title}
+              </h2>
+            </div>
+            {subtitle && (
+              <p className={`text-xs mt-0.5 ${tokens.inkSecondary}`}>{subtitle}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close detail dialog"
+            className={`min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkSecondary}`}
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-5 overflow-y-auto flex-1 space-y-4">{children}</div>
+
+        <div
+          className={`px-5 py-3 border-t flex justify-end shrink-0 ${tokens.subSurface} ${tokens.subtleRule}`}
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            style={{ backgroundColor: tokens.primaryBg, color: tokens.primaryText }}
+            className="min-h-[40px] px-4 py-1.5 rounded-lg text-sm font-medium"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 4. MAIN INTERACTIVE PREVIEW APPLICATION
+// ============================================================================
+
+const ROUTE_DEMOS = [
+  {
+    id: 'branch',
+    label: 'Branch Detail',
+    route: '/admin/locations/br-vi-01',
+    recordName: 'Victoria Island Branch',
+  },
+  {
+    id: 'event',
+    label: 'Event Workspace',
+    route: '/gatherings/events/evt-summit-26',
+    recordName: 'Annual Leadership & Stewardship Summit',
+  },
+  {
+    id: 'sermon',
+    label: 'Sermon Media',
+    route: '/library/sermons/srm-quiet-fidelity',
+    recordName: 'Walking in Quiet Fidelity',
+  },
+  {
+    id: 'permissions',
+    label: 'Role Matrix',
+    route: '/admin/permissions/pastor_dept_lead',
+    recordName: 'Pastor / Department Lead',
+  },
+];
+
+const INITIAL_PERMISSIONS = [
+  {
+    id: 'members.read',
+    module: 'People & Households',
+    label: 'View member directory & profiles',
+    source: 'Global Default',
+    protected: false,
+    granted: true,
+  },
+  {
+    id: 'members.update',
+    module: 'People & Households',
+    label: 'Update member details & notes',
+    source: 'Custom Override',
+    protected: false,
+    granted: true,
+  },
+  {
+    id: 'giving.records.read',
+    module: 'Stewardship & Giving',
+    label: 'View giving ledger summaries',
+    source: 'Global Default',
+    protected: false,
+    granted: false,
+  },
+  {
+    id: 'roles.update',
+    module: 'Administration & Access',
+    label: 'Modify role permission grants',
+    source: 'Protected Guard',
+    protected: true,
+    granted: false,
+  },
+];
+
+export default function App() {
+  // Top-level workspace & preview settings
+  const [activeRoute, setActiveRoute] = useState('branch');
+  const [isDark, setIsDark] = useState(false);
+  const [accentKey, setAccentKey] = useState('forest');
+  const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'mobile'
+  const [recordState, setRecordState] = useState('ready'); // 'ready' | 'loading' | 'forbidden' | 'notfound'
+  const [subqueryError, setSubqueryError] = useState(false);
+  const [matrixDrawerOpen, setMatrixDrawerOpen] = useState(false);
+  const [matrixFilter, setMatrixFilter] = useState('');
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  // Branch (/admin/locations/[branchId]) interactive state
+  const [branchArchived, setBranchArchived] = useState(false);
+  const [branchDeleted, setBranchDeleted] = useState(false);
+  const [confirmAction, setConfirmAction] = useState(null); // null | { title, description, onConfirm }
+
+  // Event (/gatherings/events/[eventId]) interactive state
+  const [eventTab, setEventTab] = useState('overview'); // 'overview' | 'people' | 'preparation'
+  const [peopleSubTab, setPeopleSubTab] = useState('registrations'); // 'registrations' | 'attendance' | 'tiers'
+  const [prepChecks, setPrepChecks] = useState({
+    runOfShow: true,
+    deskCheckin: false,
+    tierBadges: true,
+  });
+
+  // Sermon (/library/sermons/[sermonId]) interactive state
+  const [bookmarked, setBookmarked] = useState(true);
+  const [sermonArchived, setSermonArchived] = useState(false);
+  const [mediaMode, setMediaMode] = useState('audio'); // 'audio' | 'video'
+
+  // Role Matrix (/admin/permissions/[roleName]) interactive state
+  const [roleVariant, setRoleVariant] = useState('custom'); // 'custom' | 'locked'
+  const [perms, setPerms] = useState(INITIAL_PERMISSIONS);
+  const [savedPerms, setSavedPerms] = useState(INITIAL_PERMISSIONS);
+
+  const tokens = useMemo(() => getThemeTokens(isDark, accentKey), [isDark, accentKey]);
+
+  const notify = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 3500);
+  };
+
+  useEffect(() => {
+    setRecordState('ready');
+    setSubqueryError(false);
+    setConfirmAction(null);
+    if (activeRoute === 'event') setEventTab('overview');
+  }, [activeRoute]);
+
+  const isMatrixDirty = useMemo(
+    () => JSON.stringify(perms) !== JSON.stringify(savedPerms),
+    [perms, savedPerms]
+  );
+
+  // Filtered matrix items for drawer
+  const filteredMatrix = useMemo(() => {
+    const q = matrixFilter.trim().toLowerCase();
+    if (!q) return AUDIT_MATRIX_ITEMS;
+    return AUDIT_MATRIX_ITEMS.filter(
+      (item) =>
+        item.routeOrSurface.toLowerCase().includes(q) ||
+        item.family.toLowerCase().includes(q) ||
+        item.preset.toLowerCase().includes(q) ||
+        item.notes.toLowerCase().includes(q)
+    );
+  }, [matrixFilter]);
+
+  // ==========================================================================
+  // ROUTE RENDERERS
+  // ==========================================================================
+
+  const renderBranchDetail = () => {
+    if (branchDeleted) {
+      return (
+        <DetailPage
+          backLabel="Back to Locations"
+          onBack={() => {
+            setBranchDeleted(false);
+            setBranchArchived(false);
+            notify('[Fixture] Navigated back to /admin/locations register.');
+          }}
+          recordState="notfound"
+          tokens={tokens}
+        />
+      );
+    }
+
+    return (
+      <DetailPage
+        backLabel="Back to Locations"
+        onBack={() => notify('[Fixture] Returned to /admin/locations')}
+        tourHint="Route: /admin/locations/[branchId]"
+        recordState={recordState}
+        onRetry={() => setRecordState('ready')}
+        tokens={tokens}
+        header={
+          <DetailHeader
+            title="Victoria Island Branch"
+            subtitle="18 Adeola Odeku Street, Victoria Island, Lagos"
+            avatarNode={
+              <div
+                style={{ backgroundColor: tokens.softBg, color: tokens.softText }}
+                className={`w-12 h-12 rounded-xl border ${tokens.softBorder} font-semibold text-base flex items-center justify-center`}
+              >
+                VI
+              </div>
+            }
+            badges={[
+              { label: 'Headquarters', tone: 'accent' },
+              {
+                label: branchArchived ? 'Archived' : 'Active',
+                tone: branchArchived ? 'warn' : 'ok',
+              },
+            ]}
+            metaItems={[
+              { icon: <MapPin className="w-3.5 h-3.5" />, label: 'Lagos · Nigeria' },
+              { icon: <Users className="w-3.5 h-3.5" />, label: '412 assigned members' },
+            ]}
+            primaryActions={[
+              {
+                id: 'edit-branch',
+                label: 'Edit branch',
+                intent: 'primary',
+                icon: <Edit3 className="w-4 h-4" />,
+                visible: !branchArchived,
+                onSelect: () => notify('[Fixture] Opened BranchFormDialog for Victoria Island.'),
+              },
+            ]}
+            overflowActions={[
+              {
+                id: 'toggle-archive',
+                label: branchArchived ? 'Restore branch' : 'Archive branch',
+                icon: branchArchived ? (
+                  <RotateCcw className="w-4 h-4" />
+                ) : (
+                  <Archive className="w-4 h-4" />
+                ),
+                visible: true,
+                onSelect: () =>
+                  setConfirmAction({
+                    title: branchArchived
+                      ? 'Restore Victoria Island Branch?'
+                      : 'Archive Victoria Island Branch?',
+                    description: branchArchived
+                      ? 'Restores this location to active branch selectors.'
+                      : 'Archives active scheduling while preserving historical records.',
+                    onConfirm: () => {
+                      setBranchArchived((a) => !a);
+                      setConfirmAction(null);
+                      notify(
+                        branchArchived
+                          ? '[Fixture] Branch restored.'
+                          : '[Fixture] Branch archived.'
+                      );
+                    },
+                  }),
+              },
+              {
+                id: 'delete-forever',
+                label: 'Delete forever',
+                intent: 'destructive',
+                icon: <Trash2 className="w-4 h-4" />,
+                visible: branchArchived,
+                onSelect: () =>
+                  setConfirmAction({
+                    title: 'Permanently delete Victoria Island Branch?',
+                    description:
+                      'This destructive action cannot be undone. Confirm only if no active records depend on this branch.',
+                    onConfirm: () => {
+                      setBranchDeleted(true);
+                      setConfirmAction(null);
+                      notify('[Fixture] Branch permanently removed; navigated to register.');
+                    },
+                  }),
+              },
+            ]}
+            tokens={tokens}
+          />
+        }
+        metrics={[
+          {
+            id: 'assigned-members',
+            label: 'Assigned Members',
+            value: 412,
+            state: 'ready',
+            scope: 'API aggregate',
+            help: 'Active profiles scoped to Victoria Island',
+          },
+          {
+            id: 'services-weekly',
+            label: 'Weekly Gatherings',
+            value: 3,
+            state: 'ready',
+            scope: 'Loaded schedule',
+          },
+          {
+            id: 'hq-flag',
+            label: 'Headquarters Scope',
+            value: true,
+            state: 'ready',
+            scope: 'Record attribute',
+            help: 'Boolean rendered explicitly without coercion',
+          },
+        ]}
+        mainContent={
+          <DetailSection
+            title="Contact & Location Record"
+            description="Verified address, contact channels, and branch record metadata."
+            tokens={tokens}
+          >
+            <DetailFieldList
+              tokens={tokens}
+              items={[
+                { label: 'Branch Name', value: 'Victoria Island Branch' },
+                { label: 'Scope Role', value: 'Headquarters (Church-wide oversight)' },
+                { label: 'Email', value: 'vi.desk@belivrhq.example.org', mono: true },
+                { label: 'Phone', value: '+234 1 271 8840', mono: true },
+                { label: 'Street Address', value: '18 Adeola Odeku Street' },
+                { label: 'City / State', value: 'Victoria Island, Lagos' },
+                { label: 'Country', value: 'Nigeria' },
+                { label: 'Secondary Desk Phone', value: null },
+                { label: 'Opened', value: '2018-04-12', mono: true },
+                { label: 'Last Changed', value: '2026-11-20', mono: true },
+              ]}
+            />
+          </DetailSection>
+        }
+      />
+    );
+  };
+
+  const renderEventWorkspace = () => {
+    const eventTabs = [
+      { id: 'overview', label: 'Overview', visible: true, access: 'allowed' },
+      { id: 'people', label: 'People (Registrations & Tiers)', visible: true, access: 'allowed' },
+      { id: 'preparation', label: 'Preparation', visible: true, access: 'allowed' },
+      { id: 'finance-audit', label: 'Settlement Audit', visible: true, access: 'restricted' },
+    ];
+
+    const completedPrepCount = Object.values(prepChecks).filter(Boolean).length;
+
+    return (
+      <DetailPage
+        backLabel="Back to Events"
+        onBack={() => notify('[Fixture] Returned to /gatherings/events')}
+        tourHint="Route: /gatherings/events/[eventId]"
+        recordState={recordState}
+        onRetry={() => setRecordState('ready')}
+        tokens={tokens}
+        header={
+          <DetailHeader
+            title="Annual Leadership & Stewardship Summit"
+            subtitle="Recurrence: Annual · Next occurrence Dec 12, 2026 · Sanctuary Hall A"
+            badges={[
+              { label: 'Upcoming', tone: 'accent' },
+              { label: 'Ticketed · ₦15,000', tone: 'ok' },
+            ]}
+            metaItems={[
+              { icon: <Calendar className="w-3.5 h-3.5" />, label: 'Dec 12, 2026 · 09:00–15:30 WAT' },
+              { icon: <Users className="w-3.5 h-3.5" />, label: '218 / 250 capacity registered' },
+            ]}
+            primaryActions={[
+              {
+                id: 'checkin-desk',
+                label: 'Open check-in desk',
+                intent: 'primary',
+                icon: <CheckCircle2 className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => notify('[Fixture] Opened event check-in desk.'),
+              },
+              {
+                id: 'edit-event',
+                label: 'Edit event',
+                intent: 'secondary',
+                icon: <Edit3 className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => notify('[Fixture] Navigated to event edit page.'),
+              },
+            ]}
+            overflowActions={[
+              {
+                id: 'manage-tiers',
+                label: 'Manage ticket tiers',
+                icon: <Layers className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => {
+                  setEventTab('people');
+                  setPeopleSubTab('tiers');
+                },
+              },
+            ]}
+            tokens={tokens}
+          />
+        }
+        metrics={[
+          {
+            id: 'reg-count',
+            label: 'Registered',
+            value: 218,
+            state: 'ready',
+            scope: 'Loaded registrations',
+            help: '32 seats remaining of 250 capacity',
+          },
+          {
+            id: 'attended-count',
+            label: 'Checked In',
+            value: subqueryError ? null : 164,
+            state: subqueryError ? 'error' : 'ready',
+            scope: 'Loaded check-ins',
+          },
+          {
+            id: 'walkins-count',
+            label: 'Walk-ins',
+            value: 0,
+            state: 'ready',
+            scope: 'Loaded records',
+            help: 'Zero rendered explicitly',
+          },
+        ]}
+        tabs={eventTabs}
+        activeTabId={eventTab}
+        onSelectTab={setEventTab}
+        mainContent={
+          <>
+            {eventTab === 'overview' && (
+              <DetailSection
+                title="Event Schedule & Capacity"
+                description="Recurrence-aware schedule details and ticketed entry summary."
+                tokens={tokens}
+              >
+                <DetailFieldList
+                  tokens={tokens}
+                  items={[
+                    { label: 'Event Type', value: 'Leadership Summit' },
+                    { label: 'Recurrence Pattern', value: 'Annual (Next: 2026-12-12)' },
+                    { label: 'Venue', value: 'Sanctuary Hall A · Victoria Island' },
+                    { label: 'Entry Policy', value: 'Paid Ticketed (Standard & Delegate Tiers)' },
+                    { label: 'Capacity Limit', value: 250, mono: true },
+                    { label: 'Waitlist Enabled', value: false },
+                  ]}
+                />
+              </DetailSection>
+            )}
+
+            {eventTab === 'people' && (
+              <DetailSection
+                title="People Workspace"
+                description="Active-panel sub-views for registrations, attendance, and paid ticket tiers."
+                tokens={tokens}
+                rightSlot={
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: 'registrations', label: 'Registrations' },
+                      { id: 'attendance', label: 'Attendance' },
+                      { id: 'tiers', label: 'Ticket Tiers' },
+                    ].map((sub) => (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => setPeopleSubTab(sub.id)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border ${
+                          peopleSubTab === sub.id
+                            ? `${tokens.softBg} ${tokens.softText} ${tokens.softBorder}`
+                            : `${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkSecondary}`
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    ))}
+                  </div>
+                }
+              >
+                {subqueryError ? (
+                  <div
+                    role="alert"
+                    className={`p-4 rounded-lg border flex items-center justify-between gap-3 ${
+                      tokens.isDark
+                        ? 'bg-rose-950/30 border-rose-900/60 text-rose-200'
+                        : 'bg-[#FDF3F2] border-[#E6B8B4] text-[#8B2B24]'
+                    }`}
+                  >
+                    <span className="text-xs sm:text-sm">
+                      Secondary attendance/registration subquery failed; parent event remains usable.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSubqueryError(false)}
+                      className="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#1A1917] shrink-0"
+                    >
+                      Retry subquery
+                    </button>
+                  </div>
+                ) : peopleSubTab === 'registrations' ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className={`border-b ${tokens.subtleRule} ${tokens.inkMuted}`}>
+                          <th className="py-2.5 pr-4 font-medium">Attendee</th>
+                          <th className="py-2.5 px-3 font-medium">Tier</th>
+                          <th className="py-2.5 px-3 font-medium">Payment</th>
+                          <th className="py-2.5 pl-3 font-medium text-right">Qty</th>
+                        </tr>
+                      </thead>
+                      <tbody className={`divide-y ${tokens.subtleRule} ${tokens.inkPrimary}`}>
+                        <tr>
+                          <td className="py-2.5 pr-4 font-medium">Eleanor Vance</td>
+                          <td className="py-2.5 px-3">Delegate Pass</td>
+                          <td className="py-2.5 px-3">Paid</td>
+                          <td className="py-2.5 pl-3 text-right font-mono tabular-nums">1</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 pr-4 font-medium">Marcus Sterling</td>
+                          <td className="py-2.5 px-3">Standard Pass</td>
+                          <td className="py-2.5 px-3">Paid</td>
+                          <td className="py-2.5 pl-3 text-right font-mono tabular-nums">2</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                ) : peopleSubTab === 'attendance' ? (
+                  <p className={`text-sm ${tokens.inkSecondary}`}>
+                    Named check-ins and reported headcounts are rendered in isolated sub-panels (164 checked in).
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div className={`p-3.5 rounded-lg border ${tokens.subSurface} ${tokens.subtleRule}`}>
+                      <div className={`font-semibold ${tokens.inkPrimary}`}>Standard Pass</div>
+                      <div className={`font-mono text-xs mt-1 ${tokens.inkSecondary}`}>₦15,000 · 180 issued</div>
+                    </div>
+                    <div className={`p-3.5 rounded-lg border ${tokens.subSurface} ${tokens.subtleRule}`}>
+                      <div className={`font-semibold ${tokens.inkPrimary}`}>Delegate Pass</div>
+                      <div className={`font-mono text-xs mt-1 ${tokens.inkSecondary}`}>₦35,000 · 38 issued</div>
+                    </div>
+                  </div>
+                )}
+              </DetailSection>
+            )}
+
+            {eventTab === 'preparation' && (
+              <DetailSection
+                title="Personal Preparation Checklist"
+                badge="Local browser only"
+                description="Stored locally in your browser for personal readiness. Does not record server attendance or team sign-off."
+                tokens={tokens}
+              >
+                <div className="space-y-2.5">
+                  {[
+                    { key: 'runOfShow', label: 'Review speaker run-of-show & stage cues' },
+                    { key: 'deskCheckin', label: 'Verify registration desk QR scanners' },
+                    { key: 'tierBadges', label: 'Confirm delegate badge stock count' },
+                  ].map((item) => (
+                    <label
+                      key={item.key}
+                      className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer ${tokens.subSurface} ${tokens.subtleRule}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(prepChecks[item.key])}
+                        onChange={(e) =>
+                          setPrepChecks((prev) => ({
+                            ...prev,
+                            [item.key]: e.target.checked,
+                          }))
+                        }
+                        className="w-4 h-4 rounded"
+                      />
+                      <span className={`text-sm ${tokens.inkPrimary}`}>{item.label}</span>
+                    </label>
+                  ))}
+                  <p className={`text-xs pt-1 ${tokens.inkMuted}`}>
+                    Local checklist progress: {completedPrepCount} of 3 checked (browser-local state).
+                  </p>
+                </div>
+              </DetailSection>
+            )}
+
+            {eventTab === 'finance-audit' && (
+              <DetailSection
+                title="Settlement Audit (Restricted)"
+                tokens={tokens}
+              >
+                <div className={`p-4 rounded-lg border text-sm ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkSecondary}`}>
+                  <div className="flex items-center gap-2 font-medium mb-1">
+                    <Lock className="w-4 h-4" />
+                    <span className={tokens.inkPrimary}>Additional permission required</span>
+                  </div>
+                  Settlement reconciliation requires finance settlement read access; no restricted settlement query is issued while locked.
+                </div>
+              </DetailSection>
+            )}
+          </>
+        }
+        asideContent={
+          <DetailSection
+            title="Capacity & Readiness"
+            description="Summary of ticket allocation and local preparation."
+            tokens={tokens}
+          >
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between">
+                <span className={tokens.inkSecondary}>Capacity used</span>
+                <span className={`font-mono font-semibold tabular-nums ${tokens.inkPrimary}`}>
+                  87% (218/250)
+                </span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                <div
+                  style={{ width: '87%', backgroundColor: tokens.primaryBg }}
+                  className="h-full rounded-full"
+                />
+              </div>
+              <p className={`text-xs ${tokens.inkMuted}`}>
+                Personal checklist items checked: {completedPrepCount}/3 (local browser storage only).
+              </p>
+            </div>
+          </DetailSection>
+        }
+      />
+    );
+  };
+
+  const renderSermonDetail = () => {
+    return (
+      <DetailPage
+        backLabel="Back to Sermons"
+        onBack={() => notify('[Fixture] Returned to /library/sermons')}
+        tourHint="Route: /library/sermons/[sermonId]"
+        recordState={recordState}
+        onRetry={() => setRecordState('ready')}
+        tokens={tokens}
+        header={
+          <DetailHeader
+            title="Walking in Quiet Fidelity"
+            subtitle="Pastor David Adeyemi · Series: Faithful Foundations · Preached Nov 22, 2026"
+            badges={[
+              { label: 'Faithful Foundations', tone: 'accent' },
+              { label: 'Victoria Island', tone: 'muted' },
+              ...(sermonArchived ? [{ label: 'Archived', tone: 'warn' }] : []),
+            ]}
+            metaItems={[
+              { icon: <Clock className="w-3.5 h-3.5" />, label: '42m 18s' },
+              { icon: <FileText className="w-3.5 h-3.5" />, label: '2 Corinthians 4:1–12' },
+            ]}
+            primaryActions={[
+              {
+                id: 'bookmark',
+                label: bookmarked ? 'Saved' : 'Save bookmark',
+                intent: 'primary',
+                icon: <Bookmark className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => {
+                  setBookmarked((b) => !b);
+                  notify(bookmarked ? '[Fixture] Removed bookmark.' : '[Fixture] Saved bookmark.');
+                },
+              },
+              {
+                id: 'edit-sermon',
+                label: 'Edit sermon',
+                intent: 'secondary',
+                icon: <Edit3 className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => notify('[Fixture] Opened sermon edit page.'),
+              },
+            ]}
+            overflowActions={[
+              {
+                id: 'copy-audio',
+                label: 'Copy audio link',
+                icon: <Copy className="w-4 h-4" />,
+                visible: true,
+                onSelect: () => notify('[Fixture] Copied verified sermon audio URL.'),
+              },
+              {
+                id: 'archive-sermon',
+                label: sermonArchived ? 'Restore sermon' : 'Archive sermon',
+                icon: sermonArchived ? (
+                  <RotateCcw className="w-4 h-4" />
+                ) : (
+                  <Archive className="w-4 h-4" />
+                ),
+                visible: true,
+                onSelect: () =>
+                  setConfirmAction({
+                    title: sermonArchived ? 'Restore sermon?' : 'Archive sermon?',
+                    description: sermonArchived
+                      ? 'Returns this sermon to active library listings.'
+                      : 'Moves this sermon to the archive while keeping media playable.',
+                    onConfirm: () => {
+                      setSermonArchived((a) => !a);
+                      setConfirmAction(null);
+                      notify(
+                        sermonArchived ? '[Fixture] Sermon restored.' : '[Fixture] Sermon archived.'
+                      );
+                    },
+                  }),
+              },
+              {
+                id: 'delete-sermon',
+                label: 'Delete sermon',
+                intent: 'destructive',
+                icon: <Trash2 className="w-4 h-4" />,
+                visible: true,
+                onSelect: () =>
+                  setConfirmAction({
+                    title: 'Delete sermon permanently?',
+                    description: 'Removes this sermon entry and returns to the sermons register.',
+                    onConfirm: () => {
+                      setConfirmAction(null);
+                      notify('[Fixture] Deleted sermon; returning to /library/sermons.');
+                    },
+                  }),
+              },
+            ]}
+            tokens={tokens}
+          />
+        }
+        mainContent={
+          <>
+            <DetailSection
+              title="Message Media & Playback"
+              description="Safe verified stream selector with separate media-edit workflow."
+              tokens={tokens}
+              rightSlot={
+                <div className="inline-flex rounded-lg border border-inherit overflow-hidden text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setMediaMode('audio')}
+                    className={`px-3 py-1.5 inline-flex items-center gap-1.5 font-medium ${
+                      mediaMode === 'audio'
+                        ? `${tokens.softBg} ${tokens.softText}`
+                        : `${tokens.subSurface} ${tokens.inkSecondary}`
+                    }`}
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>Audio Stream</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMediaMode('video')}
+                    className={`px-3 py-1.5 inline-flex items-center gap-1.5 font-medium border-l border-inherit ${
+                      mediaMode === 'video'
+                        ? `${tokens.softBg} ${tokens.softText}`
+                        : `${tokens.subSurface} ${tokens.inkSecondary}`
+                    }`}
+                  >
+                    <Video className="w-3.5 h-3.5" />
+                    <span>Video Embed</span>
+                  </button>
+                </div>
+              }
+            >
+              {mediaMode === 'audio' ? (
+                <div
+                  className={`p-4 rounded-xl border space-y-2.5 ${tokens.subSurface} ${tokens.subtleRule}`}
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className={`font-medium ${tokens.inkPrimary}`}>
+                      Master Sermon Recording · MP3 (42:18)
+                    </span>
+                    <span className={`font-mono ${tokens.inkMuted}`}>Safe HTTPS URL</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => notify('[Fixture] Audio preview playback toggled.')}
+                      style={{ backgroundColor: tokens.primaryBg, color: tokens.primaryText }}
+                      className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5"
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>Preview Audio</span>
+                    </button>
+                    <span className={`text-xs truncate ${tokens.inkSecondary}`}>
+                      https://media.belivrhq.example.org/sermons/quiet-fidelity.mp3
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className={`p-6 rounded-xl border text-center space-y-2 ${tokens.subSurface} ${tokens.subtleRule}`}
+                >
+                  <Video className={`w-6 h-6 mx-auto ${tokens.inkSecondary}`} />
+                  <p className={`text-sm font-medium ${tokens.inkPrimary}`}>
+                    Sanctuary Video Stream Ready (Sandboxed Embed Slot)
+                  </p>
+                  <p className={`text-xs ${tokens.inkMuted}`}>
+                    Uses safe allowlisted embed URLs without unverified external scripts.
+                  </p>
+                </div>
+              )}
+            </DetailSection>
+
+            <DetailSection title="Sermon Notes & Scripture" tokens={tokens}>
+              <DetailFieldList
+                tokens={tokens}
+                items={[
+                  { label: 'Speaker', value: 'Pastor David Adeyemi' },
+                  { label: 'Scripture Passage', value: '2 Corinthians 4:1–12' },
+                  { label: 'Series', value: 'Faithful Foundations' },
+                  { label: 'Tags', value: ['Stewardship', 'Perseverance', 'Ministry'] },
+                  {
+                    label: 'Summary',
+                    fullWidth: true,
+                    value:
+                      'An examination of steadiness in everyday ministry, honest accountability, and trusting enduring grace over outward spectacle.',
+                  },
+                ]}
+              />
+            </DetailSection>
+          </>
+        }
+        asideContent={
+          <DetailSection
+            title="More in Faithful Foundations"
+            description="Related series messages (up to 6)"
+            tokens={tokens}
+          >
+            <ul className={`divide-y text-sm ${tokens.subtleRule}`}>
+              {[
+                { title: '1. Foundations of Trust', date: 'Nov 08, 2026' },
+                { title: '2. Guarding the Common Purse', date: 'Nov 15, 2026' },
+                { title: '4. Bearing Fruit in Season', date: 'Nov 29, 2026' },
+              ].map((rel) => (
+                <li key={rel.title} className="py-2.5 first:pt-0 last:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => notify(`[Fixture] Opened related sermon "${rel.title}".`)}
+                    className={`w-full text-left flex items-center justify-between gap-2 hover:underline ${tokens.inkPrimary}`}
+                  >
+                    <span className="font-medium truncate">{rel.title}</span>
+                    <span className={`text-xs font-mono shrink-0 ${tokens.inkMuted}`}>
+                      {rel.date}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </DetailSection>
+        }
+      />
+    );
+  };
+
+  const renderRolePermissions = () => {
+    const isLockedRole = roleVariant === 'locked';
+    const grantedCount = perms.filter((p) => p.granted).length;
+
+    const togglePerm = (id) => {
+      if (isLockedRole) return;
+      setPerms((prev) =>
+        prev.map((p) => {
+          if (p.id !== id || p.protected) return p;
+          return { ...p, granted: !p.granted };
+        })
+      );
+    };
+
+    return (
+      <DetailPage
+        backLabel="Back to Roles"
+        onBack={() => notify('[Fixture] Returned to /admin/permissions')}
+        tourHint="Route: /admin/permissions/[roleName]"
+        recordState={recordState}
+        onRetry={() => setRecordState('ready')}
+        tokens={tokens}
+        header={
+          <DetailHeader
+            title={isLockedRole ? 'Super Admin (Platform Guarded)' : 'Pastor / Department Lead'}
+            subtitle={
+              isLockedRole
+                ? 'System-locked role: permissions cannot be altered from church workspace UI.'
+                : 'Scoped department leadership permissions with protected guardrails.'
+            }
+            badges={[
+              {
+                label: isLockedRole ? 'Locked' : 'Custom',
+                tone: isLockedRole ? 'warn' : 'accent',
+              },
+              { label: 'Default Baseline', tone: 'muted' },
+            ]}
+            primaryActions={[]}
+            overflowActions={[
+              {
+                id: 'reset-role',
+                label: 'Reset to global defaults',
+                intent: 'destructive',
+                icon: <RotateCcw className="w-4 h-4" />,
+                visible: !isLockedRole,
+                onSelect: () =>
+                  setConfirmAction({
+                    title: 'Reset role to global defaults?',
+                    description: 'Reverts custom permission overrides back to baseline template.',
+                    onConfirm: () => {
+                      setPerms(INITIAL_PERMISSIONS);
+                      setSavedPerms(INITIAL_PERMISSIONS);
+                      setConfirmAction(null);
+                      notify('[Fixture] Role reset to global defaults.');
+                    },
+                  }),
+              },
+            ]}
+            tokens={tokens}
+          />
+        }
+        metrics={[
+          {
+            id: 'granted-perms',
+            label: 'Granted Permissions',
+            value: grantedCount,
+            state: 'ready',
+            scope: 'Active matrix',
+          },
+          {
+            id: 'total-perms',
+            label: 'Evaluated Grants',
+            value: perms.length,
+            state: 'ready',
+            scope: 'Loaded permissions',
+          },
+          {
+            id: 'dirty-flag',
+            label: 'Unsaved Changes',
+            value: isMatrixDirty ? 'Yes' : 'No',
+            state: 'ready',
+            scope: 'Editor state',
+          },
+        ]}
+        mainContent={
+          <DetailSection
+            title="Permission Matrix & Provenance"
+            description="Protected permissions and locked roles remain guarded."
+            tokens={tokens}
+            rightSlot={
+              <div className="inline-flex rounded-lg border border-inherit overflow-hidden text-xs">
+                <button
+                  type="button"
+                  onClick={() => setRoleVariant('custom')}
+                  className={`px-3 py-1.5 font-medium ${
+                    !isLockedRole
+                      ? `${tokens.softBg} ${tokens.softText}`
+                      : `${tokens.subSurface} ${tokens.inkSecondary}`
+                  }`}
+                >
+                  Editable Role
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRoleVariant('locked')}
+                  className={`px-3 py-1.5 font-medium border-l border-inherit ${
+                    isLockedRole
+                      ? `${tokens.softBg} ${tokens.softText}`
+                      : `${tokens.subSurface} ${tokens.inkSecondary}`
+                  }`}
+                >
+                  Locked Role
+                </button>
+              </div>
+            }
+          >
+            <div className="divide-y divide-inherit">
+              {perms.map((p) => {
+                const disabled = isLockedRole || p.protected;
+                return (
+                  <div
+                    key={p.id}
+                    className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className={`text-sm font-medium ${tokens.inkPrimary}`}>
+                          {p.label}
+                        </span>
+                        <span
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded border ${tokens.subSurface} ${tokens.subtleRule} ${tokens.inkMuted}`}
+                        >
+                          {p.source}
+                        </span>
+                        {p.protected && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#8A5314]">
+                            <Lock className="w-3 h-3" />
+                            Protected
+                          </span>
+                        )}
+                      </div>
+                      <p className={`text-xs mt-0.5 ${tokens.inkMuted}`}>
+                        {p.module} · <span className="font-mono">{p.id}</span>
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={p.granted}
+                      aria-label={p.label}
+                      disabled={disabled}
+                      onClick={() => togglePerm(p.id)}
+                      style={
+                        p.granted
+                          ? { backgroundColor: tokens.primaryBg }
+                          : undefined
+                      }
+                      className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 disabled:opacity-50 ${
+                        p.granted ? '' : 'bg-black/20 dark:bg-white/20'
+                      }`}
+                    >
+                      <span
+                        className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                          p.granted ? 'translate-x-5' : 'translate-x-0'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </DetailSection>
+        }
+        footerBar={
+          isMatrixDirty && (
+            <div
+              role="region"
+              aria-label="Unsaved permission changes"
+              className={`sticky bottom-4 z-20 p-4 rounded-xl border shadow-lg flex flex-wrap items-center justify-between gap-3 ${tokens.cardSurface} ${tokens.borderRule}`}
+            >
+              <span className={`text-sm font-medium ${tokens.inkPrimary}`}>
+                You have unsaved permission changes.
+              </span>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPerms(savedPerms)}
+                  className={`min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium border ${tokens.subSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+                >
+                  Discard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSavedPerms(perms);
+                    notify('[Fixture] Saved role permission matrix.');
+                  }}
+                  style={{ backgroundColor: tokens.primaryBg, color: tokens.primaryText }}
+                  className="min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1.5"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>Save permissions</span>
+                </button>
+              </div>
+            </div>
+          )
+        }
+      />
+    );
+  };
+
+  return (
+    <div
+      style={{ fontFamily: "'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif" }}
+      className={`min-h-screen transition-colors ${tokens.outerCanvas} ${tokens.inkPrimary}`}
+    >
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap"
+      />
+
+      {/* Top Reference Control Strip */}
+      <div
+        className={`sticky top-0 z-30 border-b backdrop-blur-xs ${tokens.subSurface} ${tokens.subtleRule}`}
+      >
+        <div className="w-[90%] max-w-[1440px] mx-auto py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          {/* Route Switcher */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {ROUTE_DEMOS.map((r) => {
+              const active = activeRoute === r.id;
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => setActiveRoute(r.id)}
+                  style={
+                    active
+                      ? { backgroundColor: tokens.primaryBg, color: tokens.primaryText }
+                      : undefined
+                  }
+                  className={`px-3 py-1.5 rounded-lg font-medium border transition-colors ${
+                    active
+                      ? 'border-transparent'
+                      : `${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkSecondary}`
+                  }`}
+                >
+                  {r.label}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setDialogOpen(true)}
+              className={`px-3 py-1.5 rounded-lg font-medium border inline-flex items-center gap-1.5 ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>DetailDialog Host</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMatrixDrawerOpen(true)}
+              className={`px-3 py-1.5 rounded-lg font-medium border inline-flex items-center gap-1.5 ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>23-Item Matrix</span>
+            </button>
+          </div>
+
+          {/* Theme, Accent, State & Frame Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Accent Swatches */}
+            <div className="flex items-center gap-1" role="group" aria-label="Primary accent color">
+              {Object.values(ACCENT_PALETTES).map((pal) => (
+                <button
+                  key={pal.id}
+                  type="button"
+                  aria-label={`${pal.name} accent`}
+                  title={`${pal.name} accent`}
+                  onClick={() => setAccentKey(pal.id)}
+                  style={{ backgroundColor: pal.swatch }}
+                  className={`w-5 h-5 rounded-full border transition-transform ${
+                    accentKey === pal.id
+                      ? 'scale-110 ring-2 ring-offset-1 ring-current'
+                      : 'opacity-75 hover:opacity-100'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* State Simulator */}
+            <select
+              aria-label="Record state"
+              value={recordState}
+              onChange={(e) => setRecordState(e.target.value)}
+              className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+            >
+              <option value="ready">Ready</option>
+              <option value="loading">Loading</option>
+              <option value="forbidden">403 Forbidden</option>
+              <option value="notfound">404 Not Found</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setSubqueryError((s) => !s)}
+              className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium ${
+                subqueryError
+                  ? `${tokens.softBg} ${tokens.softText} ${tokens.softBorder}`
+                  : `${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkSecondary}`
+              }`}
+            >
+              {subqueryError ? 'Subquery Error: ON' : 'Subquery Error'}
+            </button>
+
+            {/* Light / Dark Mode */}
+            <button
+              type="button"
+              aria-label="Toggle dark mode"
+              onClick={() => setIsDark((d) => !d)}
+              className={`min-h-[34px] px-2.5 py-1 rounded-lg border inline-flex items-center gap-1 font-medium ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{isDark ? 'Dark' : 'Light'}</span>
+            </button>
+
+            {/* Desktop / Mobile Frame Toggle */}
+            <div className="inline-flex rounded-lg border border-inherit overflow-hidden">
+              <button
+                type="button"
+                aria-label="Desktop frame"
+                onClick={() => setViewport('desktop')}
+                className={`px-2 py-1 ${
+                  viewport === 'desktop'
+                    ? `${tokens.softBg} ${tokens.softText}`
+                    : `${tokens.cardSurface} ${tokens.inkSecondary}`
+                }`}
+              >
+                <Monitor className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Mobile 390px frame"
+                onClick={() => setViewport('mobile')}
+                className={`px-2 py-1 border-l border-inherit ${
+                  viewport === 'mobile'
+                    ? `${tokens.softBg} ${tokens.softText}`
+                    : `${tokens.cardSurface} ${tokens.inkSecondary}`
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main 90% Desktop Workspace Container (Single Width Owner) */}
+      <main className="pt-6 px-2">
+        <div
+          className={`mx-auto transition-all ${
+            viewport === 'mobile'
+              ? 'max-w-[390px] p-3 rounded-2xl border-2 border-dashed ' + tokens.borderRule
+              : 'w-[90%] max-w-[1360px]'
+          }`}
+        >
+          <div className={`p-4 sm:p-6 rounded-2xl border ${tokens.workspaceCanvas} ${tokens.borderRule}`}>
+            {activeRoute === 'branch' && renderBranchDetail()}
+            {activeRoute === 'event' && renderEventWorkspace()}
+            {activeRoute === 'sermon' && renderSermonDetail()}
+            {activeRoute === 'permissions' && renderRolePermissions()}
+          </div>
+        </div>
+      </main>
+
+      {/* Compact DetailDialog Host Example (Appointment Detail) */}
+      <DetailDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        badge="DetailDialog · Appointment"
+        title="Pastoral Care & Counseling Session"
+        subtitle="Scheduled Dec 02, 2026 · 10:30 WAT · Confirmed"
+        tokens={tokens}
+      >
+        <DetailFieldList
+          tokens={tokens}
+          items={[
+            { label: 'With Pastor', value: 'Pastor David Adeyemi (Senior Pastor)' },
+            { label: 'Who', value: 'Amara Okafor (Member)' },
+            { label: 'Location', value: 'Sanctuary Counseling Room 2' },
+            { label: 'Notes', fullWidth: true, value: 'Follow-up on new member assimilation.' },
+          ]}
+        />
+      </DetailDialog>
+
+      {/* In-App Confirmation Modal (Replaces window.confirm) */}
+      {confirmAction && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="confirm-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+        >
+          <div
+            className={`w-full max-w-md p-5 sm:p-6 rounded-xl border shadow-2xl space-y-4 ${tokens.cardSurface} ${tokens.borderRule}`}
+          >
+            <h2
+              id="confirm-title"
+              style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+              className={`text-lg font-semibold ${tokens.inkPrimary}`}
+            >
+              {confirmAction.title}
+            </h2>
+            <p className={`text-sm leading-relaxed ${tokens.inkSecondary}`}>
+              {confirmAction.description}
+            </p>
+            <div className="flex justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setConfirmAction(null)}
+                className={`min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium border ${tokens.subSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmAction.onConfirm}
+                style={{ backgroundColor: tokens.primaryBg, color: tokens.primaryText }}
+                className="min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Route-to-Preset & Surface Matrix Drawer (All 23 Audited Items) */}
+      {matrixDrawerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Route-to-Preset & Surface Matrix"
+          className="fixed inset-0 z-50 flex justify-end bg-black/55"
+        >
+          <div
+            className={`w-full max-w-2xl h-full border-l shadow-2xl flex flex-col ${tokens.cardSurface} ${tokens.borderRule}`}
+          >
+            <div
+              className={`px-5 py-4 border-b flex items-center justify-between gap-3 shrink-0 ${tokens.subSurface} ${tokens.subtleRule}`}
+            >
+              <div>
+                <h2
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                  className={`text-lg font-semibold ${tokens.inkPrimary}`}
+                >
+                  Detail Migration Matrix (23 Items)
+                </h2>
+                <p className={`text-xs ${tokens.inkSecondary}`}>
+                  13 routed details · 2 singleton hybrids · 8 additional surface families
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMatrixDrawerOpen(false)}
+                aria-label="Close matrix drawer"
+                className={`min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border ${tokens.cardSurface} ${tokens.borderRule}`}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className={`px-5 py-3 border-b ${tokens.subtleRule}`}>
+              <div className="relative">
+                <Search className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 ${tokens.inkMuted}`} />
+                <input
+                  type="text"
+                  value={matrixFilter}
+                  onChange={(e) => setMatrixFilter(e.target.value)}
+                  placeholder="Filter routes, presets, or notes..."
+                  className={`w-full pl-9 pr-3 py-2 rounded-lg border text-sm ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+                />
+              </div>
+            </div>
+
+            <div className="p-5 overflow-y-auto flex-1 space-y-2.5">
+              {filteredMatrix.map((item) => (
+                <div
+                  key={item.id}
+                  className={`p-3.5 rounded-xl border space-y-1.5 ${tokens.subSurface} ${tokens.subtleRule}`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className={`font-mono text-xs font-semibold ${tokens.inkPrimary}`}>
+                      {item.id} · {item.routeOrSurface}
+                    </span>
+                    <span
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded border ${tokens.softBg} ${tokens.softText} ${tokens.softBorder}`}
+                    >
+                      {item.preset}
+                    </span>
+                  </div>
+                  <div className={`text-xs font-medium ${tokens.inkSecondary}`}>
+                    {item.family}
+                  </div>
+                  <p className={`text-xs leading-relaxed ${tokens.inkMuted}`}>{item.notes}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Non-intrusive Toast Feedback */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 ${tokens.cardSurface} ${tokens.borderRule} ${tokens.inkPrimary}`}
+        >
+          <CheckCircle2 style={{ color: tokens.primaryBg }} className="w-4 h-4 shrink-0" />
+          <span>{toast}</span>
+        </div>
+      )}
+    </div>
+  );
+}

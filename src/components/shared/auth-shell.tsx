@@ -18,12 +18,12 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   const onboarding = pathname === "/register" || pathname === "/subscription";
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.shell} data-paper-root>
+      <div className={styles.shell} data-paper-root data-auth-shell data-public-page="account">
         <aside className={styles.story}>
           <Link href="/" aria-label="BelivrHQ home" className={styles.brand}>
             <BrandLogo
               variant="mark"
-              emblemClassName="size-9 brightness-0 invert"
+              emblemClassName="size-9 dark:brightness-0 dark:invert"
             />
             <span>
               BelivrHQ<span className={styles.brandDot}>.</span>
@@ -120,7 +120,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               <ColorModeToggle />
             </div>
           </header>
-          <div className={styles.formArea}>{children}</div>
+          <div className={styles.formArea} data-auth-form-area>{children}</div>
           <footer className={styles.mainFooter}>
             <span>Made for people. Built for ministry.</span>
             <span>© {new Date().getFullYear()} BelivrHQ</span>

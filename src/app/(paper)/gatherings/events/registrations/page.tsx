@@ -1,63 +1,63 @@
 "use client";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
 
-import { EventPicker, useEventPickerEvents } from "@/components/events/event-picker";
+import { EventPicker,useEventPickerEvents } from "@/components/events/event-picker";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { RegisterAttendeeButton } from "@/components/events/register-attendee-button";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpDown as ArrowUpDownIcon,
-  CalendarDays,
-  ClipboardList,
-  LayoutGrid,
-  Rows3,
-  ScanLine,
-  User,
-  UserPlus,
-} from "lucide-react";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RegisterAttendeeButton } from "@/components/events/register-attendee-button";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useEventRegistrations,
-  type EventRegistration,
+useEventRegistrations,
+type EventRegistration,
 } from "@/hooks/use-events";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
 import { number } from "@/lib/paper/format";
+import {
+ArrowUpDown as ArrowUpDownIcon,
+CalendarDays,
+ClipboardList,
+LayoutGrid,
+Rows3,
+ScanLine,
+User,
+UserPlus,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter,useSearchParams } from "next/navigation";
+import * as React from "react";
+import { Suspense } from "react";
 
 const REGISTRATIONS_TOUR_STEPS: TourStep[] = [
   { target: ".registrations-tour-heading", title: "Review event registrations", description: "Choose an event to review who registered, their payment status and whether they have checked in. This guide does not register anyone, change a payment or mark attendance." },
@@ -290,7 +290,7 @@ function RegistrationsInner() {
           ) : view === "table" ? (
             <div className="paper-card overflow-hidden rounded-2xl">
               <div className="overflow-x-auto">
-                <ListTable className="min-w-[760px]" tableId="gatherings-events-registrations-1" records={rows ?? []} recordKey="registrationId">
+                <RegisterListAdapter className="min-w-[760px]" tableId="gatherings-events-registrations-1" records={rows ?? []} recordKey="registrationId">
                   <div className="rule-label grid grid-cols-[minmax(0,1.8fr)_1fr_0.8fr_0.8fr_0.8fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                     <span>Attendee</span>
                     <span>Tier</span>
@@ -330,7 +330,7 @@ function RegistrationsInner() {
                       </div>
                     ))}
                   </div>
-                </ListTable>
+                </RegisterListAdapter>
               </div>
               <div className="border-t border-line px-5 py-3">
                 <ListPaginationFooter

@@ -1,4 +1,7 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
@@ -13,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader, SectionCard } from "@/components/paper/section";
+import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
 import { UserStatusBadge } from "@/components/users/user-status-badge";
 import { formatRecordDate } from "@/lib/record-date";
@@ -116,10 +119,9 @@ export default function SettingsProfilePage() {
   };
 
   const heading = (
-    <PageHeader
-      eyebrow="Settings · Profile"
+    <DetailHeader eyebrow="Personal account"
       title="My profile"
-      description="Your photo, contact details and place in the church team."
+      subtitle="Your photo, contact details and place in the church team."
     />
   );
   if (profile.isError)
@@ -150,7 +152,7 @@ export default function SettingsProfilePage() {
   const shownName = photoPreview ? null : p.avatarUrl;
 
   return (
-    <div className="space-y-6">
+    <PageForm isDirty={dirty}><div className="space-y-6">
       {heading}
       <div className="paper-card flex flex-wrap items-center gap-4 rounded-2xl p-5">
         <div className="relative">
@@ -216,14 +218,14 @@ export default function SettingsProfilePage() {
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div data-detail-layout="sidebar" className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,.38fr)]">
         <SectionCard
           eyebrow="Basic information"
-          title="The name the workspace calls you by"
+          title="Personal information"
           actions={
             <div className="flex gap-2">
               {dirty ? (
-                <>
+                <FormActions>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -247,7 +249,7 @@ export default function SettingsProfilePage() {
                     <Check className="size-3" />{" "}
                     {update.isPending ? "Saving…" : "Save"}
                   </Button>
-                </>
+                </FormActions>
               ) : (
                 <Button
                   size="sm"
@@ -348,7 +350,7 @@ export default function SettingsProfilePage() {
             </DataList>
           </SectionCard>
 
-          <SectionCard eyebrow="Locked doors" title="Security lives elsewhere">
+          <SectionCard eyebrow="Locked doors" title="Account security">
             <div className="space-y-2 text-sm text-ink-soft">
               <button
                 type="button"
@@ -379,6 +381,6 @@ export default function SettingsProfilePage() {
           </SectionCard>
         </aside>
       </div>
-    </div>
+    </div></PageForm>
   );
 }

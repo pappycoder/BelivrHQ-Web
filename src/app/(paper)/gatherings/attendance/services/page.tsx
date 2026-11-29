@@ -1,68 +1,68 @@
 "use client";
 
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import * as React from "react";
-import Link from "next/link";
-import { format } from "date-fns";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpDown,
-  ArrowUpRight,
-  CalendarClock,
-  Pause,
-  PencilLine,
-  Play,
-  Plus,
-  Trash2,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { StatCard, Tag } from "@/components/paper/stat";
+DAYS,
+ServiceFormDialog,
+} from "@/components/attendance/service-form-dialog";
 import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
 } from "@/components/paper/primitives";
-import { ListTable } from "@/components/shared/list-table";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  ServiceFormDialog,
-  DAYS,
-} from "@/components/attendance/service-form-dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import {
-  useAttendanceServices,
-  useUpdateService,
-  useDeleteService,
-  useArchiveService,
-  useRestoreArchiveService,
-  SERVICE_CATEGORIES,
-  type ChurchService,
-  type ListServicesParams,
+SERVICE_CATEGORIES,
+useArchiveService,
+useAttendanceServices,
+useDeleteService,
+useRestoreArchiveService,
+useUpdateService,
+type ChurchService,
+type ListServicesParams,
 } from "@/hooks/use-attendance";
 import { useBranchesList } from "@/hooks/use-branches";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { format } from "date-fns";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpDown,
+ArrowUpRight,
+CalendarClock,
+Pause,
+PencilLine,
+Play,
+Plus,
+Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
 
 const SERVICES_TOUR_STEPS: TourStep[] = [
@@ -282,7 +282,7 @@ export default function AttendanceServicesPage() {
       </CompactListSummary>
 
       <div role="group" aria-label="Service list filters" className="space-y-3">
-        <ListToolbar
+        <ListToolbar onResetFilters={clearFilters}
  search={<SearchField
             value={searchInput}
             onChange={setSearchInput}
@@ -395,8 +395,7 @@ export default function AttendanceServicesPage() {
                 ))}
               </SelectContent>
             </Select>
-</ListToolbar>
-        <div className="flex flex-wrap items-center gap-3">
+<div className="flex flex-wrap items-center gap-3">
           <Select
             value={weekday}
             onValueChange={(value) => {
@@ -419,18 +418,9 @@ export default function AttendanceServicesPage() {
               ))}
             </SelectContent>
           </Select>
-          {hasFilters && (
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              className="h-8 rounded-full text-sm"
-              onClick={clearFilters}
-            >
-              Clear filters
-            </Button>
-          )}
+
         </div>
+</ListToolbar>
         {isHq && branches.isError && (
           <button
             className="w-full text-left text-sm text-ink-soft underline"
@@ -461,7 +451,7 @@ export default function AttendanceServicesPage() {
         </div>
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
-          <div className="overflow-x-auto"><ListTable
+          <div className="overflow-x-auto"><RegisterListAdapter
             tableId="services-list"
             label="Service register"
             recordType="service"
@@ -537,7 +527,7 @@ export default function AttendanceServicesPage() {
                   <span className="num text-right text-sm">
                     {service.attendanceCount ?? 0}
                   </span>
-                  <ServiceActions
+                  <ServiceActions data-register-action-menu
                     service={service}
                     canManage={!!canManage}
                     canDelete={!!canDelete}
@@ -569,7 +559,7 @@ export default function AttendanceServicesPage() {
                 </div>
               ))}
             </div>
-          </ListTable></div>
+          </RegisterListAdapter></div>
             {!rows.length && (
               <div className="services-tour-empty p-6">
                 <EmptyState

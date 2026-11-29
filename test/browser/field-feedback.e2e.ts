@@ -115,7 +115,7 @@ async function editingState(field: Locator) {
 }
 test.beforeEach(async ({ context }) => fixture(context));
 
-test("generated fields receive semantic prefixes without losing their native controls", async ({
+test("generated fields retain semantic metadata and plain paper controls", async ({
   page,
 }) => {
   await page.goto("/forms/public/feedback");
@@ -135,7 +135,7 @@ test("generated fields receive semantic prefixes without losing their native con
     await expect(field).toHaveAttribute("data-field-icon", icon);
     expect(
       await field.evaluate((el) => getComputedStyle(el).backgroundImage),
-    ).toContain("data:image/svg+xml");
+    ).toBe("none");
   }
   await expect(page.getByLabel("Date of birth")).toHaveAttribute(
     "type",
@@ -245,7 +245,7 @@ test("generated required-field errors turn borders red, shake, and clear when co
   expect(states.shaking).toBe(true);
   const color = await name.evaluate((el) => {
     const swatch = document.createElement("span");
-    swatch.style.color = "var(--destructive)";
+    swatch.style.color = "var(--form-danger, var(--destructive))";
     el.parentElement!.append(swatch);
     const color = getComputedStyle(swatch).color;
     swatch.remove();
@@ -403,7 +403,7 @@ test("raw controls added later get prefixes and native reset clears their feedba
   await expect(field).not.toHaveAttribute("aria-invalid", "true");
 });
 
-test("a narrow mobile layout keeps prefix space, cursor editing and no page overflow", async ({
+test("a narrow mobile paper form keeps text inset, cursor editing and no page overflow", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
@@ -417,7 +417,7 @@ test("a narrow mobile layout keeps prefix space, cursor editing and no page over
     await field.evaluate((el) =>
       parseFloat(getComputedStyle(el).paddingInlineStart),
     ),
-  ).toBeGreaterThanOrEqual(32);
+  ).toBeGreaterThanOrEqual(14);
   await field.press("Tab");
   await page.screenshot({
     path: "/tmp/belivrhq-field-feedback-mobile.png",

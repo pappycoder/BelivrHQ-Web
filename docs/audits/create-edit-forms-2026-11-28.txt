@@ -1,0 +1,632 @@
+CREATE & EDIT FORM INVENTORY — 28 NOVEMBER 2026
+Families include nested editors, inline workflows and retained source variations. The variant count lists branches/axes, not a count of distinct pages or every possible combination.
+
+F01 — Member — create page [Page]
+Module: people
+Fields: First/last name, birth date, gender, email, phone, WhatsApp, address, city, state, branch, family, relationship, head of family, photo, custom fields, notes
+Variations: Create; Guided sections; Review/save; Photo/no photo; Existing household linkage
+Details: Dedicated guided page with required-field progress, review and a live member preview. Its fields differ from the modal member editor.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/people/members/new/page.tsx:86
+
+F02 — Member — add/edit dialog [Modal]
+Module: people
+Fields: First/last name, email, phone, WhatsApp, birth date, gender, branch, address, city, state, status, notes, custom fields
+Variations: Add; Edit; HQ/branch scope; Custom fields
+Details: Uses GuidedRecordForm inside a modal. Status and existing record defaults matter; family/photo controls differ from the create page.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/members/member-form-dialog.tsx:110
+
+F03 — Visitor [Modal]
+Module: people
+Fields: First/last name, branch, gender, phone, WhatsApp, email, assigned staff
+Variations: Register; Edit; HQ/branch; Assigned/unassigned
+Details: Last name is optional here; member conversion requires a fuller identity. Assignment depends on available users.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/visitors/visitor-form-dialog.tsx:85
+
+F04 — Convert visitor to member [Modal]
+Module: people
+Fields: First/last name, email, phone, branch
+Variations: Prefilled visitor; HQ/branch; Conversion confirmation
+Details: A conversion workflow with prefilled values and a distinct save side effect, rather than a normal visitor update.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/visitors/convert-visitor-dialog.tsx:63
+
+F05 — Family [Modal]
+Module: people
+Fields: Family name, head of family
+Variations: Create; Edit; Optional family head
+Details: Small schema form with a searchable member relationship.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/families/family-form-dialog.tsx:64
+
+F06 — Add family member [Modal]
+Module: people
+Fields: Member, relationship to head, head-of-family switch
+Variations: Existing member; Relationship; Set head
+Details: Relationship editor, not a new member form. Existing family members are excluded/handled by domain logic.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/families/add-family-member-dialog.tsx:65
+
+F07 — Branch/location [Modal]
+Module: organisation
+Fields: Name, headquarters, address, city, state, country, phone, email
+Variations: Create; Edit; Headquarters; Country/state dependencies
+Details: Country/state controls are composed fields and headquarters is a meaningful domain flag.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/branches/branch-form-dialog.tsx:77
+
+F08 — Department [Modal]
+Module: organisation
+Fields: Name, parent department, branch, head member, description
+Variations: Create; Edit; Parent/none; HQ/branch; Head/none
+Details: Parent hierarchy and branch-dependent head choices must remain domain-owned.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/department-form-dialog.tsx:78
+
+F09 — Add department member [Modal]
+Module: organisation
+Fields: Member picker, department membership role
+Variations: Existing eligible member; Add to current department
+Details: Inline-declared modal on the department detail page; easy to miss when searching form filenames.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/department-detail-content.tsx:64
+
+F10 — Cell group [Modal]
+Module: organisation
+Fields: Name, branch, leader, meeting day, meeting time, address, latitude, longitude
+Variations: Create; Edit; Branch-scoped leader; Scheduled/unspecified meeting
+Details: Meeting schedule and geographic coordinates add validation/picker variations.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/cell-group-form-dialog.tsx:103
+
+F11 — Add cell-group member [Modal]
+Module: organisation
+Fields: Member, role
+Variations: Member; Group role; Existing member exclusion
+Details: Uses local state and a domain membership mutation instead of a full React Hook Form schema.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/cell-group-member-dialog.tsx:41
+
+F12 — Invite user / change role [Modal]
+Module: organisation
+Fields: Invite: first/last name, email, optional phone, role, branch. Edit-role: role
+Variations: Invite; Edit role; HQ/branch; Assignable-role restrictions
+Details: Two genuinely different forms inside one dialog component, with separate schemas and mutations.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/users/user-form-dialog.tsx:74
+
+F13 — Team account details [Inline page]
+Module: organisation
+Fields: First/last name, email, phone, branch, status
+Variations: View; Edit; Branch/status changes; Linked member display
+Details: Editable account information coexists with read-only identifiers and linked member information; do not count those display values as inputs.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/users/user-detail-content.tsx:86
+
+F14 — Create custom role [Modal]
+Module: organisation
+Fields: Role name, description
+Variations: Name/description; Generated role identity
+Details: A small schema dialog; grants are subsequently edited in a separate permission matrix.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/roles/create-role-dialog.tsx:63
+
+F15 — Role permission matrix [Inline page]
+Module: organisation
+Fields: Permission checkboxes, grouped module toggles, permission search
+Variations: Read/create/update/delete grants; Module/resource grouping; Own/all scopes; Reset confirmation
+Details: A matrix editor with special authorization semantics, not a scalar field list.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/roles/permission-matrix-editor.tsx:31
+
+F16 — Service/gathering [Modal]
+Module: gatherings
+Fields: Name, category, recurrence, weekday, start/end times, from/until dates, single date or date range, branch, counting active
+Variations: Create; Edit; Weekly; One-time; Multi-day; Recurring; Branch; Counting enabled/disabled
+Details: Local-state form with schedule-dependent fields. One-time, weekly, multi-day and recurrence rules cannot be flattened into static fields.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/attendance/service-form-dialog.tsx:115
+
+F17 — Event — create page [Page]
+Module: gatherings
+Fields: Title, type, description, recurrence, start/end, location, capacity, branch, free entry, ticket price
+Variations: Guided create; One-time; Weekly; Multi-day; Free/paid; Plan-restricted paid events; HQ/branch
+Details: Guided sections and live calendar preview; paid fields depend on plan grants and free-entry state.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/events/new/page.tsx:57
+
+F18 — Event — edit page [Page]
+Module: gatherings
+Fields: Title, type, description, recurrence, start/end, location, capacity, free entry, ticket price, branch
+Variations: Edit; Existing schedule; Free/paid; Branch reassignment; Loading/missing/error
+Details: Separate implementation from create. Defaults, update grants and returned route differ.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx:59
+
+F19 — Register event attendee [Modal]
+Module: gatherings
+Fields: Member picker; event identity supplied by the parent
+Variations: Free event only; Member selection; Capacity full; Already registered exclusion
+Details: Registers one member for a free event. It excludes existing registrations, enforces capacity and does not mark attendance. Paid-event ticket assignment is F20; this is not a visitor/tier registration form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/events/register-attendee-button.tsx:30
+
+F20 — Assign ticket manually [Modal]
+Module: gatherings
+Fields: Member picker; optional ticket tier for a paid event
+Variations: Manual member ticket; Free event; Paid event with optional tier
+Details: Inline modal titled Seat someone by hand, driven by the selected event.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/events/tickets/page.tsx:52
+
+F21 — Ticket tier [Modal]
+Module: gatherings
+Fields: Tier name, price in NGN, optional capacity, optional note
+Variations: Create; Edit; Limited/unlimited capacity
+Details: Small local-state form with money and capacity behavior.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/events/tiers/page.tsx:252
+
+F22 — Cell-group meeting attendance [Modal]
+Module: attendance
+Fields: Meeting date, person mode/picker, attendance status, new visitor first/last name/phone/email, notes
+Variations: Known member; Existing visitor; New visitor; Meeting day; Status
+Details: Combines attendance creation with optional visitor creation. Roster/member-loading states are part of the form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/cell-group-attendance-dialog.tsx:55
+
+F23 — Department meeting attendance [Modal]
+Module: attendance
+Fields: Meeting date, member or visitor name, attendance status, notes
+Variations: Member; Visitor; Present/late/absent/excused
+Details: A distinct department implementation with a different visitor entry pattern from cell-group attendance.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/department-attendance-panel.tsx:28
+
+F24 — Reported headcount [Inline + modal]
+Module: attendance
+Fields: Context/service, branch, date, total attendance, adults, children, male, female
+Variations: Create; Edit; Protected view; Inline; Dialog; Hidden; Service/event/cell-group/department context; Controlled date
+Details: Nested renderEntry/countInput helpers produce the real fields. One saved record per context/date, schedule checks, integer count rules and explicit edit intent are significant.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/attendance/general-attendance-panel.tsx:110
+
+F25 — Service walk-in [Inline page]
+Module: attendance
+Fields: First name, last name, phone, email, service/date context
+Variations: Known attendee roster; Walk-in visitor; Quick check-in
+Details: The walk-in form lives inside the check-in page; the named roster is a separate editable workflow.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/attendance/check-in/page.tsx:59
+
+F26 — Event walk-in [Inline page]
+Module: attendance
+Fields: First name, last name, phone, optional email, optional gender
+Variations: Selected event/date; Walk-in visitor; Ticket context
+Details: Similar to service walk-in but not field-identical; event/date/ticket behavior differs.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/gatherings/events/check-in/page.tsx:75
+
+F27 — Named attendance roster editor [Inline table]
+Module: attendance
+Fields: Draft row selection checkboxes; header Edit/Cancel; recorded status display; parent-owned check-in action
+Variations: Service; Event; View/edit; Individual/bulk selection
+Details: A row/bulk editor that must not be replaced with a generic modal field array.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/attendance/attendance-roster-table.tsx:45
+
+F28 — Meeting attendance table — supporting view [Supporting table]
+Module: attendance
+Fields: Date, search, status and sort filters; recording action supplied by the parent
+Variations: Date/search/status filtering; Sorting; Supplied Record attendance action
+Details: This table displays and filters meeting records. Its controls are not an edit form. New recording is supplied by F22/F23; headcount editing is F24.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/departments/meeting-attendance-table.tsx:43
+
+F29 — Record giving [Modal]
+Module: giving
+Fields: Giving date, branch, amount, method, category or new category name, giver/context pickers, notes
+Variations: General; Member; Service; Event; Cash/bank transfer; Existing/new category; Overall total; Branch
+Details: Composed GivingFormSection/PlainSection variants; local-state validation, context-dependent lookups and optional category creation.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/giving/record-cash-dialog.tsx:58
+
+F30 — Recurring giving [Modal]
+Module: giving
+Fields: Branch, member, category, payer email, amount, frequency
+Variations: Member; Branch; Frequency; Payment authorization flow
+Details: Creates a payment-backed schedule, with payment/authorization outcomes that need a domain action slot.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/giving/recurring-giving-dialog.tsx:43
+
+F31 — Cell-group meeting giving [Modal]
+Module: giving
+Fields: Meeting date, combined amount, category, method, notes
+Variations: One meeting/one combined total; Category; Method
+Details: One total per meeting; not an individual donation form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/giving/cell-group-giving-panel.tsx:31
+
+F32 — Giving fund/category [Modal]
+Module: giving
+Fields: Category name, optional purpose
+Variations: Create; Edit
+Details: An inline-declared local-state dialog with click-driven save behavior.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/giving/funds/page.tsx:323
+
+F33 — Asset record [Page + modal]
+Module: assets
+Fields: Name, asset tag, category, brand, model, serial number, description, image, branch, department, custodian, storage location, condition, status, purchase date/price, current/salvage value, useful life, depreciation method, notes
+Variations: Create page; Edit page; Dialog presentation; Status on edit; Branch/department/custodian; Depreciation methods; Image file / URL / removal
+Details: Already shares domain form content between page and modal via presentation. Uses a guided page with preview versus a standard modal form. Image file inputs use the shared 5 MB media image limit; the image field also supports a URL. Current source route callers use presentation="page"; the dialog option is retained and can be rendered in isolation.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/asset-form-dialog.tsx:148
+
+F34 — Asset category [Modal]
+Module: assets
+Fields: Category name, description
+Variations: Create; Edit
+Details: Standard small React Hook Form/Zod dialog.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/category-form-dialog.tsx:61
+
+F35 — Loan asset [Modal]
+Module: assets
+Fields: Member picker or external borrower name, expected return date, condition before, notes
+Variations: Member borrower; External borrower; Condition
+Details: Mutually alternative borrower inputs and an asset context supplied by the caller.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/loan-form-dialog.tsx:66
+
+F36 — Return loan [Modal]
+Module: assets
+Fields: Actual return date, condition after, notes
+Variations: Existing loan return; Final condition
+Details: A workflow update with asset/loan identity supplied by its caller.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/return-loan-dialog.tsx:66
+
+F37 — Maintenance [Modal]
+Module: assets
+Fields: Type, scheduled date, status, completed date, cost, performed by, description, notes
+Variations: Schedule; Edit; Status-dependent completion; Completed date
+Details: Create/edit plus status-dependent completion fields and monetary/date inputs.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/maintenance-form-dialog.tsx:103
+
+F38 — Sermon [Page]
+Module: library
+Fields: Title, speaker, date, scripture, series, tags, duration minutes/seconds, description, audio, video, branch assignment
+Variations: Create; Edit; Live preview; New/existing speaker/series; Tags; Audio/video upload; Save recording separately; Audio file / URL; Video file / URL; Without preview (component option)
+Details: Page editor with taxonomy comboboxes, chips and uploads. Media-only saves have a separate mutation path from details.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/sermons/sermon-form.tsx:84
+
+F39 — Form builder [Page]
+Module: forms
+Fields: Title, description, questions, status, unique field, submission limit, template flag, public submissions, branch
+Variations: Create; Edit; Builder steps; Edit/respondent preview; Template/form; Draft/published/closed; Without preview (component option)
+Details: Builder with nested array editing, reordering, preview and settings; cannot be treated as an ordinary flat record form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/forms/form-form.tsx:153
+
+F40 — Question/field editor [Nested editor]
+Module: forms
+Fields: Question label, answer type, required answer, options, field key
+Variations: Text; Email; Phone; Number; Date; Textarea; Dropdown; Checkbox; Add/remove/reorder/drag
+Details: Eight answer types; options apply to dropdown/checkbox. Stable field keys and question ordering matter.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/forms/form-fields-editor.tsx:39
+
+F41 — Form settings editor [Nested editor]
+Module: forms
+Fields: Status, unique/dedupe field, submission limit, template toggle, public submissions toggle
+Variations: Status; Dedupe; Unlimited/limited; Reusable template; Public/private
+Details: Nested settings currently composed inside the builder, rather than an independent save surface.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/forms/form-settings-card.tsx:36
+
+F42 — Staff form submission [Page]
+Module: forms
+Fields: Generated question fields, attachment files
+Variations: Eight dynamic answer types; Required/optional; Attachments; Submission limits
+Details: The form definition determines the inputs; runtime validation and attachment pipeline differ from record editing.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/library/forms/[formId]/fill/page.tsx:28
+
+F43 — Public form submission [Public page]
+Module: forms
+Fields: Generated question fields, attachments, anti-bot proof
+Variations: Public token; Dynamic questions; Attachments; Bot protection; Closed/limit/duplicate/success states
+Details: Public frame and token lifecycle; no workspace shell or staff permission model.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/forms/public/[publicToken]/page.tsx:55
+
+F44 — Public member/visitor registration [Public page]
+Module: forms
+Fields: Generated intake questions
+Variations: Member definition; Visitor definition; Required/optional; Bot protection; Pending review
+Details: Creates a pending registration, not an accepted member/visitor directly.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/register/public/[token]/page.tsx:33
+
+F45 — Change form status [Modal]
+Module: forms
+Fields: New status
+Variations: Draft; Published; Closed
+Details: Status workflow modal with confirmation semantics, not a full builder edit.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/forms/form-status-dialog.tsx:32
+
+F46 — Review/reject submission [Modal]
+Module: forms
+Fields: Review decision, rejection reason
+Variations: Review; Reject; Required rejection reason
+Details: Review state and rejection reasons belong to the domain workflow.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/forms/submission-status-dialog.tsx:31
+
+F47 — Review intake registration [Modal]
+Module: forms
+Fields: Submitted answers/read-only detail, confirmation decision
+Variations: Member; Visitor; Accept; Permanently reject; Review answers
+Details: Review and confirmation are not normal person edit forms; accepting materializes a record, rejecting is a separate destructive workflow.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/intake/intake-register.tsx:244
+
+F48 — Media upload / new folder name [Modal]
+Module: media
+Fields: Files, existing folder, new folder name
+Variations: Multiple files; Image/audio/video/document; Existing folder; New folder; Per-file progress
+Details: Folder creation is embedded in upload; there is no separate create-folder form on the folders index. Images may be transformed; upload progress/errors are first-class states.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/library/media/page.tsx:403
+
+F49 — Media visibility [Modal]
+Module: media
+Fields: Visibility choice chips
+Variations: Public; Members; Leadership; Unchanged/changed
+Details: No conventional text inputs or form element: a choice editor with a domain save button.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/library/media/page.tsx:112
+
+F50 — Message template — active register dialog [Modal]
+Module: communication
+Fields: Name, channel, category, language, content, comma-separated variables, published checkbox
+Variations: Create; Edit; WhatsApp/SMS/email; Published/unpublished
+Details: Local-state implementation used by the current route. Different from the larger legacy schema component below.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/connect/templates/page.tsx:96
+
+F51 — Message template — alternate component [Modal]
+Module: communication
+Fields: Name, channel, category, language, content, variables, status
+Variations: Create; Edit; Channel/category/status; Variable chips
+Details: Separate 900px React Hook Form/Zod implementation; retain as a source variation and verify route reachability rather than assuming it is the active dialog.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/communication/template-form-dialog.tsx:92
+
+F52 — Broadcast composer [Modal]
+Module: communication
+Fields: Name, channel, template, audience, branch, gender, scheduled datetime
+Variations: Send now; Schedule; Channel-specific published templates; Audience/branch/gender
+Details: Send/schedule actions and template/channel dependencies are different from saving an ordinary record.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/connect/broadcasts/page.tsx:95
+
+F53 — Broadcast branch editor [Modal]
+Module: communication
+Fields: Branch assignment
+Variations: Existing broadcast; Branch assignment
+Details: Source component for a narrow update workflow; route reachability must be distinguished from the active composer.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/communication/broadcast-branch-dialog.tsx:23
+
+F54 — Text/WhatsApp composer [Modal]
+Module: communication
+Fields: Recipient phone, message
+Variations: New; Reply with recipient prefilled; WhatsApp with SMS fallback
+Details: Send behavior and reply defaults; no ordinary create/edit record label.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/connect/messages/page.tsx:75
+
+F55 — Internal email composer [Modal]
+Module: communication
+Fields: Recipient chips/contact picker, subject, body
+Variations: Compose; Reply; Prefilled recipients/body/subject
+Details: Multi-recipient editor and reply threading; local state and send mutation.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/email/compose-email-dialog.tsx:47
+
+F56 — Pastoral note [Modal]
+Module: pastoral
+Fields: Member, content, confidentiality, tags
+Variations: Create; Edit; Standard/confidential/restricted; Tags
+Details: Confidentiality and tagging are meaningful domain state; tag chips differ from a plain input.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/pastoral/note-form-dialog.tsx:95
+
+F57 — Life event [Modal]
+Module: pastoral
+Fields: Member, type, date, notes
+Variations: Add; Life-event type choices
+Details: Current component creates records; do not invent an edit mode merely because the registry has actions.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/pastoral/life-event-form-dialog.tsx:61
+
+F58 — Segment builder [Preview only]
+Module: people
+Fields: Name, rule field/operator/value
+Variations: Named segment; First rule; Rule choices
+Details: A description-only rule preview. The current action explicitly does not save a segment or run the query; it must not be counted as a persisted create form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/people/segments/page.tsx:317
+
+F59 — Own profile [Inline page]
+Module: settings
+Fields: First name, last name, phone, profile photo; email read-only
+Variations: View/edit; Avatar replace/remove; Admin-managed email
+Details: User profile editing and avatar pipeline; email is displayed but not an editable field here.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/settings/profile/page.tsx:40
+
+F60 — Church details [Inline page]
+Module: settings
+Fields: Name, denomination, phone, website, address, city, state, country, logo
+Variations: View/edit; Logo upload; Country/state
+Details: Inline React Hook Form/Zod editor with composed InfoField and logo control.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/general-settings-tab.tsx:196
+
+F61 — Church email [Modal]
+Module: settings
+Fields: New email address
+Variations: Change email; Success/failure
+Details: A distinct email update form with its own schema and mutation. The source describes sign-in/profile/church email as unified; it is not just a field in the general church details form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/general-settings-tab.tsx:338
+
+F62 — Church preferences [Inline page]
+Module: settings
+Fields: Timezone selector, currency selector
+Variations: Timezone; Currency
+Details: Inline preference saves; not a create modal.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/general-settings-tab.tsx:445
+
+F63 — Provider account creation [Modal]
+Module: settings
+Fields: Provider, account label, provider-defined credentials
+Variations: Provider-specific credentials; Secret/nonsecret; Optional fields; Region/origin choices
+Details: Credential fields come from the provider catalog. Provider schema is captured separately; existing secret values are not ordinary editable defaults.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/integration-settings-tab.tsx:356
+
+F64 — Channel configuration [Inline page]
+Module: settings
+Fields: Account source/mode, provider account, sender/from/channel settings, test recipient
+Variations: Email; WhatsApp; SMS; Voice; Payments; Custom/disabled; Provider-dependent fields; Test
+Details: Multiple dynamically generated forms per channel/provider plus a separate test-send form. Save and test are distinct operations.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/integration-settings-tab.tsx:826
+
+F65 — Service routing [Inline host]
+Module: settings
+Fields: Provider-account routing selectors
+Variations: Email; WhatsApp; SMS; Voice; Payment service bindings
+Details: Navigation/host for the five ChannelSettings variants in F64. It renders the selected channel editor; it is not an additional independent save form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/integration-settings-tab.tsx:356
+
+F66 — Appearance preferences [Inline page]
+Module: settings
+Fields: Theme, brand preset, custom color
+Variations: Light/dark/system; Preset brand; Custom color
+Details: Local preference editor included as a variation; it is not a domain record creation form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/settings/appearance/page.tsx:25
+
+F67 — Change password — active page [Inline page]
+Module: security
+Fields: Current password, new password, confirm password
+Variations: Masked/revealed; Current/new/confirmation
+Details: Credential update with manual validation and pending/error state.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/settings/security/page.tsx:27
+
+F68 — Change password — alternate dialog [Modal]
+Module: security
+Fields: Current password, new password, confirm new password
+Variations: Current/new/confirmation; Per-field reveal
+Details: Separate schema dialog used by an alternate settings component; flag source reachability.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/settings/change-password-dialog.tsx:82
+
+F69 — MFA setup, disable and recovery regeneration [Inline page]
+Module: security
+Fields: Six-digit authenticator code, password/code verification, recovery-code display
+Variations: Enroll; QR/secret; Verify; Disable; Regenerate recovery codes
+Details: Several security workflows and intermediate states, not just a single code input.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/settings/security/page.tsx:138
+
+F70 — Sign in and second factor [Auth page]
+Module: auth
+Fields: Email, password; verification code or recovery code
+Variations: Email/password; Authenticator code; Recovery code; Back to sign-in
+Details: Auth wrapper with different challenge stages; an auth form variation separate from workspace record creation.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/login/page.tsx:28
+
+F71 — Church registration wizard [Auth page]
+Module: auth
+Fields: Church name/address/phone/denomination; admin first/last/email/password/confirm; plan, billing cycle, legal checkbox
+Variations: Church; Administrator; Plan/billing; Review/legal acceptance; Checkout continuation
+Details: Multi-step registration and subsequent checkout; password and legal constraints cannot be generalized into record-form defaults.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/register/page.tsx:54
+
+F72 — Forgot password [Auth page]
+Module: auth
+Fields: Email address
+Variations: Email entry; Sent confirmation
+Details: Public recovery request with success state.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/forgot-password/page.tsx:20
+
+F73 — Reset password [Auth page]
+Module: auth
+Fields: New password, confirmation
+Variations: Valid token; Invalid/expired; Success
+Details: Token lifecycle and password validation, not an ordinary edit page.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/reset-password/page.tsx:36
+
+F74 — Accept invitation [Auth page]
+Module: auth
+Fields: Password, confirmation
+Variations: Loading; Valid invitation; Expired/error; Accepted
+Details: Invitation identity/context is supplied by token; acceptance creates account access.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/accept-invitation/page.tsx:18
+
+F75 — Subscription checkout [Page]
+Module: billing
+Fields: Plan radio choices, billing period, payment currency; checkout transition and payment outcome
+Variations: Plan; Monthly/annual; Currency; Subscription/payment outcome
+Details: Hosted payment transition; distinguish its selection fields from fields in the external checkout.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/billing/registration-checkout.tsx:52
+
+F76 — People spreadsheet import [Page wizard]
+Module: imports
+Fields: Spreadsheet/CSV file, branch, source-column mappings, row validation preview
+Variations: Members; Visitors; Select file; Map; Preview; Invalid/duplicate rows; Import result
+Details: Bulk-create workflow with dynamic columns, worker parsing and progress/result states.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/shared/people-import-page.tsx:119
+
+F77 — Public registration-link setup [Modal]
+Module: forms
+Fields: Branch, generated public registration URL
+Variations: Members; Visitors; HQ chooses branch; Branch fixed; Copy/open public link
+Details: A setup/link-generation form rather than a person create form.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/intake/intake-register.tsx:112
+
+F78 — Save list view [Modal]
+Module: local
+Fields: View name
+Variations: Create/update by name; Private local browser persistence
+Details: Private browser persistence through SavedListViews, rendered by ListToolbar only with inlineFilters. Current direct callers are Inbox and Search; imported shared toolbar paths alone do not prove visibility.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/shared/saved-list-views.tsx:17
+
+F79 — Save report preset [Modal]
+Module: local
+Fields: Preset name
+Variations: Create/replace named preset; Local persistence
+Details: Stores report sections/period/branch settings under a user-private browser name.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/reports/report-presets.tsx:11
+
+F80 — Offline workspace editors [Hidden workspace]
+Module: offline
+Fields: Offline member/visitor first name, last name, email, phone; dynamic offline form answers
+Variations: Member create/edit; Visitor create/edit; Dynamic form draft; Queued submission; Locked/expired workspace
+Details: Source-retained offline contact editors and dynamic form answering. Its production entry is commented out in /offline; source evidence is included without claiming a currently accessible editor.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/offline/offline-workspace.tsx:69
+
+F81 — Assistant question composer [Sheet]
+Module: auxiliary
+Fields: Question textarea
+Variations: New question; Conversation continuation; Pending/error
+Details: Auxiliary composer imported by the alternate WorkspaceFrame header. The current Paper WorkspaceShell does not mount that header; no active page import path was found.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assistant/ask-belivrhq.tsx:49
+
+F82 — Member quick admin note [Inline page]
+Module: people
+Fields: Admin note textarea
+Variations: Append note; Member update grant
+Details: Separate quick-note mutation on member detail; different from confidential pastoral notes.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/people/members/[memberId]/member-detail.tsx:66
+
+F83 — Team roles and HQ access [Inline page]
+Module: organisation
+Fields: Role choice chips, Admin HQ switch
+Variations: Single role; Multiple roles with plan feature; HQ cross-branch toggle; Effective permissions display
+Details: Role selection uses explicit Save Roles; HQ access toggles save immediately with stricter grants and self-account restrictions.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/users/user-detail-content.tsx:362
+
+F84 — Visitor follow-up stage [Inline row/card]
+Module: people
+Fields: Follow-up stage selector
+Variations: List dropdown; Board dropdown; Drag to stage; Confirmation; Detail-page equivalent
+Details: A confirmed inline field update. The Converted stage alone does not perform visitor-to-member conversion.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/people/visitors/follow-up/page.tsx:109
+
+F85 — Member custom fields [Nested editor]
+Module: people
+Fields: Label/key, value
+Variations: Add/remove rows; Key/value; Existing JSON values
+Details: Repeatable arbitrary member metadata. Empty keys are dropped; duplicate keys resolve last-wins. This differs from the public form definition field types.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/members/custom-fields-editor.tsx:52
+
+F86 — Appointment [Modal]
+Module: scheduling
+Fields: Pastor/with, person or visitor/who, inline visitor first/last/phone/email, title, scheduled datetime, location, status, purpose/notes
+Variations: Create; Edit; Person; Existing visitor; New visitor; Appointment status
+Details: Cross-field schema chooses person versus visitor and may create a visitor before the appointment mutation.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/appointments/appointment-form-dialog.tsx:124
+
+F87 — Signed-in subscription management [Page]
+Module: billing
+Fields: Plan choice, billing period, display/pricing currency, payment currency, fixed payment provider
+Variations: Manage current plan; Renew; Upgrade; Scheduled downgrade; Cancel scheduled change; Pending checkout; Verification outcome
+Details: Separate from registration checkout. The signed-in page manages existing subscription state, quotes, scheduled changes and payment history. The source fixes the payment provider to Flutterwave.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(auth)/subscription/page.tsx:75
+
+F88 — Report studio configuration [Page editor]
+Module: reports
+Fields: Reporting period, branch, report block checkboxes, block order, preview mode, zoom, export format
+Variations: Period; Branch; Financial/attendance/membership blocks; Reorder; Print/overview preview; Zoom; PDF/XLSX/CSV output
+Details: A report-configuration editor with a custom preview. Saving a reusable named setup uses the separate preset dialog in F79.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/app/(paper)/insights/reports/page.tsx:62
+
+F89 — Meeting/church member roster picker [Nested roster]
+Module: attendance
+Fields: Member selection, search, select-all, parent-provided meeting controls, save/cancel
+Variations: View/edit; Member search; Select all; Group adapters; Church adapter; Batch save; Partial failure/retry
+Details: Distinct from F27 AttendanceRosterTable. This implementation owns local selection and submits member IDs in batches of 200, retaining unsaved selections after partial failure.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/attendance/member-attendance-roster.tsx:28
+
+F90 — Choose equipment — asset selection step [Modal selection]
+Module: assets
+Fields: Asset search, asset choice rows, previous/next page
+Variations: Loan workflow; Maintenance workflow; Search; Pagination; Select equipment
+Details: A separate Choose equipment modal before the loan or maintenance form. Selection supplies the asset context to F35/F37; it does not create the asset.
+Source: /home/pappy-coder/Projects/belivrhq-project/BelivrHQ-Web/src/components/assets/asset-worklist.tsx:105

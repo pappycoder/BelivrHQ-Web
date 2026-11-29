@@ -1,4 +1,7 @@
 "use client";
+import { DetailField } from "@/components/details/detail-page";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { formatStatusLabel } from "@/lib/status-label";
@@ -67,12 +70,7 @@ const PERMISSION_ACTIONS = ["create", "read", "update", "delete", "view"];
 type PermissionRow = [resource: string, actions: Map<string, EffectivePermission>];
 
 function DataRow({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex justify-between py-2 border-b border-border/50 last:border-0">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="text-sm font-medium">{value}</span>
-    </div>
-  );
+  return <DetailField label={label} value={value}/>;
 }
 
 function formatDate(value?: string): string {
@@ -143,12 +141,12 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
   };
 
   return (
-    <div className="space-y-4">
+    <PageForm><div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg">Account Information</CardTitle>
           {editing && canUpdate ? (
-            <div className="flex gap-2">
+            <FormActions className="flex gap-2">
               <Button
                 size="sm"
                 variant="outline"
@@ -166,7 +164,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
                 )}
                 Save
               </Button>
-            </div>
+            </FormActions>
           ) : canUpdate ? (
             <Button size="sm" variant="outline" onClick={() => setEditing(true)}>
               <Pencil className="h-4 w-4 mr-1" />
@@ -247,9 +245,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
               </div>
             </div>
           ) : (
-            <div>
-              <DataRow label="Profile ID" value={user.profileId} />
-              <DataRow label="User ID" value={user.userId} />
+            <div data-detail-fields>
               <DataRow label="First Name" value={user.firstName} />
               <DataRow label="Last Name" value={user.lastName} />
               <DataRow label="Email" value={user.email || "Not set"} />
@@ -261,6 +257,8 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
               />
               <DataRow label="Created" value={formatDate(user.createdAt)} />
               <DataRow label="Last Updated" value={formatDate(user.updatedAt)} />
+              <DataRow label="Profile ID" value={user.profileId} />
+              <DataRow label="User ID" value={user.userId} />
             </div>
           )}
         </CardContent>
@@ -297,7 +295,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
           </CardContent>
         </Card>
       )}
-    </div>
+    </div></PageForm>
   );
 }
 
@@ -456,19 +454,19 @@ function RolePermissionsTab({ user }: RolePermissionsTabProps) {
   const grantedCount = user.effectivePermissions?.length ?? 0;
 
   return (
-    <div className="space-y-4">
+    <PageForm isDirty={dirty}><div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg">Assigned Roles</CardTitle>
           {dirty && canManageRoles && (
-            <Button size="sm" onClick={handleSave} disabled={updateUserRoles.isPending}>
+            <FormActions><Button size="sm" onClick={handleSave} disabled={updateUserRoles.isPending}>
               {updateUserRoles.isPending ? (
                 <Loader2 className="h-4 w-4 mr-1 animate-spin" />
               ) : (
                 <Save className="h-4 w-4 mr-1" />
               )}
               Save Roles
-            </Button>
+            </Button></FormActions>
           )}
         </CardHeader>
         <CardContent className="space-y-3">
@@ -565,7 +563,7 @@ function RolePermissionsTab({ user }: RolePermissionsTabProps) {
           )}
         </CardContent>
       </Card>
-    </div>
+    </div></PageForm>
   );
 }
 

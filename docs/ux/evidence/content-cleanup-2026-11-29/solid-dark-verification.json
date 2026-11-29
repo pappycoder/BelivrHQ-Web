@@ -1,0 +1,16 @@
+{
+  "change": "Disabled the shared grain overlay in dark mode",
+  "browserChecks": 4,
+  "viewports": [
+    390,
+    1440
+  ],
+  "darkPseudoElement": {
+    "content": "none",
+    "display": "none",
+    "backgroundImage": "none"
+  },
+  "darkCanvas": "#121212",
+  "lightTexture": "preserved",
+  "galleryRefresh": "Visitor pipeline captures refreshed; other captures predate this texture-only follow-up"
+}

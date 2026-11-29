@@ -1,14 +1,15 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { PageQueryError } from "@/components/shared/page-query-error";
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -18,51 +19,47 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
-import * as React from "react";
 import {
-  Archive,
-  ArchiveRestore,
-  Layers,
-  PencilLine,
-  Plus,
-  Trash2,
-  Wallet,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  RowActions,
+EmptyState,
+FilterChip,
+RowActions,
 } from "@/components/paper/primitives";
-import {
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useGivingCategories,
-  useCreateGivingCategory,
-  useUpdateGivingCategory,
-  useArchiveGivingCategory,
-  useRestoreArchiveGivingCategory,
-  useDeleteGivingCategory,
-  type GivingCategory,
+useArchiveGivingCategory,
+useCreateGivingCategory,
+useDeleteGivingCategory,
+useGivingCategories,
+useRestoreArchiveGivingCategory,
+useUpdateGivingCategory,
+type GivingCategory,
 } from "@/hooks/use-giving";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { getToastErrorMessage,toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import {
+Archive,
+ArchiveRestore,
+Layers,
+PencilLine,
+Plus,
+Trash2,
+Wallet,
+} from "lucide-react";
+import * as React from "react";
 
 const TONES = [
   "var(--chart-1)",
@@ -184,15 +181,13 @@ export default function GivingFundsPage() {
           }
         />)
       ) : (
-        <StaggerGroup className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-          {rows.map((category, index) => (
-            <StaggerItem key={category.categoryId}>
-              <div className="group flex items-center gap-4 px-5 py-3.5">
-                <span
+        <UnifiedRegisterTable extraFields tableId={"giving-funds"} label="Giving funds" mode="server" embedded records={rows} recordId={(category) => String(category.categoryId)} columns={[{ id: "fund", label: "Fund", fixed: "left", cell: (category) => {
+const index = rows.indexOf(category);
+return (<div className="flex min-w-0 items-center gap-2"><span
                   className="size-2.5 shrink-0 rounded-full"
                   style={{ background: TONES[index % TONES.length] }}
                 />
-                <span className="min-w-0 flex-1">
+<span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <span className="truncate text-sm font-semibold">
                       {category.name}
@@ -210,8 +205,10 @@ export default function GivingFundsPage() {
                     {category.description ||
                       `Opened ${formatDate(category.createdAt)}`}
                   </span>
-                </span>
-                <RowActions
+                </span></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (category) => {
+
+return (<div className="flex min-w-0 items-center gap-2"><RowActions
                   actions={[
                     canUpdate &&
                       !category.archivedAt && {
@@ -255,11 +252,7 @@ export default function GivingFundsPage() {
                         onSelect: () => setDeleteTarget(category),
                       },
                   ]}
-                />
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+                /></div>); } }]} />
       )}
 
       <FundFormDialog

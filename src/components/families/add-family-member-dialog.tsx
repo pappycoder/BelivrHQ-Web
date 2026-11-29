@@ -108,7 +108,7 @@ export function AddFamilyMemberDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={addMutation.isPending}
         className={`${peopleWorkspaceClass} sm:max-w-[460px] rounded-2xl`}
       >
         <DialogHeader>

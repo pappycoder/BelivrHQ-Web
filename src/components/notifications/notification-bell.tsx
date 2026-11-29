@@ -25,7 +25,7 @@ import {
   type Notification,
   type NotificationType,
 } from "@/hooks/use-notifications";
-import { NotificationsDrawer } from "@/components/notifications/notifications-drawer";
+import Link from "next/link";
 import { NotificationDetailDialog } from "@/components/notifications/notification-detail-dialog";
 
 const PREVIEW_LIMIT = 5;
@@ -41,7 +41,6 @@ interface NotificationBellProps {
 }
 
 export function NotificationBell({ compact = false }: NotificationBellProps) {
-  const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [previewOpen, setPreviewOpen] = React.useState(false);
   const [selected, setSelected] = React.useState<Notification | null>(null);
 
@@ -87,9 +86,9 @@ export function NotificationBell({ compact = false }: NotificationBellProps) {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-80 p-0" align="end">
+          <DropdownMenuContent className="w-[min(28rem,calc(100vw-2rem))] p-0" align="end">
             <DropdownMenuLabel className="flex items-center justify-between px-4 py-3 border-b border-border">
-              <span className="text-sm font-semibold">
+              <span className="text-base font-semibold">
                 Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
               </span>
               {unreadCount > 0 && (
@@ -97,7 +96,7 @@ export function NotificationBell({ compact = false }: NotificationBellProps) {
                   type="button"
                   onClick={handleMarkAllRead}
                   disabled={markAllAsRead.isPending}
-                  className="text-sm text-primary inline-flex items-center gap-1 disabled:opacity-50"
+                  className="text-base text-primary inline-flex items-center gap-1 disabled:opacity-50"
                 >
                   {markAllAsRead.isPending ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
@@ -117,7 +116,7 @@ export function NotificationBell({ compact = false }: NotificationBellProps) {
                   ))}
                 </div>
               ) : preview.length === 0 ? (
-                <p className="px-4 py-8 text-center text-sm text-muted-foreground">
+                <p className="px-4 py-8 text-center text-base text-muted-foreground">
                   No notifications yet.
                 </p>
               ) : (
@@ -134,13 +133,13 @@ export function NotificationBell({ compact = false }: NotificationBellProps) {
                       )}
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-medium text-foreground truncate">
+                      <span className="block text-base font-medium text-foreground truncate">
                         {n.title}
                       </span>
-                      <span className="block text-sm text-muted-foreground line-clamp-2">
+                      <span className="block text-base text-muted-foreground line-clamp-2">
                         {n.body}
                       </span>
-                      <span className="mt-1 block text-sm text-muted-foreground">
+                      <span className="mt-1 block text-base text-muted-foreground">
                         {NOTIFICATION_TYPE_LABELS[n.type as NotificationType] ?? n.type} ·{" "}
                         {formatRelativeTime(n.createdAt)}
                       </span>
@@ -153,21 +152,16 @@ export function NotificationBell({ compact = false }: NotificationBellProps) {
             <DropdownMenuSeparator />
             <div className="p-2">
               <DropdownMenuItem
-                onSelect={() => setDrawerOpen(true)}
-                className="justify-center rounded-md text-center text-sm font-medium"
+                asChild
+                className="justify-center rounded-md text-center text-base font-medium"
               >
-                View all
+                <Link href="/notifications">View all</Link>
               </DropdownMenuItem>
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
-      <NotificationsDrawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        onOpenNotification={handleOpenNotification}
-      />
 
       <NotificationDetailDialog
         notification={selected}

@@ -166,6 +166,15 @@ export function FieldFeedback() {
           }
         }
       }
+      const siblings = Array.from(control.parentElement?.children ?? []).filter(node => node !== control);
+      const overlay = (side: "start" | "end") => siblings.some(node => {
+        const classes = node.getAttribute("class") ?? "";
+        return /absolute/.test(classes) && (side === "start" ? /(?:left|start)-/.test(classes) : /(?:right|end)-/.test(classes));
+      });
+      if (overlay("start")) control.dataset.fieldOverlayPrefix = "true";
+      else delete control.dataset.fieldOverlayPrefix;
+      if (overlay("end")) control.dataset.fieldOverlaySuffix = "true";
+      else delete control.dataset.fieldOverlaySuffix;
       marked.add(control);
       control.classList.add("app-field");
       if (

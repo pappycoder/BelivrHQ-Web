@@ -1,4 +1,8 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
+import { useRouter } from "next/navigation";
+
+import { useSermonManagement } from "@/components/sermons/use-sermon-management";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
@@ -58,6 +62,8 @@ export default function SermonDetailPage({
   params: Promise<{ sermonId: string }>;
 }) {
   const { sermonId } = React.use(params);
+  const router = useRouter();
+  const management = useSermonManagement(() => router.push("/library/sermons"));
   const { can, ready } = usePermissions();
   const canUpdate = ready && can("sermons", "update");
 
@@ -102,64 +108,20 @@ export default function SermonDetailPage({
   const siblings = (related.data?.data ?? []).filter((r) => r.sermonId !== s.sermonId);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
+      {management.dialog}
       <DetailNavigation><Link href="/library/sermons" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
         <ArrowLeft className="size-3" /> Library · Sermons
       </Link></DetailNavigation>
 
-      <div className="paper-card overflow-hidden rounded-2xl">
-        <div className="h-2 bg-[linear-gradient(90deg,var(--brand),var(--gold)_55%,var(--moss))]" />
-        <div className="flex flex-wrap items-start justify-between gap-4 p-5 md:p-6">
-          <div className="min-w-0 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {s.seriesName ? (
-                <Link href={`/library/sermons?series=${encodeURIComponent(s.seriesName)}`}>
-                  <Tag tone="brand">{s.seriesName}</Tag>
-                </Link>
-              ) : null}
-              <Tag tone="neutral">{fmtDate(s.sermonDate)}</Tag>
-              {s.branchName ? <Tag tone="sky">{s.branchName}</Tag> : null}
-              {s.archivedAt ? <Tag tone="rose">Archived</Tag> : null}
-            </div>
-            <h1 className="min-w-0 max-w-full [overflow-wrap:anywhere] font-display text-[clamp(1.5rem,3vw,2.2rem)] font-semibold leading-tight tracking-tight">
-              {s.title}
-            </h1>
-            <p className="text-sm text-ink-soft">
-              {s.speaker ?? "Unknown speaker"}
-              {s.scriptureReference ? <span className="ml-2 font-mono text-brand">{s.scriptureReference}</span> : null}
-              {s.durationSeconds ? <span className="num ml-2 text-ink-faint">{duration(s.durationSeconds)}</span> : null}
-            </p>
-            {s.tags?.length ? (
-              <p className="flex flex-wrap gap-1.5">
-                {s.tags.map((t) => <Tag key={t} tone="gold">{t}</Tag>)}
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant={isBookmarked ? "default" : "outline"}
-              size="sm"
-              className={isBookmarked ? "h-8 gap-1.5 rounded-full text-sm" : "h-8 gap-1.5 rounded-full border-line bg-card text-sm"}
-              disabled={toggleBookmark.isPending}
-              onClick={() => toggleBookmark.mutate(isBookmarked, {
-                onSuccess: () => toast(isBookmarked ? "Removed from your library." : "Saved to your library."),
-              })}
-            >
-              {isBookmarked ? <BookmarkCheck className="size-3.5" /> : <Bookmark className="size-3.5" />}
-              {isBookmarked ? "Saved" : "Save"}
-            </Button>
-            {canUpdate ? (
-              <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                <Link href={`/library/sermons/${s.sermonId}/edit`}>
-                  <PencilLine className="size-3.5" /> Edit
-                </Link>
-              </Button>
-            ) : null}
-          </div>
-        </div>
+      <div className="space-y-4">
+
+        <DetailHeader eyebrow="Sermon" title={s.title} subtitle={<>{s.speaker??"Unknown speaker"}{s.scriptureReference&&<span className="ml-2 font-mono text-brand">{s.scriptureReference}</span>}{s.durationSeconds&&<span className="num ml-2 text-ink-faint">{duration(s.durationSeconds)}</span>}</>} badges={<>{s.seriesName&&<Link href={`/library/sermons?series=${encodeURIComponent(s.seriesName)}`}><Tag tone="brand">{s.seriesName}</Tag></Link>}{s.branchName&&<Tag tone="sky">{s.branchName}</Tag>}{s.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} meta={<>{fmtDate(s.sermonDate)}{s.tags?.map(t=><Tag key={t} tone="gold">{t}</Tag>)}</>}
+primary={[{id:"bookmark",label:isBookmarked?"Saved":"Save",intent:"primary",icon:isBookmarked?<BookmarkCheck/>:<Bookmark/>,pending:toggleBookmark.isPending,onSelect:()=>toggleBookmark.mutate(isBookmarked,{onSuccess:()=>toast(isBookmarked?"Removed from your library.":"Saved to your library.")})},canUpdate&&{id:"edit",label:"Edit",icon:<PencilLine/>,href:`/library/sermons/${s.sermonId}/edit`}]}
+overflow={management.actions(s).map((action,index)=>action?{id:`sermon-${index}`,label:action.label,icon:action.icon,intent:action.tone==="danger"?"destructive" as const:"secondary" as const,onSelect:action.onSelect!}:false)} />
 
         {audio || embed || video ? (
-          <div className="space-y-4 border-t border-line px-5 py-5 md:px-6">
+          <div data-detail-media className="paper-card space-y-5 p-5 md:p-6">
             {audio ? (
               <div className="flex items-center gap-3 rounded-xl border border-line bg-muted/20 p-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-paper">
@@ -195,7 +157,7 @@ export default function SermonDetailPage({
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div data-detail-layout="sidebar" className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,.38fr)]">
         <SectionCard eyebrow="The shape of it" title="Summary">
           {s.description ? (
             <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">{s.description}</p>

@@ -303,7 +303,7 @@ export function AppointmentFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent className="sm:max-w-[620px] max-h-[90vh] overflow-y-auto">
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending} className="sm:max-w-[620px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Edit Appointment" : "New Appointment"}
@@ -330,9 +330,10 @@ export function AppointmentFormDialog({
                         kind="with"
                         value={field.value}
                         onSelect={pickWith}
-                        placeholder="Search by name, role, or branch…"
+                        placeholder="Search branch or senior pastors…"
                       />
                     </FormControl>
+                    <FormDescription>Choose a branch pastor or senior pastor.</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

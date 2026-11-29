@@ -155,7 +155,7 @@ export function NoteFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent className="sm:max-w-[560px] max-h-[90vh] overflow-y-auto">
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending} className="sm:max-w-[560px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isEdit ? "Edit Note" : "Add Note"}</DialogTitle>
           <DialogDescription>

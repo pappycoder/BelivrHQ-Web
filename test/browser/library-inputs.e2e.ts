@@ -1,4 +1,4 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { expect,test,type BrowserContext } from "@playwright/test";
 import { workspaceFixture } from "../fixtures/workspace-redesign";
 
 async function fixture(context: BrowserContext, failOptions = false) {
@@ -98,7 +98,7 @@ for (const width of [1440, 320]) {
     await page.getByRole("button", { name: "List view", exact: true }).click();
     const table = page.getByRole("table", { name: "Media library", exact: true });
     await expect(table).toBeVisible();
-    await expect(page.getByRole("button", { name: "Choose visible columns" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Display", exact: true }).first()).toBeVisible();
     await expect(table.getByRole("columnheader", { name: "Visibility", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`media-list-${width}.png`), fullPage: true });
@@ -106,7 +106,7 @@ for (const width of [1440, 320]) {
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Sunday guide.pdf" })).toBeVisible();
     await page.keyboard.press("Escape");
     await page.getByPlaceholder("Search filenames…").fill("message");
-    await expect(table.locator('[data-list-column="column-0"]').getByText("Sunday guide.pdf", { exact: true })).toHaveCount(0);
+    await expect(table.locator('[data-register-column="column-0"]').getByText("Sunday guide.pdf", { exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Card view", exact: true }).click();
     await expect(table).toHaveCount(0);
     await expect(page.getByRole("button", { name: /Sunday message.mp3/ })).toBeVisible();

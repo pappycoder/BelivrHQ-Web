@@ -48,7 +48,7 @@ const statusColors: Record<string, string> = {
   active:
     "border-emerald-600/15 bg-emerald-500/8 text-emerald-700 dark:text-emerald-300",
   pending:
-    "border-amber-600/15 bg-amber-500/8 text-amber-700 dark:text-amber-300",
+    "border-amber-600/15 bg-amber-500/8 dark:bg-muted text-amber-700 dark:text-amber-300",
   failed: "border-red-600/15 bg-red-500/8 text-red-700 dark:text-red-300",
   reversed:
     "border-violet-600/15 bg-violet-500/8 text-violet-700 dark:text-violet-300",

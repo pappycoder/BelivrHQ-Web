@@ -1,9 +1,10 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -13,70 +14,69 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { RequiredFieldsNotice, RequiredIndicator } from "@/components/ui/required-fields";
+import { RequiredFieldsNotice,RequiredIndicator } from "@/components/ui/required-fields";
 
-import * as React from "react";
-import { ListTable } from "@/components/shared/list-table";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  Archive,
-  ArrowUpRight,
-  LayoutGrid,
-  Rows3,
-  FileText,
-  Film,
-  FolderOpen,
-  ImageIcon,
-  Link2,
-  Music,
-  Search,
-  ShieldCheck,
-  UploadCloud,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  ViewToggle,
-  SearchField,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+ViewToggle,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useMediaLibrary,
-  useMediaFolders,
-  useDeleteMediaAsset,
-  useUpdateMediaPermissions,
-  useUploadMediaFile,
-  classifyMime,
-  mimePrefixForKind,
-  formatBytes,
-  formatDate,
-  MEDIA_PERMISSION_LABELS,
-  MEDIA_UPLOAD_LIMITS,
-  type MediaAsset,
-  type MediaKind,
+classifyMime,
+formatBytes,
+formatDate,
+MEDIA_PERMISSION_LABELS,
+MEDIA_UPLOAD_LIMITS,
+mimePrefixForKind,
+useDeleteMediaAsset,
+useMediaFolders,
+useMediaLibrary,
+useUpdateMediaPermissions,
+useUploadMediaFile,
+type MediaAsset,
+type MediaKind,
 } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { getToastErrorMessage,toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import {
+Archive,
+ArrowUpRight,
+FileText,
+Film,
+FolderOpen,
+ImageIcon,
+LayoutGrid,
+Link2,
+Music,
+Rows3,
+Search,
+ShieldCheck,
+UploadCloud,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter,useSearchParams } from "next/navigation";
+import * as React from "react";
+import { Suspense } from "react";
 
 const PAGE_SIZE = 12;
 
@@ -224,7 +224,7 @@ function MediaInner() {
       ) : (
         <>
           {view === "table" ? (
-            <ListTable tableId="library-media-1" label="Media library" records={rows} recordKey="assetId" recordType="media" className="paper-card min-w-[900px] overflow-hidden rounded-2xl">
+            <RegisterListAdapter tableId="library-media-1" label="Media library" records={rows} recordKey="assetId" recordType="media" className="paper-card min-w-[900px] overflow-hidden rounded-2xl">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_0.7fr_1fr_0.7fr_1fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-3"><span>File</span><span>Type</span><span>Folder</span><span>Size</span><span>Visibility</span><span>Uploaded</span><ManageHeading /></div>
               {rows.map(asset => {
                 const kindOf = classifyMime(asset.mimeType);
@@ -236,7 +236,7 @@ function MediaInner() {
                   <RowActions actions={[{ label: `Open ${asset.filename}`, icon: <ArrowUpRight />, opensRecord: true, onSelect: () => setPreview(asset) }]} />
                 </div>;
               })}
-            </ListTable>
+            </RegisterListAdapter>
           ) : <StaggerGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {rows.map((asset) => {
               const kindOf = classifyMime(asset.mimeType);
@@ -255,7 +255,7 @@ function MediaInner() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={asset.url} alt={asset.filename} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     ) : (
-                      <span className="relative flex aspect-[4/3] items-end p-3" style={{ background: "linear-gradient(150deg, var(--paper-deep), var(--muted))" }}>
+                      <span className="relative flex aspect-[4/3] items-end p-3" style={{ background: "var(--card)" }}>
                         <Icon className="absolute left-3 top-3 size-4 text-ink-faint" />
                       </span>
                     )}

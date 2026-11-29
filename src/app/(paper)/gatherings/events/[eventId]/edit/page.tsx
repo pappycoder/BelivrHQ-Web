@@ -177,7 +177,9 @@ export default function EditEventPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+
+      <GuidedRecordForm heading={<PageHeader
         eyebrow={
           <Link href={`/gatherings/events/${eventId}`} className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Gatherings · Events
@@ -185,9 +187,7 @@ export default function EditEventPage({
         }
         title="Amend the plan."
         description="Change what needs changing. The calendar, the roster and the tickets all follow."
-      />
-
-      <GuidedRecordForm onSubmit={submit}>
+      />} onSubmit={submit}>
         <div className="min-w-0 space-y-4">
           <SectionCard eyebrow="Details" title="What is it?">
             <div className="grid gap-4 sm:grid-cols-2">
@@ -206,7 +206,7 @@ export default function EditEventPage({
                       onClick={() => set("type", item.value)}
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-sm transition-colors",
-                        form.type === item.value ? "border-ink/20 bg-ink text-paper" : "border-line bg-card text-ink-soft hover:border-ink/20",
+                        form.type === item.value ? "border-brand bg-brand text-primary-foreground" : "border-line bg-card text-ink-soft hover:border-ink/20",
                       )}
                     >
                       {item.label}
@@ -229,11 +229,13 @@ export default function EditEventPage({
                   {EVENT_RECURRENCES.map((item) => (
                     <button
                       key={item}
+                      data-recurrence-option
                       type="button"
                       onClick={() => set("recurrence", item)}
+                      aria-pressed={form.recurrence === item}
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-sm transition-colors",
-                        form.recurrence === item ? "border-ink/20 bg-ink text-paper" : "border-line bg-card text-ink-soft hover:border-ink/20",
+                        form.recurrence === item ? "border-brand bg-brand text-primary-foreground" : "border-line bg-card text-ink-soft hover:border-ink/20",
                       )}
                     >
                       {EVENT_RECURRENCE_LABELS[item]}
@@ -310,10 +312,10 @@ export default function EditEventPage({
             </dl>
           </CreatePreviewCard>
           <FormActions>
+          <Button asChild variant="ghost" className="w-full"><Link href={`/gatherings/events/${eventId}`}>Cancel</Link></Button>
           <Button type="submit" className="h-11 w-full gap-2 rounded-xl text-sm" disabled={updateEvent.isPending}>
             <Save className="size-4" /> {updateEvent.isPending ? "Saving…" : "Save changes"}
           </Button>
-          <Button asChild variant="ghost" className="w-full"><Link href={`/gatherings/events/${eventId}`}>Cancel</Link></Button>
           </FormActions>
         </CreatePreviewSidebar>
       </GuidedRecordForm>

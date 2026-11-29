@@ -178,7 +178,7 @@ export default function LoginPage() {
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           {otpStep ? (
-            <MotionForm
+            <MotionForm presentation="default"
               key="otp"
               onSubmit={handleVerify}
               initial={{ opacity: 0, x: 24 }}
@@ -309,7 +309,7 @@ export default function LoginPage() {
               </div>
             </MotionForm>
           ) : (
-            <MotionForm
+            <MotionForm presentation="default"
               key="credentials"
               onSubmit={handleSubmit}
               initial={{ opacity: 0, x: -24 }}

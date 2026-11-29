@@ -1,0 +1,91 @@
+id,form,surface,status,action_captures
+F01,Member — create page,Page,Desktop/mobile captured,5
+F02,Member — add/edit dialog,Modal,Desktop/mobile captured,8
+F03,Visitor,Modal,Desktop/mobile captured,8
+F04,Convert visitor to member,Modal,Desktop/mobile captured,2
+F05,Family,Modal,Desktop/mobile captured,4
+F06,Add family member,Modal,Desktop/mobile captured,2
+F07,Branch/location,Modal,Desktop/mobile captured,8
+F08,Department,Modal,Desktop/mobile captured,4
+F09,Add department member,Modal,Desktop/mobile captured,2
+F10,Cell group,Modal,Desktop/mobile captured,8
+F11,Add cell-group member,Modal,Desktop/mobile captured,2
+F12,Invite user / change role,Modal,Desktop/mobile captured,4
+F13,Team account details,Inline page,Desktop/mobile captured,2
+F14,Create custom role,Modal,Desktop/mobile captured,2
+F15,Role permission matrix,Inline page,Captured; no independent action rail,0
+F16,Service/gathering,Modal,Desktop/mobile captured,10
+F17,Event — create page,Page,Desktop/mobile captured,4
+F18,Event — edit page,Page,Desktop/mobile captured,5
+F19,Register event attendee,Modal,Desktop/mobile captured,2
+F20,Assign ticket manually,Modal,Desktop/mobile captured,2
+F21,Ticket tier,Modal,Desktop/mobile captured,2
+F22,Cell-group meeting attendance,Modal,Desktop/mobile captured,4
+F23,Department meeting attendance,Modal,Captured; no independent action rail,0
+F24,Reported headcount,Inline + modal,Desktop/mobile captured,2
+F25,Service walk-in,Inline page,Desktop/mobile captured,2
+F26,Event walk-in,Inline page,Desktop/mobile captured,2
+F27,Named attendance roster editor,Inline table,Captured; no independent action rail,0
+F28,Meeting attendance table — supporting view,Supporting table,Captured; no independent action rail,0
+F29,Record giving,Modal,Desktop/mobile captured,16
+F30,Recurring giving,Modal,Desktop/mobile captured,2
+F31,Cell-group meeting giving,Modal,Desktop/mobile captured,2
+F32,Giving fund/category,Modal,Desktop/mobile captured,2
+F33,Asset record,Page + modal,Desktop/mobile captured,18
+F34,Asset category,Modal,Desktop/mobile captured,4
+F35,Loan asset,Modal,Desktop/mobile captured,2
+F36,Return loan,Modal,Desktop/mobile captured,2
+F37,Maintenance,Modal,Desktop/mobile captured,4
+F38,Sermon,Page,Desktop/mobile captured,4
+F39,Form builder,Page,Desktop/mobile captured,10
+F40,Question/field editor,Nested editor,Captured; no independent action rail,0
+F41,Form settings editor,Nested editor,Captured; no independent action rail,0
+F42,Staff form submission,Page,Captured; no independent action rail,0
+F43,Public form submission,Public page,Desktop/mobile captured,2
+F44,Public member/visitor registration,Public page,Desktop/mobile captured,4
+F45,Change form status,Modal,Desktop/mobile captured,2
+F46,Review/reject submission,Modal,Desktop/mobile captured,4
+F47,Review intake registration,Modal,Desktop/mobile captured,2
+F48,Media upload / new folder name,Modal,Desktop/mobile captured,2
+F49,Media visibility,Modal,Desktop/mobile captured,2
+F50,Message template — active register dialog,Modal,Desktop/mobile captured,2
+F51,Message template — alternate component,Modal,Desktop/mobile captured,8
+F52,Broadcast composer,Modal,Desktop/mobile captured,2
+F53,Broadcast branch editor,Modal,Desktop/mobile captured,2
+F54,Text/WhatsApp composer,Modal,Desktop/mobile captured,2
+F55,Internal email composer,Modal,Desktop/mobile captured,4
+F56,Pastoral note,Modal,Desktop/mobile captured,4
+F57,Life event,Modal,Desktop/mobile captured,2
+F58,Segment builder,Preview only,Captured; no independent action rail,0
+F59,Own profile,Inline page,Captured; no independent action rail,0
+F60,Church details,Inline page,Desktop/mobile captured,2
+F61,Church email,Modal,Desktop/mobile captured,2
+F62,Church preferences,Inline page,Desktop/mobile captured,4
+F63,Provider account creation,Modal,Desktop/mobile captured,18
+F64,Channel configuration,Inline page,Desktop/mobile captured,44
+F65,Service routing,Inline host,Desktop/mobile captured,4
+F66,Appearance preferences,Inline page,Captured; no independent action rail,0
+F67,Change password — active page,Inline page,Desktop/mobile captured,2
+F68,Change password — alternate dialog,Modal,Desktop/mobile captured,2
+F69,"MFA setup, disable and recovery regeneration",Inline page,Captured; no independent action rail,0
+F70,Sign in and second factor,Auth page,Desktop/mobile captured,2
+F71,Church registration wizard,Auth page,Desktop/mobile captured,8
+F72,Forgot password,Auth page,Desktop/mobile captured,2
+F73,Reset password,Auth page,Desktop/mobile captured,2
+F74,Accept invitation,Auth page,Desktop/mobile captured,2
+F75,Subscription checkout,Page,Captured; no independent action rail,0
+F76,People spreadsheet import,Page wizard,Captured; no independent action rail,0
+F77,Public registration-link setup,Modal,Captured; no independent action rail,0
+F78,Save list view,Modal,Desktop/mobile captured,2
+F79,Save report preset,Modal,Desktop/mobile captured,2
+F80,Offline workspace editors,Hidden workspace,Source only (hidden),0
+F81,Assistant question composer,Sheet,Desktop/mobile captured,2
+F82,Member quick admin note,Inline page,Desktop/mobile captured,2
+F83,Team roles and HQ access,Inline page,Captured; no independent action rail,0
+F84,Visitor follow-up stage,Inline row/card,Captured; no independent action rail,0
+F85,Member custom fields,Nested editor,Captured; no independent action rail,0
+F86,Appointment,Modal,Desktop/mobile captured,10
+F87,Signed-in subscription management,Page,Captured; no independent action rail,0
+F88,Report studio configuration,Page editor,Captured; no independent action rail,0
+F89,Meeting/church member roster picker,Nested roster,Captured; no independent action rail,0
+F90,Choose equipment — asset selection step,Modal selection,Captured; no independent action rail,0

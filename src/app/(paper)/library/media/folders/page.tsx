@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { PageQueryError } from "@/components/shared/page-query-error";
@@ -9,40 +9,40 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpDown as ArrowUpDownIcon,
-  FolderClosed,
-  FolderOpen,
-  HardDrive,
-  LayoutGrid,
-  Rows3,
-} from "lucide-react";
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+} from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
 import { StatCard } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
-import { useMediaFolders, formatDate } from "@/hooks/use-media";
+import { Skeleton } from "@/components/ui/skeleton";
+import { formatDate,useMediaFolders } from "@/hooks/use-media";
 import { number } from "@/lib/paper/format";
+import {
+ArrowUpDown as ArrowUpDownIcon,
+FolderClosed,
+FolderOpen,
+HardDrive,
+LayoutGrid,
+Rows3,
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 const CHART_VARS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
@@ -146,7 +146,7 @@ export default function MediaFoldersPage() {
 </>}
 >
 <Select value={sortBy} onValueChange={(value) => { setSortBy(value as SortValue); setPage(1); }}>
-            <SelectTrigger className="h-9 w-44 rounded-full border-line bg-card text-sm shadow-none">
+            <SelectTrigger aria-label="Sort folders" className="h-9 w-44 rounded-full border-line bg-card text-sm shadow-none">
               <ArrowUpDownIcon /> <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -179,7 +179,7 @@ export default function MediaFoldersPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[560px]" tableId="library-media-folders-1" records={pageRows ?? []} recordKey="folder">
+            <RegisterListAdapter className="min-w-[560px]" tableId="library-media-folders-1" records={pageRows ?? []} recordKey="folder">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_0.9fr_1.2fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Folder</span>
                 <span className="text-right">Files</span>
@@ -220,7 +220,7 @@ export default function MediaFoldersPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <div className="border-t border-line px-5 py-3">
             <ListPaginationFooter

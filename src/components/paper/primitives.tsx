@@ -1,4 +1,5 @@
 "use client";
+import { useDetailPresentation } from "@/components/details/detail-context";
 
 import {
   useBulkRowActions,
@@ -11,7 +12,7 @@ import {
 import * as React from "react";
 import { isRecordOpenLabel } from "@/lib/record-row-navigation";
 import Link from "next/link";
-import { ChevronDown, MoreHorizontal, Search, X } from "lucide-react";
+import { ArrowDown, ArrowUp, MoreHorizontal, Search, X } from "lucide-react";
 import { IdentityImage } from "@/components/shared/identity-image";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -45,7 +46,8 @@ export function PersonAvatar({
   src?: string;
 }) {
   return (
-    <span className={cn("inline-block shrink-0 overflow-hidden rounded-full", sizes[size], ring && "ring-2 ring-card", className)}>
+    <span data-register-avatar className={cn("inline-block shrink-0 overflow-hidden rounded-full", sizes[size], ring && "ring-2 ring-card", className)}>
+      {!src && <span data-register-initials aria-hidden="true">{name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()}</span>}
       <IdentityImage src={src} alt={name} />
     </span>
   );
@@ -326,13 +328,7 @@ export function SortDirectionToggle({
   onToggle: () => void;
   className?: string;
 }) {
-  return <label className={cn("relative inline-flex min-w-0 items-center rounded-lg border border-line bg-card",className)}>
-    <ChevronDown aria-hidden="true" className={cn("pointer-events-none absolute left-3 size-3.5 text-ink-soft",ascending && "rotate-180")} />
-    <span className="sr-only">Sort order</span>
-    <select aria-label="Sort order" value={ascending ? "asc" : "desc"} onChange={event => { if ((event.target.value === "asc") !== ascending) onToggle(); }} className="h-9 max-w-full rounded-lg bg-transparent py-1 pl-9 pr-7 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <option value="asc">Ascending</option><option value="desc">Descending</option>
-    </select>
-  </label>;
+  return <button type="button" data-register-sort-direction className={className} aria-label={`Sort direction: ${ascending ? "Ascending" : "Descending"}`} title={ascending ? "Ascending (A→Z / Low→High)" : "Descending (Z→A / High→Low)"} onClick={onToggle}>{ascending ? <ArrowUp aria-hidden="true" className="size-3.5" /> : <ArrowDown aria-hidden="true" className="size-3.5" />}</button>;
 }
 
 export function FilterChip({
@@ -350,6 +346,7 @@ export function FilterChip({
   return (
     <Button
       data-tour-filter
+      aria-pressed={Boolean(active)}
       type="button"
       variant="outline"
       size="sm"
@@ -357,7 +354,7 @@ export function FilterChip({
       className={cn(
         "h-8 gap-1.5 rounded-full border-line bg-card px-3 text-sm font-medium shadow-none",
         active &&
-          "border-ink/20 bg-ink text-paper hover:bg-ink/90 hover:text-paper dark:border-ink/20 dark:bg-ink dark:text-paper dark:hover:bg-ink/90 dark:hover:text-paper",
+          "border-brand bg-brand text-primary-foreground hover:bg-brand/90 hover:text-primary-foreground",
       )}
     >
       {children}
@@ -400,11 +397,11 @@ export function ViewToggle<T extends string>({
             className={cn(
               "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm text-ink-faint transition-colors [&_svg]:size-3.5",
               value === option.value
-                ? "bg-ink text-paper"
+                ? "bg-brand text-primary-foreground"
                 : "hover:bg-muted hover:text-ink",
             )}
           >
-            {option.icon}<span>{viewCaption(option.value,option.label)}</span>
+            {option.icon}<span>{["table", "rows", "list"].includes(option.value) ? "Table" : ["cards", "card", "grid"].includes(option.value) ? "Cards" : option.label}</span>
           </button>
         </ActionTooltip>
       ))}
@@ -460,6 +457,8 @@ export function FieldRow({
   children: React.ReactNode;
   className?: string;
 }) {
+  const detail = useDetailPresentation();
+  if (detail) return <div data-detail-field className={className}><dt className="text-sm text-ink-faint">{label}</dt><dd className="text-sm font-medium text-ink">{children}</dd></div>;
   return (
     <div
       className={cn("flex items-start justify-between gap-4 py-2.5", className)}
@@ -479,6 +478,8 @@ export function DataList({
   children: React.ReactNode;
   className?: string;
 }) {
+  const detail = useDetailPresentation();
+  if (detail) return <dl data-detail-fields className={className}>{children}</dl>;
   return (
     <div className={cn("divide-y divide-line/70", className)}>{children}</div>
   );

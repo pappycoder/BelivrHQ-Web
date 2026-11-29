@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { RecordQueryError } from "@/components/shared/record-query-error";
@@ -15,7 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "@/lib/toast";
-import { PageHeader, SectionCard } from "@/components/paper/section";
+import { DetailNavigation, SectionCard } from "@/components/paper/section";
 import { StatCard, Tag } from "@/components/paper/stat";
 import { DataList, EmptyState, FieldRow } from "@/components/paper/primitives";
 import { Button } from "@/components/ui/button";
@@ -136,42 +137,10 @@ export default function CellGroupDetailPage({
     "giving",
   ];
   return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Gatherings · Cell groups"
-        title={g.name}
-        description={`Led by ${g.leaderFirstName ? `${g.leaderFirstName} ${g.leaderLastName || ""}`.trim() : "no assigned leader"} · ${dayLabel}${g.meetingTime ? ` at ${g.meetingTime.slice(0, 5)}` : ""}`}
-        actions={
-          <>
-            <Button
-              asChild
-              variant="outline"
-              className="h-9 rounded-full text-sm"
-            >
-              <Link href="/gatherings/groups/cell">
-                <ArrowLeft className="size-3.5" /> Cell groups
-              </Link>
-            </Button>
-            {canEdit && !g.archivedAt && (
-              <Button
-                variant="outline"
-                className="h-9 rounded-full text-sm"
-                onClick={() => setEditOpen(true)}
-              >
-                <PencilLine className="size-3.5" /> Edit group
-              </Button>
-            )}
-          </>
-        }
-      >
-        <div className="flex flex-wrap gap-2">
-          {g.branchName && <Tag tone="sky">{g.branchName}</Tag>}
-          {g.archivedAt && <Tag>Archived</Tag>}
-          {isOwnGroup && <Tag tone="moss">Your group</Tag>}
-        </div>
-      </PageHeader>
+    <div className="space-y-4">
+      <><DetailNavigation><Link href="/gatherings/groups/cell" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"><ArrowLeft className="size-3.5"/>Back to cell groups</Link></DetailNavigation><DetailHeader eyebrow="Cell group" title={g.name} subtitle={`Led by ${g.leaderFirstName?`${g.leaderFirstName} ${g.leaderLastName||""}`.trim():"no assigned leader"} · ${dayLabel}${g.meetingTime?` at ${g.meetingTime.slice(0,5)}`:""}`} badges={<>{g.branchName&&<Tag tone="sky">{g.branchName}</Tag>}{g.archivedAt&&<Tag>Archived</Tag>}{isOwnGroup&&<Tag tone="moss">Your group</Tag>}</>} primary={[canEdit&&!g.archivedAt&&{id:"edit",label:"Edit group",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)}]}/></>
       {canSeeDetails && (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {members.isLoading ? (
             <Skeleton className="h-28 rounded-2xl" />
           ) : (
@@ -237,7 +206,7 @@ export default function CellGroupDetailPage({
             {activeTab === "overview" && (
               <TabsContent value="overview" className="mt-5">
                 {" "}
-                <div className="grid gap-4 lg:grid-cols-2">
+                <div data-detail-layout="overview" className="grid items-start gap-5">
                   <SectionCard eyebrow="This group" title="Group details">
                     <DataList>
                       <FieldRow label="Leader">

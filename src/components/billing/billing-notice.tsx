@@ -14,7 +14,7 @@ export function BillingNotice({
     return (
       <aside
         role="status"
-        className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+        className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-muted dark:text-amber-100"
       >
         <p>
           Your subscription has ended. You can view and export existing records.
@@ -43,7 +43,7 @@ export function BillingNotice({
   return (
     <aside
       role="status"
-      className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+      className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-muted dark:text-amber-100"
     >
       <div>
         <p className="font-medium">

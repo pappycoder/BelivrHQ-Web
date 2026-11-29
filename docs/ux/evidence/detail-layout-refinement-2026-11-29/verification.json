@@ -1,0 +1,391 @@
+{
+  "date": "2026-11-29",
+  "detailPages": 15,
+  "detailCaptureModes": {
+    "widths": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "additionalNarrowCheck": 320,
+  "workspaceRoutesPerViewport": 88,
+  "workspaceRouteViewportChecks": 176,
+  "unitChecksPassed": 922,
+  "browserScenariosVerified": 44,
+  "finalPresentationRechecks": 12,
+  "captureCount": 124,
+  "build": "passed",
+  "types": "passed",
+  "lint": "passed",
+  "uiContractAudit": "passed, no issues",
+  "method": "Fixture-based local Chromium review. No live business mutations. Production build isolated in /tmp to avoid a separate development server overwriting .next.",
+  "sourceFiles": [
+    {
+      "file": "src/app/(paper)/admin/church/page.tsx",
+      "sha256": "3bc0e67a6e230125e66669b09e1702179dab54b2ee9aa20cffa19ce674ac39f1"
+    },
+    {
+      "file": "src/app/(paper)/admin/locations/[branchId]/page.tsx",
+      "sha256": "31e8f4f47984717fb44ea0d76ba7ead0ee343568849b557c4d36e9682b82f663"
+    },
+    {
+      "file": "src/app/(paper)/admin/permissions/[roleName]/page.tsx",
+      "sha256": "49de38dee5af1eb137730ad7642c986fbc2a09e4903b6d31ffd5ec107bb33558"
+    },
+    {
+      "file": "src/app/(paper)/admin/team/[profileId]/page.tsx",
+      "sha256": "4680bd67c66a2d5f8897445d408185672afb3e87027c8a246dfc19d47f3a700b"
+    },
+    {
+      "file": "src/app/(paper)/connect/inbox/page.tsx",
+      "sha256": "a913f0f889880575d9c86dc0e1806dd017e924e309518101723c6aabe2a34def"
+    },
+    {
+      "file": "src/app/(paper)/gatherings/attendance/services/[serviceId]/page.tsx",
+      "sha256": "69c2ea58c5613585720cb103bb757d538a11843387c74b9cbc0f4076262ab17f"
+    },
+    {
+      "file": "src/app/(paper)/gatherings/events/[eventId]/page.tsx",
+      "sha256": "bc54b3a6398f5188094f80b3cb724b0604b9919daecbf39d693036b1808fd571"
+    },
+    {
+      "file": "src/app/(paper)/gatherings/groups/cell/[groupId]/page.tsx",
+      "sha256": "da3ef6ffdea4b54f57344a8461ec11073bd7a63875cbdc600e2b3bbc6f45bd28"
+    },
+    {
+      "file": "src/app/(paper)/library/forms/[formId]/page.tsx",
+      "sha256": "9e2c8a3ee764762e9b2bc20a90cc993cb51e01d92420c4e0f2dec362a7066f44"
+    },
+    {
+      "file": "src/app/(paper)/library/media/page.tsx",
+      "sha256": "19c4b69819aababd5e2fcf8553204b2ca172063f28db4edd53876656f04b0b89"
+    },
+    {
+      "file": "src/app/(paper)/library/sermons/[sermonId]/page.tsx",
+      "sha256": "40a54a439b137e8c16f48e18daf2b5180497001db0cf65eebd2c4fc44f198b86"
+    },
+    {
+      "file": "src/app/(paper)/people/families/[familyId]/page.tsx",
+      "sha256": "e7b4c8281acc3e532972d68d3e7db413845d711f6fc13e362979d13013fc5caa"
+    },
+    {
+      "file": "src/app/(paper)/people/members/[memberId]/member-detail.tsx",
+      "sha256": "360c871dc7d5b07bd3f983eaf78db05c2f8da377fedba36ce3ec83a00bb0c2d2"
+    },
+    {
+      "file": "src/app/(paper)/people/visitors/[visitorId]/page.tsx",
+      "sha256": "3c9e34ed7f06231f2f78162a811965d4374705c04dc4b4c0a8af2f4e829e8cba"
+    },
+    {
+      "file": "src/app/(paper)/settings/appearance/page.tsx",
+      "sha256": "9db06289b2458da6ea25f7a6c594e489c1af2d2e032c388a8898e0a6dd9cda29"
+    },
+    {
+      "file": "src/app/(paper)/settings/profile/page.tsx",
+      "sha256": "73ffc8396eff8b549724254c7993be10f52574e704f01c79cd700b476046c86e"
+    },
+    {
+      "file": "src/app/detail-pages.css",
+      "sha256": "0b45c5f116d3c28018faca837926370aeb5df240576d9624078808e1b69acf23"
+    },
+    {
+      "file": "src/app/form-system.css",
+      "sha256": "5c9d0f47b7aac26672314ab16f1e99b73f6c4bc3ed38c9854a435e9cbc8ff72a"
+    },
+    {
+      "file": "src/app/globals.css",
+      "sha256": "7d85412ba687fc09e88a7708a94b1fd73a9e8984984cc7a64eac44b503543253"
+    },
+    {
+      "file": "src/app/paper-tokens.css",
+      "sha256": "1ea7cdf3fcff9671fc3ade69da7af13d22cd7c671364a58bcfb9dc49c2cfc81f"
+    },
+    {
+      "file": "src/app/register-table.css",
+      "sha256": "2851d5f774f4b22db0c46df20d78d2c0c61518f3c049f3611088ddf0edfb5b61"
+    },
+    {
+      "file": "src/app/theme.css",
+      "sha256": "de3ae4137e183238d8148967bb6714154463354195e010c7efacc5c6ff0cb44d"
+    },
+    {
+      "file": "src/app/workspace-theme.css",
+      "sha256": "8937048106c6e378b7a2ebd40b8b8a638beab1c6cc27a1edfa5336a69f6a2af0"
+    },
+    {
+      "file": "src/components/assets/asset-detail-drawer.tsx",
+      "sha256": "641a1ee7a50e77fc6980d1debc0f3ae812a48fa08fd74b727ecf49040c931838"
+    },
+    {
+      "file": "src/components/departments/department-detail-content.tsx",
+      "sha256": "8c019b01e533039b8f2f13f0faa420ea08d83ba19b9634d84c3d016b4119fa66"
+    },
+    {
+      "file": "src/components/details/detail-page.tsx",
+      "sha256": "b9d5505a40823925b38057f91a175d6c95a702b269b6ab6a43fe6c36a385d236"
+    },
+    {
+      "file": "src/components/gatherings/gathering-workspace.tsx",
+      "sha256": "9acf7fc179bd758b560020d804892c091e45aade04d329d858fd1466696b02e9"
+    },
+    {
+      "file": "src/components/paper/shell/context-bar.tsx",
+      "sha256": "a644857eb3bd2f8a2d0c5fd5689b1950e1f36549ae80534e9f85a9afe5c99e11"
+    },
+    {
+      "file": "src/components/paper/shell/mobile-nav.tsx",
+      "sha256": "a6be90996eb749342376b4443a646b852128f213c50fb8086fa29c82454fa5f0"
+    },
+    {
+      "file": "src/components/settings/general-settings-tab.tsx",
+      "sha256": "45e7774ba0da48527a099a182361f14235a3b1dc6ff2cc71c0910fd8752f375c"
+    },
+    {
+      "file": "src/components/settings/ui.tsx",
+      "sha256": "453f0b3ec17ef6d08bdeb6a51dd2be197173e52cac38b2a68fa38345aad5f786"
+    },
+    {
+      "file": "src/components/shared/record-tabs.tsx",
+      "sha256": "5c8f9df379da95ab35ef3d7bf27c018078b6f0ff280f6bcaac70cc146791a10d"
+    },
+    {
+      "file": "src/components/ui/tabs.tsx",
+      "sha256": "e94d3f05f976637298d2182fcb7054c6616effa9fa7b4e6ef37ee4884ad1e4aa"
+    },
+    {
+      "file": "src/components/users/user-detail-content.tsx",
+      "sha256": "7d261ecd67530e430397f5e1fe7f0add1d63e9afdf9d5d3b11414b7612c71c36"
+    },
+    {
+      "file": "src/components/users/user-detail-sidebar.tsx",
+      "sha256": "0dcb652c91ece49cd65054a6d0c06a04fd35ddf9c6a567c271dce568e064dce8"
+    }
+  ],
+  "cases": [
+    {
+      "project": "details",
+      "title": "all detail pages match the shared design at 390px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "all detail pages match the shared design at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "all detail pages match the shared design at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "all detail pages match the shared design at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "record sections preserve content and hierarchy at 320px",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "record sections preserve content and hierarchy at 1440px",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "detail actions retain confirmations and tab workspaces keep domain content",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "compact detail readers at 390px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "compact detail readers at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "compact detail readers at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "compact detail readers at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "selected primary accent reaches detail actions and tabs in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "selected primary accent reaches detail actions and tabs in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "inbox reader at 390px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "inbox reader at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "inbox reader at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "inbox reader at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "pending review at 390px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "pending review at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "pending review at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "pending review at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "read-only branch details expose no mutation actions",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "finance-only cell details do not request restricted roster data",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "permission switches and draft bar at 390px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "permission switches and draft bar at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "permission switches and draft bar at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "permission switches and draft bar at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "project": "details",
+      "title": "sermon bookmark errors remain recoverable from the detail header",
+      "status": "passed"
+    },
+    {
+      "project": "service-access",
+      "title": "service details load with independently authorized giving (giving=false)",
+      "status": "passed"
+    },
+    {
+      "project": "service-access",
+      "title": "service details load with independently authorized giving (giving=true)",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 390px, routes 1\u201322",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 390px, routes 23\u201344",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 390px, routes 45\u201366",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 390px, routes 67\u201388",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: modal, edit form, dropdown, menu and date popover are neutral at 390px",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: public forms, help and document surfaces are neutral at 390px",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: authentication surfaces are neutral at 390px",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 1\u201322",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 23\u201344",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 45\u201366",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 67\u201388",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: modal, edit form, dropdown, menu and date popover are neutral at 1440px",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: public forms, help and document surfaces are neutral at 1440px",
+      "status": "passed"
+    },
+    {
+      "project": "light-surfaces",
+      "title": "light: authentication surfaces are neutral at 1440px",
+      "status": "passed"
+    }
+  ],
+  "beforeCaptureCount": 60
+}

@@ -1,5 +1,8 @@
 "use client";
-import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
+import { DetailHeader } from "@/components/details/detail-page";
+import { FormActions } from "@/components/shared/form-actions";
+import { RecordTabsList,RecordTabsTrigger } from "@/components/shared/record-tabs";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { formatMoney } from "@/lib/money";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
@@ -10,51 +13,50 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
-import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import * as React from "react";
-import Link from "next/link";
+
+import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
+import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { TrendChart } from "@/components/paper/charts";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowLeft,
-  CalendarCheck,
-  HandCoins,
-  Home,
-  Mail,
-  PencilLine,
-  Phone,
-  StickyNote,
-  UserRound,
-} from "lucide-react";
-import { toast, getToastErrorMessage } from "@/lib/toast";
+DataList,
+FieldRow,
+PersonAvatar,
+} from "@/components/paper/primitives";
 import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import {
-  DataList,
-  FieldRow,
-  PersonAvatar,
-} from "@/components/paper/primitives";
-import { TrendChart } from "@/components/paper/charts";
 import { Button } from "@/components/ui/button";
+import { Tabs,TabsContent } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { MemberFormDialog } from "@/components/members/member-form-dialog";
-import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
+import {
+useAddMemberNote,
+useArchiveMember,
+useMember,
+useMemberAttendanceHistory,
+useMemberGivingHistory,
+useRestoreArchiveMember,
+type Member,
+type MemberStatus,
+} from "@/hooks/use-members";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
+import { getToastErrorMessage,toast } from "@/lib/toast";
 import {
-  useArchiveMember,
-  useRestoreArchiveMember,
-  useMember,
-  useMemberGivingHistory,
-  useMemberAttendanceHistory,
-  useAddMemberNote,
-  type Member,
-  type MemberStatus,
-} from "@/hooks/use-members";
+Archive,
+ArchiveRestore,
+ArrowLeft,
+CalendarCheck,
+HandCoins,
+Mail,
+PencilLine,
+Phone,
+StickyNote,
+UserRound
+} from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const STATUS_TONES: Record<MemberStatus, "moss" | "neutral" | "rose" | "sky"> = {
   active: "moss",
@@ -68,7 +70,7 @@ export default function MemberDetail({
 }: {
   params: Promise<{ memberId: string }>;
 }) {
-  const { confirm, dialog } = useManageConfirmation();
+
   const { memberId } = React.use(params);
   const { can, canAny, ready } = usePermissions();
   const member = useMember(memberId);
@@ -123,23 +125,22 @@ export default function MemberDetail({
   const givingCurrency = giving.data?.data?.[0]?.currency;
   const attendanceRows = attendance.data?.data ?? [];
 
-  const giftTrend = Array.from({ length: 6 }).map((_, monthIndex) => {
-    const rows = (giving.data?.data ?? []).filter((g) => {
-      const d = g.givingDate ?? g.createdAt;
-      const date = new Date(d);
-      return date.getMonth() === monthIndex && date.getFullYear() === 2026;
+  const givingCurrencies = new Set((giving.data?.data ?? []).map(g => g.currency));
+  const singleCurrency = givingCurrencies.size <= 1;
+  const currentMonth = new Date();
+  const giftTrend = Array.from({ length: 6 }, (_, index) => {
+    const month = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 5 + index, 1);
+    const rows = (giving.data?.data ?? []).filter(g => {
+      const date = new Date(g.givingDate ?? g.createdAt);
+      return date.getMonth() === month.getMonth() && date.getFullYear() === month.getFullYear();
     });
-    return {
-      label: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"][monthIndex],
-      total: rows.reduce((sum, row) => sum + row.amount, 0),
-    };
+    return { label: month.toLocaleDateString("en-GB", {month:"short",year:"2-digit"}), total: rows.reduce((sum,row)=>sum+row.amount,0) };
   });
 
   const customEntries = Object.entries(data.customFields ?? {});
 
   return (
-    <div className="space-y-6">
-      {dialog}
+    <div className="space-y-4">
       <DetailNavigation><Link
         href="/people/members"
         className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"
@@ -147,81 +148,19 @@ export default function MemberDetail({
         <ArrowLeft className="size-3" /> People · Members
       </Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <PersonAvatar name={fullName} src={data.photoUrl} size="xl" />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <DetailHeading>
-                  {fullName}
-                </DetailHeading>
-                <Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>
-                {data.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-              </div>
-              <p className="text-sm text-ink-soft">
-                Member since {formatRecordDate(data.memberSince)}
-                {data.city ? ` · ${data.city}` : ""}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {customEntries.slice(0, 3).map(([key, value]) => (
-                  <Tag key={key} tone="gold">{key}: {String(value)}</Tag>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {data.email ? (
-              <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                <a href={`mailto:${data.email}`}>
-                  <Mail className="size-3.5" /> Email
-                </a>
-              </Button>
-            ) : null}
-            {data.phone ? (
-              <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                <a href={`tel:${data.phone.replace(/[^\d+]/g, "")}`}>
-                  <Phone className="size-3.5" /> Call
-                </a>
-              </Button>
-            ) : null}
-            {canUpdate && !data.archivedAt ? (
-              <Button size="sm" className="h-8 gap-1.5 rounded-full text-sm" onClick={() => setEditOpen(true)}>
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 gap-1.5 rounded-full border-line bg-card text-sm"
-                disabled={archive.isPending || restoreArchive.isPending}
-                onClick={() => confirm({ title: data.archivedAt ? "Restore member?" : "Archive member?", subject: fullName, onConfirm: () => data.archivedAt
-                    ? restoreArchive.mutateAsync(data.memberId, { onSuccess: () => toast(`${data.firstName} is back in the active register.`) })
-                    : archive.mutateAsync(data.memberId, { onSuccess: () => toast(`${data.firstName} archived. Their records are kept.`) }) })}
-              >
-                {data.archivedAt ? <ArchiveRestore className="size-3.5" /> : <Archive className="size-3.5" />}
-                {data.archivedAt ? "Restore" : "Archive"}
-              </Button>
-            ) : null}
-            {canDelete && !data.archivedAt ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm text-destructive hover:text-destructive" onClick={() => setDeactivateOpen(true)}>
-                Deactivate
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <DetailHeader eyebrow="Member profile" title={fullName} avatar={<PersonAvatar name={fullName} src={data.photoUrl} size="xl" />} badges={<><Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>{data.archivedAt && <Tag tone="neutral">Archived</Tag>}</>} subtitle={`Member since ${formatRecordDate(data.memberSince)}${data.city ? ` · ${data.city}` : ""}`}
+primary={[canUpdate && !data.archivedAt && {id:"edit",label:"Edit",intent:"primary",icon:<PencilLine className="size-4"/>,onSelect:()=>setEditOpen(true)},data.email && {id:"email",label:"Email",icon:<Mail className="size-4"/>,href:`mailto:${data.email}`}]}
+overflow={[data.phone && {id:"call",label:"Call",icon:<Phone className="size-4"/>,href:`tel:${data.phone.replace(/[^\d+]/g,"")}`},canUpdate && {id:"archive",label:data.archivedAt?"Restore":"Archive",icon:data.archivedAt?<ArchiveRestore/>:<Archive/>,pending:archive.isPending||restoreArchive.isPending,confirmation:{title:data.archivedAt?"Restore member?":"Archive member?",subject:fullName},onSelect:()=>data.archivedAt?restoreArchive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} is back in the active register.`)}):archive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} archived. Their records are kept.`)})},canDelete&&!data.archivedAt&&{id:"deactivate",label:"Deactivate",intent:"destructive",onSelect:()=>setDeactivateOpen(true)}]} />
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <div data-detail-metrics className="grid gap-3 md:grid-cols-3">
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
           <span className="rule-label">Gifts recorded</span>
           <div>
             <p className="num font-display text-[1.9rem] font-semibold leading-none tracking-tight">
-              {giving.data?.data?.length ?? 0}
+              {canSeeGiving ? giving.data?.data?.length ?? 0 : "Restricted"}
             </p>
             <p className="num mt-1.5 text-sm text-ink-soft">
-              {givingTotal > 0
+              {!singleCurrency ? "Multiple currencies recorded" : givingTotal > 0
                 ? `${formatMoney(givingTotal, givingCurrency ?? "NGN")} total`
                 : canSeeGiving ? "No giving yet" : "Giving is hidden for your role"}
             </p>
@@ -239,7 +178,7 @@ export default function MemberDetail({
           </div>
         </div>
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
-          <span className="rule-label">In the family since</span>
+          <span className="rule-label">Member since</span>
           <div>
             <p className="font-display text-[1.6rem] font-semibold leading-none tracking-tight">
               {data.memberSince ? data.memberSince.slice(0, 4) : "Not available"}
@@ -265,7 +204,7 @@ export default function MemberDetail({
         </RecordTabsList>
 
         <TabsContent value="overview" className="mt-4 grid gap-4 lg:grid-cols-2">
-          <SectionCard eyebrow="Contact" title="How to reach them">
+          <SectionCard eyebrow="Contact" title="Contact information">
             <DataList>
               <FieldRow label="Email">{data.email ?? "Not available"}</FieldRow>
               <FieldRow label="Phone">{data.phone ?? "Not available"}</FieldRow>
@@ -305,7 +244,7 @@ export default function MemberDetail({
               </p>
             )}
             {canUpdate ? (
-              <div className="mt-3 space-y-2">
+              <div data-paper-form-fields className="mt-3 space-y-2">
                 <Textarea
                   rows={3}
                   value={noteDraft}
@@ -313,7 +252,7 @@ export default function MemberDetail({
                   placeholder="Add an admin note for this member…"
                   className="resize-none rounded-lg border-line bg-card text-sm shadow-none"
                 />
-                <div className="flex justify-end">
+                <FormActions placement="inline">
                   <Button
                     size="sm"
                     className="h-8 gap-1.5 rounded-full text-sm"
@@ -330,7 +269,7 @@ export default function MemberDetail({
                   >
                     <StickyNote className="size-3" /> Save note
                   </Button>
-                </div>
+                </FormActions>
               </div>
             ) : null}
           </SectionCard>
@@ -338,8 +277,8 @@ export default function MemberDetail({
 
         {canSeeGiving ? (
           <TabsContent value="giving" className="mt-4 space-y-4">
-            {giftTrend.some((month) => month.total > 0) ? (
-              <SectionCard eyebrow="Pattern" title="Giving across 2026">
+            {singleCurrency && giftTrend.some((month) => month.total > 0) ? (
+              <SectionCard eyebrow="Pattern" title="Recent giving" description="Based on the gifts shown below; earlier gifts may not be included.">
                 <TrendChart
                   data={giftTrend}
                   series={[{ key: "total", label: "Given", color: "var(--chart-1)" }]}
@@ -347,46 +286,31 @@ export default function MemberDetail({
                 />
               </SectionCard>
             ) : null}
-            <SectionCard eyebrow="Ledger" title="Every gift on record" bodyClassName="p-0">
-              <div className="divide-y divide-line/70">
-                {(giving.data?.data ?? []).map((record) => (
-                  <div key={record.id} className="flex items-center gap-3 px-5 py-3">
-                    <HandCoins className="size-3.5 shrink-0 text-ink-faint" />
-                    <span className="num w-24 shrink-0 text-sm font-semibold">
+            <SectionCard eyebrow="Ledger" title="Giving history" bodyClassName="p-0">
+              <UnifiedRegisterTable extraFields tableId={"member-giving-history"} label="Member giving history" loading={giving.isLoading} error={giving.isError ? "Giving history could not be loaded." : undefined} onRetry={() => void giving.refetch()} mode="server" embedded records={(giving.data?.data ?? [])} recordId={(record) => String(record.id)} columns={[{ id: "amount", label: "Amount", valueType: "currency", align: "right", fixed: "left", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><HandCoins className="size-3.5 shrink-0 text-ink-faint" />
+<span className="num w-24 shrink-0 text-sm font-semibold">
                       {formatMoney(record.amount, record.currency)}
-                    </span>
-                    <span className="text-sm text-ink-soft">{formatDate(record.givingDate ?? record.createdAt)}</span>
-                    <span className="ml-auto">
+                    </span></div>); } },
+{ id: "date", label: "Date", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="text-sm text-ink-soft">{formatDate(record.givingDate ?? record.createdAt)}</span></div>); } },
+{ id: "status", label: "Status", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="ml-auto">
                       <Tag tone={record.status === "success" ? "moss" : record.status === "pending" ? "gold" : "rose"}>{formatStatusLabel(record.status)}</Tag>
-                    </span>
-                  </div>
-                ))}
-                {!giving.data?.data?.length ? (
-                  <p className="px-5 py-10 text-center text-sm text-ink-faint">No gifts recorded for this member yet.</p>
-                ) : null}
-              </div>
+                    </span></div>); } }]} />
             </SectionCard>
           </TabsContent>
         ) : null}
 
         <TabsContent value="attendance" className="mt-4">
           <SectionCard eyebrow="Gathering" title="Check-in history" bodyClassName="p-0">
-            <div className="divide-y divide-line/70">
-              {attendanceRows.map((record) => (
-                <div key={record.id} className="flex items-center gap-3 px-5 py-3 text-sm">
-                  <CalendarCheck className="size-3.5 shrink-0 text-ink-faint" />
-                  <span className="min-w-0 flex-1 truncate font-medium">{record.serviceName}</span>
-                  <span className="num text-sm text-ink-soft">{formatDate(record.checkInAt)}</span>
-                  <Tag tone={record.source === "self" ? "sky" : "neutral"}>{record.source === "self" ? "Checked in" : record.source}</Tag>
-                </div>
-              ))}
-              {!attendanceRows.length ? (
-                <p className="flex flex-col items-center gap-1.5 px-5 py-10 text-center text-sm text-ink-faint">
-                  <Home className="size-4" />
-                  No check-ins yet. The first one starts a story.
-                </p>
-              ) : null}
-            </div>
+            <UnifiedRegisterTable extraFields tableId={"member-attendance-history"} label="Member attendance history" loading={attendance.isLoading} error={attendance.isError ? "Attendance history could not be loaded." : undefined} onRetry={() => void attendance.refetch()} mode="server" embedded records={attendanceRows} recordId={(record) => String(record.id)} columns={[{ id: "gathering", label: "Gathering", fixed: "left", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><CalendarCheck className="size-3.5 shrink-0 text-ink-faint" />
+<span className="min-w-0 flex-1 truncate font-medium">{record.serviceName}</span></div>); } },
+{ id: "check-in", label: "Check-in", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num text-sm text-ink-soft">{formatDate(record.checkInAt)}</span></div>); } },
+{ id: "source", label: "Source", cell: (record) => {
+return (<div className="flex min-w-0 items-center gap-2"><Tag tone={record.source === "self" ? "sky" : "neutral"}>{record.source === "self" ? "Checked in" : record.source}</Tag></div>); } }]} />
           </SectionCard>
         </TabsContent>
       </Tabs>

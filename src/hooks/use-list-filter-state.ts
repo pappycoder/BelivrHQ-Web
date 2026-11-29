@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { usePathname } from "next/navigation";
+import { useEffect,useRef,useState,useSyncExternalStore,type Dispatch,type SetStateAction } from "react";
 type Value = string | number | boolean;
 type Field = { value: Value; initial: Value; set: (value: Value) => void };
 const fields = new Map<string, Map<string, Field>>();
@@ -30,7 +30,9 @@ export function useRegisteredListFilters() {
     active: Array.from(group ?? []).filter(([key, field]) => {
       const prefix = key.includes(":") ? key.slice(0,key.lastIndexOf(":")+1) : "";
       const debouncedSearch = key === `${prefix}search` && (group?.has(`${prefix}query`) || group?.has(`${prefix}searchInput`));
-      return !key.endsWith("page") && !debouncedSearch && field.value !== field.initial;
+      const name = key.split(":").at(-1) ?? key;
+      const display = /^(page|perPage|pageSize|sortBy|sortOrder|sortDir|sortDirection|view|viewMode)$/i.test(name);
+      return !display && !debouncedSearch && field.value !== field.initial;
     }).length,
     snapshot: () => Object.fromEntries(Array.from(fields.get(path) ?? []).filter(([key]) => !key.endsWith("page")).map(([key, field]) => [key, field.value])),
     apply(values: Record<string, unknown>) { for (const [key, field] of fields.get(path) ?? []) { const value = values[key]; if (typeof value === typeof field.initial && (typeof value !== "number" || Number.isFinite(value))) field.set(value as Value); } for (const [key, field] of fields.get(path) ?? []) if (key.endsWith("page")) field.set(1); },

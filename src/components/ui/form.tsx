@@ -18,22 +18,21 @@ import {
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
-import { toast } from "@/lib/toast"
+import { formErrorMessages, notifyFormError } from "@/lib/form-errors"
 
 function DraftGuard() {
   const { formState, control, getValues } = useFormContext();
   const values = useWatch({ control });
   const saved = React.useRef<string | null>(null);
   const notified = React.useRef(0);
+  const notificationId = React.useId();
   React.useEffect(() => {
     if (formState.submitCount === 0) notified.current = 0;
     if (formState.submitCount > notified.current && !formState.isSubmitting) {
       notified.current = formState.submitCount;
-      if (Object.keys(formState.errors).length) toast.error("Please check the required fields", {
-        description: "Fields marked with an asterisk (*) are required. Correct the highlighted fields before saving.",
-      });
+      notifyFormError(formErrorMessages(formState.errors), `form-validation-${notificationId}`);
     }
-  }, [formState.submitCount, formState.isSubmitting, formState.errors]);
+  }, [formState.submitCount, formState.isSubmitting, formState.errors, notificationId]);
   React.useEffect(() => {
     if (formState.isSubmitSuccessful && !formState.isSubmitting) saved.current = JSON.stringify(getValues());
   }, [formState.isSubmitSuccessful, formState.isSubmitting, formState.submitCount, getValues]);
@@ -179,9 +178,8 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="form-message"
-      role="alert"
       id={formMessageId}
-      className={cn("text-sm font-medium text-destructive", className)}
+      className={cn("sr-only", className)}
       {...props}
     >
       {body}

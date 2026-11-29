@@ -1,0 +1,1058 @@
+[
+  {
+    "route": "/admin/channels",
+    "heading": "Your tools, working together.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/church",
+    "heading": "The church's own details.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/locations",
+    "heading": "Locations & Branches Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/locations/branch-a",
+    "heading": "Victoria Island Branch",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/permissions",
+    "heading": "Roles & Permissions Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/permissions/secretary",
+    "heading": "Secretary",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/team",
+    "heading": "Team & Staff Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/team/staff-a",
+    "heading": "Ada Okoro",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/appointments",
+    "heading": "Appointments Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/broadcasts",
+    "heading": "Broadcasts Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/inbox",
+    "heading": "A little more room for conversation.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/messages",
+    "heading": "Messages Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/templates",
+    "heading": "Message Templates Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance",
+    "heading": "Who gathers, week by week.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/check-in",
+    "heading": "Service attendance",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/records",
+    "heading": "Attendance Records Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/reports",
+    "heading": "The room, reported.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/services",
+    "heading": "Service Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/services/service-a",
+    "heading": "Sunday Community",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events",
+    "heading": "The season, laid out gently.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/check-in",
+    "heading": "Event attendance",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/event-a",
+    "heading": "Community Sunday",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/event-a/edit",
+    "heading": "Amend the plan.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/list",
+    "heading": "Events Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/new",
+    "heading": "Plan something new.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/registrations",
+    "heading": "Event Registrations Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/tickets",
+    "heading": "Event Tickets Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/tiers",
+    "heading": "Event Ticket Tiers & Issued Tickets",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups",
+    "heading": "Departments Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/cell",
+    "heading": "Cell Groups Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/cell/group-a",
+    "heading": "Island Home Group",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/department-a",
+    "heading": "Welcome Team",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/donations",
+    "heading": "Giving Transactions & Donations",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/funds",
+    "heading": "Giving Funds Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/overview",
+    "heading": "Generosity, seen clearly.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/schedules",
+    "heading": "Recurring Giving Schedules",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/statements",
+    "heading": "Receipts-ready, year after year.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/home",
+    "heading": "Good evening, Grace.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics",
+    "heading": "The story the numbers tell.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/attendance",
+    "heading": "Attendance, in depth.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/giving",
+    "heading": "Giving, in depth.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/members",
+    "heading": "The growing family.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/reports",
+    "heading": "A useful report, ready next time.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms",
+    "heading": "Forms Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a",
+    "heading": "Volunteer Signup",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a/edit",
+    "heading": "Amend the form.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a/fill",
+    "heading": "Volunteer Signup",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/new",
+    "heading": "Build a form.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/submissions",
+    "heading": "Form Submissions Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/media",
+    "heading": "Media Library Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/media/folders",
+    "heading": "Media Folders Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons",
+    "heading": "Sermons Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/new",
+    "heading": "Publish this week's message.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/series",
+    "heading": "Sermon Series Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/sermon-a",
+    "heading": "Grace for Today",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/sermon-a/edit",
+    "heading": "Amend the record.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/speakers",
+    "heading": "Sermon Speakers Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/notifications",
+    "heading": "Stay in the know, without the noise.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets",
+    "heading": "Asset Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/asset-a",
+    "heading": "Main Hall Projector",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/asset-a/edit",
+    "heading": "Amend Main Hall Projector.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/categories",
+    "heading": "Asset Categories Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/loans",
+    "heading": "Asset Loans Worklist",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/maintenance",
+    "heading": "Asset Maintenance Worklist",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/new",
+    "heading": "Register a new asset.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/families",
+    "heading": "Family & Household Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/families/family-a",
+    "heading": "Adeyemi Family",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members",
+    "heading": "Member Directory & Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/import",
+    "heading": "Bring your people across.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/member-a",
+    "heading": "Grace Adeyemi",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/new",
+    "heading": "Create Member",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral",
+    "heading": "The quiet record of caring.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/care",
+    "heading": "Care, kept on purpose.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/engagement",
+    "heading": "Member Engagement Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/life-events",
+    "heading": "Life Events Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/risk",
+    "heading": "Pastoral Care & Risk Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/segments",
+    "heading": "People at a glance.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors",
+    "heading": "Visitor Directory & Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/follow-up",
+    "heading": "Visitor Follow-up Register",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/import",
+    "heading": "Bring last season's guests across.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/record-a",
+    "heading": "Grace Adeyemi",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/search",
+    "heading": "Who or what are you looking for?",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/appearance",
+    "heading": "The light you work in, the colour you lead with.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/billing",
+    "heading": "The plainest receipt the church ever kept.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/notifications",
+    "heading": "Stay in the know, without the noise.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/profile",
+    "heading": "My profile",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/security",
+    "heading": "Security",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/support",
+    "heading": "We're a message away.",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/channels",
+    "heading": "Your tools, working together.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/church",
+    "heading": "The church's own details.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/locations",
+    "heading": "Locations & Branches Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/locations/branch-a",
+    "heading": "Victoria Island Branch",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/permissions",
+    "heading": "Roles & Permissions Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/permissions/secretary",
+    "heading": "Secretary",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/team",
+    "heading": "Team & Staff Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/admin/team/staff-a",
+    "heading": "Ada Okoro",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/appointments",
+    "heading": "Appointments Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/broadcasts",
+    "heading": "Broadcasts Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/inbox",
+    "heading": "A little more room for conversation.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/messages",
+    "heading": "Messages Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/connect/templates",
+    "heading": "Message Templates Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance",
+    "heading": "Who gathers, week by week.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/check-in",
+    "heading": "Service attendance",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/records",
+    "heading": "Attendance Records Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/reports",
+    "heading": "The room, reported.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/services",
+    "heading": "Service Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/attendance/services/service-a",
+    "heading": "Sunday Community",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events",
+    "heading": "The season, laid out gently.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/check-in",
+    "heading": "Event attendance",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/event-a",
+    "heading": "Community Sunday",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/event-a/edit",
+    "heading": "Amend the plan.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/list",
+    "heading": "Events Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/new",
+    "heading": "Plan something new.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/registrations",
+    "heading": "Event Registrations Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/tickets",
+    "heading": "Event Tickets Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/events/tiers",
+    "heading": "Event Ticket Tiers & Issued Tickets",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups",
+    "heading": "Departments Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/cell",
+    "heading": "Cell Groups Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/cell/group-a",
+    "heading": "Island Home Group",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/gatherings/groups/department-a",
+    "heading": "Welcome Team",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/donations",
+    "heading": "Giving Transactions & Donations",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/funds",
+    "heading": "Giving Funds Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/overview",
+    "heading": "Generosity, seen clearly.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/schedules",
+    "heading": "Recurring Giving Schedules",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/giving/statements",
+    "heading": "Receipts-ready, year after year.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/home",
+    "heading": "Good evening, Grace.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics",
+    "heading": "The story the numbers tell.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/attendance",
+    "heading": "Attendance, in depth.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/giving",
+    "heading": "Giving, in depth.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/analytics/members",
+    "heading": "The growing family.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/insights/reports",
+    "heading": "A useful report, ready next time.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms",
+    "heading": "Forms Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a",
+    "heading": "Volunteer Signup",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a/edit",
+    "heading": "Amend the form.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/form-a/fill",
+    "heading": "Volunteer Signup",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/new",
+    "heading": "Build a form.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/forms/submissions",
+    "heading": "Form Submissions Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/media",
+    "heading": "Media Library Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/media/folders",
+    "heading": "Media Folders Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons",
+    "heading": "Sermons Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/new",
+    "heading": "Publish this week's message.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/series",
+    "heading": "Sermon Series Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/sermon-a",
+    "heading": "Grace for Today",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/sermon-a/edit",
+    "heading": "Amend the record.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/library/sermons/speakers",
+    "heading": "Sermon Speakers Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/notifications",
+    "heading": "Stay in the know, without the noise.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets",
+    "heading": "Asset Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/asset-a",
+    "heading": "Main Hall Projector",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/asset-a/edit",
+    "heading": "Amend Main Hall Projector.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/categories",
+    "heading": "Asset Categories Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/loans",
+    "heading": "Asset Loans Worklist",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/maintenance",
+    "heading": "Asset Maintenance Worklist",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/operations/assets/new",
+    "heading": "Register a new asset.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/families",
+    "heading": "Family & Household Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/families/family-a",
+    "heading": "Adeyemi Family",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members",
+    "heading": "Member Directory & Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/import",
+    "heading": "Bring your people across.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/member-a",
+    "heading": "Grace Adeyemi",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/members/new",
+    "heading": "Create Member",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral",
+    "heading": "The quiet record of caring.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/care",
+    "heading": "Care, kept on purpose.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/engagement",
+    "heading": "Member Engagement Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/life-events",
+    "heading": "Life Events Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/pastoral/risk",
+    "heading": "Pastoral Care & Risk Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/segments",
+    "heading": "People at a glance.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors",
+    "heading": "Visitor Directory & Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/follow-up",
+    "heading": "Visitor Follow-up Register",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/import",
+    "heading": "Bring last season's guests across.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/people/visitors/record-a",
+    "heading": "Grace Adeyemi",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/search",
+    "heading": "Who or what are you looking for?",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/appearance",
+    "heading": "The light you work in, the colour you lead with.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/billing",
+    "heading": "The plainest receipt the church ever kept.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/notifications",
+    "heading": "Stay in the know, without the noise.",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/profile",
+    "heading": "My profile",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/settings/security",
+    "heading": "Security",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "route": "/support",
+    "heading": "We're a message away.",
+    "width": 1440,
+    "theme": "dark"
+  }
+]

@@ -55,7 +55,7 @@ const MAX_PHOTO_MB = 5;
 
 const NEW_MEMBER_TOUR_STEPS: TourStep[] = [
  {target:".new-member-tour-heading",title:"Introduce a new member",description:"This guided form keeps your details as you move between sections. Nothing is saved until you choose Create member."},
- {target:".guided-record-nav",title:"A little at a time",description:"Move between Personal details, Contact & address, Membership and Review & save. Previous and Continue also move between sections without saving."},
+ {target:".guided-record-nav",title:"A little at a time",description:"Use the numbered section buttons to jump between Personal details, Contact & address, Membership and Additional details. All fields stay available on the page, and section navigation does not save."},
  {target:".guided-progress",title:"See what is ready",description:"The progress indicator counts completed required fields. First name, Last name and Branch are required; optional contact details can stay blank. If validation finds a problem, choose its linked field name to return to it."},
  {target:".new-member-tour-preview",title:"Review as you go",description:"The live profile preview reflects the name, email and photo. Add or replace the optional photo here. This preview has not been saved."},
  {target:".guided-record-footer",title:"Review, then save",description:"Continue to Review & save to check the details, add custom fields and notes, then choose Create member. Cancel preserves the existing discard confirmation."},
@@ -180,7 +180,10 @@ export default function NewMemberPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+
+      <Form {...form}>
+        <GuidedRecordForm heading={<PageHeader
         className="new-member-tour-heading"
         actions={<PageTour page="Add a member" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && canCreate && !saving} steps={NEW_MEMBER_TOUR_STEPS} />}
         eyebrow={
@@ -188,12 +191,9 @@ export default function NewMemberPage() {
             ← People · Members
           </Link>
         }
-        title="Introduce someone new."
-        description="Sixty seconds here saves a week of chasing later."
-      />
-
-      <Form {...form}>
-        <GuidedRecordForm schemaValidation onSubmit={form.handleSubmit(onSubmit)}>
+        title="Create Member"
+        description="Add a new member to your church."
+      />} schemaValidation onSubmit={form.handleSubmit(onSubmit)}>
           <div className="min-w-0 space-y-4">
             <SectionCard title="Personal details" eyebrow="LET’S START WITH THE PERSON"><div className="grid gap-4 sm:grid-cols-2"><RhfField name="firstName" label="First name" className="new-member-tour-name" required autoFocus />
 <RhfField name="lastName" label="Last name" required />
@@ -321,9 +321,6 @@ export default function NewMemberPage() {
               </div>
             </CreatePreviewCard>
             <FormActions className="new-member-tour-save">
-              <Button type="submit" disabled={saving || !canCreate} className="h-10 w-full rounded-lg text-sm">
-                {saving ? <><Loader2 className="mr-2 size-4 animate-spin" /> Adding…</> : "Create member"}
-              </Button>
               <Button
                 type="button"
                 variant="ghost"
@@ -334,6 +331,9 @@ export default function NewMemberPage() {
                 }}
               >
                 Cancel
+              </Button>
+              <Button type="submit" disabled={saving || !canCreate} className="h-10 w-full rounded-lg text-sm">
+                {saving ? <><Loader2 className="mr-2 size-4 animate-spin" /> Adding…</> : "Create member"}
               </Button>
             </FormActions>
             {!canCreate && ready ? (

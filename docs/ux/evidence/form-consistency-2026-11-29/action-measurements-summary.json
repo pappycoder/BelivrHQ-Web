@@ -1,0 +1,12 @@
+{
+  "families": 89,
+  "viewportsAndStates": 370,
+  "actionGroups": 318,
+  "buttons": 557,
+  "issues": [],
+  "rowStyles": {
+    "('modal', '10px', 'row', 'flex-end')": 190,
+    "('inline', '10px', 'row', 'flex-end')": 40,
+    "('page', '10px', 'row', 'flex-end')": 88
+  }
+}

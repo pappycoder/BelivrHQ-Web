@@ -1,9 +1,12 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { searchListRecords } from "@/lib/list-search";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { EditGivingDialog } from "@/components/giving/edit-giving-dialog";
+import { useDeleteGivingTransaction } from "@/hooks/use-giving";
+import { PencilLine, Trash2 } from "lucide-react";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
+import { searchListRecords } from "@/lib/list-search";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
@@ -13,60 +16,60 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import { ListTable } from "@/components/shared/list-table";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover,PopoverContent,PopoverTrigger } from "@/components/ui/popover";
 
-import * as React from "react";
-import { givingSource } from "@/lib/giving-source";
 import { GivingSourceIdentity } from "@/components/giving/giving-source-identity";
-import {
-  CalendarDays,
-  ChevronDown,
-  Download,
-  FileDown,
-  HandCoins,
-  Mail,
-  MoreHorizontal,
-  Send,
-} from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-} from "@/components/paper/primitives";
-import {
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { ActionTooltip } from "@/components/ui/tooltip";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { RecordCashDialog } from "@/components/giving/record-cash-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useGivingTransactions,
-  useGivingCategories,
-  useSendReceipt,
-  type GivingTransaction,
+StaggerGroup,
+StaggerItem,
+} from "@/components/paper/motion/primitives";
+import {
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { Button } from "@/components/ui/button";
+import {
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
+import { formatNaira } from "@/hooks/use-analytics";
+import {
+useGivingCategories,
+useGivingTransactions,
+useSendReceipt,
+type GivingTransaction,
 } from "@/hooks/use-giving";
 import { formatDate } from "@/hooks/use-media";
-import { formatNaira } from "@/hooks/use-analytics";
+import { usePermissions } from "@/hooks/use-permissions";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { givingSource } from "@/lib/giving-source";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import {
+CalendarDays,
+ChevronDown,
+Download,
+FileDown,
+HandCoins,
+Mail,
+MoreHorizontal,
+Send,
+} from "lucide-react";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -112,9 +115,12 @@ function exportRows(rows: GivingTransaction[]) {
   }));
 }
 
-function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
+function TransactionActions({ transaction }: { transaction: GivingTransaction }) {
   const { confirm, dialog } = useManageConfirmation();
   const send = useSendReceipt(transaction.transactionId);
+  const {can, ready} = usePermissions();
+  const deletion = useDeleteGivingTransaction();
+  const [editOpen,setEditOpen] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
 
   const download = async () => {
@@ -166,21 +172,25 @@ function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
   return (
     <>
       {dialog}
+      {editOpen && <EditGivingDialog transaction={transaction} onClose={()=>setEditOpen(false)} />}
       <DropdownMenu>
         <ActionTooltip
-          label={`Receipt actions for gift of ${transaction.amount}`}
+          label={`Giving actions for gift of ${transaction.amount}`}
         >
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              aria-label={`Receipt actions for gift of ${transaction.amount}`}
+              aria-label={`Giving actions for gift of ${transaction.amount}`}
               className="grid size-7 place-items-center rounded-full text-ink-faint hover:bg-muted hover:text-ink"
             >
               <MoreHorizontal className="size-3.5" />
             </button>
           </DropdownMenuTrigger>
         </ActionTooltip>
-        <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuContent align="end" className="w-56">
+          {ready && can("giving:records","update") && <DropdownMenuItem onSelect={()=>setEditOpen(true)}><PencilLine />Edit giving record</DropdownMenuItem>}
+          {ready && can("giving:records","delete") && <DropdownMenuItem variant="destructive" onSelect={()=>confirm({title:"Delete giving record?",subject:transaction.memberName ?? transaction.categoryName,description:"This permanently deletes the giving record.",destructive:true,onConfirm:()=>deletion.mutateAsync(transaction.transactionId,{onSuccess:()=>toast.success("Giving record deleted."),onError:error=>toast.error(getToastErrorMessage(error,"Couldn't delete this giving record."))})})}><Trash2 />Delete giving record</DropdownMenuItem>}
+          {transaction.status === "success" && <>
           <DropdownMenuItem
             className="gap-2 text-sm"
             disabled={busy}
@@ -204,6 +214,7 @@ function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
           >
             <Mail className="size-3.5" /> Send via Email
           </DropdownMenuItem>
+          </>}
         </DropdownMenuContent>
       </DropdownMenu>
     </>
@@ -380,7 +391,7 @@ export default function GivingDonationsPage() {
           setDateOpen(open);
         }}>
           <PopoverTrigger asChild>
-            <Button type="button" variant="outline" size="sm" aria-label={startDate || endDate ? `Date range, ${startDate || "any start"} to ${endDate || "any end"}` : "Date range"}
+            <Button data-register-date-filter data-register-filter-active={Boolean(startDate || endDate)} type="button" variant="outline" size="sm" aria-label={startDate || endDate ? `Date range, ${startDate || "any start"} to ${endDate || "any end"}` : "Date range"}
               className={`h-9 max-w-full gap-2 rounded-full border-line text-sm ${startDate || endDate ? "bg-brand/10 text-brand" : "bg-card"}`}>
               <CalendarDays className="size-3.5" />
               <span className="min-w-0 truncate">{startDate || endDate ? `${startDate || "Any start"} → ${endDate || "Any end"}` : "Date range"}</span>
@@ -447,7 +458,7 @@ export default function GivingDonationsPage() {
           description="Recording the Sunday plate is where the season's story starts."
         />)
       ) : (
-        <ListTable
+        <RegisterListAdapter
           className="paper-card min-w-[900px] divide-y divide-line/70 rounded-2xl"
           tableId="giving-donations-1"
           primaryColumn="Giving source"
@@ -462,7 +473,7 @@ export default function GivingDonationsPage() {
               <span>Category</span>
               <span>Method</span>
               <span className="text-right">Amount</span>
-              <span className="text-right">Receipt</span>
+              <span className="text-right">Actions</span>
             </div>
             {rows.map((tx) => (
               <StaggerItem key={tx.transactionId}>
@@ -510,14 +521,8 @@ export default function GivingDonationsPage() {
                   <span className="num text-right text-sm font-semibold">
                     {formatNaira(tx.amount)}
                   </span>
-                  <span className="flex justify-end">
-                    {tx.status === "success" ? (
-                      <ReceiptActions transaction={tx} />
-                    ) : (
-                      <span className="num text-xs text-ink-faint">
-                        {tx.receiptNumber ?? "Not available"}
-                      </span>
-                    )}
+                  <span data-register-action-menu className="flex justify-end">
+                    <TransactionActions transaction={tx} />
                   </span>
                 </div>
               </StaggerItem>
@@ -532,7 +537,7 @@ export default function GivingDonationsPage() {
               pending={transactions.isFetching}
             />
           </StaggerGroup>
-        </ListTable>
+        </RegisterListAdapter>
       )}
 
       <p className="flex items-center justify-center gap-1.5 text-xs text-ink-faint">

@@ -1,5 +1,6 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { expect,test,type BrowserContext } from "@playwright/test";
 import { workspaceFixture } from "../fixtures/workspace-redesign";
+import { openRegisterDisplay, chooseRegisterControl, chooseRegisterView } from "./register-display";
 
 async function fixture(context: BrowserContext, readOnly = false) {
   await workspaceFixture(context, { navigation: true });
@@ -35,9 +36,8 @@ async function fixture(context: BrowserContext, readOnly = false) {
   return { calls, writes };
 }
 
-async function choose(page: import("@playwright/test").Page, label: string, option: string) {
-  await page.getByRole("combobox", { name: label, exact: true }).click();
-  await page.getByRole("option", { name: option, exact: true }).click();
+async function choose(page: import("@playwright/test").Page, label: string, value: string) {
+  await chooseRegisterControl(page, label, value);
 }
 
 for (const kind of ["Templates", "Broadcasts"] as const) {
@@ -47,34 +47,35 @@ for (const kind of ["Templates", "Broadcasts"] as const) {
     await page.goto(`/connect/${kind.toLowerCase()}`);
     const table = page.getByRole("table", { name: kind, exact: true });
     await expect(table).toBeVisible({ timeout: 15000 });
-    await expect(page.getByRole("button", { name: "Choose visible columns" })).toBeVisible();
-    await page.getByRole("button", { name: "Choose visible columns" }).click();
-    await page.getByRole("textbox", { name: "Find columns" }).fill("Channel");
-    await page.getByRole("menuitemcheckbox", { name: "Channel", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Display", exact: true }).first()).toBeVisible();
+    await openRegisterDisplay(page);
+    await page.getByRole("searchbox", { name: "Find columns" }).fill("Channel");
+    await page.getByRole("checkbox", { name: "Channel", exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(table.getByRole("columnheader", { name: "Channel", exact: true })).toHaveCount(0);
-    await page.getByRole("button", { name: "Choose visible columns" }).click();
-    await page.getByRole("menuitem", { name: "Reset default columns" }).click();
+    await openRegisterDisplay(page);
+    await page.getByRole("button", { name: "Restore defaults", exact: true }).click();
+    await page.keyboard.press("Escape");
     await expect(table.getByRole("columnheader", { name: "Channel", exact: true })).toBeVisible();
     const search = page.getByPlaceholder(kind === "Templates" ? "Search name or text…" : "Search broadcasts or templates…");
     await search.fill("Zebra");
-    await expect(table.locator('[data-list-column="column-0"]').getByText("Zebra welcome", { exact: true })).toBeVisible();
+    await expect(table.locator('[data-register-column="column-0"]').getByText("Zebra welcome", { exact: true })).toBeVisible();
     await expect.poll(() => state.calls.some(url => url.pathname.endsWith(kind.toLowerCase()) && url.searchParams.get("search") === "Zebra")).toBe(true);
-    await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+    await page.getByRole("button", { name: "Clear filters", exact: true }).last().click();
     await choose(page, "Channel", "Email");
-    await choose(page, "Status", kind === "Templates" ? "Published" : "Sent");
+    await choose(page, `${kind} status`, kind === "Templates" ? "Published" : "Sent");
     await choose(page, "Branch", "West Branch");
     await choose(page, `Sort ${kind.toLowerCase()}`, "Name");
-    if (kind === "Templates") await page.getByRole("button", { name: "Sort descending", exact: true }).click();
+    if (kind === "Templates") await choose(page, "Sort order", "Descending");
     await expect.poll(() => state.calls.some(url => url.pathname.endsWith(kind.toLowerCase()) && url.searchParams.get("sortBy") === "name" && url.searchParams.get("sortOrder") === "desc" && url.searchParams.get("branchId") === "branch-b" && url.searchParams.get("channel") === "email")).toBe(true);
     await page.screenshot({ path: info.outputPath(`${kind}-list.png`), fullPage: true });
-    await page.getByRole("button", { name: "Card view", exact: true }).click();
+    await chooseRegisterView(page, "Card view");
     await expect(table).toHaveCount(0);
     await expect(page.getByText("01 Welcome", { exact: true })).toBeVisible();
     await page.setViewportSize({ width: 320, height: 1000 });
     await page.screenshot({ path: info.outputPath(`${kind}-cards-mobile.png`), fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.getByRole("button", { name: "List view", exact: true }).click();
+    await chooseRegisterView(page, "List view");
     await expect(table).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(state.writes).toEqual([]);
@@ -90,11 +91,11 @@ for (const kind of ["Templates", "Broadcasts"] as const) {
     await expect.poll(() => state.calls.some(url => url.pathname.endsWith(kind.toLowerCase()) && url.searchParams.get("page") === "2")).toBe(true);
     await page.getByPlaceholder(kind === "Templates" ? "Search name or text…" : "Search broadcasts or templates…").fill("no such record");
     await expect(page.getByText(kind === "Templates" ? "No templates match" : "No broadcasts here", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+    await page.getByRole("button", { name: "Clear filters", exact: true }).last().click();
     await expect(table).toBeVisible();
     if (kind === "Templates") {
-      await choose(page, "Status", "Archived");
-      await expect(table.locator('[data-list-column="column-0"]').getByText("27 Welcome", { exact: true })).toBeVisible();
+      await chooseRegisterView(page, "Archived");
+      await expect(table.locator('[data-register-column="column-0"]').getByText("27 Welcome", { exact: true })).toBeVisible();
     }
     expect(state.writes).toEqual([]);
   });

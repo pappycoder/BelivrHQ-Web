@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import type { ExportColumn } from "@/lib/export-utils";
+import * as React from "react";
 
 export interface TableColumn {
   id: string;
@@ -64,7 +64,10 @@ export function useTableColumns(id: string, columns?: TableColumn[]) {
       ...(context?.tables[id]?.hidden ?? localHidden),
       ...(columns ?? []).filter((column) => column.defaultHidden && !(context?.tables[id]?.columns.some((known) => known.id === column.id) ?? knownColumns.current.has(column.id))).map((column) => column.id),
     ])],
-    setHidden: (hidden: string[]) => context ? context.setHidden(id, hidden) : setLocalHidden(hidden),
+    setHidden: (hidden: string[]) => {
+      const allowed = hidden.filter(key => available.some(column => column.id === key && column.hideable));
+      return context ? context.setHidden(id, allowed) : setLocalHidden(allowed);
+    },
   };
 }
 

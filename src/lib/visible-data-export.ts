@@ -72,6 +72,15 @@ export function collectVisibleData(
         "Visible rows with current filters and column selection. Other pages are not included.",
     });
   }
+  for (const cards of root.querySelectorAll("[data-register-cards]")) {
+    if (!visible(cards)) continue;
+    const data = Array.from(cards.querySelectorAll("[data-register-card-row]"))
+      .filter(visible)
+      .filter(card => !selectedOnly || card.getAttribute("data-row-selected") === "true")
+      .map(card => ({ record: dataText(card) }))
+      .filter(row => row.record);
+    if (data.length) sections.push({ title: titleFor(cards, "Records"), columns: [{ key: "record", label: "Record" }], data, description: "Visible card contents with current filters and selection." });
+  }
   if (selectedOnly) return sections;
   for (const [index, list] of Array.from(
     root.querySelectorAll('ul, ol, [role="list"], [data-export-list]'),

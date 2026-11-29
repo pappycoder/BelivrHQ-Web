@@ -46,37 +46,37 @@ test("product preview supports selection and keyboard navigation", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("tabpanel")).toContainText("612");
+  await expect(page.locator('[id^="preview-panel-"]')).toContainText("612");
   const first = page.getByRole("tab", { name: "Sunday overview", exact: true });
   await first.focus();
   await page.keyboard.press("ArrowRight");
   await expect(
     page.getByRole("tab", { name: "People & care", exact: true }),
   ).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("1,284");
+  await expect(page.locator('[id^="preview-panel-"]')).toContainText("1,284");
   await page
     .getByRole("tab", { name: "Giving & reports", exact: true })
     .click();
-  await expect(page.getByRole("tabpanel")).toContainText("₦845k");
+  await expect(page.locator('[id^="preview-panel-"]')).toContainText("₦845k");
 });
 
-test("product preview rotates with sliding content and glass headers, and pauses for interaction", async ({ page }) => {
+test("product preview rotates with sliding content and themed headers, and pauses for interaction", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.install();
   await page.goto("/");
   const first = page.getByRole("tab", { name: "Sunday overview", exact: true });
   const people = page.getByRole("tab", { name: "People & care", exact: true });
   const giving = page.getByRole("tab", { name: "Giving & reports", exact: true });
-  await page.getByRole("tabpanel").scrollIntoViewIfNeeded();
+  await page.locator('[id^="preview-panel-"]').scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.clock.runFor(250);
   await page.clock.fastForward(5500);
   await expect(people).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toContainText("1,284");
+  await expect(page.locator('[id^="preview-panel-"]')).toContainText("1,284");
   const glass = page.locator('[class*="previewTabGlass"]');
-  await expect(glass).toHaveCSS("backdrop-filter", "blur(14px) saturate(1.35)");
+  await expect(glass).toHaveCSS("backdrop-filter", "blur(26px) saturate(1.65)");
   expect(await people.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-  expect(await page.getByRole("tabpanel").locator('[class*="previewSlide"]').evaluate(el => getComputedStyle(el).animationName)).toContain("previewSlideIn");
+  expect(await page.locator('[id^="preview-panel-"]').locator('[class*="previewSlide"]').evaluate(el => getComputedStyle(el).animationName)).toContain("previewSlideIn");
   await page.clock.runFor(100);
   await page.clock.fastForward(5000);
   await expect(giving).toHaveAttribute("aria-selected", "true");
@@ -94,27 +94,27 @@ test("product preview rotates with sliding content and glass headers, and pauses
   await page.clock.fastForward(5500);
   await expect(giving).toHaveAttribute("aria-selected", "true", { timeout: 8000 });
   await giving.evaluate(el => (el as HTMLElement).blur());
-  await page.getByRole("tabpanel").scrollIntoViewIfNeeded();
+  await page.locator('[id^="preview-panel-"]').scrollIntoViewIfNeeded();
   await page.clock.runFor(250);
   await page.clock.fastForward(5500);
   await expect(first).toHaveAttribute("aria-selected", "true", { timeout: 8000 });
 
   await expect(page.getByRole("button", { name: /(?:Pause|Resume) preview/ })).toHaveCount(0);
-  await expect(page.getByRole("tabpanel").locator('[class*="previewSlide"]')).toHaveCSS("animation-duration", "1.15s");
-  await expect(page.getByRole("tabpanel").locator('[class*="welcomeCard"]')).toHaveCSS("animation-delay", "0.28s");
+  await expect(page.locator('[id^="preview-panel-"]').locator('[class*="previewSlide"]')).toHaveCSS("animation-duration", "1.15s");
+  await expect(page.locator('[id^="preview-panel-"]').locator('[class*="welcomeCard"]')).toHaveCSS("animation-delay", "0.28s");
 });
 
 test("reduced motion keeps the preview steady while clicks still switch views", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
   const first = page.getByRole("tab", { name: "Sunday overview", exact: true });
-  await page.getByRole("tabpanel").scrollIntoViewIfNeeded();
+  await page.locator('[id^="preview-panel-"]').scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.clock.fastForward(11000);
   await expect(first).toHaveAttribute("aria-selected", "true");
   await page.getByRole("tab", { name: "Giving & reports", exact: true }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("₦845k");
-  expect(await page.getByRole("tabpanel").locator('[class*="previewSlide"]').evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  await expect(page.locator('[id^="preview-panel-"]')).toContainText("₦845k");
+  expect(await page.locator('[id^="preview-panel-"]').locator('[class*="previewSlide"]').evaluate(el => getComputedStyle(el).animationName)).toBe("none");
 });
 
 test("feature carousel rotates along an arc and preserves manual selection", async ({ page }) => {
@@ -215,21 +215,21 @@ test("pricing switches billing periods and reviews a plan without buying anythin
   const plans = [
     {
       name: "Essentials",
-      monthly: "USD 10",
-      effective: "USD 108",
-      yearly: "USD 108",
+      monthly: "$10",
+      effective: "$108",
+      yearly: "$108",
     },
     {
       name: "Community",
-      monthly: "USD 20",
-      effective: "USD 216",
-      yearly: "USD 216",
+      monthly: "$20",
+      effective: "$216",
+      yearly: "$216",
     },
     {
       name: "Network",
-      monthly: "USD 40",
-      effective: "USD 432",
-      yearly: "USD 432",
+      monthly: "$40",
+      effective: "$432",
+      yearly: "$432",
     },
   ];
   const card = (name: string) =>
@@ -260,7 +260,7 @@ test("pricing switches billing periods and reviews a plan without buying anythin
   await expect(
     dialog.getByRole("link", { name: "Continue to registration", exact: true }),
   ).toHaveAttribute("href", "/register?plan=network&cycle=annual&currency=USD");
-  await expect(dialog).toContainText("USD 432");
+  await expect(dialog).toContainText("$432");
   await expect(dialog).toContainText("/ year");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
@@ -305,21 +305,19 @@ for (const width of [320, 900, 1440]) {
   });
 }
 
-test("pricing hover, featured border and price transitions respect motion preferences", async ({ page }) => {
+test("pricing uses glass surfaces and price transitions respect motion preferences", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#pricing");
   const card = page.locator('#pricing article').filter({ has: page.getByRole("heading", { name: "Network", exact: true }) });
   await card.hover({ position: { x: 60, y: 100 } });
   await expect(card).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -6)");
-  await expect.poll(() => card.evaluate(el => getComputedStyle(el, '::before').opacity)).toBe("1");
-  expect(await card.evaluate(el => el.style.getPropertyValue('--spot-x'))).not.toBe("");
-  await expect.poll(() => card.evaluate(el => getComputedStyle(el, '::after').animationPlayState)).toBe("running");
+  expect(await card.evaluate(el => getComputedStyle(el, '::before').display)).toBe("none");
+  expect(await card.evaluate(el => getComputedStyle(el, '::after').display)).toBe("none");
   await page.mouse.move(0, 0);
-  await expect.poll(() => card.evaluate(el => el.style.getPropertyValue('--spot-x'))).toBe("");
   await page.getByRole("button", { name: /Yearly Save 10%/ }).click();
   const price = card.locator('[class*="priceTransition"]');
-  await expect(price).toContainText("USD 432");
+  await expect(price).toContainText("$432");
   await expect(price).toHaveCSS("animation-duration", "0.44s");
   await expect(price).toHaveCSS("animation-name", /pricingAmountIn/);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -580,7 +578,7 @@ for (const width of [320, 390, 1440]) {
     const active = await page.getByRole("tab", { name: "Giving & reports", exact: true }).boundingBox();
     expect(Math.abs(glass!.x - active!.x)).toBeLessThan(1);
     expect(Math.abs(glass!.width - active!.width)).toBeLessThan(1);
-    await page.getByRole("tablist").screenshot({ path: `/tmp/belivrhq-larger-preview-tabs-${width}.png` });
+    await page.getByRole("tablist", { name: "Explore the platform", exact: true }).screenshot({ path: `/tmp/belivrhq-larger-preview-tabs-${width}.png` });
     await strip.screenshot({ path: `/tmp/belivrhq-larger-workspace-strip-${width}.png` });
   });
 }
