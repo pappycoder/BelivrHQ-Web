@@ -36,7 +36,7 @@ for(const width of [320,390,1440]) test(`public pages share a persistent theme s
   page.on("dialog",dialog=>void dialog.accept());
   const checked:{route:string;theme:string}[]=[];
   for(const route of routes) {
-    await page.goto(route);
+    await page.goto(route,{waitUntil:"domcontentloaded"});
     await expect(page.getByRole("button",{name:/Switch to (light|dark) mode/})).toBeEnabled();
     for(const theme of ["light","dark"] as const){
       await mode(page,theme);checked.push({route,theme});
@@ -45,8 +45,8 @@ for(const width of [320,390,1440]) test(`public pages share a persistent theme s
     }
     if(route==="/"){
       await page.reload();await expect(page.locator("html")).toHaveClass(/dark/);
-      if(width<760){await page.getByRole("button",{name:"Open navigation",exact:true}).click();const menu=page.locator("#marketing-mobile-navigation");await expect(menu).toBeVisible();await mode(page,"light");await expect(menu).toBeVisible();await mode(page,"dark");await expect(menu).toHaveCSS("background-color","rgb(18, 18, 18)");await page.screenshot({path:info.outputPath(`mobile-menu-dark-${width}.png`),animations:"disabled"});await page.keyboard.press("Escape");await expect(menu).toHaveCount(0);}
-      await page.getByRole("button",{name:"Explore Network plan",exact:true}).click();const dialog=page.getByRole("dialog");await expect(dialog).toBeVisible();await expect(dialog).toHaveCSS("background-color","rgb(28, 28, 28)");await page.screenshot({path:info.outputPath(`pricing-dialog-dark-${width}.png`),animations:"disabled"});await page.keyboard.press("Escape");
+      if(width<760){await page.getByRole("button",{name:"Open navigation",exact:true}).click();const menu=page.locator("#marketing-mobile-navigation");await expect(menu).toBeVisible();await mode(page,"light");await expect(menu).toBeVisible();await mode(page,"dark");await expect(menu).toHaveCSS("background-color","rgba(29, 33, 39, 0.72)");await page.screenshot({path:info.outputPath(`mobile-menu-dark-${width}.png`),animations:"disabled"});await page.keyboard.press("Escape");await expect(menu).toHaveCount(0);}
+      await page.getByRole("button",{name:"Explore Network plan",exact:true}).click();const dialog=page.getByRole("dialog");await expect(dialog).toBeVisible();await expect(dialog).toHaveCSS("background-color","rgba(29, 33, 39, 0.72)");await page.screenshot({path:info.outputPath(`pricing-dialog-dark-${width}.png`),animations:"disabled"});await page.keyboard.press("Escape");
     }
   }
   await info.attach("checked-public-pages",{body:JSON.stringify(checked,null,2),contentType:"application/json"});expect(errors).toEqual([]);expect(writes).toEqual([]);

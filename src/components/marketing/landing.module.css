@@ -1241,11 +1241,9 @@
   gap: 14px;
 }
 .providerGrid article {
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 17px;
-}
-.providerGrid article:last-child {
-  border-bottom: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  padding: 22px 24px;
 }
 .providerGrid article > span {
   display: flex;
@@ -1482,9 +1480,9 @@
   --ink: var(--foreground);
   --landing-muted: var(--muted-foreground);
   --line: var(--border);
-  background: var(--card) !important;
+  background: var(--glass-sheen), var(--glass-floating);
   color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
+  border: 1px solid var(--glass-edge);
   font-family: var(--font-inter), Inter, Arial, sans-serif;
   max-height: 90vh;
   overflow-y: auto;
@@ -3018,3 +3016,23 @@
 .personThree, .avatarStack span:nth-child(3) { background:var(--sky-soft); color:var(--sky); }
 .personFour, .avatarStack span:last-child { background:var(--rose-soft); color:var(--rose); }
 .faqList summary > span > span { background:var(--ink); }
+
+/* Marketing uses the same glass materials as the application. */
+.productWindow, .chartCard, .floatingNote, .featureBento article, .enterpriseSection,
+.hqNode, .branchNode, .planCard, .faqDesk, .finalCta, .providerGrid > article {
+  background:var(--glass-sheen), var(--glass-panel); border-color:var(--glass-edge); box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+}
+.productWindow :is(.chartCard,.floatingNote), .networkIllustration :is(.hqNode,.branchNode) { -webkit-backdrop-filter:none; backdrop-filter:none; }
+.mockHeader, .mockSidebar, .faqDeskHeader, .faqQuestionRail, .faqAnswerPanel, .planCard .popularBadge { background:var(--glass-inner); border-color:var(--glass-rule); }
+.welcomeCard, .metricCard, .rosterCard, .taskCard, .messageIllustration, .teamIllustration > span { background:var(--glass-control); border-color:var(--glass-rule); }
+.previewTabGlass { background:var(--glass-control); border-color:var(--brand); box-shadow:var(--glass-shadow); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); }
+.featuredPlan { border-color:color-mix(in srgb,var(--brand) 55%,var(--glass-edge)); }
+.planDialog { background:var(--glass-sheen), var(--glass-floating); border-color:var(--glass-edge); box-shadow:var(--glass-floating-shadow); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); }
+
+/* Integration cards and the overlapping plan label retain clear glass edges. */
+.planCard .popularBadge, .featuredPlan .popularBadge { background:var(--glass-floating); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); }
+@media(max-width:760px) {
+ .providerGrid article { padding:20px 18px; border-radius:16px; }
+ .providerGrid article > div { column-gap:8px; }
+}

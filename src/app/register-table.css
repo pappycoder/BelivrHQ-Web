@@ -115,7 +115,7 @@
 .register-tool-button[aria-expanded="true"]:has(.register-column-count) { background: var(--register-action); color: var(--register-action-ink); border-color: var(--register-action); }
 .register-tool-button[aria-expanded="true"] svg { color: inherit; }
 .register-column-count { padding: 0 6px; border-radius: 4px; background: var(--register-head); color: var(--register-soft); font: 400 12px/16px var(--font-inter-tight, var(--font-inter)), Inter, sans-serif; }
-.register-tool-button[aria-expanded="true"] .register-column-count { background: #ffffff33; color: var(--register-white); }
+.register-tool-button[aria-expanded="true"] .register-column-count { background: #ffffff33; color: var(--register-action-ink); }
 [data-register-popover] { padding: 16px !important; border: 1px solid var(--register-border) !important; border-radius: 12px !important; background: var(--register-white) !important; color: var(--register-ink) !important; box-shadow: 0 12px 22px -7px #1f1d1838 !important; max-width: calc(100vw - 24px); }
 [data-register-popover="display"] { width: 288px !important; }
 [data-register-popover="columns"] { width: 320px !important; }
@@ -189,7 +189,7 @@
 [data-unified-register] .register-column-resizer:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--brand) 40%, transparent); }
 [data-unified-register] :is(button,a,input,select,[role="separator"]):focus-visible, [data-register-popover] :is(button,input):focus-visible { outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); outline-offset: 2px; }
 [data-unified-register] [role="checkbox"] { width: 13px !important; height: 13px !important; min-width: 13px !important; border: 1px solid var(--register-control) !important; border-radius: 3px !important; box-shadow: none !important; }
-[data-unified-register] [role="checkbox"][data-state="checked"], [data-unified-register] [role="checkbox"][data-state="indeterminate"] { background: var(--register-action) !important; color: var(--register-white) !important; }
+[data-unified-register] [role="checkbox"][data-state="checked"], [data-unified-register] [role="checkbox"][data-state="indeterminate"] { background: var(--register-action) !important; color: var(--register-action-ink) !important; }
 /* Footer remains inside the same card and outside horizontal scrolling. */
 .register-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: var(--register-paper); border-top: 1px solid var(--register-line); border-radius: 0 0 12px 12px; color: var(--register-soft); }
 .register-pagination-summary, .register-pagination-summary label, .register-pagination-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

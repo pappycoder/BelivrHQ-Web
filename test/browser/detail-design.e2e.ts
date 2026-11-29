@@ -32,7 +32,8 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
           expect(second!.x, `${id}: summaries should use the available width`).toBeGreaterThan(first!.x);
         }
       }
-      expect(await frame.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(theme==="dark"?"rgb(18, 18, 18)":"rgb(255, 255, 255)");
+      expect(await frame.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+      await expect(frame.locator("[data-detail-header]")).toHaveCSS("backdrop-filter", "blur(26px) saturate(1.65)");
       await page.screenshot({path:info.outputPath(`${id}-${theme}-${width}.png`),fullPage:true,animations:"disabled"});
     }
     expect(errors).toEqual([]);expect(state.writes).toEqual([]);

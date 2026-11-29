@@ -15,8 +15,8 @@ export function DiscardChangesDialog({ open, onOpenChange, onDiscard, descriptio
 }) {
   return <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
     <AlertDialog.Portal>
-      <AlertDialog.Overlay className="fixed inset-0 z-[2200] bg-black/50" />
-      <AlertDialog.Content data-paper-root data-paper-discard className="fixed left-1/2 top-1/2 z-[2201] grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-5 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xl outline-none sm:p-6" onEscapeKeyDown={event => event.stopPropagation()}>
+      <AlertDialog.Overlay data-slot="alert-dialog-overlay" className="fixed inset-0 z-[2200] bg-black/50" />
+      <AlertDialog.Content data-slot="alert-dialog-content" data-paper-root data-paper-discard className="fixed left-1/2 top-1/2 z-[2201] grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-5 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xl outline-none sm:p-6" onEscapeKeyDown={event => event.stopPropagation()}>
         <div className="space-y-2">
           <AlertDialog.Title className="font-display text-xl font-semibold">Discard unsaved changes?</AlertDialog.Title>
           <AlertDialog.Description className="text-sm leading-relaxed text-muted-foreground">{description}</AlertDialog.Description>

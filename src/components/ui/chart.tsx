@@ -190,6 +190,7 @@ function ChartTooltipContent({
 
   return (
     <div
+      data-slot="chart-tooltip"
       className={cn(
         "grid min-w-[8rem] items-start gap-2 rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md",
         className

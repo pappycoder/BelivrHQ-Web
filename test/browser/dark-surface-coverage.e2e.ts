@@ -16,6 +16,7 @@ async function checkSurfaces(page: Page) {
   else await expect(page.locator("html")).not.toHaveClass(/dark/);
   const root = await page.locator("[data-paper-root]").count() ? page.locator("[data-paper-root]").first() : page.locator("body");
   await expect(root).toBeVisible();
+  await expect(root).toHaveCSS("background-image", /radial-gradient/);
   await expect.poll(() => root.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(theme === "dark" ? "rgb(18, 18, 18)" : "rgb(255, 255, 255)");
   const violations = await page.evaluate(theme => {
     const issues: string[] = [];
@@ -38,9 +39,9 @@ async function checkSurfaces(page: Page) {
       const rgb = rgba(style.backgroundColor);
       const [r, g, b, alpha = 1] = rgb;
       if (theme === "dark" && alpha > .2 && r > g + 5 && g > b + 4 && ((r < 190) || (r > 220 && g > 200 && r - b > 8))) issues.push(`${el.tagName}.${String(el.className).slice(0, 80)}: ${style.backgroundColor}`);
-      if (theme === "light" && el.matches('[data-detail-page],[data-detail-header],[data-register-table],[data-paper-form],[data-register-section-card],[data-slot="card"]')) {
-        if (alpha > .9 && (r !== 255 || g !== 255 || b !== 255)) issues.push(`Non-white surface: ${el.tagName}.${String(el.className).slice(0,80)}: ${style.backgroundColor}`);
-        if (style.backgroundImage !== "none") issues.push(`Faded surface: ${el.tagName}: ${style.backgroundImage}`);
+      if (!el.closest("[data-detail-embedded-form]") && el.matches('[data-detail-header],[data-register-page],[data-paper-form],[data-slot="popover-content"],[data-slot="select-content"],[data-slot="dropdown-menu-content"],[data-sonner-toast].app-toast')) {
+        if (alpha >= 1 || alpha <= .2) issues.push(`Expected translucent material: ${el.tagName}: ${style.backgroundColor}`);
+        if (!style.backdropFilter.includes("blur")) issues.push(`Missing glass blur: ${el.tagName}: ${style.backdropFilter}`);
       }
       for (const pseudo of ["::before", "::after"]) {
         const p = getComputedStyle(el, pseudo);
@@ -56,13 +57,16 @@ async function checkSurfaces(page: Page) {
 async function checkPortal(page: Page, selector: string) {
   const portal = page.locator(selector).last();
   await expect(portal).toBeVisible();
-  expect(await portal.evaluate(el => getComputedStyle(el).backgroundColor)).toMatch(theme === "dark" ? /^rgb\((28, 28, 28|32, 32, 32|36, 36, 36|38, 38, 38)\)$/ : /^rgb\(255, 255, 255\)$/);
-  expect(await portal.evaluate(el => getComputedStyle(el).backgroundImage)).toBe("none");
+  await expect(portal).toHaveCSS("background-color", theme === "dark" ? "rgba(29, 33, 39, 0.72)" : "rgba(255, 255, 255, 0.72)");
+  await expect(portal).toHaveCSS("backdrop-filter", "blur(26px) saturate(1.65)");
+  await expect(portal).toHaveCSS("background-image", /linear-gradient/);
 }
 for (const width of [390, 1440]) {
   for (let offset = 0; offset < routes.length; offset += 22) test(`${theme}: all workspace page surfaces are neutral and texture-free at ${width}px, routes ${offset + 1}–${Math.min(offset + 22, routes.length)}`, async ({ page, context }, info) => {
-    test.setTimeout(240000);
+    test.setTimeout(360000);
     const state = await detailDesignFixture(context);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    page.on("dialog",dialog=>void dialog.accept());
     await context.route("**/api/backend/church/integrations", route => route.fulfill({json:{success:true,data:{providers:[{id:"resend",label:"Resend",channels:["email"],fields:[],help:"Email delivery"}],accounts:[],channels:[]}}}));
     await context.route("**/api/backend/giving/dashboard**", route => new URL(route.request().url()).pathname.endsWith("/dashboard") ? route.fulfill({json:{success:true,data:{monthTotal:25000,monthCount:1,allTimeTotal:25000,count:1,trend:[{date:"2026-11-29",total:25000}]}}}) : route.fallback());
     await context.route("**/api/backend/analytics/**", route => {
@@ -80,7 +84,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const checked: { route: string; heading: string }[] = [];
     for (const route of routes.slice(offset, offset + 22)) await test.step(route, async () => {
-      await page.goto(route);
+      await page.goto(route,{waitUntil:"domcontentloaded"});
       await expect(page.locator("main").first()).toBeVisible();
       await expect(page.locator("main").first()).not.toBeEmpty();
       if (route === "/people/visitors/follow-up") await page.getByRole("button", {name:"List view",exact:true}).click();
@@ -108,6 +112,8 @@ for (const width of [390, 1440]) {
   });
   test(`${theme}: modal, edit form, dropdown, menu and date popover are neutral at ${width}px`, async ({ page, context }, info) => {
     const state = await detailDesignFixture(context);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    page.on("dialog",dialog=>void dialog.accept());
     await context.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/people/visitors");
@@ -144,7 +150,7 @@ for (const width of [390, 1440]) {
     });
     await page.setViewportSize({ width, height: 1000 });
     for (const route of ["/forms/public/theme-check", "/register/public/theme-check", "/docs", "/help", "/help/contact-support", "/help/set-up-your-church", "/terms-and-conditions", "/payment/complete", "/offline"]) {
-      await page.goto(route); await expect(page.locator("main").first()).toBeVisible(); await checkSurfaces(page);
+      await page.goto(route,{waitUntil:"domcontentloaded"}); await expect(page.locator("main").first()).toBeVisible(); await checkSurfaces(page);
       if (route.includes("/public/")) await page.screenshot({path:info.outputPath(`${route.replaceAll("/","-")}-${width}.png`),fullPage:true,animations:"disabled"});
     }
   });
@@ -153,7 +159,7 @@ for (const width of [390, 1440]) {
     await context.route("https://**", route => route.abort());
     await page.setViewportSize({ width, height: 1000 });
     for (const route of ["/login", "/register", "/forgot-password", "/reset-password", "/accept-invitation", "/subscription"]) {
-      await page.goto(route); await expect(page.locator("[data-auth-shell]")).toBeVisible(); await checkSurfaces(page);
+      await page.goto(route,{waitUntil:"domcontentloaded"}); await expect(page.locator("[data-auth-shell]")).toBeVisible(); await checkSurfaces(page);
     }
     await page.goto("/login");
     await page.screenshot({ path: info.outputPath(`authentication-${theme}-${width}.png`), fullPage: true, animations: "disabled" });

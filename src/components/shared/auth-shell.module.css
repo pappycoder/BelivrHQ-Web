@@ -377,3 +377,9 @@
 .people p strong { color:var(--foreground); }
 .barChart span, .barChart span:nth-child(3n) { background:var(--brand-soft); }
 .barChart span:last-child { background:var(--brand); }
+
+/* Frosted illustrations inherit the public/workspace glass material tokens. */
+.preview, .note, :global(.dark) .preview, :global(.dark) .note {
+  background:var(--glass-sheen), var(--glass-panel); border-color:var(--glass-edge); box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+}

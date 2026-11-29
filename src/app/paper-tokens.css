@@ -451,8 +451,3 @@
 @media print {
   :root [data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #fff; }
 }
-
-/* Opaque light surfaces keep adjacent components visually separate by their borders. */
-:root:not(.dark) [data-paper-root] .glass { background:var(--card); backdrop-filter:none; -webkit-backdrop-filter:none; }
-:root:not(.dark) [data-paper-root] :is(.paper-card,.detail-header) { box-shadow:none; }
-:root:not(.dark):has([data-paper-root]) [data-slot="dialog-content"] [data-slot="dialog-footer"] { background:var(--card); }

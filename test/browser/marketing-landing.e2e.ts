@@ -74,7 +74,7 @@ test("product preview rotates with sliding content and themed headers, and pause
   await expect(people).toHaveAttribute("aria-selected", "true");
   await expect(page.locator('[id^="preview-panel-"]')).toContainText("1,284");
   const glass = page.locator('[class*="previewTabGlass"]');
-  await expect(glass).toHaveCSS("backdrop-filter", "none");
+  await expect(glass).toHaveCSS("backdrop-filter", "blur(26px) saturate(1.65)");
   expect(await people.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
   expect(await page.locator('[id^="preview-panel-"]').locator('[class*="previewSlide"]').evaluate(el => getComputedStyle(el).animationName)).toContain("previewSlideIn");
   await page.clock.runFor(100);
@@ -296,7 +296,7 @@ for (const width of [320, 900, 1440]) {
       }
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await expect(cards.filter({ has: page.getByRole("heading", { name: "Network", exact: true }) })).toHaveCSS("background-image", "none");
+    await expect(cards.filter({ has: page.getByRole("heading", { name: "Network", exact: true }) })).toHaveCSS("background-image", /linear-gradient/);
     if (width === 320) {
       await cards.nth(2).screenshot({ path: "/tmp/belivrhq-pricing-featured-mobile.png", style: "header { visibility: hidden !important; }" });
     } else {
@@ -305,7 +305,7 @@ for (const width of [320, 900, 1440]) {
   });
 }
 
-test("pricing uses solid surfaces and price transitions respect motion preferences", async ({ page }) => {
+test("pricing uses glass surfaces and price transitions respect motion preferences", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#pricing");

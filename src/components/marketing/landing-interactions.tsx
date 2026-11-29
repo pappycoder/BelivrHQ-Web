@@ -291,7 +291,7 @@ export function MarketingNavigation({ paper = false }: { paper?: boolean }) {
     return () => document.removeEventListener("keydown", escape);
   }, [open]);
   return (
-    <header className={`${styles.header}${paper ? ` ${styles.paperHeader}` : ""}`}>
+    <header data-public-header className={`${styles.header}${paper ? ` ${styles.paperHeader}` : ""}`}>
       <nav className={styles.navigation} aria-label="Main navigation">
         <Link href="/" className={styles.brand} aria-label="BelivrHQ home">
           <Image
