@@ -119,7 +119,7 @@ export default function SettingsProfilePage() {
   };
 
   const heading = (
-    <DetailHeader
+    <DetailHeader eyebrow="Personal account"
       title="My profile"
       subtitle="Your photo, contact details and place in the church team."
     />
@@ -218,10 +218,10 @@ export default function SettingsProfilePage() {
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div data-detail-layout="sidebar" className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,.38fr)]">
         <SectionCard
           eyebrow="Basic information"
-          title="The name the workspace calls you by"
+          title="Personal information"
           actions={
             <div className="flex gap-2">
               {dirty ? (
@@ -350,7 +350,7 @@ export default function SettingsProfilePage() {
             </DataList>
           </SectionCard>
 
-          <SectionCard eyebrow="Locked doors" title="Security lives elsewhere">
+          <SectionCard eyebrow="Locked doors" title="Account security">
             <div className="space-y-2 text-sm text-ink-soft">
               <button
                 type="button"

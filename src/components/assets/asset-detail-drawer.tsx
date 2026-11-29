@@ -1,5 +1,6 @@
 "use client";
 import { DetailHeader, DetailField } from "@/components/details/detail-page";
+import { SectionCard } from "@/components/paper/section";
 
 import { AssetTimeline } from "./asset-timeline";
 import { RecordTabsList, RecordTabsTrigger } from "@/components/shared/record-tabs";
@@ -80,7 +81,7 @@ function AssetTabs({
   children: React.ReactNode;
 }) {
   return page ? (
-    <UrlTabs defaultValue={values.includes("timeline")?"timeline":"overview"} values={values}>
+    <UrlTabs defaultValue="overview" values={values}>
       {children}
     </UrlTabs>
   ) : (
@@ -148,13 +149,13 @@ export function AssetDetailDrawer({
         <p className="pt-4 text-sm text-muted-foreground">Asset not found.</p>
       ) : (
         <>
-          <DetailHeader primary={[presentation==="page"&&can("assets:list","update")&&{id:"edit",label:"Edit asset",intent:"primary",href:`/operations/assets/${asset.id}/edit`}]} title={asset.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Boxes className="size-6"/></span>} subtitle={[asset.brand,asset.model].filter(Boolean).join(" · ")} badges={<><StatusBadge kind="status" value={asset.status}/><StatusBadge kind="condition" value={asset.condition}/></>} meta={<><Badge variant="outline" className="font-mono">{asset.assetTag}</Badge>{nextMaintenance&&<span>Next maintenance: {formatDate(nextMaintenance.scheduledDate)} · {formatStatusLabel(nextMaintenance.type)}</span>}</>}/>
+          <DetailHeader eyebrow="Asset record" primary={[presentation==="page"&&can("assets:list","update")&&{id:"edit",label:"Edit asset",intent:"primary",href:`/operations/assets/${asset.id}/edit`}]} title={asset.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Boxes className="size-6"/></span>} subtitle={[asset.brand,asset.model].filter(Boolean).join(" · ")} badges={<><StatusBadge kind="status" value={asset.status}/><StatusBadge kind="condition" value={asset.condition}/></>} meta={<><Badge variant="outline" className="font-mono">{asset.assetTag}</Badge>{nextMaintenance&&<span>Next maintenance: {formatDate(nextMaintenance.scheduledDate)} · {formatStatusLabel(nextMaintenance.type)}</span>}</>}/>
 
           <AssetTabs
             page={presentation === "page"}
             values={[
-              ...((canReadLoans||canReadMaintenance)?["timeline"]:[]),
               "overview",
+              ...((canReadLoans||canReadMaintenance)?["timeline"]:[]),
               "qr",
               ...(canReadMaintenance ? ["maintenance"] : []),
               ...(canReadLoans ? ["loans"] : []),
@@ -162,8 +163,8 @@ export function AssetDetailDrawer({
             ]}
           >
             <RecordTabsList aria-label="Asset details">
-              {(canReadLoans||canReadMaintenance)&&<RecordTabsTrigger value="timeline">Timeline</RecordTabsTrigger>}
               <RecordTabsTrigger value="overview">Overview</RecordTabsTrigger>
+              {(canReadLoans||canReadMaintenance)&&<RecordTabsTrigger value="timeline">Timeline</RecordTabsTrigger>}
               <RecordTabsTrigger value="qr">QR</RecordTabsTrigger>
               {canReadMaintenance && (
                 <RecordTabsTrigger value="maintenance">Maintenance</RecordTabsTrigger>
@@ -173,23 +174,23 @@ export function AssetDetailDrawer({
             </RecordTabsList>
 
             {(canReadLoans||canReadMaintenance)&&<TabsContent value="timeline" className="pt-5"><AssetTimeline loans={canReadLoans?loansQuery.data??[]:[]} maintenance={canReadMaintenance?maintenanceQuery.data??[]:[]} loading={(canReadLoans&&loansQuery.isLoading)||(canReadMaintenance&&maintenanceQuery.isLoading)} error={(canReadLoans&&loansQuery.isError)||(canReadMaintenance&&maintenanceQuery.isError)} onRetry={()=>{if(canReadLoans)void loansQuery.refetch();if(canReadMaintenance)void maintenanceQuery.refetch();}}/></TabsContent>}
-            <TabsContent value="overview" className="space-y-4 pt-4">
+            <TabsContent value="overview" className="grid items-start gap-5 pt-4 lg:grid-cols-2">
               {asset.imageUrl && (
                 <ContentImage
                   src={asset.imageUrl}
                   alt={asset.name}
-                  className="max-h-48 w-full rounded-lg border object-cover"
+                  className="max-h-64 w-full rounded-xl border object-contain lg:col-span-2"
                 />
               )}
-              <div className="paper-card rounded-lg border p-4">
+              <SectionCard title="Identification & custody"><div data-detail-fields>
                 <InfoRow label="Category" value={asset.categoryName} />
                 <InfoRow label="Department" value={asset.departmentName} />
                 <InfoRow label="Branch" value={asset.branchName} />
                 <InfoRow label="Custodian" value={asset.custodianName} />
                 <InfoRow label="Serial number" value={asset.serialNumber} />
                 <InfoRow label="Storage location" value={asset.location} />
-              </div>
-              <div className="paper-card rounded-lg border p-4">
+              </div></SectionCard>
+              <SectionCard title="Purchase & valuation"><div data-detail-fields>
                 <InfoRow
                   label="Purchase date"
                   value={formatDate(asset.purchaseDate)}
@@ -210,27 +211,23 @@ export function AssetDetailDrawer({
                       : undefined
                   }
                 />
-              </div>
+              </div></SectionCard>
 
               {asset.description && (
-                <div className="paper-card rounded-lg border p-4">
-                  <p className="text-sm font-medium mb-1">Description</p>
-                  <p className="text-sm text-muted-foreground">
-                    {asset.description}
-                  </p>
-                </div>
+                <SectionCard title="Description" className="lg:col-span-2">
+                  <p className="max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-soft">{asset.description}</p>
+                </SectionCard>
               )}
               {asset.notes && (
-                <div className="paper-card rounded-lg border p-4">
-                  <p className="text-sm font-medium mb-1">Notes</p>
-                  <p className="text-sm text-muted-foreground">{asset.notes}</p>
-                </div>
+                <SectionCard title="Notes" className="lg:col-span-2">
+                  <p className="max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-soft">{asset.notes}</p>
+                </SectionCard>
               )}
             </TabsContent>
 
             <TabsContent
               value="qr"
-              className="flex flex-col items-center gap-3 pt-4"
+              className="paper-card flex flex-col items-center gap-4 p-6"
             >
               {qrDataUrl ? (
                 <ContentImage

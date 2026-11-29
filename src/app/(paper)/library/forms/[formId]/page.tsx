@@ -96,7 +96,7 @@ export default function FormDetailPage({
         <ArrowLeft className="size-3" /> Library · Forms
       </Link></DetailNavigation>
 
-      <DetailHeader title={f.title} subtitle={f.description} badges={<><Tag tone={f.status==="published"?"moss":f.status==="draft"?"gold":"sky"} dot>{FORM_STATUS_LABELS[f.status]}</Tag><Tag tone={f.isPublic?"brand":"neutral"}>{f.isPublic?"Public":"Members only"}</Tag>{f.archivedAt&&<Tag tone="rose">Archived</Tag>}{f.branchName&&<Tag tone="sky">{f.branchName}</Tag>}</>}
+      <DetailHeader eyebrow="Form overview" title={f.title} subtitle={f.description} badges={<><Tag tone={f.status==="published"?"moss":f.status==="draft"?"gold":"sky"} dot>{FORM_STATUS_LABELS[f.status]}</Tag><Tag tone={f.isPublic?"brand":"neutral"}>{f.isPublic?"Public":"Members only"}</Tag>{f.archivedAt&&<Tag tone="rose">Archived</Tag>}{f.branchName&&<Tag tone="sky">{f.branchName}</Tag>}</>}
 primary={[shareUrl&&{id:"copy",label:"Copy public link",intent:"primary",icon:<Link2/>,onSelect:copyLink},canUpdate&&{id:"edit",label:"Edit in builder",href:`/library/forms/${f.id}/edit`}]}
 overflow={[shareUrl&&{id:"open",label:"Open live form",href:shareUrl},shareUrl&&canUpdate&&{id:"share",label:"Share",icon:<Copy/>,onSelect:copyLink},canUpdate&&!f.archivedAt&&{id:"status",label:"Change form status",icon:<SlidersHorizontal/>,onSelect:()=>setStatusOpen(true)},canUpdate&&f.isPublic&&{id:"regenerate",label:"New link",icon:<RefreshCcw/>,pending:regenerate.isPending,confirmation:{title:"Replace public link?",subject:f.title,description:"The current public link will stop working. Share the replacement link with respondents.",destructive:true},onSelect:()=>regenerate.mutateAsync(f.id,{onSuccess:()=>toast("New link issued. The old link no longer works."),onError:()=>toast.error("Couldn't regenerate.")})},f.status==="published"&&ready&&can("forms:list","read")&&{id:"fill",label:"Open and fill as a member",href:`/library/forms/${f.id}/fill`}]} />
 
@@ -110,10 +110,10 @@ overflow={[shareUrl&&{id:"open",label:"Open live form",href:shareUrl},shareUrl&&
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Answers" value={f.submissionCount ?? 0} tone="brand" icon={<Inbox className="size-4" />} />
         <StatCard label="Questions" value={f.fields?.length ?? 0} tone="moss" icon={<Users className="size-4" />} deltaLabel={f.uniqueField ? "one response per person" : "unlimited responses"} />
-        <StatCard label="Limit" value={f.submissionLimit ?? 0} tone="sky" deltaLabel={f.submissionLimit ? "caps at this many answers" : "no cap set"} />
+        <div className="paper-card flex flex-col justify-between gap-3 p-5"><span className="rule-label">Response limit</span><p className="font-display text-2xl font-semibold">{f.submissionLimit ?? "Unlimited"}</p><p className="text-sm text-ink-soft">{f.submissionLimit ? "Maximum responses accepted" : "No submission cap"}</p></div>
       </div>
 
       <div className="space-y-4">
@@ -124,7 +124,7 @@ overflow={[shareUrl&&{id:"open",label:"Open live form",href:shareUrl},shareUrl&&
             <div className="divide-y divide-line/70">
               {(f.fields ?? []).map((field) => (
                 <div key={field.key} className="flex items-center justify-between gap-2 px-4 py-2.5 text-sm">
-                  <span className="min-w-0 truncate font-medium">{field.label}</span>
+                  <span className="min-w-0 break-words font-medium">{field.label}</span>
                   <span className="shrink-0 text-ink-faint">
                     {FIELD_TYPE_LABELS[field.type] ?? field.type}
                     {field.required ? <span className="text-rose"> *</span> : null}
@@ -133,12 +133,12 @@ overflow={[shareUrl&&{id:"open",label:"Open live form",href:shareUrl},shareUrl&&
               ))}
             </div>
           </SectionCard>
-          <DataList className="rounded-2xl border border-line bg-card px-4">
+          <SectionCard title="Response settings" description="Submission rules and form record."><DataList>
             <FieldRow label="Unique field">{f.uniqueField ?? "Not available"}</FieldRow>
             <FieldRow label="Submission limit">{f.submissionLimit ?? "none"}</FieldRow>
             <FieldRow label="Template">{f.isTemplate ? "Yes" : "No"}</FieldRow>
             <FieldRow label="Created">{formatDate(f.createdAt)}</FieldRow>
-          </DataList>
+          </DataList></SectionCard>
         </aside>
       </div>
 

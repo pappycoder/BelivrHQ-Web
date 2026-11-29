@@ -255,7 +255,7 @@ function MediaInner() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={asset.url} alt={asset.filename} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     ) : (
-                      <span className="relative flex aspect-[4/3] items-end p-3" style={{ background: "linear-gradient(150deg, var(--paper-deep), var(--muted))" }}>
+                      <span className="relative flex aspect-[4/3] items-end p-3" style={{ background: "var(--card)" }}>
                         <Icon className="absolute left-3 top-3 size-4 text-ink-faint" />
                       </span>
                     )}

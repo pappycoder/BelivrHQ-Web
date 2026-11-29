@@ -1,7 +1,7 @@
 /* Authenticated workspace only. Root tokens also reach Radix body portals. */
 :root:has([data-workspace-root]) {
   --radius: .75rem;
-  --background: #f5f7f8;
+  --background: var(--light-canvas);
   --foreground: #182d30;
   --card: #ffffff;
   --card-foreground: #182d30;
@@ -29,7 +29,7 @@
   --chart-4: #b77d28;
   --chart-5: #4c9b88;
   --chart-6: #c47767;
-  --sidebar: #fcfdfd;
+  --sidebar: var(--light-surface);
   --sidebar-foreground: #425d60;
   --sidebar-primary: #0f766e;
   --sidebar-primary-foreground: #ffffff;

@@ -22,7 +22,7 @@ function InfoRow({
   return (
     <div className="flex items-start gap-3">
       <span className="text-muted-foreground mt-0.5">{icon}</span>
-      <div>
+      <div className="min-w-0 break-words">
         <p className="text-sm text-muted-foreground">{label}</p>
         <p className="text-sm font-medium">{value}</p>
       </div>
@@ -60,7 +60,7 @@ export function UserDetailSidebar({ user }: UserDetailSidebarProps) {
           photoUrl={user.avatarUrl ?? user.member?.photoUrl}
           className="mx-auto size-14"
         />
-        <h2 className="mt-2 font-display text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.1] font-semibold tracking-tight">
+        <h2 className="mt-2 font-display text-lg leading-tight font-semibold tracking-tight">
           {user.firstName} {user.lastName}
         </h2>
         <div className="flex flex-wrap justify-center gap-2 mt-1">

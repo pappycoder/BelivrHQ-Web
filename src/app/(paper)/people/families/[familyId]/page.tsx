@@ -96,9 +96,9 @@ export default function FamilyDetailPage({
         <ArrowLeft className="size-3" /> People · Families
       </Link></DetailNavigation>
 
-      <DetailHeader title={f.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Home className="size-6"/></span>} badges={f.archivedAt&&<Tag tone="neutral">Archived</Tag>} subtitle={`${f.members.length} ${f.members.length===1?"person":"people"}${head?` · headed by ${head.firstName} ${head.lastName}`:" · no head assigned"}`} primary={[canUpdate&&{id:"add",label:"Add member",intent:"primary",icon:<UserRoundPlus/>,onSelect:()=>setAddOpen(true)},canUpdate&&{id:"edit",label:"Edit",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)}]} overflow={[canDelete&&!f.archivedAt&&{id:"delete",label:"Delete",intent:"destructive",icon:<UserX/>,onSelect:()=>setDeleteOpen(true)}]}/>
+      <DetailHeader eyebrow="Household" title={f.name} avatar={<span className="grid size-12 place-items-center rounded-xl border border-line bg-brand-soft text-brand"><Home className="size-6"/></span>} badges={f.archivedAt&&<Tag tone="neutral">Archived</Tag>} subtitle={`${f.members.length} ${f.members.length===1?"person":"people"}${head?` · headed by ${head.firstName} ${head.lastName}`:" · no head assigned"}`} primary={[canUpdate&&{id:"add",label:"Add member",intent:"primary",icon:<UserRoundPlus/>,onSelect:()=>setAddOpen(true)},canUpdate&&{id:"edit",label:"Edit",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)}]} overflow={[canDelete&&!f.archivedAt&&{id:"delete",label:"Delete",intent:"destructive",icon:<UserX/>,onSelect:()=>setDeleteOpen(true)}]}/>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="People together" value={f.members.length} tone="brand" icon={<Users className="size-4" />} />
         <StatCard label="Linked records" value={f.members.filter((m) => m.memberId).length} tone="moss" deltaLabel="with member profiles" />
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
@@ -107,7 +107,7 @@ export default function FamilyDetailPage({
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+      <div data-detail-layout="sidebar" className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,.38fr)]">
         <UnifiedRegisterTable extraFields tableId={"family-member-roster"} label="Family members" mode="server" embedded records={f.members} recordId={(member) => String(member.id)} columns={[{ id: "member", label: "Member", fixed: "left", cell: (member) => {
 return (<div className="flex min-w-0 items-center gap-2"><PersonAvatar name={`${member.firstName} ${member.lastName}`} size="sm" />
 <div className="min-w-0 flex-1">
@@ -142,18 +142,14 @@ return (<div className="flex min-w-0 items-center gap-2"><RowActions
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <div className="paper-card rounded-2xl p-4">
-            <p data-tour-family-notes className="rule-label mb-2">Household notes</p>
+            <p data-tour-family-notes className="rule-label mb-2">Household overview</p>
             <DataList>
               <FieldRow label="Head">{head ? `${head.firstName} ${head.lastName}` : "Not available"}</FieldRow>
               <FieldRow label="Members">{f.members.length}</FieldRow>
               <FieldRow label="Status">{f.archivedAt ? "Archived" : "Active"}</FieldRow>
             </DataList>
           </div>
-          <div className="rounded-2xl border border-dashed border-line p-4 text-sm leading-relaxed text-ink-soft">
-            <p className="mb-1 font-display text-sm font-semibold text-ink">Care follows families</p>
-            A visit note on one person is a visit to the household. Statements,
-            greetings, and follow-up all read better with the whole home in view.
-          </div>
+
         </aside>
       </div>
 

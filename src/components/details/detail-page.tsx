@@ -59,20 +59,21 @@ export function DetailActions({ primary = [], overflow = [] }: { primary?: Optio
   </div></>;
 }
 
-export function DetailHeader({ title, subtitle, avatar, badges, meta, primary, overflow, children }: {
+export function DetailHeader({ title, eyebrow, subtitle, avatar, badges, meta, primary, overflow, children }: {
+  eyebrow?: string;
   title: ReactNode; subtitle?: ReactNode; avatar?: ReactNode; badges?: ReactNode; meta?: ReactNode;
   primary?: OptionalAction[]; overflow?: OptionalAction[]; children?: ReactNode;
 }) {
   return <header data-detail-header className="detail-header">
-    <div className="flex min-w-0 flex-col justify-between gap-4 lg:flex-row lg:items-start">
-      <div className="flex min-w-0 items-start gap-3.5">{avatar && <div className="detail-identity-art shrink-0">{avatar}</div>}
-        <div className="min-w-0 space-y-2"><div className="flex min-w-0 flex-wrap items-center gap-2"><DetailHeading>{title}</DetailHeading>{badges}</div>
+    <div className="detail-header-main">
+      <div className="detail-identity">{avatar && <div className="detail-identity-art shrink-0">{avatar}</div>}
+        <div className="min-w-0 space-y-2">{eyebrow && <p className="detail-eyebrow text-xs font-medium">{eyebrow}</p>}<DetailHeading>{title}</DetailHeading>
           {subtitle && <div className="break-words text-sm text-ink-soft">{subtitle}</div>}
-          {meta && <div className="detail-meta flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-faint">{meta}</div>}
+          {badges && <div className="detail-badges flex flex-wrap items-center gap-2">{badges}</div>}
         </div>
       </div>
       <DetailActions primary={primary} overflow={overflow} />
-    </div>{children}
+    </div>{meta && <div className="detail-meta flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">{meta}</div>}{children}
   </header>;
 }
 

@@ -152,8 +152,8 @@ export function DepartmentDetailContent({
   ];
   return (
     <div className="space-y-4">
-      <><DetailNavigation><Link href="/gatherings/groups" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"><ArrowLeft className="size-3.5"/>Back to departments</Link></DetailNavigation><DetailHeader title={department.name} subtitle={department.description||"Members, meeting attendance and department details in one place."} badges={<><Tag tone="sky">{department.branchName||"Unassigned branch"}</Tag>{department.archivedAt&&<Tag>Archived</Tag>}{isOwnDepartment&&<Tag tone="moss">Your department</Tag>}</>} primary={[canManage&&{id:"edit",label:"Edit department",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditing(true)}]}/></>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <><DetailNavigation><Link href="/gatherings/groups" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink"><ArrowLeft className="size-3.5"/>Back to departments</Link></DetailNavigation><DetailHeader eyebrow="Department" title={department.name} subtitle={department.description||"Members, meeting attendance and department details in one place."} badges={<><Tag tone="sky">{department.branchName||"Unassigned branch"}</Tag>{department.archivedAt&&<Tag>Archived</Tag>}{isOwnDepartment&&<Tag tone="moss">Your department</Tag>}</>} primary={[canManage&&{id:"edit",label:"Edit department",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditing(true)}]}/></>
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard
           label="Members"
           value={department.memberCount ?? department.members.length}
@@ -201,10 +201,8 @@ export function DepartmentDetailContent({
         </TabsList>
         <TabsContent value="overview" className="mt-5">
           <SectionCard eyebrow="Department details" title="About this team">
+            {department.description && <p className="mb-5 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-ink-soft">{department.description}</p>}
             <DataList>
-              <FieldRow label="Description">
-                {department.description || "Not available"}
-              </FieldRow>
               <FieldRow label="Head">{head || "Not assigned"}</FieldRow>
               <FieldRow label="Branch">
                 {department.branchName || "Unassigned"}

@@ -15,7 +15,6 @@ import {
   CalendarDays,
   HandCoins,
   UserCheck,
-  Users,
 } from "lucide-react";
 import { SectionCard } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
@@ -99,14 +98,63 @@ export default function ServiceDetailPage({
   }, new Map());
   const topCategories = [...byCategory.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
 
+  const scheduleDetails = (
+<div className={canGiving ? "grid items-start gap-5 lg:grid-cols-2" : "min-w-0"}>
+          <SectionCard eyebrow="This service" title="The schedule">
+            <DataList>
+              <FieldRow label="Category">{SERVICE_CATEGORIES.find((c) => c.value === s.category)?.label ?? "Uncategorised"}</FieldRow>
+              <FieldRow label="Repeats">{SCHEDULE_RECURRENCE_LABELS[s.recurrence ?? "weekly"]}</FieldRow>
+              <FieldRow label="Day">{s.recurrence === "weekly" || !s.recurrence ? (s.dayOfWeek != null ? DAY_NAMES[s.dayOfWeek] : "Not available") : "Not available"}</FieldRow>
+              {s.startsOn || s.endsOn ? (
+                <FieldRow label="Window">{s.startsOn ? formatDay(s.startsOn) : "Always"} → {s.endsOn ? formatDay(s.endsOn) : "Ongoing"}</FieldRow>
+              ) : null}
+              <FieldRow label="Start">{s.startTime ? timeLabel(s.startTime) : "Not available"}</FieldRow>
+              <FieldRow label="End">{s.endTime ? timeLabel(s.endTime) : "Not available"}</FieldRow>
+              <FieldRow label="Branch">{s.branchId ? "Branch-specific" : "Church-wide"}</FieldRow>
+              <FieldRow label="Added">{formatDate(s.createdAt)}</FieldRow>
+            </DataList>
+          </SectionCard>
+
+          {canGiving ? (
+            <SectionCard eyebrow="Gifts tagged here" title="What this service raised" actions={<HandCoins className="size-3.5 text-gold" />}>
+              {gifts.isLoading ? (
+                <Skeleton className="h-16 rounded-xl" />
+              ) : giftRows.length === 0 ? (
+                <p className="text-sm text-ink-faint">No gifts are tagged to this service yet.</p>
+              ) : (
+                <>
+                  <p className="num font-display text-lg font-semibold">{formatNaira(giftTotal)}</p>
+                  <p className="text-xs text-ink-faint">{number(giftRows.length)} {collectionLabel(giftRows.length, "gifts")} · full ledger at <Link href="/giving/donations" className="text-brand hover:underline">Donations</Link></p>
+                  <div className="mt-3 space-y-2">
+                    {topCategories.map(([name, value]) => (
+                      <div key={name}>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="truncate">{name}</span>
+                          <span className="num text-ink-soft">{formatNaira(value)}</span>
+                        </div>
+                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
+                          <div className="h-full rounded-full bg-gold" style={{ width: `${giftTotal ? Math.round((value / giftTotal) * 100) : 0}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </SectionCard>
+          ) : null}
+
+
+        </div>
+  );
+
   return (
     <div className="space-y-4">
       <DetailNavigation><Link href="/gatherings/attendance/services" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
         <ArrowLeft className="size-3" /> Gatherings · Attendance · Services
       </Link></DetailNavigation>
 
-      <GatheringWorkspace primaryActions={[canCheckIn&&{id:"desk",label:"Open the desk",intent:"primary",icon:<UserCheck/>,href:`/gatherings/attendance/check-in?service=${encodeURIComponent(s.serviceId)}`}]} title={s.name} kind="Service" date={(s.recurrence === "one_time" && s.startsOn ? formatDay(s.startsOn) : s.recurrence === "multi_day" && s.startsOn && s.endsOn ? `${formatDay(s.startsOn)} – ${formatDay(s.endsOn)}` : s.dayOfWeek != null ? DAY_NAMES[s.dayOfWeek] : "Any day")+(s.startTime?` · ${timeLabel(s.startTime)}${s.endTime?` – ${timeLabel(s.endTime)}`:""}`:"")} tags={<>{!s.isActive&&<Tag tone="neutral">Paused</Tag>}{s.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} actions={canCheckIn&&<Link href={`/gatherings/attendance/check-in?service=${encodeURIComponent(s.serviceId)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm text-primary-foreground"><UserCheck className="size-4"/>Open the desk</Link>} overview={<SectionCard eyebrow="PEOPLE & PRESENCE" title="Every person counts."><div data-tour-service-summary className="grid grid-cols-2 gap-4"><div><p className="font-display text-3xl">{number(s.attendanceCount??0)}</p><p className="mt-2 text-xs text-ink-faint">All-time check-ins</p></div><div><p className="font-display text-3xl">{number(namedRows.length)}</p><p className="mt-2 text-xs text-ink-faint">Recent named check-ins</p></div></div></SectionCard>}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <GatheringWorkspace primaryActions={[canCheckIn&&{id:"desk",label:"Open the desk",intent:"primary",icon:<UserCheck/>,href:`/gatherings/attendance/check-in?service=${encodeURIComponent(s.serviceId)}`}]} title={s.name} kind="Service" date={(s.recurrence === "one_time" && s.startsOn ? formatDay(s.startsOn) : s.recurrence === "multi_day" && s.startsOn && s.endsOn ? `${formatDay(s.startsOn)} – ${formatDay(s.endsOn)}` : s.dayOfWeek != null ? DAY_NAMES[s.dayOfWeek] : "Any day")+(s.startTime?` · ${timeLabel(s.startTime)}${s.endTime?` – ${timeLabel(s.endTime)}`:""}`:"")} tags={<><Tag tone="brand">{SCHEDULE_RECURRENCE_LABELS[s.recurrence ?? "weekly"]}</Tag>{!s.isActive&&<Tag tone="neutral">Paused</Tag>}{s.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} actions={canCheckIn&&<Link href={`/gatherings/attendance/check-in?service=${encodeURIComponent(s.serviceId)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm text-primary-foreground"><UserCheck className="size-4"/>Open the desk</Link>} details={scheduleDetails} overview={<SectionCard eyebrow="PEOPLE & PRESENCE" title="Attendance summary"><div data-tour-service-summary className="grid grid-cols-2 gap-4"><div><p className="font-display text-3xl">{number(s.attendanceCount??0)}</p><p className="mt-2 text-xs text-ink-faint">All-time check-ins</p></div><div><p className="font-display text-3xl">{number(namedRows.length)}</p><p className="mt-2 text-xs text-ink-faint">Recent named check-ins</p></div></div></SectionCard>}>
+      <div className="min-w-0">
         <AttendanceWorkspace name={s.name} scope="Service" peopleValue="named" headcountValue="reported" canSeeHeadcount={canSeeReported}>
         <TabsContent value="named" className={canSeeReported ? "mt-4" : undefined}>
         <SectionCard
@@ -147,56 +195,7 @@ export default function ServiceDetailPage({
         ) : null}
         </AttendanceWorkspace>
 
-        <aside className="space-y-4">
-          <SectionCard eyebrow="This service" title="The schedule">
-            <DataList>
-              <FieldRow label="Category">{SERVICE_CATEGORIES.find((c) => c.value === s.category)?.label ?? "Uncategorised"}</FieldRow>
-              <FieldRow label="Repeats">{SCHEDULE_RECURRENCE_LABELS[s.recurrence ?? "weekly"]}</FieldRow>
-              <FieldRow label="Day">{s.recurrence === "weekly" || !s.recurrence ? (s.dayOfWeek != null ? DAY_NAMES[s.dayOfWeek] : "Not available") : "Not available"}</FieldRow>
-              {s.startsOn || s.endsOn ? (
-                <FieldRow label="Window">{s.startsOn ? formatDay(s.startsOn) : "Always"} → {s.endsOn ? formatDay(s.endsOn) : "Ongoing"}</FieldRow>
-              ) : null}
-              <FieldRow label="Start">{s.startTime ? timeLabel(s.startTime) : "Not available"}</FieldRow>
-              <FieldRow label="End">{s.endTime ? timeLabel(s.endTime) : "Not available"}</FieldRow>
-              <FieldRow label="Branch">{s.branchId ? "Branch-tied" : "Church-wide"}</FieldRow>
-              <FieldRow label="Added">{formatDate(s.createdAt)}</FieldRow>
-            </DataList>
-          </SectionCard>
 
-          {canGiving ? (
-            <SectionCard eyebrow="Gifts tagged here" title="What this service raised" actions={<HandCoins className="size-3.5 text-gold" />}>
-              {gifts.isLoading ? (
-                <Skeleton className="h-16 rounded-xl" />
-              ) : giftRows.length === 0 ? (
-                <p className="text-sm text-ink-faint">No gifts are tagged to this service yet.</p>
-              ) : (
-                <>
-                  <p className="num font-display text-lg font-semibold">{formatNaira(giftTotal)}</p>
-                  <p className="text-xs text-ink-faint">{number(giftRows.length)} {collectionLabel(giftRows.length, "gifts")} · full ledger at <Link href="/giving/donations" className="text-brand hover:underline">Donations</Link></p>
-                  <div className="mt-3 space-y-2">
-                    {topCategories.map(([name, value]) => (
-                      <div key={name}>
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="truncate">{name}</span>
-                          <span className="num text-ink-soft">{formatNaira(value)}</span>
-                        </div>
-                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
-                          <div className="h-full rounded-full bg-gold" style={{ width: `${giftTotal ? Math.round((value / giftTotal) * 100) : 0}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </SectionCard>
-          ) : null}
-
-          <div className="rounded-2xl border border-dashed border-line p-5 text-xs leading-relaxed text-ink-faint">
-            <Users className="mb-1 size-3.5" />
-            Headcounts and named check-ins are recorded independently. One counts the room, the other remembers the names. Both are honest;
-            neither replaces the other.
-          </div>
-        </aside>
       </div>
       </GatheringWorkspace>
     </div>

@@ -155,7 +155,7 @@ export default function EventDetailPage({
               </Button>
             ) : null}
             {e.isFree ? <Tag tone="moss">Free entry</Tag> : <Tag tone="gold">{e.price ? `${e.price} / seat` : "Ticketed"}</Tag>}
-          </div>} overview={<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          </div>} overview={<div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Registered" value={stats.data.registered} tone="brand" icon={<Users className="size-4" />} />
         <StatCard label="Attended" value={stats.data.attended} tone="moss" />
         <StatCard label="Walk-ins" value={stats.data.walkIns} tone="gold" />

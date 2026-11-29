@@ -14,14 +14,59 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1440]) {
       await expect(frame.locator("[data-detail-header]")).toBeVisible();
       await expect(frame.getByRole("heading",{level:1})).toHaveText(title);
       await expect(frame.getByRole("heading",{level:1})).toHaveCount(1);
+      if (id === 'asset') await expect(frame.getByRole('tab',{name:'Overview',exact:true})).toHaveAttribute('data-state','active');
       expect(await frame.evaluate(el=>el.scrollWidth-el.clientWidth),path).toBeLessThanOrEqual(2);
       const rect=await frame.boundingBox();expect(rect!.x).toBeGreaterThanOrEqual(0);expect(rect!.x+rect!.width).toBeLessThanOrEqual(width);
-      expect(await frame.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(theme==="dark"?"rgb(18, 18, 18)":"rgb(250, 248, 244)");
+      const fullWidthSections = frame.locator(':scope > .space-y-4 > [data-register-section-card], :scope > .space-y-6 > [data-register-section-card]');
+      for (const section of await fullWidthSections.all()) {
+        const box = await section.boundingBox();
+        if (box) expect(Math.abs(box.width-rect!.width), `${id}: standalone sections should align with the page edges`).toBeLessThanOrEqual(2);
+      }
+      const metrics = frame.locator('[data-detail-metrics]').first();
+      if (await metrics.count()) {
+        const tiles = metrics.locator(':scope > *');
+        if (await tiles.count() > 1) {
+          const first = await tiles.nth(0).boundingBox();
+          const second = await tiles.nth(1).boundingBox();
+          expect(Math.abs(first!.y-second!.y), `${id}: summaries should share a row`).toBeLessThan(2);
+          expect(second!.x, `${id}: summaries should use the available width`).toBeGreaterThan(first!.x);
+        }
+      }
+      expect(await frame.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(theme==="dark"?"rgb(18, 18, 18)":"rgb(255, 255, 255)");
       await page.screenshot({path:info.outputPath(`${id}-${theme}-${width}.png`),fullPage:true,animations:"disabled"});
     }
     expect(errors).toEqual([]);expect(state.writes).toEqual([]);
   });
 }
+
+for (const width of [320, 1440]) test(`record sections preserve content and hierarchy at ${width}px`, async ({page,context},info) => {
+  const state = await detailDesignFixture(context);
+  await page.setViewportSize({width,height:1000});
+  await page.goto('/gatherings/attendance/services/service-a');
+  await expect(page.getByRole('tab',{name:'Overview',exact:true})).toHaveAttribute('aria-selected','true');
+  await expect(page.getByRole('heading',{name:'The schedule',exact:true})).toBeVisible();
+  await expect(page.getByText('Repeats',{exact:true})).toBeVisible();
+  await page.goto('/operations/assets/asset-a?tab=overview');
+  await expect(page.getByRole('heading',{name:'Identification & custody',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Purchase & valuation',exact:true})).toBeVisible();
+  await expect(page.getByText('Purchase price',{exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath(`asset-overview-light-${width}.png`),fullPage:true,animations:'disabled'});
+  await page.getByRole('tab',{name:'Overview',exact:true}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab',{name:'Timeline',exact:true})).toHaveAttribute('aria-selected','true');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('tab',{name:'Overview',exact:true})).toHaveAttribute('aria-selected','true');
+  await page.goto('/admin/team/staff-a');
+  const account = page.locator('[role="tabpanel"][data-state="active"] [data-detail-fields]');
+  await expect(account).toBeVisible();
+  await expect(account.locator('[data-detail-field]')).toHaveCount(10);
+  await expect(account.locator('dt').first()).toHaveText('First Name');
+  await page.goto('/admin/locations/branch-a');
+  for (const name of ['Contact information','Location','Branch record']) await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'office@example.test',exact:true})).toHaveAttribute('href','mailto:office@example.test');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(state.writes).toEqual([]);
+});
 
 test("detail actions retain confirmations and tab workspaces keep domain content",async({page,context})=>{
  const state=await detailDesignFixture(context);
@@ -52,7 +97,7 @@ for(const theme of ['light','dark']) for(const width of [390,1440]) test(`compac
 for(const theme of ['light','dark']) test(`selected primary accent reaches detail actions and tabs in ${theme}`,async({page,context},info)=>{
  await detailDesignFixture(context);await page.setViewportSize({width:1440,height:1000});await context.addInitScript(theme=>{localStorage.setItem('theme',theme);localStorage.setItem('belivrhq:paper-brand',JSON.stringify({brand:'#a8495a',brandDark:'#d98a97',soft:'#f2dade',softDark:'#33202a'}));},theme);
  await page.goto('/gatherings/events/event-a');const action=page.getByRole('link',{name:'Check-in desk',exact:true});const tab=page.getByRole('tab',{name:'Overview',exact:true});
- const expected=theme==='dark'?'rgb(217, 138, 151)':'rgb(168, 73, 90)';await expect.poll(()=>action.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(expected);expect(await tab.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(expected);
+ const expected=theme==='dark'?'rgb(217, 138, 151)':'rgb(168, 73, 90)';await expect.poll(()=>action.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(expected);expect(await tab.evaluate(el=>getComputedStyle(el).color)).toBe(expected);expect(await tab.evaluate(el=>getComputedStyle(el).borderBottomColor)).toBe(expected);
  await page.screenshot({path:info.outputPath(`accent-${theme}.png`),animations:'disabled'});
 });
 

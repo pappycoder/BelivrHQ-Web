@@ -18,7 +18,7 @@ import {
 } from "@/lib/paper-brand";
 
 const MODES = [
-  { value: "light", title: "Light", note: "Warm paper, the default light theme.", icon: Sun },
+  { value: "light", title: "Light", note: "Clean white surfaces and clear borders.", icon: Sun },
   { value: "dark", title: "Dark", note: "Charcoal ink for late ledgers and bright rooms.", icon: Moon },
   { value: "system", title: "System", note: "Follows the device. The quiet, sensible choice.", icon: Monitor },
 ] as const;
@@ -111,7 +111,7 @@ export default function SettingsAppearancePage() {
 
       <SectionCard
         eyebrow="Colour mode"
-        title={mounted ? `Currently rendering in ${resolvedTheme === "dark" ? "charcoal ink" : "warm paper"}` : "Choosing…"}
+        title={mounted ? `Currently rendering in ${resolvedTheme === "dark" ? "dark mode" : "light mode"}` : "Choosing…"}
         actions={<Tag tone="brand">{mounted ? (theme ?? "system") : "system"}</Tag>}
       >
         <div className="grid gap-3 sm:grid-cols-3">

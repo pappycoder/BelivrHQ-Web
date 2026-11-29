@@ -552,14 +552,14 @@ function PreferencesSection() {
 
 // ─── Tab ────────────────────────────────────────────────────
 
-export function GeneralSettingsTab() {
+export function GeneralSettingsTab({ showHeading = true }: { showHeading?: boolean } = {}) {
   const churchQuery = useChurch();
 
   return (
     <>
-      <div className="border-b border-border pb-3">
+      {showHeading && <div className="border-b border-border pb-3">
         <h2 className="text-base font-semibold">General Settings</h2>
-      </div>
+      </div>}
 
       {churchQuery.isLoading ? (
         <div className="pt-6">

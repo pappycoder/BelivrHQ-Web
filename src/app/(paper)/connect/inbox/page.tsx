@@ -147,7 +147,7 @@ export default function SharedInboxPage() {
           </div>
         ) : !listLoading && rows.length === 0 && listQuery.trim() ? <SearchNoResults onClear={clearSearch} /> : !listLoading && rows.length === 0 ? (
           <div className="relative isolate overflow-hidden px-5 py-12 sm:px-10 sm:py-16">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-[radial-gradient(ellipse_at_top,var(--color-brand-soft),transparent_70%)]" />
+
             <div className="mx-auto flex max-w-lg flex-col items-center text-center">
               <div aria-hidden="true" className="relative mb-7 flex h-28 w-40 items-center justify-center">
                 <div className="absolute inset-0 rounded-full border border-brand/10 bg-brand-soft/30" />

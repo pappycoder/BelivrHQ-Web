@@ -311,3 +311,6 @@ select.app-field[data-field-icon]:dir(rtl):not([data-field-prefix="existing"]):n
 }
 
 [data-slot="select-trigger"] > [data-slot="select-value"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Light-mode panels use the same white foundation, without decorative fades. */
+:root:not(.dark) :is(.form-date-summary,.form-time-card,.workspace-welcome,.gathering-hero) { background:var(--card); }

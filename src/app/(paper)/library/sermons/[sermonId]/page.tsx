@@ -116,12 +116,12 @@ export default function SermonDetailPage({
 
       <div className="space-y-4">
 
-        <DetailHeader title={s.title} subtitle={<>{s.speaker??"Unknown speaker"}{s.scriptureReference&&<span className="ml-2 font-mono text-brand">{s.scriptureReference}</span>}{s.durationSeconds&&<span className="num ml-2 text-ink-faint">{duration(s.durationSeconds)}</span>}</>} badges={<>{s.seriesName&&<Link href={`/library/sermons?series=${encodeURIComponent(s.seriesName)}`}><Tag tone="brand">{s.seriesName}</Tag></Link>}{s.branchName&&<Tag tone="sky">{s.branchName}</Tag>}{s.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} meta={<>{fmtDate(s.sermonDate)}{s.tags?.map(t=><Tag key={t} tone="gold">{t}</Tag>)}</>}
+        <DetailHeader eyebrow="Sermon" title={s.title} subtitle={<>{s.speaker??"Unknown speaker"}{s.scriptureReference&&<span className="ml-2 font-mono text-brand">{s.scriptureReference}</span>}{s.durationSeconds&&<span className="num ml-2 text-ink-faint">{duration(s.durationSeconds)}</span>}</>} badges={<>{s.seriesName&&<Link href={`/library/sermons?series=${encodeURIComponent(s.seriesName)}`}><Tag tone="brand">{s.seriesName}</Tag></Link>}{s.branchName&&<Tag tone="sky">{s.branchName}</Tag>}{s.archivedAt&&<Tag tone="rose">Archived</Tag>}</>} meta={<>{fmtDate(s.sermonDate)}{s.tags?.map(t=><Tag key={t} tone="gold">{t}</Tag>)}</>}
 primary={[{id:"bookmark",label:isBookmarked?"Saved":"Save",intent:"primary",icon:isBookmarked?<BookmarkCheck/>:<Bookmark/>,pending:toggleBookmark.isPending,onSelect:()=>toggleBookmark.mutate(isBookmarked,{onSuccess:()=>toast(isBookmarked?"Removed from your library.":"Saved to your library.")})},canUpdate&&{id:"edit",label:"Edit",icon:<PencilLine/>,href:`/library/sermons/${s.sermonId}/edit`}]}
 overflow={management.actions(s).map((action,index)=>action?{id:`sermon-${index}`,label:action.label,icon:action.icon,intent:action.tone==="danger"?"destructive" as const:"secondary" as const,onSelect:action.onSelect!}:false)} />
 
         {audio || embed || video ? (
-          <div className="space-y-4 border-t border-line px-5 py-5 md:px-6">
+          <div data-detail-media className="paper-card space-y-5 p-5 md:p-6">
             {audio ? (
               <div className="flex items-center gap-3 rounded-xl border border-line bg-muted/20 p-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-paper">
@@ -157,7 +157,7 @@ overflow={management.actions(s).map((action,index)=>action?{id:`sermon-${index}`
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div data-detail-layout="sidebar" className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,.38fr)]">
         <SectionCard eyebrow="The shape of it" title="Summary">
           {s.description ? (
             <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">{s.description}</p>

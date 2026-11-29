@@ -15,7 +15,7 @@ export const detailRoutes = [
   ["role", "/admin/permissions/secretary", "Secretary"],
   ["branch", "/admin/locations/branch-a", "Victoria Island Branch"],
   ["profile", "/settings/profile", "My profile"],
-  ["church", "/admin/church", "The church's own details."],
+  ["church", "/admin/church", "Church settings"],
 ] as const;
 export async function detailDesignFixture(context: BrowserContext) {
   await registerVisualSession(context);

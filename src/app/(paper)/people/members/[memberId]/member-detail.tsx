@@ -148,16 +148,16 @@ export default function MemberDetail({
         <ArrowLeft className="size-3" /> People · Members
       </Link></DetailNavigation>
 
-      <DetailHeader title={fullName} avatar={<PersonAvatar name={fullName} src={data.photoUrl} size="xl" />} badges={<><Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>{data.archivedAt && <Tag tone="neutral">Archived</Tag>}</>} subtitle={`Member since ${formatRecordDate(data.memberSince)}${data.city ? ` · ${data.city}` : ""}`} meta={customEntries.slice(0,3).map(([key,value])=><Tag key={key} tone="gold">{key}: {String(value)}</Tag>)}
+      <DetailHeader eyebrow="Member profile" title={fullName} avatar={<PersonAvatar name={fullName} src={data.photoUrl} size="xl" />} badges={<><Tag tone={STATUS_TONES[data.status]} dot>{formatStatusLabel(data.status)}</Tag>{data.archivedAt && <Tag tone="neutral">Archived</Tag>}</>} subtitle={`Member since ${formatRecordDate(data.memberSince)}${data.city ? ` · ${data.city}` : ""}`}
 primary={[canUpdate && !data.archivedAt && {id:"edit",label:"Edit",intent:"primary",icon:<PencilLine className="size-4"/>,onSelect:()=>setEditOpen(true)},data.email && {id:"email",label:"Email",icon:<Mail className="size-4"/>,href:`mailto:${data.email}`}]}
 overflow={[data.phone && {id:"call",label:"Call",icon:<Phone className="size-4"/>,href:`tel:${data.phone.replace(/[^\d+]/g,"")}`},canUpdate && {id:"archive",label:data.archivedAt?"Restore":"Archive",icon:data.archivedAt?<ArchiveRestore/>:<Archive/>,pending:archive.isPending||restoreArchive.isPending,confirmation:{title:data.archivedAt?"Restore member?":"Archive member?",subject:fullName},onSelect:()=>data.archivedAt?restoreArchive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} is back in the active register.`)}):archive.mutateAsync(data.memberId,{onSuccess:()=>toast(`${data.firstName} archived. Their records are kept.`)})},canDelete&&!data.archivedAt&&{id:"deactivate",label:"Deactivate",intent:"destructive",onSelect:()=>setDeactivateOpen(true)}]} />
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <div data-detail-metrics className="grid gap-3 md:grid-cols-3">
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
           <span className="rule-label">Gifts recorded</span>
           <div>
             <p className="num font-display text-[1.9rem] font-semibold leading-none tracking-tight">
-              {giving.data?.data?.length ?? 0}
+              {canSeeGiving ? giving.data?.data?.length ?? 0 : "Restricted"}
             </p>
             <p className="num mt-1.5 text-sm text-ink-soft">
               {!singleCurrency ? "Multiple currencies recorded" : givingTotal > 0
@@ -178,7 +178,7 @@ overflow={[data.phone && {id:"call",label:"Call",icon:<Phone className="size-4"/
           </div>
         </div>
         <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
-          <span className="rule-label">In the family since</span>
+          <span className="rule-label">Member since</span>
           <div>
             <p className="font-display text-[1.6rem] font-semibold leading-none tracking-tight">
               {data.memberSince ? data.memberSince.slice(0, 4) : "Not available"}
@@ -204,7 +204,7 @@ overflow={[data.phone && {id:"call",label:"Call",icon:<Phone className="size-4"/
         </RecordTabsList>
 
         <TabsContent value="overview" className="mt-4 grid gap-4 lg:grid-cols-2">
-          <SectionCard eyebrow="Contact" title="How to reach them">
+          <SectionCard eyebrow="Contact" title="Contact information">
             <DataList>
               <FieldRow label="Email">{data.email ?? "Not available"}</FieldRow>
               <FieldRow label="Phone">{data.phone ?? "Not available"}</FieldRow>

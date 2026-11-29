@@ -6,16 +6,18 @@ import { detailDesignFixture } from "../fixtures/detail-design";
 test.describe.configure({ mode: "parallel" });
 test.use({ trace: "off" });
 
+const theme = process.env.SURFACE_THEME === "light" ? "light" : "dark";
 const root = path.join(process.cwd(), "src/app/(paper)");
 function pages(directory: string): string[] { return readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? pages(path.join(directory, entry.name)) : entry.name === "page.tsx" ? [path.join(directory, entry.name)] : []); }
 const ids: Record<string, string> = { branchId: "branch-a", roleName: "secretary", profileId: "staff-a", serviceId: "service-a", eventId: "event-a", deptId: "department-a", groupId: "group-a", formId: "form-a", sermonId: "sermon-a", assetId: "asset-a", familyId: "family-a", memberId: "member-a", visitorId: "record-a" };
 const routes = pages(root).map(file => "/" + path.relative(root, file).replace(/\/page\.tsx$/, "").replace(/\[([^\]]+)\]/g, (_, key: string) => ids[key])).sort();
 async function checkSurfaces(page: Page) {
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  if (theme === "dark") await expect(page.locator("html")).toHaveClass(/dark/);
+  else await expect(page.locator("html")).not.toHaveClass(/dark/);
   const root = await page.locator("[data-paper-root]").count() ? page.locator("[data-paper-root]").first() : page.locator("body");
   await expect(root).toBeVisible();
-  await expect.poll(() => root.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(18, 18, 18)");
-  const violations = await page.evaluate(() => {
+  await expect.poll(() => root.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(theme === "dark" ? "rgb(18, 18, 18)" : "rgb(255, 255, 255)");
+  const violations = await page.evaluate(theme => {
     const issues: string[] = [];
     const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
     const context = canvas.getContext("2d", { willReadFrequently: true })!;
@@ -35,14 +37,18 @@ async function checkSurfaces(page: Page) {
       const style = getComputedStyle(el);
       const rgb = rgba(style.backgroundColor);
       const [r, g, b, alpha = 1] = rgb;
-      if (alpha > .2 && r > g + 5 && g > b + 4 && ((r < 190) || (r > 220 && g > 200 && r - b > 8))) issues.push(`${el.tagName}.${String(el.className).slice(0, 80)}: ${style.backgroundColor}`);
+      if (theme === "dark" && alpha > .2 && r > g + 5 && g > b + 4 && ((r < 190) || (r > 220 && g > 200 && r - b > 8))) issues.push(`${el.tagName}.${String(el.className).slice(0, 80)}: ${style.backgroundColor}`);
+      if (theme === "light" && el.matches('[data-detail-page],[data-detail-header],[data-register-table],[data-paper-form],[data-register-section-card],[data-slot="card"]')) {
+        if (alpha > .9 && (r !== 255 || g !== 255 || b !== 255)) issues.push(`Non-white surface: ${el.tagName}.${String(el.className).slice(0,80)}: ${style.backgroundColor}`);
+        if (style.backgroundImage !== "none") issues.push(`Faded surface: ${el.tagName}: ${style.backgroundImage}`);
+      }
       for (const pseudo of ["::before", "::after"]) {
         const p = getComputedStyle(el, pseudo);
         if (p.content !== "none" && p.display !== "none" && /fractalNoise|turbulence/i.test(p.backgroundImage)) issues.push(`Texture on ${el.tagName}${pseudo}`);
       }
     }
     return issues;
-  });
+  }, theme);
   expect(violations).toEqual([]);
   const grain = page.locator(".grain-overlay");
   if (await grain.count()) expect(await grain.evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
@@ -50,11 +56,11 @@ async function checkSurfaces(page: Page) {
 async function checkPortal(page: Page, selector: string) {
   const portal = page.locator(selector).last();
   await expect(portal).toBeVisible();
-  expect(await portal.evaluate(el => getComputedStyle(el).backgroundColor)).toMatch(/^rgb\((28, 28, 28|32, 32, 32|36, 36, 36|38, 38, 38)\)$/);
+  expect(await portal.evaluate(el => getComputedStyle(el).backgroundColor)).toMatch(theme === "dark" ? /^rgb\((28, 28, 28|32, 32, 32|36, 36, 36|38, 38, 38)\)$/ : /^rgb\(255, 255, 255\)$/);
   expect(await portal.evaluate(el => getComputedStyle(el).backgroundImage)).toBe("none");
 }
 for (const width of [390, 1440]) {
-  for (let offset = 0; offset < routes.length; offset += 22) test(`all workspace page surfaces are neutral and texture-free at ${width}px, routes ${offset + 1}–${Math.min(offset + 22, routes.length)}`, async ({ page, context }, info) => {
+  for (let offset = 0; offset < routes.length; offset += 22) test(`${theme}: all workspace page surfaces are neutral and texture-free at ${width}px, routes ${offset + 1}–${Math.min(offset + 22, routes.length)}`, async ({ page, context }, info) => {
     test.setTimeout(240000);
     const state = await detailDesignFixture(context);
     await context.route("**/api/backend/church/integrations", route => route.fulfill({json:{success:true,data:{providers:[{id:"resend",label:"Resend",channels:["email"],fields:[],help:"Email delivery"}],accounts:[],channels:[]}}}));
@@ -70,7 +76,7 @@ for (const width of [390, 1440]) {
       const data = kind === "financial" ? {grandTotal:25000,transactionCount:1,averageAmount:25000,byCategory:[{name:"Offering",total:25000,count:1}],monthlyTrend:[{month:"2026-11",total:25000}]} : kind === "members" ? {totalMembers:1,newMembersInPeriod:1,activeMembers:1,byStatus:[{status:"active",count:1}],byGender:[{gender:"female",count:1}],monthlyGrowth:[{month:"2026-11",total:1}]} : {totalAttendance:1,serviceCount:1,averagePerService:1,byService:[{name:"Sunday",total:1,serviceCount:1,average:1}],monthlyTrend:[{month:"2026-11",total:1}]};
       return route.fulfill({json:{success:true,data}});
     });
-    await context.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await context.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await page.setViewportSize({ width, height: 1000 });
     const checked: { route: string; heading: string }[] = [];
     for (const route of routes.slice(offset, offset + 22)) await test.step(route, async () => {
@@ -89,7 +95,7 @@ for (const width of [390, 1440]) {
       if (route === "/insights/reports") {
         const report = page.locator("[data-report-page-preview] article");
         await expect(report).toBeVisible();
-        expect(await report.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(28, 28, 28)");
+        expect(await report.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(theme === "dark" ? "rgb(28, 28, 28)" : "rgb(255, 255, 255)");
         await page.emulateMedia({ media: "print" });
         expect(await report.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
         await page.emulateMedia({ media: "screen" });
@@ -100,9 +106,9 @@ for (const width of [390, 1440]) {
     await info.attach("checked-pages", { body: JSON.stringify(checked, null, 2), contentType: "application/json" });
     expect(state.writes).toEqual([]);
   });
-  test(`modal, edit form, dropdown, menu and date popover are neutral at ${width}px`, async ({ page, context }, info) => {
+  test(`${theme}: modal, edit form, dropdown, menu and date popover are neutral at ${width}px`, async ({ page, context }, info) => {
     const state = await detailDesignFixture(context);
-    await context.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await context.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/people/visitors");
     await page.getByRole("button", { name: "Add a guest", exact: true }).click();
@@ -110,25 +116,25 @@ for (const width of [390, 1440]) {
     await expect(modal).toBeVisible(); await checkPortal(page, '[data-paper-form="modal"]'); await checkSurfaces(page);
     await modal.getByRole("combobox", { name: /Gender/ }).click();
     await checkPortal(page, '[data-slot="select-content"]'); await checkSurfaces(page);
-    await page.screenshot({ path: info.outputPath(`form-dropdown-dark-${width}.png`), animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`form-dropdown-${theme}-${width}.png`), animations: "disabled" });
     await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
     await page.goto("/people/visitors/record-a");
     await page.getByRole("button", { name: "Edit", exact: true }).click();
     await checkPortal(page, '[data-paper-form="modal"]'); await checkSurfaces(page);
-    await page.screenshot({ path: info.outputPath(`edit-modal-dark-${width}.png`), animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`edit-modal-${theme}-${width}.png`), animations: "disabled" });
     await page.keyboard.press("Escape");
     await page.goto("/giving/donations");
     await page.getByRole("button", { name: "Date range", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Filter giving dates" })).toBeVisible(); await checkPortal(page, '[data-slot="popover-content"]'); await checkSurfaces(page);
-    await page.screenshot({ path: info.outputPath(`date-popover-dark-${width}.png`), animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`date-popover-${theme}-${width}.png`), animations: "disabled" });
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: /Giving actions for gift of/ }).click();
     await expect(page.getByRole("menu")).toBeVisible(); await checkPortal(page, '[data-slot="dropdown-menu-content"]'); await checkSurfaces(page);
-    await page.screenshot({ path: info.outputPath(`action-menu-dark-${width}.png`), animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`action-menu-${theme}-${width}.png`), animations: "disabled" });
     expect(state.writes).toEqual([]);
   });
-  test(`public forms, help and document surfaces are neutral at ${width}px`, async ({ page, context }, info) => {
-    await context.addInitScript(() => localStorage.setItem("theme", "dark"));
+  test(`${theme}: public forms, help and document surfaces are neutral at ${width}px`, async ({ page, context }, info) => {
+    await context.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await context.route("https://**", route => route.abort());
     await context.route("**/api/backend/**", route => {
       if (route.request().method() !== "GET") return route.abort();
@@ -142,14 +148,14 @@ for (const width of [390, 1440]) {
       if (route.includes("/public/")) await page.screenshot({path:info.outputPath(`${route.replaceAll("/","-")}-${width}.png`),fullPage:true,animations:"disabled"});
     }
   });
-  test(`authentication surfaces are neutral at ${width}px`, async ({ page, context }, info) => {
-    await context.addInitScript(() => localStorage.setItem("theme", "dark"));
+  test(`${theme}: authentication surfaces are neutral at ${width}px`, async ({ page, context }, info) => {
+    await context.addInitScript(theme => localStorage.setItem("theme", theme), theme);
     await context.route("https://**", route => route.abort());
     await page.setViewportSize({ width, height: 1000 });
     for (const route of ["/login", "/register", "/forgot-password", "/reset-password", "/accept-invitation", "/subscription"]) {
       await page.goto(route); await expect(page.locator("[data-auth-shell]")).toBeVisible(); await checkSurfaces(page);
     }
     await page.goto("/login");
-    await page.screenshot({ path: info.outputPath(`authentication-dark-${width}.png`), fullPage: true, animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`authentication-${theme}-${width}.png`), fullPage: true, animations: "disabled" });
   });
 }

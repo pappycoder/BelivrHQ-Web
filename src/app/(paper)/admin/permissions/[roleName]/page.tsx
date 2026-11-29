@@ -165,18 +165,18 @@ export default function RoleMatrixPage({
 
   return (
     <div className="space-y-6 pb-24">
-      <div>
+      <div className="space-y-5">
         <DetailNavigation><Link href="/admin/permissions" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
           <ArrowLeft className="size-3" /> Admin · Roles
         </Link></DetailNavigation>
-        <DetailHeader title={label} subtitle={role.data.description||"No description."} overflow={[canManage&&!locked&&role.data.isCustomized&&!isDirty&&{id:"reset",label:"Reset to global defaults",icon:<RotateCcw/>,intent:"destructive",onSelect:()=>setResetOpen(true)}]} badges={<>{locked&&<Tag tone="neutral">Locked</Tag>}{isOwned?<Tag tone="sky">Custom</Tag>:role.data.isCustomized?<Tag tone="gold">Customized</Tag>:<Tag tone="moss">Default</Tag>}</>}/>
+        <DetailHeader eyebrow="Role & access" title={label} subtitle={role.data.description||"No description."} overflow={[canManage&&!locked&&role.data.isCustomized&&!isDirty&&{id:"reset",label:"Reset to global defaults",icon:<RotateCcw/>,intent:"destructive",onSelect:()=>setResetOpen(true)}]} badges={<>{locked&&<Tag tone="neutral">Locked</Tag>}{isOwned?<Tag tone="sky">Custom</Tag>:role.data.isCustomized?<Tag tone="gold">Customized</Tag>:<Tag tone="moss">Default</Tag>}</>}/>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Permissions granted" value={role.data.permissions.length} tone="brand" icon={<ShieldCheck className="size-4" />} />
-        <StatCard label="Available surfaces" value={all.data?.length ?? 0} tone="moss" />
-        <StatCard label="Added this session" value={addedCount} tone="gold" deltaLabel={isDirty ? "not yet saved" : "Not available"} />
-        <StatCard label="Removed this session" value={removedCount} tone="rose" deltaLabel={isDirty ? "not yet saved" : "Not available"} />
+        <StatCard label="Available permissions" value={all.data?.length ?? 0} tone="moss" />
+        <StatCard label="Added this session" value={addedCount} tone="gold" deltaLabel={isDirty ? "Not yet saved" : "No draft changes"} />
+        <StatCard label="Removed this session" value={removedCount} tone="rose" deltaLabel={isDirty ? "Not yet saved" : "No draft changes"} />
       </div>
 
       <SectionCard title="Permission matrix" description={locked?"The platform admin role is read-only.":!canManage?"Your role can view this matrix. Changes require the roles update grant.":isOwned?"This role owns its permission set. Changes apply when saved.":"Additions apply to this church; inherited global defaults remain protected."}>

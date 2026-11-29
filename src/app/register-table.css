@@ -1,9 +1,9 @@
 /* Shared register colors inherit the application theme, including body portals. */
 :root {
-  --register-ink: #1f1d18; --register-soft: #6b665b; --register-faint: #847e72;
-  --register-line: #eae5da; --register-border: #e2ddd1; --register-control: #dcd6c8;
-  --register-paper: #faf8f4; --register-head: #f4f1ea; --register-white: #fff;
-  --register-hover: #faf8f3; --register-selected: color-mix(in srgb, var(--brand) 9%, var(--register-white));
+  --register-ink: var(--light-ink); --register-soft: var(--light-secondary); --register-faint: var(--light-faint);
+  --register-line: var(--light-border); --register-border: var(--light-border); --register-control: var(--light-input);
+  --register-paper: var(--light-surface); --register-head: var(--light-surface); --register-white: var(--light-surface);
+  --register-hover: var(--light-hover); --register-selected: color-mix(in srgb, var(--brand) 9%, var(--register-white));
   --register-action: var(--brand, var(--primary)); --register-action-ink: var(--primary-foreground);
   --register-danger: #8f2d28; --register-danger-wash: #fbefee; --register-danger-border: #e9c4c1;
   --register-moss-wash: color-mix(in srgb, #345740 9%, var(--register-white)); --register-moss-border: color-mix(in srgb, #345740 22%, var(--register-white)); --register-moss-ink: #345740;

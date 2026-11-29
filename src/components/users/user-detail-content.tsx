@@ -245,9 +245,7 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
               </div>
             </div>
           ) : (
-            <div>
-              <DataRow label="Profile ID" value={user.profileId} />
-              <DataRow label="User ID" value={user.userId} />
+            <div data-detail-fields>
               <DataRow label="First Name" value={user.firstName} />
               <DataRow label="Last Name" value={user.lastName} />
               <DataRow label="Email" value={user.email || "Not set"} />
@@ -259,6 +257,8 @@ function AccountInfoTab({ user }: AccountInfoTabProps) {
               />
               <DataRow label="Created" value={formatDate(user.createdAt)} />
               <DataRow label="Last Updated" value={formatDate(user.updatedAt)} />
+              <DataRow label="Profile ID" value={user.profileId} />
+              <DataRow label="User ID" value={user.userId} />
             </div>
           )}
         </CardContent>

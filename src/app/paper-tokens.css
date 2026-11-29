@@ -32,14 +32,14 @@
 
 /* Light "Paper" values — safe at :root because no existing rule reads them. */
 :root {
-  --paper: #f7f4ec;
-  --paper-deep: #efeade;
-  --ink: #191813;
-  --ink-soft: #56514a;
-  --ink-faint: #716b60;
-  --line: #e2dbcb;
-  --card-paper: #fdfbf6;
-  --popover-paper: #fffdf8;
+  --paper: var(--light-canvas);
+  --paper-deep: var(--light-surface);
+  --ink: var(--light-ink);
+  --ink-soft: var(--light-secondary);
+  --ink-faint: var(--light-faint);
+  --line: var(--light-border);
+  --card-paper: var(--light-surface);
+  --popover-paper: var(--light-surface);
   --brand: #0f766e;          /* BelivrHQ teal — default workspace accent */
   --brand-soft: #d8eae7;
   --moss: #4c5f3d;
@@ -88,13 +88,13 @@
   --primary-foreground: #f2fbf9;
   --secondary: var(--paper-deep);
   --secondary-foreground: var(--ink);
-  --muted: #f0ebdf;
+  --muted: var(--light-hover);
   --muted-foreground: var(--ink-soft);
-  --accent: #eee7d7;
+  --accent: var(--light-hover);
   --accent-foreground: var(--ink);
   --destructive: var(--rose);
   --border: var(--line);
-  --input: #d9d1bf;
+  --input: var(--light-input);
   --ring: #0f766e66;
   --chart-1: var(--brand);
   --chart-2: var(--moss);
@@ -218,21 +218,8 @@
     }
   }
 
-  .grain-overlay::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .dark .grain-overlay::before {
-    content: none;
-    display: none;
-    background-image: none;
-  }
+  /* Both themes use clean, solid surfaces. Keep the class for existing hosts. */
+  .grain-overlay::before { content:none; display:none; background-image:none; }
 
   .no-scrollbar {
     scrollbar-width: none;
@@ -459,8 +446,13 @@
 }
 
 /* Report previews follow the workspace theme; print remains a paper document. */
-[data-report-page-preview] { --report-paper: #fcfaf4; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #efeade; }
+[data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #fff; }
 .dark [data-report-page-preview] { --report-paper: var(--dark-surface); --report-ink: var(--dark-ink); --report-muted: var(--dark-faint); --report-soft: var(--dark-secondary); --report-line: var(--dark-border); --report-head: var(--dark-muted); }
 @media print {
-  :root [data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #efeade; }
+  :root [data-report-page-preview] { --report-paper: #fff; --report-ink: #191813; --report-muted: #716b60; --report-soft: #56514a; --report-line: #e2dbcb; --report-head: #fff; }
 }
+
+/* Opaque light surfaces keep adjacent components visually separate by their borders. */
+:root:not(.dark) [data-paper-root] .glass { background:var(--card); backdrop-filter:none; -webkit-backdrop-filter:none; }
+:root:not(.dark) [data-paper-root] :is(.paper-card,.detail-header) { box-shadow:none; }
+:root:not(.dark):has([data-paper-root]) [data-slot="dialog-content"] [data-slot="dialog-footer"] { background:var(--card); }
