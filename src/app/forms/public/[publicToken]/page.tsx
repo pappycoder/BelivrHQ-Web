@@ -30,6 +30,7 @@ import { FormFieldsRenderer } from "@/components/forms/form-fields-renderer";
 import { SubmissionAttachments } from "@/components/forms/submission-attachments";
 import { ChurchFormBranding } from "@/components/forms/church-form-branding";
 import { Button } from "@/components/ui/button";
+import { ColorModeToggle } from "@/components/shared/color-mode-toggle";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface PublicFormPayload {
@@ -125,35 +126,32 @@ function PublicFormContent({ token }: { token: string }) {
   }
 
   return (
-    <PageForm><div data-paper-root className="min-h-svh bg-background text-foreground">
+    <PageForm><div data-paper-root data-public-page="community-form" className="min-h-svh bg-background text-foreground">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
         {isPending ? <Skeleton className="h-12 w-48" /> : form ? <ChurchFormBranding churchName={form.churchName} churchLogoUrl={form.churchLogoUrl} /> : <span>Community forms</span>}
-        <span className="flex items-center gap-2 rounded-full border border-current/10 bg-white/60 px-3 py-2 text-xs dark:bg-card">
-          <ClipboardList className="size-3.5" />
-          Community forms
-        </span>
+        <div className="flex shrink-0 items-center gap-3"><span className="hidden items-center gap-2 rounded-full border border-line bg-card px-3 py-2 text-xs sm:flex"><ClipboardList className="size-3.5" />Community forms</span><ColorModeToggle /></div>
       </header>
       <main className="mx-auto grid w-full max-w-6xl min-w-0 gap-0 px-4 pb-10 sm:px-8 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
-        <aside className="public-form-panel relative overflow-hidden rounded-t-3xl px-6 py-8 text-white sm:p-10 lg:rounded-l-3xl lg:rounded-tr-none">
+        <aside className="public-form-panel relative overflow-hidden rounded-t-3xl px-6 py-8 text-foreground sm:p-10 lg:rounded-l-3xl lg:rounded-tr-none">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full border-[40px] border-white/5"
+            className="hidden"
           />
           <div className="relative lg:sticky lg:top-10">
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-white">
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-foreground">
               A place to connect
             </p>
             {isPending ? (
               <div className="mt-6 space-y-4">
-                <Skeleton className="h-10 w-4/5 bg-white/10" />
-                <Skeleton className="h-20 w-full bg-white/10" />
+                <Skeleton className="h-10 w-4/5 bg-muted" />
+                <Skeleton className="h-20 w-full bg-muted" />
               </div>
             ) : (
               <>
                 <h1 className="mt-5 break-words text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
                   {form?.title || "This form is unavailable"}
                 </h1>
-                <p className="mt-5 whitespace-pre-line break-words text-sm leading-7 text-white">
+                <p className="mt-5 whitespace-pre-line break-words text-sm leading-7 text-foreground">
                   {form?.description ||
                     (form
                       ? "Thank you for taking a moment to share your response. Complete the questions, then send it to the team that shared this form."
@@ -164,18 +162,18 @@ function PublicFormContent({ token }: { token: string }) {
             {form && !submitted && (
               <>
                 <div className="mt-7 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full border border-white/15 px-3 py-2">
+                  <span className="rounded-full border border-line px-3 py-2">
                     {form.fields.length} {collectionLabel(form.fields.length, "questions")}
                   </span>
-                  <span className="rounded-full border border-white/15 px-3 py-2">
+                  <span className="rounded-full border border-line px-3 py-2">
                     {required.length} required
                   </span>
-                  <span className="rounded-full border border-white/15 px-3 py-2">
+                  <span className="rounded-full border border-line px-3 py-2">
                     No sign-in needed
                   </span>
                 </div>
-                <div className="mt-8 border-t border-white/15 pt-6">
-                  <div className="mb-3 flex items-center justify-between gap-2 text-xs text-white">
+                <div className="mt-8 border-t border-line pt-6">
+                  <div className="mb-3 flex items-center justify-between gap-2 text-xs text-foreground">
                     <span>Your progress</span>
                     <span>
                       {completed} of {form.fields.length} answered
@@ -195,14 +193,14 @@ function PublicFormContent({ token }: { token: string }) {
                     />
                   </div>
                   {required.length > 0 && (
-                    <p className="mt-3 text-xs text-white">
+                    <p className="mt-3 text-xs text-foreground">
                       {requiredDone} of {required.length} required {collectionLabel(required.length, "questions")} completed
                     </p>
                   )}
                 </div>
               </>
             )}
-            <p className="mt-8 flex items-start gap-2 text-xs leading-6 text-white">
+            <p className="mt-8 flex items-start gap-2 text-xs leading-6 text-foreground">
               <LockKeyhole className="mt-1 size-3.5 shrink-0" />
               Your response goes to the team that shared this form.
             </p>

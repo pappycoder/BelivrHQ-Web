@@ -34,6 +34,7 @@ import {
 import { SubscriptionCurrencySwitcher, SubscriptionPrice } from "@/components/billing/subscription-currency";
 import { useSubscriptionPricing } from "@/hooks/use-subscription-pricing";
 import { launchPlans, type LaunchPlan } from "./plans";
+import { ColorModeToggle } from "@/components/shared/color-mode-toggle";
 import styles from "./landing.module.css";
 
 /** Animate on entry without hiding content before hydration or when JS is unavailable. */
@@ -100,7 +101,7 @@ export function LandingMotion({ children }: { children: React.ReactNode }) {
       preference.removeEventListener("change", stopMotion);
     };
   }, []);
-  return <div ref={root} className={styles.landing}>{children}</div>;
+  return <div ref={root} data-paper-root data-public-page="landing" className={styles.landing}>{children}</div>;
 }
 
 const featureNames = ["People & care", "Attendance", "Giving & records", "Communication", "Teams & groups"];
@@ -317,6 +318,7 @@ export function MarketingNavigation({ paper = false }: { paper?: boolean }) {
             Get started <ArrowRight size={15} />
           </Link>
         </div>
+        <ColorModeToggle className={styles.themeToggle} />
         <button
           ref={trigger}
           type="button"

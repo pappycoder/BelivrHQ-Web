@@ -15,7 +15,6 @@
 .detail-page > .space-y-4, .detail-page > .space-y-6 { display:flex; flex-direction:column; gap:24px; }
 .detail-page > :is(.space-y-4,.space-y-6) > * { margin-block:0; }
 .detail-page > div:not([data-slot]) { min-width:0; }
-.detail-page [aria-label="Record navigation"] { margin-bottom:0; }
 .detail-page [aria-label="Record navigation"] a { min-height:44px; padding:6px 12px; border:1px solid var(--detail-rule); border-radius:8px; background:var(--detail-surface); }
 .detail-header { min-width:0; padding:28px; border:1px solid var(--detail-rule); border-top:3px solid var(--brand); border-radius:16px; background:var(--detail-surface); box-shadow:0 2px 8px #00000004; }
 .detail-header-main { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }

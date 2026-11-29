@@ -1,0 +1,325 @@
+{
+  "browserChecks": [
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 320px in light",
+      "status": "passed"
+    },
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 320px in dark",
+      "status": "passed"
+    },
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 390px in light",
+      "status": "passed"
+    },
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 390px in dark",
+      "status": "passed"
+    },
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 1440px in light",
+      "status": "passed"
+    },
+    {
+      "file": "detail-navigation-spacing.e2e.ts",
+      "title": "detail back/tour rows are separated from their headers at 1440px in dark",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "landing page remains public after the unauthenticated session check",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "product preview supports selection and keyboard navigation",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "product preview rotates with sliding content and themed headers, and pauses for interaction",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "reduced motion keeps the preview steady while clicks still switch views",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature carousel rotates along an arc and preserves manual selection",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature carousel keeps its focused card readable at 320px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature carousel keeps its focused card readable at 390px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature carousel keeps its focused card readable at 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature carousel supports a touch swipe",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "feature cards remain readable without JavaScript",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing switches billing periods and reviews a plan without buying anything",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 320px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 900px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing uses solid surfaces and price transitions respect motion preferences",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "Enterprise has negotiated pricing without an amount or checkout in either billing period",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQs and section links work",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ reading panel and topic index fit 320px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ reading panel and topic index fit 768px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ reading panel and topic index fit 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ topics support keyboard navigation and a focusable answer",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ answer changes animate gently and respect reduced motion",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ answers stay accessible without JavaScript",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "landing layout fits 320px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "landing layout fits 390px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "landing layout fits 768px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "landing layout fits 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "protected workspace routes still require sign-in",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "mobile account actions are distinct buttons and policies stay in the footer",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "section entrances animate cursive headings and respect reduced motion",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "recurring landing motion follows the visible section and reduced-motion preference",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "preview tabs and workspace labels remain readable at 320px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "preview tabs and workspace labels remain readable at 390px",
+      "status": "passed"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "preview tabs and workspace labels remain readable at 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 320px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 390px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "login form retains typed values across theme flips at 390px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "community form retains typed values across theme flips at 390px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "login form retains typed values across theme flips at 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "community form retains typed values across theme flips at 1440px",
+      "status": "passed"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "the selected theme and accent continue between public pages and the workspace",
+      "status": "passed"
+    }
+  ],
+  "unitChecks": 922,
+  "build": "passed",
+  "lint": "passed",
+  "typecheck": "passed",
+  "screenshots": [
+    "forms-public-theme-token-dark-1440.png",
+    "forms-public-theme-token-dark-320.png",
+    "forms-public-theme-token-dark-390.png",
+    "forms-public-theme-token-light-1440.png",
+    "forms-public-theme-token-light-320.png",
+    "forms-public-theme-token-light-390.png",
+    "help-dark-1440.png",
+    "help-dark-320.png",
+    "help-dark-390.png",
+    "help-light-1440.png",
+    "help-light-320.png",
+    "help-light-390.png",
+    "landing-dark-1440.png",
+    "landing-dark-320.png",
+    "landing-dark-390.png",
+    "landing-light-1440.png",
+    "landing-light-320.png",
+    "landing-light-390.png",
+    "login-dark-1440.png",
+    "login-dark-320.png",
+    "login-dark-390.png",
+    "login-light-1440.png",
+    "login-light-320.png",
+    "login-light-390.png",
+    "missing-theme-page-dark-1440.png",
+    "missing-theme-page-dark-320.png",
+    "missing-theme-page-dark-390.png",
+    "missing-theme-page-light-1440.png",
+    "missing-theme-page-light-320.png",
+    "missing-theme-page-light-390.png",
+    "mobile-menu-dark-320.png",
+    "mobile-menu-dark-390.png",
+    "payment-complete-dark-1440.png",
+    "payment-complete-dark-320.png",
+    "payment-complete-dark-390.png",
+    "payment-complete-light-1440.png",
+    "payment-complete-light-320.png",
+    "payment-complete-light-390.png",
+    "pricing-dialog-dark-1440.png",
+    "pricing-dialog-dark-320.png",
+    "pricing-dialog-dark-390.png",
+    "register-public-theme-token-dark-1440.png",
+    "register-public-theme-token-dark-320.png",
+    "register-public-theme-token-dark-390.png",
+    "register-public-theme-token-light-1440.png",
+    "register-public-theme-token-light-320.png",
+    "register-public-theme-token-light-390.png",
+    "role-navigation-dark-1440.png",
+    "role-navigation-dark-320.png",
+    "role-navigation-dark-390.png",
+    "role-navigation-light-1440.png",
+    "role-navigation-light-320.png",
+    "role-navigation-light-390.png",
+    "terms-and-conditions-dark-1440.png",
+    "terms-and-conditions-dark-320.png",
+    "terms-and-conditions-dark-390.png",
+    "terms-and-conditions-light-1440.png",
+    "terms-and-conditions-light-320.png",
+    "terms-and-conditions-light-390.png"
+  ],
+  "sourceSha256": {
+    "src/app/(paper)/layout.tsx": "fc9f41cb58726638dd9f840df87e1f83f718158f1eccc046fb79c2810eb4b79e",
+    "src/app/detail-pages.css": "e92dac86f412a034ebdd59f0db992669f1fc81204a63b00cdb5cf94e45ab6432",
+    "src/app/forms/public/[publicToken]/page.tsx": "8e7124570713818af287852fe37b6a7884cfee97a05084008fa183e54205c703",
+    "src/app/paper-tokens.css": "9ce808fe85a61f277a7f0a3ee55a51de52e471daf80b9c6f90b7abd857a1bf15",
+    "src/components/forms/public-form-frame.tsx": "d3912b81f0c54fc0e2b1c3f1a3aef1ebd7f9935cc9612e53e98c74004a9fe05e",
+    "src/components/marketing/landing-interactions.tsx": "d767a90d85bd711d583c4ccfb6803fd5b16eabc20bc712ed97c46f9c7767ca92",
+    "src/components/marketing/landing.module.css": "dfa19954cd6fc13143dd6fe6cdade09acdaf1b018dfa6ebc6997d33e89dc40d4",
+    "src/components/paper/shell/paper-brand-sync.tsx": "b60a7c6bd05b665c4e07d6af70723872cdd27bcba14e7760f2084d7eee4907d4",
+    "src/components/providers/theme-provider.tsx": "f87f5dfad65363d6043c6ba34ff706d2431531e78ad716438504a7011ee3a5c0",
+    "src/components/shared/auth-shell.module.css": "ccb69c34df2b6e3795683c36238070f39c800ef3fc32f8972262cbb286bc7e83",
+    "src/components/shared/auth-shell.tsx": "a59b0f95d9881478cdb4772a7567e9dca938d05990b41892736769496bbf4e43",
+    "src/components/shared/color-mode-toggle.tsx": "7c016896b37dd25caaef09a79e0af6b9f8832e1e1bff69722a2673c04c282197",
+    "src/components/shared/public-paper-shell.tsx": "e1922879430d4f2c459c52fc991c793e6abad99d38a955aa0098d1dd3bcca123",
+    "src/app/not-found.tsx": "67d302740b93f35e273b0d1a5c4fbe672df01b27877ce8e1c5bec3215be57cb1"
+  }
+}

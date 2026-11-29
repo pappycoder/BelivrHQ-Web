@@ -23,11 +23,11 @@
   --color-rose-soft: var(--rose-soft);
 }
 
-/* Public introductions keep white copy legible even when the workspace accent
-   becomes brighter in dark mode or a custom palette is selected. */
+/* Public introductions share the same neutral, theme-aware card surface. */
 .public-form-panel {
-  background-color: color-mix(in srgb, var(--brand) 35%, #10231f);
-  color: #fff;
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
 }
 
 /* Light "Paper" values — safe at :root because no existing rule reads them. */

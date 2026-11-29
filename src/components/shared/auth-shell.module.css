@@ -365,3 +365,15 @@
 
 :global(.dark) .previewIcon { background: var(--dark-muted); color: var(--dark-ink); }
 :global(.dark) .previewTop div > span, :global(.dark) .previewTop > svg, :global(.dark) .previewLabel { color: var(--dark-secondary); }
+
+.story { background:var(--background); color:var(--foreground); border-right:1px solid var(--border); }
+.story::before { display:none; }
+.brandDot, .eyebrow, .storyContent h2 em { color:var(--brand); }
+.eyebrow > span { background:var(--brand); box-shadow:none; }
+.storyContent > p, .storyFooter, .previewTop div > span, .previewTop > svg, .previewLabel, .people p, .previewBottom { color:var(--muted-foreground); }
+.preview, .note { background:var(--card); color:var(--foreground); border-color:var(--border); box-shadow:none; }
+.previewTop, .barChart { border-color:var(--border); }
+.previewIcon, .people > span, .people > span:nth-child(2), .people > span:nth-child(3), .people > span:nth-child(4), .note > span { background:var(--brand-soft); color:var(--brand); border-color:var(--card); }
+.people p strong { color:var(--foreground); }
+.barChart span, .barChart span:nth-child(3n) { background:var(--brand-soft); }
+.barChart span:last-child { background:var(--brand); }
