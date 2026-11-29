@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { FormActions } from "@/components/shared/form-actions";
 
@@ -26,7 +27,6 @@ import {
   FileVideo,
   Tags,
   AlignLeft,
-  Loader2,
   X,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -75,6 +75,7 @@ const sermonSchema = z.object({
 type SermonFormValues = z.infer<typeof sermonSchema>;
 
 interface SermonFormProps {
+  heading?: React.ReactNode;
   withPreview?: boolean;
   sermon?: Sermon;
   onSubmit: (input: CreateSermonInput) => Promise<Sermon>;
@@ -83,6 +84,7 @@ interface SermonFormProps {
 
 export function SermonForm({
   withPreview = false,
+  heading,
   sermon,
   onSubmit,
   onSaveRecording,
@@ -103,7 +105,6 @@ export function SermonForm({
   const [recordingErrors, setRecordingErrors] = useState<
     Partial<Record<RecordingKind, string>>
   >({});
-  const [savingMessage, setSavingMessage] = useState("");
   const saveLock = useRef(false);
   const initializedSermon = useRef<string | undefined>(undefined);
   const upload = useUploadMediaFile();
@@ -182,7 +183,7 @@ export function SermonForm({
     try {
       let url = draft.url.trim();
       if (draft.file) {
-        setSavingMessage(`Uploading ${kind}…`);
+
         const result = await upload.mutateAsync({
           file: draft.file,
           folder: "sermons",
@@ -198,7 +199,7 @@ export function SermonForm({
         if (kind === "audio") setAudio(completed);
         else setVideo(completed);
       }
-      setSavingMessage(`Saving ${kind}…`);
+
       await onSaveRecording({
         [kind === "audio" ? "audioUrl" : "videoUrl"]: url || null,
       });
@@ -216,7 +217,7 @@ export function SermonForm({
     } finally {
       saveLock.current = false;
       setSaving(false);
-      setSavingMessage("");
+
     }
   };
 
@@ -229,7 +230,7 @@ export function SermonForm({
     }
     saveLock.current = true;
     setSaving(true);
-    setSavingMessage("Saving details…");
+
     try {
       const mins = parseInt(values.durationMinutes || "0", 10) || 0;
       const secs = parseInt(values.durationSeconds || "0", 10) || 0;
@@ -257,29 +258,29 @@ export function SermonForm({
     } finally {
       saveLock.current = false;
       setSaving(false);
-      setSavingMessage("");
+
     }
   };
 
   const editorActions = (
-    <div className={cn("flex gap-3", withPreview ? "flex-col" : "flex-wrap items-center justify-between")}>
-      <div className={cn("flex gap-2", withPreview && "w-full [&>button]:flex-1")}>
-        {stage !== "details" && (
-          <Button type="button" variant="outline" disabled={saving} onClick={() => setStage(stage === "video" ? "audio" : "details")}>Back</Button>
-        )}
-        {sermon && stage !== "video" && (
-          <Button type="button" variant="outline" disabled={saving} onClick={() => void nextStage()}>Next</Button>
-        )}
-      </div>
-      <Button type="submit" disabled={saving} className={withPreview ? "w-full" : undefined}>
-        {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        {saving ? "Saving…" : stage === "details" ? "Save Details" : stage === "audio" ? "Save Audio" : "Save Video"}
+    <>
+      {stage !== "details" && (
+        <Button data-form-step-navigation type="button" variant="outline" disabled={saving} onClick={() => setStage(stage === "video" ? "audio" : "details")}>Back</Button>
+      )}
+      {sermon && stage !== "video" && (
+        <Button data-form-step-navigation type="button" variant="outline" disabled={saving} onClick={nextStage}>Next</Button>
+      )}
+      {withPreview && (
+        <Button asChild variant="ghost"><Link href={sermon ? `/library/sermons/${sermon.sermonId}` : "/library/sermons"}>Cancel</Link></Button>
+      )}
+      <Button type="submit" disabled={saving} loading={saving}>
+        {saving ? upload.isPending ? "Uploading…" : "Saving…" : !sermon ? "Create sermon" : stage === "details" ? "Save Details" : stage === "audio" ? "Save Audio" : "Save Video"}
       </Button>
-    </div>
+    </>
   );
 
   return (
-    <Form {...form}>
+    <PageForm heading={heading}><Form {...form}>
       <ValidatedForm schemaValidation
         onSubmit={(event) => {
           if (stage === "details") void form.handleSubmit(handleSubmit)(event);
@@ -572,7 +573,7 @@ export function SermonForm({
               </Card>
             </TabsContent>
           </Tabs>
-          {!withPreview && editorActions}
+          {!withPreview && <FormActions>{editorActions}</FormActions>}
         </fieldset>
         {withPreview && <CreatePreviewSidebar>
           <CreatePreviewCard editing={!!sermon} eyebrow="Sermon preview" title={form.watch("title") || "Untitled sermon"}>
@@ -582,19 +583,11 @@ export function SermonForm({
               <div><dt className="rule-label">Scripture</dt><dd className="mt-1 break-words">{form.watch("scriptureReference") || "Not entered yet"}</dd></div>
               <div><dt className="rule-label">Series</dt><dd className="mt-1 break-words">{form.watch("seriesName") || "No series"}</dd></div>
             </dl>
-            {sermon ? <p className="text-sm text-ink-soft">Editing {stage}. Details, audio and video save independently.</p> : <p className="text-sm text-ink-soft">Save the details first, then attach audio and video in the editor.</p>}
+
           </CreatePreviewCard>
-          <FormActions>
-            {sermon ? editorActions : <Button type="submit" disabled={saving} loading={saving} className="w-full">Create sermon</Button>}
-            <Button asChild variant="ghost" className="w-full"><Link href={sermon ? `/library/sermons/${sermon.sermonId}` : "/library/sermons"}>Cancel</Link></Button>
-          </FormActions>
+          <FormActions>{editorActions}</FormActions>
         </CreatePreviewSidebar>}
-        {savingMessage && (
-          <p role="status" className="text-sm text-muted-foreground">
-            {savingMessage}
-          </p>
-        )}
       </ValidatedForm>
-    </Form>
+    </Form></PageForm>
   );
 }

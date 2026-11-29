@@ -119,7 +119,7 @@ export function FamilyFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending}
         onCloseAutoFocus={returnFocusRef ? event => {
           if (returnFocusRef.current) {
             event.preventDefault();

@@ -6,6 +6,7 @@ async function fixture(context: BrowserContext) {
   await context.addCookies([{ name: "belivrhq_token", value: "required-fields-fixture", url: "http://127.0.0.1:3107" }]);
   await context.route("https://**", route => route.abort());
   await context.addInitScript(() => {
+    localStorage.setItem("belivrhq:tour:Add a member:v1:c:p", "seen");
     const original = window.fetch.bind(window);
     const writes: { path: string; body: Record<string, unknown> }[] = [];
     Object.assign(window, { requiredWrites: writes });
@@ -41,15 +42,15 @@ test("member creation requires names and a branch and then saves the selected br
   await page.goto("/people/members/new");
   const save = page.getByRole("button", { name: "Create member", exact: true });
   await save.click();
-  await expect(page.getByText("Fields marked with an asterisk are required.", { exact: true })).toBeVisible();
-  await expect(page.getByText("First name is required", { exact: true })).toBeVisible();
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText("First name is required");
+  await expect(page.getByLabel(/First name/i)).toHaveAttribute("aria-invalid", "true");
   await page.getByLabel(/First name/i).fill("   ");
   await page.getByLabel(/Last name/i).fill("Okafor");
   await save.click();
   expect(await writes(page)).toEqual([]);
   await page.getByLabel(/First name/i).fill("Ada");
   await save.click();
-  await expect(page.getByText("Select a branch", { exact: true })).toBeVisible();
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText("Select a branch");
   expect(await writes(page)).toEqual([]);
   await page.screenshot({ path: "/tmp/belivr-required-member.png", fullPage: true });
   const branch = page.getByRole("combobox", { name: "Branch", exact: true });
@@ -67,7 +68,7 @@ test("editing a branchless visitor cannot save until a branch is assigned", asyn
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Save Changes", exact: true }).click();
-  await expect(dialog.locator("[data-slot=form-message]").filter({ hasText: "Select a branch" })).toBeVisible();
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText("Select a branch");
   expect(await writes(page)).toEqual([]);
   await dialog.getByRole("combobox", { name: "Branch", exact: true }).click();
   await page.getByRole("option", { name: "East Branch", exact: true }).click();
@@ -81,7 +82,7 @@ test("native event forms mark required controls and block blank branch submissio
   await page.locator('form input').first().fill("Community Gathering");
   await page.locator('input[type="datetime-local"]').first().fill("2026-11-15T10:00");
   await page.getByRole("button", { name: /Create event/i }).click();
-  await expect(page.locator('form [role="alert"]').filter({ hasText: "Please fill in all fields marked" })).toBeVisible();
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText("Please fill in all fields marked");
   expect(await writes(page)).toEqual([]);
   await page.screenshot({ path: "/tmp/belivr-required-event.png", fullPage: true });
   await expect(page.locator('select[required]')).toHaveAttribute("aria-invalid", "true");

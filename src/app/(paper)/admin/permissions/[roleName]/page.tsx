@@ -1,9 +1,10 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailNavigation, SectionCard } from "@/components/paper/section";
 
 import * as React from "react";
 import Link from "next/link";
@@ -48,6 +49,7 @@ export default function RoleMatrixPage({
   const all = useAllPermissions();
   const setPermissions = useSetRolePermissions(roleName);
   const reset = useResetRoleToDefaults(roleName);
+  const [resetOpen,setResetOpen]=React.useState(false);
 
   const [selectedIds, setSelectedIds] = React.useState<Set<string> | null>(null);
 
@@ -112,8 +114,8 @@ export default function RoleMatrixPage({
     });
   };
 
-  const cancel = () => {
-    if (confirmDiscardChanges()) setSelectedIds(new Set(grantedIds));
+  const cancel = async () => {
+    if (await confirmDiscardChanges()) setSelectedIds(new Set(grantedIds));
   };
 
   if (!canRead) {
@@ -163,60 +165,28 @@ export default function RoleMatrixPage({
 
   return (
     <div className="space-y-6 pb-24">
-      <div>
+      <div className="space-y-5">
         <DetailNavigation><Link href="/admin/permissions" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
           <ArrowLeft className="size-3" /> Admin · Roles
         </Link></DetailNavigation>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <DetailHeading>{label}</DetailHeading>
-          {locked ? <Tag tone="neutral">Locked</Tag> : null}
-          {isOwned ? <Tag tone="sky">Custom</Tag> : role.data.isCustomized ? <Tag tone="gold">Customized</Tag> : <Tag tone="moss">Default</Tag>}
-        </div>
-        <p className="mt-1 text-sm text-ink-soft">{role.data.description || "No description."}</p>
+        <DetailHeader eyebrow="Role & access" title={label} subtitle={role.data.description||"No description."} overflow={[canManage&&!locked&&role.data.isCustomized&&!isDirty&&{id:"reset",label:"Reset to global defaults",icon:<RotateCcw/>,intent:"destructive",onSelect:()=>setResetOpen(true)}]} badges={<>{locked&&<Tag tone="neutral">Locked</Tag>}{isOwned?<Tag tone="sky">Custom</Tag>:role.data.isCustomized?<Tag tone="gold">Customized</Tag>:<Tag tone="moss">Default</Tag>}</>}/>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Permissions granted" value={role.data.permissions.length} tone="brand" icon={<ShieldCheck className="size-4" />} />
-        <StatCard label="Available surfaces" value={all.data?.length ?? 0} tone="moss" />
-        <StatCard label="Added this session" value={addedCount} tone="gold" deltaLabel={isDirty ? "not yet saved" : "Not available"} />
-        <StatCard label="Removed this session" value={removedCount} tone="rose" deltaLabel={isDirty ? "not yet saved" : "Not available"} />
+        <StatCard label="Available permissions" value={all.data?.length ?? 0} tone="moss" />
+        <StatCard label="Added this session" value={addedCount} tone="gold" deltaLabel={isDirty ? "Not yet saved" : "No draft changes"} />
+        <StatCard label="Removed this session" value={removedCount} tone="rose" deltaLabel={isDirty ? "Not yet saved" : "No draft changes"} />
       </div>
 
-      <div className="paper-card rounded-2xl p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <p data-tour-role-matrix className="rule-label">Permission matrix</p>
-          <p className="text-xs text-ink-faint">
-            {locked
-              ? "The platform admin holds everything. This view is read-only."
-              : !canManage
-                ? "Your role can read the matrix. Changing it needs the roles update grant."
-              : isOwned
-                ? "This role owns its own set. Unticks revoke immediately on save."
-                : "Additions save for this church; global defaults cannot be revoked."}
-          </p>
-        </div>
-        <PermissionMatrixEditor
-          allPermissions={all.data ?? []}
-          grantedIds={grantedIds}
-          selectedIds={current}
-          locked={locked || !canManage}
-          blockedFromRemovalIds={blockedFromRemovalIds}
-          onToggle={handleToggle}
-        />
-      </div>
+      <SectionCard title="Permission matrix" description={locked?"The platform admin role is read-only.":!canManage?"Your role can view this matrix. Changes require the roles update grant.":isOwned?"This role owns its permission set. Changes apply when saved.":"Additions apply to this church; inherited global defaults remain protected."}>
+        <div data-tour-role-matrix><PermissionMatrixEditor allPermissions={all.data??[]} grantedIds={grantedIds} selectedIds={current} locked={locked||!canManage} blockedFromRemovalIds={new Set([...(blockedFromRemovalIds??[]),...(!isOwned?grantedIds:[])])} onToggle={handleToggle}/></div>
+      </SectionCard>
 
-      {canManage && !locked && role.data.isCustomized && !isDirty ? (
-        <div className="paper-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
-          <div>
-            <p className="text-sm font-semibold">Reset to the global defaults?</p>
-            <p className="text-xs text-ink-faint">Deletes this church&apos;s overrides and returns the role returns to the template.</p>
-          </div>
-          <ResetInline onConfirmed={() => undefined} reset={reset} roleName={roleName} />
-        </div>
-      ) : null}
+      <ResetRoleDialog open={resetOpen} onOpenChange={setResetOpen} roleName={roleName} isPending={reset.isPending} onConfirm={()=>reset.mutate(undefined,{onSuccess:()=>{setResetOpen(false);setSelectedIds(null);toast.success("Role restored to the global template.");},onError:e=>toast.error(getToastErrorMessage(e,"Couldn't reset the role."))})}/>
 
       {isDirty && !locked ? (
-        <div data-workspace-bottom-actions className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card px-5 py-3 shadow-[0_24px_64px_-24px_rgb(38_32_26_/_0.38)]">
+        <div data-workspace-bottom-actions className="sticky bottom-4 z-50 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card px-5 py-3 shadow-lg">
           <p className="text-sm">
             <span className="num font-semibold text-moss">+{addedCount}</span>
             <span className="text-ink-faint"> · </span>
@@ -234,31 +204,5 @@ export default function RoleMatrixPage({
         </div>
       ) : null}
     </div>
-  );
-}
-
-function ResetInline({ reset, roleName }: { reset: ReturnType<typeof useResetRoleToDefaults>; roleName: string; onConfirmed: () => void }) {
-  const [open, setOpen] = React.useState(false);
-  return (
-    <>
-      <Button size="sm" variant="outline" className="h-8 gap-1.5 rounded-full border-line text-sm" onClick={() => setOpen(true)}>
-        <RotateCcw className="size-3" /> Reset to defaults
-      </Button>
-      <ResetRoleDialog
-        open={open}
-        onOpenChange={setOpen}
-        roleName={roleName}
-        isPending={reset.isPending}
-        onConfirm={() =>
-          reset.mutate(undefined, {
-            onSuccess: () => {
-              toast.success("Role restored to the global template.");
-              setOpen(false);
-            },
-            onError: (e) => toast.error(getToastErrorMessage(e, "Couldn't reset the role.")),
-          })
-        }
-      />
-    </>
   );
 }

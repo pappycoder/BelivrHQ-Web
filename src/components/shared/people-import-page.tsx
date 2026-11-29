@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -474,7 +475,7 @@ export function PeopleImportPage({
     );
 
   return (
-    <div
+    <PageForm><div
       className={cn(
         "space-y-4",
         kind === "members" && peopleWorkspaceClass,
@@ -490,8 +491,8 @@ export function PeopleImportPage({
           <Button
             className="people-import-back"
             variant="outline"
-            onClick={() => {
-              if (confirmDiscardChanges()) router.push(directoryHref);
+            onClick={async () => {
+              if (await confirmDiscardChanges()) router.push(directoryHref);
             }}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -700,7 +701,7 @@ export function PeopleImportPage({
               </p>
             )}
             {rowIssues.length > 0 && (
-              <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950 p-3 text-sm">
+              <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-muted p-3 text-sm">
                 <p className="font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                   <AlertTriangle className="h-4 w-4" />
                   {rowIssues.length} {collectionLabel(rowIssues.length, "rows")} with data issues
@@ -872,8 +873,8 @@ export function PeopleImportPage({
                 Import Another File
               </Button>
               <Button
-                onClick={() => {
-                  if (confirmDiscardChanges()) router.push(directoryHref);
+                onClick={async () => {
+                  if (await confirmDiscardChanges()) router.push(directoryHref);
                 }}
               >
                 Go to {plural}
@@ -882,6 +883,6 @@ export function PeopleImportPage({
           </CardContent>
         </Card>
       )}
-    </div>
+    </div></PageForm>
   );
 }

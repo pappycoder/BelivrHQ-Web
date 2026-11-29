@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
@@ -44,10 +45,11 @@ export default function UserDetailPage({
           action={<Button asChild variant="outline" size="sm" className="rounded-full border-line text-sm"><Link href="/admin/team">Back to the team</Link></Button>}
         />
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <aside aria-label="Team member profile"><UserDetailSidebar user={user.data} /></aside>
+        <div className="space-y-4"><DetailHeader eyebrow="Team member" title={`${user.data.firstName} ${user.data.lastName}`} subtitle={user.data.email||"Team member"}/>
+        <div data-detail-layout="team" className="grid items-start gap-5 xl:grid-cols-[minmax(240px,.34fr)_minmax(0,1fr)]">
+          <aside aria-label="Team member profile" className="min-w-0 xl:sticky xl:top-24"><UserDetailSidebar user={user.data} /></aside>
           <div className="min-w-0"><UserDetailContent user={user.data} /></div>
-        </div>
+        </div></div>
       )}
     </div>
   );

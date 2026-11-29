@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
@@ -128,7 +129,7 @@ export default function FillFormPage({
   }
 
   return (
-    <div className="space-y-6">
+    <PageForm><div className="space-y-6">
       <ChurchFormBranding churchName={f.churchName} churchLogoUrl={f.churchLogoUrl} />
       <PageHeader
         eyebrow={
@@ -162,6 +163,6 @@ export default function FillFormPage({
           </Button>
         </SectionCard>
       </div>
-    </div>
+    </div></PageForm>
   );
 }

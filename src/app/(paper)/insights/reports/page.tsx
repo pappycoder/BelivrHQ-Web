@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { useExportBranding } from "@/hooks/use-export-branding";
 import { ReportPresets } from "@/components/reports/report-presets";
@@ -229,7 +230,7 @@ export default function ReportsStudioPage() {
   const mem = want("members") ? membersReport.data : undefined;
 
   return (
-    <div className="space-y-6">
+    <PageForm><div className="space-y-6">
       <PageHeader eyebrow="Insights · Report studio" title="A useful report, ready next time." description="Save a section mix, change the period and inspect the pages at a comfortable size." actions={<Button className="h-10 gap-2 rounded-xl" onClick={handleGenerate} disabled={exporting || loadingBlocks || anyError || !sheetsFor().length}>
           {exporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Export {format}
         </Button>} />
@@ -376,6 +377,6 @@ export default function ReportsStudioPage() {
         </section>
 
       </div>
-    </div>
+    </div></PageForm>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
-import { useManageConfirmation } from "@/components/shared/manage-confirmation";
+
 
 import * as React from "react";
 import Link from "next/link";
@@ -46,7 +47,7 @@ export default function FormDetailPage({
 }: {
   params: Promise<{ formId: string }>;
 }) {
-  const { confirm, dialog } = useManageConfirmation();
+
   const { formId } = React.use(params);
   const { can, ready } = usePermissions();
   const canUpdate = ready && can("forms:list", "update");
@@ -90,59 +91,14 @@ export default function FormDetailPage({
   };
 
   return (
-    <div className="space-y-6">
-      {dialog}
+    <div className="space-y-4">
       <DetailNavigation><Link href="/library/forms" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
         <ArrowLeft className="size-3" /> Library · Forms
       </Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Tag tone={f.status === "published" ? "moss" : f.status === "draft" ? "gold" : "sky"} dot>{FORM_STATUS_LABELS[f.status]}</Tag>
-              {f.isPublic ? <Tag tone="brand">Public</Tag> : <Tag tone="neutral">Members only</Tag>}
-              {f.archivedAt ? <Tag tone="rose">Archived</Tag> : null}
-              {f.branchName ? <Tag tone="sky">{f.branchName}</Tag> : null}
-            </div>
-            <DetailHeading>{f.title}</DetailHeading>
-            {f.description ? <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">{f.description}</p> : null}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {shareUrl ? (
-              <>
-                <Button size="sm" className="h-8 gap-1.5 rounded-full text-sm" onClick={copyLink}>
-                  <Link2 className="size-3.5" /> Copy public link
-                </Button>
-                <Button asChild variant="outline" size="sm" className="h-8 rounded-full border-line bg-card text-sm">
-                  <a href={shareUrl} target="_blank" rel="noreferrer">Open live form</a>
-                </Button>
-                {canUpdate ? (
-                  <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" onClick={copyLink}>
-                    <Copy className="size-3.5" /> Share
-                  </Button>
-                ) : null}
-              </>
-            ) : null}
-            {canUpdate && !f.archivedAt && <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" onClick={() => setStatusOpen(true)}><SlidersHorizontal className="size-3.5" /> Change form status</Button>}
-            {canUpdate && f.isPublic ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" disabled={regenerate.isPending} onClick={() => confirm({ title: "Replace public link?", subject: f.title, description: "The current public link will stop working. Share the replacement link with respondents.", destructive: true, onConfirm: () => regenerate.mutateAsync(f.id, { onSuccess: () => toast("New link issued. The old link no longer works."), onError: () => toast.error("Couldn't regenerate.") }) })}>
-                <RefreshCcw className="size-3.5" /> New link
-              </Button>
-            ) : null}
-            {f.status === "published" && ready && can("forms:list", "read") ? (
-              <Button asChild variant="outline" size="sm" className="h-8 rounded-full border-line bg-card text-sm">
-                <Link href={`/library/forms/${f.id}/fill`}>Open and fill as a member</Link>
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button asChild variant="outline" size="sm" className="h-8 rounded-full border-line bg-card text-sm">
-                <Link href={`/library/forms/${f.id}/edit`}>Edit in builder</Link>
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <DetailHeader eyebrow="Form overview" title={f.title} subtitle={f.description} badges={<><Tag tone={f.status==="published"?"moss":f.status==="draft"?"gold":"sky"} dot>{FORM_STATUS_LABELS[f.status]}</Tag><Tag tone={f.isPublic?"brand":"neutral"}>{f.isPublic?"Public":"Members only"}</Tag>{f.archivedAt&&<Tag tone="rose">Archived</Tag>}{f.branchName&&<Tag tone="sky">{f.branchName}</Tag>}</>}
+primary={[shareUrl&&{id:"copy",label:"Copy public link",intent:"primary",icon:<Link2/>,onSelect:copyLink},canUpdate&&{id:"edit",label:"Edit in builder",href:`/library/forms/${f.id}/edit`}]}
+overflow={[shareUrl&&{id:"open",label:"Open live form",href:shareUrl},shareUrl&&canUpdate&&{id:"share",label:"Share",icon:<Copy/>,onSelect:copyLink},canUpdate&&!f.archivedAt&&{id:"status",label:"Change form status",icon:<SlidersHorizontal/>,onSelect:()=>setStatusOpen(true)},canUpdate&&f.isPublic&&{id:"regenerate",label:"New link",icon:<RefreshCcw/>,pending:regenerate.isPending,confirmation:{title:"Replace public link?",subject:f.title,description:"The current public link will stop working. Share the replacement link with respondents.",destructive:true},onSelect:()=>regenerate.mutateAsync(f.id,{onSuccess:()=>toast("New link issued. The old link no longer works."),onError:()=>toast.error("Couldn't regenerate.")})},f.status==="published"&&ready&&can("forms:list","read")&&{id:"fill",label:"Open and fill as a member",href:`/library/forms/${f.id}/fill`}]} />
 
       {f.isPublic && !shareUrl && (
         <p role="status" className="text-sm text-ink-soft">
@@ -154,13 +110,13 @@ export default function FormDetailPage({
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div data-detail-metrics className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Answers" value={f.submissionCount ?? 0} tone="brand" icon={<Inbox className="size-4" />} />
         <StatCard label="Questions" value={f.fields?.length ?? 0} tone="moss" icon={<Users className="size-4" />} deltaLabel={f.uniqueField ? "one response per person" : "unlimited responses"} />
-        <StatCard label="Limit" value={f.submissionLimit ?? 0} tone="sky" deltaLabel={f.submissionLimit ? "caps at this many answers" : "no cap set"} />
+        <div className="paper-card flex flex-col justify-between gap-3 p-5"><span className="rule-label">Response limit</span><p className="font-display text-2xl font-semibold">{f.submissionLimit ?? "Unlimited"}</p><p className="text-sm text-ink-soft">{f.submissionLimit ? "Maximum responses accepted" : "No submission cap"}</p></div>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <SubmissionsRegister key={f.id} form={f} />
 
         <aside className="grid gap-4 md:grid-cols-2">
@@ -168,7 +124,7 @@ export default function FormDetailPage({
             <div className="divide-y divide-line/70">
               {(f.fields ?? []).map((field) => (
                 <div key={field.key} className="flex items-center justify-between gap-2 px-4 py-2.5 text-sm">
-                  <span className="min-w-0 truncate font-medium">{field.label}</span>
+                  <span className="min-w-0 break-words font-medium">{field.label}</span>
                   <span className="shrink-0 text-ink-faint">
                     {FIELD_TYPE_LABELS[field.type] ?? field.type}
                     {field.required ? <span className="text-rose"> *</span> : null}
@@ -177,12 +133,12 @@ export default function FormDetailPage({
               ))}
             </div>
           </SectionCard>
-          <DataList className="rounded-2xl border border-line bg-card px-4">
+          <SectionCard title="Response settings" description="Submission rules and form record."><DataList>
             <FieldRow label="Unique field">{f.uniqueField ?? "Not available"}</FieldRow>
             <FieldRow label="Submission limit">{f.submissionLimit ?? "none"}</FieldRow>
             <FieldRow label="Template">{f.isTemplate ? "Yes" : "No"}</FieldRow>
             <FieldRow label="Created">{formatDate(f.createdAt)}</FieldRow>
-          </DataList>
+          </DataList></SectionCard>
         </aside>
       </div>
 

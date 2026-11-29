@@ -74,7 +74,8 @@ export default function EditSermonPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <SermonForm heading={<PageHeader
         eyebrow={
           <Link href={`/library/sermons/${sermonId}`} className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Library · Sermons
@@ -87,8 +88,7 @@ export default function EditSermonPage({
             <Link href={`/library/sermons/${sermonId}`}>Back to the message</Link>
           </Button>
         }
-      />
-      <SermonForm withPreview sermon={sermon.data} onSubmit={handleSubmit} onSaveRecording={handleSubmit} />
+      />} withPreview sermon={sermon.data} onSubmit={handleSubmit} onSaveRecording={handleSubmit} />
     </div>
   );
 }

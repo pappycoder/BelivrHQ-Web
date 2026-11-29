@@ -1,0 +1,498 @@
+[
+  {
+    "file": "authentication-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-64865-faces-are-neutral-at-1440px-light-surfaces/authentication-light-1440.png"
+  },
+  {
+    "file": "register-public-theme-check-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-6a498-faces-are-neutral-at-1440px-light-surfaces/-register-public-theme-check-1440.png"
+  },
+  {
+    "file": "forms-public-theme-check-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-6a498-faces-are-neutral-at-1440px-light-surfaces/-forms-public-theme-check-1440.png"
+  },
+  {
+    "file": "action-menu-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-aa037-pover-are-neutral-at-1440px-light-surfaces/action-menu-light-1440.png"
+  },
+  {
+    "file": "date-popover-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-aa037-pover-are-neutral-at-1440px-light-surfaces/date-popover-light-1440.png"
+  },
+  {
+    "file": "edit-modal-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-aa037-pover-are-neutral-at-1440px-light-surfaces/edit-modal-light-1440.png"
+  },
+  {
+    "file": "form-dropdown-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-aa037-pover-are-neutral-at-1440px-light-surfaces/form-dropdown-light-1440.png"
+  },
+  {
+    "file": "settings-security-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-4d74a-free-at-1440px-routes-67\u201388-light-surfaces/-settings-security-1440.png"
+  },
+  {
+    "file": "settings-appearance-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-4d74a-free-at-1440px-routes-67\u201388-light-surfaces/-settings-appearance-1440.png"
+  },
+  {
+    "file": "people-members-new-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-4d74a-free-at-1440px-routes-67\u201388-light-surfaces/-people-members-new-1440.png"
+  },
+  {
+    "file": "insights-reports-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-3410e-free-at-1440px-routes-23\u201344-light-surfaces/-insights-reports-1440.png"
+  },
+  {
+    "file": "gatherings-events-event-a-edit-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-3410e-free-at-1440px-routes-23\u201344-light-surfaces/-gatherings-events-event-a-edit-1440.png"
+  },
+  {
+    "file": "authentication-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-b7c9c-rfaces-are-neutral-at-390px-light-surfaces/authentication-light-390.png"
+  },
+  {
+    "file": "register-public-theme-check-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-632d8-rfaces-are-neutral-at-390px-light-surfaces/-register-public-theme-check-390.png"
+  },
+  {
+    "file": "forms-public-theme-check-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-632d8-rfaces-are-neutral-at-390px-light-surfaces/-forms-public-theme-check-390.png"
+  },
+  {
+    "file": "action-menu-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-e6018-opover-are-neutral-at-390px-light-surfaces/action-menu-light-390.png"
+  },
+  {
+    "file": "date-popover-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-e6018-opover-are-neutral-at-390px-light-surfaces/date-popover-light-390.png"
+  },
+  {
+    "file": "edit-modal-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-e6018-opover-are-neutral-at-390px-light-surfaces/edit-modal-light-390.png"
+  },
+  {
+    "file": "form-dropdown-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-e6018-opover-are-neutral-at-390px-light-surfaces/form-dropdown-light-390.png"
+  },
+  {
+    "file": "settings-security-light-390.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-bfe4a--free-at-390px-routes-67\u201388-light-surfaces/-settings-security-390.png"
+  },
+  {
+    "file": "settings-appearance-light-390.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-bfe4a--free-at-390px-routes-67\u201388-light-surfaces/-settings-appearance-390.png"
+  },
+  {
+    "file": "people-members-new-light-390.png",
+    "source": "/tmp/detail-polish-final-results/dark-surface-coverage.e2e.-bfe4a--free-at-390px-routes-67\u201388-light-surfaces/-people-members-new-390.png"
+  },
+  {
+    "file": "insights-reports-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-53c5b--free-at-390px-routes-23\u201344-light-surfaces/-insights-reports-390.png"
+  },
+  {
+    "file": "gatherings-events-event-a-edit-light-390.png",
+    "source": "/tmp/detail-solid-final-results/dark-surface-coverage.e2e.-53c5b--free-at-390px-routes-23\u201344-light-surfaces/-gatherings-events-event-a-edit-390.png"
+  },
+  {
+    "file": "permission-draft-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-permi-3c1e9-draft-bar-at-1440px-in-dark-details/permission-draft-dark-1440.png"
+  },
+  {
+    "file": "permission-draft-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-permi-6563e--draft-bar-at-390px-in-dark-details/permission-draft-dark-390.png"
+  },
+  {
+    "file": "permission-draft-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-permi-bf2b8-raft-bar-at-1440px-in-light-details/permission-draft-light-1440.png"
+  },
+  {
+    "file": "permission-draft-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-permi-f1a1d-draft-bar-at-390px-in-light-details/permission-draft-light-390.png"
+  },
+  {
+    "file": "pending-visitors-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-1440px-in-dark-details/pending-visitors-dark-1440.png"
+  },
+  {
+    "file": "pending-members-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-1440px-in-dark-details/pending-members-dark-1440.png"
+  },
+  {
+    "file": "pending-visitors-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-1440px-in-light-details/pending-visitors-light-1440.png"
+  },
+  {
+    "file": "pending-members-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-1440px-in-light-details/pending-members-light-1440.png"
+  },
+  {
+    "file": "pending-visitors-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-390px-in-dark-details/pending-visitors-dark-390.png"
+  },
+  {
+    "file": "pending-members-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-390px-in-dark-details/pending-members-dark-390.png"
+  },
+  {
+    "file": "pending-visitors-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-390px-in-light-details/pending-visitors-light-390.png"
+  },
+  {
+    "file": "pending-members-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-pending-review-at-390px-in-light-details/pending-members-light-390.png"
+  },
+  {
+    "file": "inbox-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-inbox-reader-at-1440px-in-dark-details/inbox-dark-1440.png"
+  },
+  {
+    "file": "inbox-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-inbox-reader-at-1440px-in-light-details/inbox-light-1440.png"
+  },
+  {
+    "file": "inbox-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-inbox-reader-at-390px-in-dark-details/inbox-dark-390.png"
+  },
+  {
+    "file": "inbox-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-inbox-reader-at-390px-in-light-details/inbox-light-390.png"
+  },
+  {
+    "file": "accent-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-selec-40c4e-il-actions-and-tabs-in-dark-details/accent-dark.png"
+  },
+  {
+    "file": "accent-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-selec-69542-l-actions-and-tabs-in-light-details/accent-light.png"
+  },
+  {
+    "file": "scoring-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-5e311-l-readers-at-1440px-in-dark-details/scoring-dark-1440.png"
+  },
+  {
+    "file": "media-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-5e311-l-readers-at-1440px-in-dark-details/media-dark-1440.png"
+  },
+  {
+    "file": "submission-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-5e311-l-readers-at-1440px-in-dark-details/submission-dark-1440.png"
+  },
+  {
+    "file": "notification-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-5e311-l-readers-at-1440px-in-dark-details/notification-dark-1440.png"
+  },
+  {
+    "file": "appointment-dark-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-5e311-l-readers-at-1440px-in-dark-details/appointment-dark-1440.png"
+  },
+  {
+    "file": "scoring-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compact-detail-readers-at-390px-in-dark-details/scoring-dark-390.png"
+  },
+  {
+    "file": "media-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compact-detail-readers-at-390px-in-dark-details/media-dark-390.png"
+  },
+  {
+    "file": "submission-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compact-detail-readers-at-390px-in-dark-details/submission-dark-390.png"
+  },
+  {
+    "file": "notification-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compact-detail-readers-at-390px-in-dark-details/notification-dark-390.png"
+  },
+  {
+    "file": "appointment-dark-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compact-detail-readers-at-390px-in-dark-details/appointment-dark-390.png"
+  },
+  {
+    "file": "scoring-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-ad6e8--readers-at-1440px-in-light-details/scoring-light-1440.png"
+  },
+  {
+    "file": "media-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-ad6e8--readers-at-1440px-in-light-details/media-light-1440.png"
+  },
+  {
+    "file": "submission-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-ad6e8--readers-at-1440px-in-light-details/submission-light-1440.png"
+  },
+  {
+    "file": "notification-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-ad6e8--readers-at-1440px-in-light-details/notification-light-1440.png"
+  },
+  {
+    "file": "appointment-light-1440.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-ad6e8--readers-at-1440px-in-light-details/appointment-light-1440.png"
+  },
+  {
+    "file": "scoring-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-bf181-l-readers-at-390px-in-light-details/scoring-light-390.png"
+  },
+  {
+    "file": "media-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-bf181-l-readers-at-390px-in-light-details/media-light-390.png"
+  },
+  {
+    "file": "submission-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-bf181-l-readers-at-390px-in-light-details/submission-light-390.png"
+  },
+  {
+    "file": "notification-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-bf181-l-readers-at-390px-in-light-details/notification-light-390.png"
+  },
+  {
+    "file": "appointment-light-390.png",
+    "source": "/tmp/detail-solid-final-results/detail-design.e2e.ts-compa-bf181-l-readers-at-390px-in-light-details/appointment-light-390.png"
+  },
+  {
+    "file": "asset-overview-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-recor-c6f98-ent-and-hierarchy-at-1440px-details/asset-overview-light-1440.png"
+  },
+  {
+    "file": "asset-overview-light-320.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-recor-c226f-tent-and-hierarchy-at-320px-details/asset-overview-light-320.png"
+  },
+  {
+    "file": "church-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/church-dark-1440.png"
+  },
+  {
+    "file": "profile-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/profile-dark-1440.png"
+  },
+  {
+    "file": "branch-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/branch-dark-1440.png"
+  },
+  {
+    "file": "role-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/role-dark-1440.png"
+  },
+  {
+    "file": "team-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/team-dark-1440.png"
+  },
+  {
+    "file": "form-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/form-dark-1440.png"
+  },
+  {
+    "file": "sermon-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/sermon-dark-1440.png"
+  },
+  {
+    "file": "asset-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/asset-dark-1440.png"
+  },
+  {
+    "file": "cell-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/cell-dark-1440.png"
+  },
+  {
+    "file": "department-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/department-dark-1440.png"
+  },
+  {
+    "file": "event-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/event-dark-1440.png"
+  },
+  {
+    "file": "service-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/service-dark-1440.png"
+  },
+  {
+    "file": "family-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/family-dark-1440.png"
+  },
+  {
+    "file": "visitor-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/visitor-dark-1440.png"
+  },
+  {
+    "file": "member-dark-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-ce36d-ed-design-at-1440px-in-dark-details/member-dark-1440.png"
+  },
+  {
+    "file": "church-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/church-dark-390.png"
+  },
+  {
+    "file": "profile-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/profile-dark-390.png"
+  },
+  {
+    "file": "branch-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/branch-dark-390.png"
+  },
+  {
+    "file": "role-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/role-dark-390.png"
+  },
+  {
+    "file": "team-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/team-dark-390.png"
+  },
+  {
+    "file": "form-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/form-dark-390.png"
+  },
+  {
+    "file": "sermon-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/sermon-dark-390.png"
+  },
+  {
+    "file": "asset-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/asset-dark-390.png"
+  },
+  {
+    "file": "cell-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/cell-dark-390.png"
+  },
+  {
+    "file": "department-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/department-dark-390.png"
+  },
+  {
+    "file": "event-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/event-dark-390.png"
+  },
+  {
+    "file": "service-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/service-dark-390.png"
+  },
+  {
+    "file": "family-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/family-dark-390.png"
+  },
+  {
+    "file": "visitor-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/visitor-dark-390.png"
+  },
+  {
+    "file": "member-dark-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-383d6-red-design-at-390px-in-dark-details/member-dark-390.png"
+  },
+  {
+    "file": "church-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/church-light-390.png"
+  },
+  {
+    "file": "profile-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/profile-light-390.png"
+  },
+  {
+    "file": "branch-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/branch-light-390.png"
+  },
+  {
+    "file": "role-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/role-light-390.png"
+  },
+  {
+    "file": "team-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/team-light-390.png"
+  },
+  {
+    "file": "form-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/form-light-390.png"
+  },
+  {
+    "file": "sermon-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/sermon-light-390.png"
+  },
+  {
+    "file": "asset-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/asset-light-390.png"
+  },
+  {
+    "file": "cell-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/cell-light-390.png"
+  },
+  {
+    "file": "department-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/department-light-390.png"
+  },
+  {
+    "file": "event-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/event-light-390.png"
+  },
+  {
+    "file": "service-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/service-light-390.png"
+  },
+  {
+    "file": "family-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/family-light-390.png"
+  },
+  {
+    "file": "visitor-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/visitor-light-390.png"
+  },
+  {
+    "file": "member-light-390.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-e7a01-ed-design-at-390px-in-light-details/member-light-390.png"
+  },
+  {
+    "file": "church-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/church-light-1440.png"
+  },
+  {
+    "file": "profile-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/profile-light-1440.png"
+  },
+  {
+    "file": "branch-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/branch-light-1440.png"
+  },
+  {
+    "file": "role-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/role-light-1440.png"
+  },
+  {
+    "file": "team-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/team-light-1440.png"
+  },
+  {
+    "file": "form-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/form-light-1440.png"
+  },
+  {
+    "file": "sermon-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/sermon-light-1440.png"
+  },
+  {
+    "file": "asset-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/asset-light-1440.png"
+  },
+  {
+    "file": "cell-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/cell-light-1440.png"
+  },
+  {
+    "file": "department-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/department-light-1440.png"
+  },
+  {
+    "file": "event-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/event-light-1440.png"
+  },
+  {
+    "file": "service-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/service-light-1440.png"
+  },
+  {
+    "file": "family-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/family-light-1440.png"
+  },
+  {
+    "file": "visitor-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/visitor-light-1440.png"
+  },
+  {
+    "file": "member-light-1440.png",
+    "source": "/tmp/detail-polish-final-results/detail-design.e2e.ts-all-d-d9d52-d-design-at-1440px-in-light-details/member-light-1440.png"
+  }
+]

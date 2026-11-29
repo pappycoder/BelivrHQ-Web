@@ -1,37 +1,38 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { PageQueryError } from "@/components/shared/page-query-error";
 
-import * as React from "react";
-import Link from "next/link";
-import { ArrowLeft, Gauge, RefreshCw, Search, TrendingUp } from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
 import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  PersonAvatar,
-  SearchField,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+PersonAvatar,
+SearchField,
 } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { MemberScoringDialog } from "@/components/pastoral/member-scoring-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MemberScoringDialog } from "@/components/pastoral/member-scoring-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useEngagementScores,
-  useEngagementDistribution,
-  useRecalculateScores,
-  ENGAGEMENT_BUCKET_LABELS,
-  type EngagementBucket,
-  type EngagementScore,
+ENGAGEMENT_BUCKET_LABELS,
+useEngagementDistribution,
+useEngagementScores,
+useRecalculateScores,
+type EngagementBucket,
+type EngagementScore,
 } from "@/hooks/use-pastoral";
+import { usePermissions } from "@/hooks/use-permissions";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { ArrowLeft,Gauge,RefreshCw,Search,TrendingUp } from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
 
 const BUCKETS: { value: EngagementBucket | "all"; label: string; tone: "moss" | "sky" | "gold" | "rose" }[] = [
   { value: "all", label: "Everyone", tone: "sky" },
@@ -120,22 +121,14 @@ export default function EngagementPage() {
         <EmptyState icon={<Search />} title="Nobody in this view" description="Try another bucket or clear the search." />
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
-          <div className="divide-y divide-line/70">
-            {rows.map((row) => {
-              const name = `${row.memberFirstName} ${row.memberLastName}`;
-              return (
-                <button
-                  key={row.id}
-                  type="button"
-                  onClick={() => setScoring(row)}
-                  className="flex w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-muted/40"
-                >
-                  <PersonAvatar name={name} size="sm" />
-                  <div className="min-w-0 flex-1">
+          <UnifiedRegisterTable extraFields tableId={"pastoral-engagement"} label="Engagement scores" mode="server" embedded records={rows} recordId={(row) => String(row.id)} columns={[{ id: "member", label: "Member", fixed: "left", cell: (row) => { const name = `${row.memberFirstName} ${row.memberLastName}`;
+return (<button type="button" className="flex min-w-0 items-center gap-3 text-left" onClick={() => setScoring(row)}><PersonAvatar name={name} size="sm" />
+<div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{name}</p>
                     <p className="truncate text-xs text-ink-faint">{row.memberEmail ?? "Not available"}</p>
-                  </div>
-                  <div className="w-40 shrink-0">
+                  </div></button>); } },
+{ id: "engagement-score", label: "Engagement score", cell: (row) => {
+return (<div className="flex min-w-0 items-center gap-2"><div className="w-40 shrink-0">
                     <div className="flex justify-between text-xs text-ink-soft">
                       <span className="num font-semibold">{Math.round(row.score)}</span>
                       <span className="text-ink-faint">/ 100</span>
@@ -149,14 +142,11 @@ export default function EngagementPage() {
                         style={{ width: `${Math.min(100, row.score)}%` }}
                       />
                     </div>
-                  </div>
-                  <span className="hidden w-32 shrink-0 text-right text-xs text-ink-faint sm:block">
+                  </div></div>); } },
+{ id: "calculated", label: "Calculated", cell: (row) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="w-32 shrink-0 text-right text-xs text-ink-faint">
                     calculated {new Date(row.calculatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  </span></div>); } }]} />
           <ListPaginationFooter
             page={page}
             perPage={perPage}

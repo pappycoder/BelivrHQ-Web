@@ -1,9 +1,9 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { expect,test,type BrowserContext } from "@playwright/test";
 import {
-  COARSE_RESOURCES,
-  EXTRA_PERMISSIONS,
-  PERMISSION_ACTIONS,
-  SURFACE_RESOURCES,
+COARSE_RESOURCES,
+EXTRA_PERMISSIONS,
+PERMISSION_ACTIONS,
+SURFACE_RESOURCES,
 } from "../../src/lib/menu-catalog";
 
 const grants = new Set<string>(EXTRA_PERMISSIONS);
@@ -422,11 +422,10 @@ test("table options retain column controls behind one secondary control", async 
     page.getByRole("button", { name: "Choose visible columns" }),
   ).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Table options", exact: true })
+    .getByRole("button", { name: "Filters & display", exact: true })
     .click();
-  await page.getByRole("button", { name: "Choose visible columns" }).click();
   await page
-    .getByRole("menuitemcheckbox", { name: "Expected return", exact: true })
+    .getByRole("checkbox", { name: "Expected return", exact: true })
     .click();
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");

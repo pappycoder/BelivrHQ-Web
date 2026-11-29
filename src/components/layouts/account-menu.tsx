@@ -118,9 +118,7 @@ export function AccountMenu({
           </DropdownMenuItem>
         )}
         {ready &&
-          profile?.role.some(
-            (role) => role === "church_admin" || role === "super_admin",
-          ) &&
+          profile?.role.includes("church_admin") &&
           can("billing", "read") && (
             <DropdownMenuItem asChild>
               <Link href="/subscription">

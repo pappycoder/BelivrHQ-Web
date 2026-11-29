@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { PageQueryError } from "@/components/shared/page-query-error";
@@ -9,40 +9,40 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Building2, LayoutGrid, MapPin, PencilLine, Plus, Archive, ArchiveRestore, Rows3, Trash2, Users } from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
+import { BranchFormDialog } from "@/components/branches/branch-form-dialog";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  ViewToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ArchiveConfirmDialog,type ArchiveDialogKind } from "@/components/shared/archive-confirm-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArchiveConfirmDialog, type ArchiveDialogKind } from "@/components/shared/archive-confirm-dialog";
-import { BranchFormDialog } from "@/components/branches/branch-form-dialog";
-import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useBranchesList,
-  useArchiveBranch,
-  useRestoreArchiveBranch,
-  useDeleteBranch,
-  type Branch,
+useArchiveBranch,
+useBranchesList,
+useDeleteBranch,
+useRestoreArchiveBranch,
+type Branch,
 } from "@/hooks/use-branches";
 import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
 import { number } from "@/lib/paper/format";
+import { toast } from "@/lib/toast";
+import { Archive,ArchiveRestore,ArrowLeft,ArrowUpRight,Building2,LayoutGrid,MapPin,PencilLine,Plus,Rows3,Trash2,Users } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -151,7 +151,7 @@ export default function AdminBranchesPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[640px]" tableId="admin-locations-1" records={rows ?? []} recordKey="branchId">
+            <RegisterListAdapter className="min-w-[640px]" tableId="admin-locations-1" records={rows ?? []} recordKey="branchId">
               <div className="rule-label grid grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_0.9fr_0.9fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Branch</span>
                 <span>Address</span>
@@ -184,7 +184,7 @@ export default function AdminBranchesPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
         </div>
       ) : (

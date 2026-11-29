@@ -10,41 +10,42 @@ import { FormSection } from "@/components/shared/form-section";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { RequiredFieldsNotice, RequiredIndicator } from "@/components/ui/required-fields";
+import { RequiredFieldsNotice,RequiredIndicator } from "@/components/ui/required-fields";
 
-import { ArrowUpDown, Check, ClipboardList, Eye, X } from "lucide-react";
 import { StatCard } from "@/components/paper/stat";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ListTable } from "@/components/shared/list-table";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LoadingState } from "@/components/shared/loading-state";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Select,SelectContent,SelectItem,SelectTrigger,SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowUpDown,Check,ClipboardList,Eye,X } from "lucide-react";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import { toast, getToastErrorMessage } from "@/lib/toast";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { usePermissions } from "@/hooks/use-permissions";
-import type { Branch, BranchListResponse } from "@/hooks/use-branches";
-import type { FormField } from "@/hooks/use-forms";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FormFieldsRenderer } from "@/components/forms/form-fields-renderer";
 import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading, PersonAvatar, RowActions, SortDirectionToggle,
-  SearchField,
+EmptyState,
+ListPaginationFooter,
+ManageHeading,PersonAvatar,RowActions,
+SearchField,
+SortDirectionToggle,
 } from "@/components/paper/primitives";
+import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogContent,
+DialogDescription,
+DialogFooter,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs";
+import type { Branch,BranchListResponse } from "@/hooks/use-branches";
+import type { FormField } from "@/hooks/use-forms";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { api } from "@/lib/api";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
+import { useEffect,useState,type ReactNode } from "react";
 
 type Kind = "members" | "visitors";
 interface PendingRow {
@@ -379,12 +380,14 @@ export function IntakeRegister({
   }
   return (
     <Tabs value={tab} onValueChange={setTab} className="space-y-5">
-      <TabsList>
-        <TabsTrigger value="records">Records</TabsTrigger>
-        <TabsTrigger value="pending">
-          Pending registrations{count.data ? ` (${count.data.meta.total})` : ""}
-        </TabsTrigger>
-      </TabsList>
+      <div data-register-intake-switch>
+        <TabsList aria-label="Records and pending registrations">
+          <TabsTrigger value="records">Records</TabsTrigger>
+          <TabsTrigger value="pending">
+            Pending registrations{count.data ? ` (${count.data.meta.total})` : ""}
+          </TabsTrigger>
+        </TabsList>
+      </div>
       <TabsContent value="records" className="space-y-6">
         {children}
       </TabsContent>
@@ -447,7 +450,7 @@ export function IntakeRegister({
         ) : (
           <div className="paper-card overflow-hidden rounded-2xl">
             <div className="overflow-x-auto">
-              <ListTable tableId={`pending-${kind}`} label={`Pending ${kind} registrations`} className="min-w-[720px]" records={list.data?.data ?? []} recordKey="id" fields={list.data?.fields ?? count.data?.fields}>
+              <RegisterListAdapter embedded tableId={`pending-${kind}`} label={`Pending ${kind} registrations`} className="min-w-[720px]" records={list.data?.data ?? []} recordKey="id" fields={list.data?.fields ?? count.data?.fields}>
                 <div className="rule-label grid grid-cols-[minmax(0,2fr)_1.2fr_1fr_1fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                   <span>Person</span><span>Contact</span><span>Branch</span><span>Submitted</span><ManageHeading />
                 </div>
@@ -466,7 +469,7 @@ export function IntakeRegister({
                   })}
                 </div>
                 {!list.data?.data.length && <p className="p-8 text-center text-sm text-muted-foreground">No pending registrations{search ? " match your search" : ""}.</p>}
-              </ListTable>
+              </RegisterListAdapter>
             </div>
             <ListPaginationFooter
               page={page}
@@ -492,7 +495,7 @@ export function IntakeRegister({
           }
         }}
       >
-        <DialogContent className="max-h-[85svh] overflow-y-auto">
+        <FormDialogContent className="detail-dialog max-h-[85svh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Review registration</DialogTitle>
             <DialogDescription>
@@ -531,7 +534,7 @@ export function IntakeRegister({
               Approve registration
             </Button>
           </DialogFooter>
-        </DialogContent>
+        </FormDialogContent>
       </Dialog>
       <Dialog
         open={!!confirm}

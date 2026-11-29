@@ -1,10 +1,10 @@
 "use client";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 
 import { formatRecordDateTime } from "@/lib/record-date";
 
 import {
   Dialog,
-  DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";

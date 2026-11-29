@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 
 import { formatStatusLabel } from "@/lib/status-label";
 
@@ -160,11 +161,11 @@ function AssistantPanel({ profile }: { profile: CurrentProfile }) {
           {pending && <LoadingState label="Finding your next step" variant="detail" className="mt-4 rounded-2xl border bg-muted/20" />}
           <div ref={end} />
         </div>
-        <form className="shrink-0 space-y-2 border-t bg-background p-4" onSubmit={event => { event.preventDefault(); void send(); }}>
+        <form data-paper-form-fields className="shrink-0 space-y-2 border-t bg-background p-4" onSubmit={event => { event.preventDefault(); void send(); }}>
           <label htmlFor="belivrhq-question" className="sr-only">Your BelivrHQ question</label>
           <Textarea id="belivrhq-question" aria-describedby="belivrhq-question-hint" value={question} onChange={event => setQuestion(event.target.value)} maxLength={1200} placeholder="Ask about BelivrHQ…" disabled={!context || pending} className="max-h-32 min-h-20 resize-none" onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
           <div id="belivrhq-question-hint" className="text-sm text-muted-foreground">{!context ? (contextError ? "Retry assistant access to send a question." : <LoadingState label="Checking access before you can send" variant="inline" />) : pending ? <LoadingState label="Waiting for an answer" variant="inline" /> : question.trim().length === 0 ? "Type a question to send." : "Press Enter to send, or Shift+Enter for a new line."}</div>
-          <div className="flex items-center justify-between gap-2"><Button type="button" variant="ghost" size="sm" onClick={reset} disabled={!turns.length}><RotateCcw className="size-3.5" />New conversation</Button><Button type="submit" size="sm" disabled={!context || pending || question.trim().length === 0} aria-label="Send BelivrHQ question"><ArrowUp className="size-4" />Send</Button></div>
+          <FormActions placement="inline"><Button type="button" variant="ghost" size="sm" onClick={reset} disabled={!turns.length}><RotateCcw className="size-3.5" />New conversation</Button><Button type="submit" size="sm" disabled={!context || pending || question.trim().length === 0} aria-label="Send BelivrHQ question"><ArrowUp className="size-4" />Send</Button></FormActions>
           <p className="text-sm leading-4 text-muted-foreground">{context?.mode === "ai" ? `AI allowance: up to ${context.limits.userDailyQuestions} ${collectionLabel(context.limits.userDailyQuestions, "questions")} per person and ${context.limits.churchDailyQuestions} per church daily, subject to shared availability. ` : "Answers use BelivrHQ product references. "}Conversation stays in this tab and clears when your access changes.</p>
         </form>
       </div>

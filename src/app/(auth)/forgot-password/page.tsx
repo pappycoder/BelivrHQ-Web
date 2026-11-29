@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
           </Button>
         </motion.div>
       ) : (
-        <ValidatedForm onSubmit={handleSubmit}>
+        <ValidatedForm presentation="default" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <AuthField
               label="Email Address"

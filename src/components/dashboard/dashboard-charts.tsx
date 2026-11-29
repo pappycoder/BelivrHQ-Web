@@ -61,11 +61,11 @@ const tones = {
   },
   amber: {
     background: "from-amber-500/[0.08]",
-    icon: "bg-amber-500/10 text-amber-500",
+    icon: "bg-amber-500/10 dark:bg-muted text-amber-500",
   },
   orange: {
     background: "from-orange-500/[0.08]",
-    icon: "bg-orange-500/10 text-orange-500",
+    icon: "bg-orange-500/10 dark:bg-muted text-orange-500",
   },
 };
 

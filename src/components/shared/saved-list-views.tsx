@@ -1,4 +1,6 @@
 "use client";
+import { FormDialogContent } from "@/components/shared/form-dialog";
+
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BookmarkPlus, Trash2 } from "lucide-react";
@@ -6,7 +8,8 @@ import { useCurrentProfile } from "@/hooks/use-profile";
 import { useRegisteredListFilters } from "@/hooks/use-list-filter-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Dialog,
+ DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { listViewStorageKey, parseListViews, type SavedListView } from "@/lib/list-views";
 import { toast } from "@/lib/toast";
 type SavedView = SavedListView;
@@ -39,9 +42,9 @@ function AccountSavedListViews() {
     </select>
     <Button ref={trigger} variant="outline" size="icon" className="size-9 rounded-full" aria-label="Save current list view" onClick={() => { setName(""); setOpen(true); }} disabled={views.length >= 12}><BookmarkPlus className="size-4" /></Button>
     {selected && <Button variant="ghost" size="icon" aria-label="Remove saved view" onClick={() => { if (persist(views.filter(view => view.id !== selected))) setSelected(""); }}><Trash2 className="size-4" /></Button>}
-    <Dialog open={open} onOpenChange={setOpen}><DialogContent onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}><DialogHeader><DialogTitle>Keep this view</DialogTitle><DialogDescription>Save these filters and display choices for this page on this browser. Views are private to your account.</DialogDescription></DialogHeader>
+    <Dialog open={open} onOpenChange={setOpen}><FormDialogContent onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}><DialogHeader><DialogTitle>Keep this view</DialogTitle><DialogDescription>Save these filters and display choices for this page on this browser. Views are private to your account.</DialogDescription></DialogHeader>
       <label className="space-y-2 text-sm font-medium">View name<Input value={name} maxLength={70} onChange={event => setName(event.target.value)} placeholder="For example, Active people in Central" /></label>
       <DialogFooter><Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button><Button disabled={!name.trim()} onClick={() => { const view = { id: crypto.randomUUID(), name: name.trim(), values: filters.snapshot() }; if (persist([...views, view])) { setSelected(view.id); setOpen(false); toast.success("View saved."); } }}>Save view</Button></DialogFooter>
-    </DialogContent></Dialog>
+    </FormDialogContent></Dialog>
   </div>;
 }

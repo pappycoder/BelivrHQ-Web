@@ -1,64 +1,65 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useSermonManagement } from "@/components/sermons/use-sermon-management";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpRight,
-  BookOpen,
-  Download,
-  Headphones,
-  LayoutGrid,
-  PencilLine,
-  Plus,
-  Rows3,
-  Search,
-  Video,
-} from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useBranchesList } from "@/hooks/use-branches";
+import { formatDate } from "@/hooks/use-media";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
-import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useSermonsList,
-  useSermonsSeries,
-  useSermonsSpeakers,
-  type Sermon,
+useSermonsList,
+useSermonsSeries,
+useSermonsSpeakers,
+type Sermon,
 } from "@/hooks/use-sermons";
-import { formatDate } from "@/hooks/use-media";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import {
+ArrowUpRight,
+BookOpen,
+Download,
+Headphones,
+LayoutGrid,
+PencilLine,
+Plus,
+Rows3,
+Search,
+Video,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter,useSearchParams } from "next/navigation";
+import * as React from "react";
+import { Suspense } from "react";
 
 const PAGE_SIZE = 15;
 
@@ -89,6 +90,7 @@ function duration(seconds?: number) {
 
 function SermonsInner() {
   const router = useRouter();
+  const management = useSermonManagement();
   const searchParams = useSearchParams();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
@@ -145,6 +147,7 @@ function SermonsInner() {
       icon: <PencilLine />,
       href: `/library/sermons/${sermon.sermonId}/edit`,
     },
+    ...management.actions(sermon),
   ];
 
   const fetchAllExport = React.useCallback(async () => {
@@ -158,6 +161,7 @@ function SermonsInner() {
 
   return (
     <div className="space-y-6">
+      {management.dialog}
       <PageHeader
         eyebrow="Library · Sermons"
         title="Words worth returning to."
@@ -302,7 +306,7 @@ function SermonsInner() {
           </div>
         </>
       ) : (
-        <ListTable className="paper-card min-w-[1100px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="library-sermons-1" records={rows ?? []} recordKey="sermonId">
+        <RegisterListAdapter className="paper-card min-w-[1100px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="library-sermons-1" records={rows ?? []} recordKey="sermonId">
           <div className="rule-label grid grid-cols-[minmax(0,2.4fr)_1fr_0.8fr_0.9fr_0.8fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
             <span>Sermon</span>
             <span>Speaker</span>
@@ -350,7 +354,7 @@ function SermonsInner() {
             itemName="messages"
             pending={sermons.isFetching}
           />
-        </ListTable>
+        </RegisterListAdapter>
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-ink-faint">

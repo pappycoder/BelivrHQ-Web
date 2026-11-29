@@ -350,3 +350,36 @@
   height: 48px;
   border-radius: 12px;
 }
+
+:global(.dark) .story { background: var(--dark-canvas); color: var(--dark-ink); }
+:global(.dark) .storyContent > p { color: var(--dark-secondary); }
+
+:global(.dark) .story::before { display: none; }
+:global(.dark) .preview { background: var(--dark-surface); color: var(--dark-ink); border-color: var(--dark-border); box-shadow: 0 24px 65px #00000050; }
+:global(.dark) .previewTop, :global(.dark) .barChart { border-color: var(--dark-border); }
+:global(.dark) .people > span { border-color: var(--dark-surface); background: var(--dark-muted); }
+:global(.dark) .people p strong { color: var(--dark-ink); }
+:global(.dark) .previewBottom, :global(.dark) .people p, :global(.dark) .storyFooter { color: var(--dark-secondary); }
+:global(.dark) .barChart span:nth-child(3n), :global(.dark) .note > span { background: var(--dark-hover); color: var(--dark-ink); }
+:global(.dark) .note { background: var(--dark-muted); border-color: var(--dark-border); color: var(--dark-ink); box-shadow: 0 8px 25px #00000015; }
+
+:global(.dark) .previewIcon { background: var(--dark-muted); color: var(--dark-ink); }
+:global(.dark) .previewTop div > span, :global(.dark) .previewTop > svg, :global(.dark) .previewLabel { color: var(--dark-secondary); }
+
+.story { background:var(--background); color:var(--foreground); border-right:1px solid var(--border); }
+.story::before { display:none; }
+.brandDot, .eyebrow, .storyContent h2 em { color:var(--brand); }
+.eyebrow > span { background:var(--brand); box-shadow:none; }
+.storyContent > p, .storyFooter, .previewTop div > span, .previewTop > svg, .previewLabel, .people p, .previewBottom { color:var(--muted-foreground); }
+.preview, .note { background:var(--card); color:var(--foreground); border-color:var(--border); box-shadow:none; }
+.previewTop, .barChart { border-color:var(--border); }
+.previewIcon, .people > span, .people > span:nth-child(2), .people > span:nth-child(3), .people > span:nth-child(4), .note > span { background:var(--brand-soft); color:var(--brand); border-color:var(--card); }
+.people p strong { color:var(--foreground); }
+.barChart span, .barChart span:nth-child(3n) { background:var(--brand-soft); }
+.barChart span:last-child { background:var(--brand); }
+
+/* Frosted illustrations inherit the public/workspace glass material tokens. */
+.preview, .note, :global(.dark) .preview, :global(.dark) .note {
+  background:var(--glass-sheen), var(--glass-panel); border-color:var(--glass-edge); box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+}

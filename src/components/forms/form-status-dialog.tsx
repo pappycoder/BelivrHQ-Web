@@ -1,4 +1,6 @@
 "use client";
+import { FormDialogContent } from "@/components/shared/form-dialog";
+
 
 import { RequiredFieldsNotice } from "@/components/ui/required-fields";
 
@@ -12,7 +14,7 @@ import {
 } from "@/hooks/use-forms";
 import {
   Dialog,
-  DialogContent,
+
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -74,7 +76,7 @@ export function FormStatusDialog({
         if (!open && !update.isPending) onClose();
       }}
     >
-      <DialogContent
+      <FormDialogContent
         onEscapeKeyDown={(event) => {
           if (update.isPending) event.preventDefault();
         }}
@@ -140,7 +142,7 @@ export function FormStatusDialog({
             Confirm status change
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
-import { SearchNoResults } from "@/components/shared/search-no-results";
-import { useListSearch } from "@/hooks/use-list-search";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { SearchNoResults } from "@/components/shared/search-no-results";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { useListSearch } from "@/hooks/use-list-search";
 
 
 import { ErrorState } from "@/components/shared/error-state";
@@ -12,9 +12,9 @@ import { formatStatusLabel } from "@/lib/status-label";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { EventPicker, useEventPickerEvents } from "@/components/events/event-picker";
+import { EventPicker,useEventPickerEvents } from "@/components/events/event-picker";
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { FormSection } from "@/components/shared/form-section";
 
@@ -22,30 +22,30 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
-import { Download, Ticket, UserPlus, Users } from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, ListPaginationFooter, PersonAvatar } from "@/components/paper/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { MemberCombobox } from "@/components/members/member-combobox";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useEventTiers, useAllTickets, useCreateTicket, type AllTicketItem } from "@/hooks/use-events";
-import { generateTicketPDF } from "@/lib/ticket-pdf";
-import { formatDate } from "@/hooks/use-media";
+import { EmptyState,ListPaginationFooter,PersonAvatar } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatNaira } from "@/hooks/use-analytics";
+import { useAllTickets,useCreateTicket,useEventTiers,type AllTicketItem } from "@/hooks/use-events";
+import { formatDate } from "@/hooks/use-media";
+import { usePermissions } from "@/hooks/use-permissions";
+import { generateTicketPDF } from "@/lib/ticket-pdf";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import { Download,Ticket,UserPlus,Users } from "lucide-react";
+import Link from "next/link";
+import { useRouter,useSearchParams } from "next/navigation";
+import * as React from "react";
+import { Suspense } from "react";
 
 const PAGE_SIZE = 15;
 
@@ -161,14 +161,14 @@ function TicketsInner() {
               action={assignmentReady ? <Button size="sm" variant="outline" className="rounded-full border-line text-sm" onClick={() => setAssignOpen(true)}>Assign the first</Button> : undefined}
             />)
           ) : (
-            <ListTable className="paper-card min-w-[960px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="gatherings-events-tickets-1" records={rows ?? []} recordKey="ticketId">
+            <RegisterListAdapter className="paper-card min-w-[960px] divide-y divide-line/70 overflow-hidden rounded-2xl" tableId="gatherings-events-tickets-1" records={rows ?? []} recordKey="ticketId">
               <div className="rule-label grid grid-cols-[minmax(0,1.6fr)_1fr_0.8fr_1fr_0.8fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Holder</span>
                 <span>Code</span>
                 <span>Tier</span>
                 <span>Status</span>
                 <span className="text-right">Issued</span>
-                <span className="text-right">Ticket</span>
+                <span className="text-right">Actions</span>
               </div>
               {rows.map((ticket) => (
                 <div key={ticket.ticketId} className="grid grid-cols-[minmax(0,1.6fr)_1fr_0.8fr_1fr_0.8fr_auto] items-center gap-3 px-5 py-3">
@@ -208,7 +208,7 @@ function TicketsInner() {
                 itemName="tickets"
                 pending={tickets.isFetching}
               />
-            </ListTable>
+            </RegisterListAdapter>
           )}
         </>
       ) : events.isSuccess && eventList.length ? (

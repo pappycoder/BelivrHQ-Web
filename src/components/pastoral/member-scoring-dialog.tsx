@@ -2,7 +2,7 @@
 
 import { FormSection } from "@/components/shared/form-section";
 
-import { FormDialogContent } from "@/components/shared/form-dialog";
+import { DetailDialogContent as FormDialogContent } from "@/components/details/detail-page";
 
 import * as React from "react";
 import { Activity, AlertTriangle, ShieldAlert, Sparkles } from "lucide-react";

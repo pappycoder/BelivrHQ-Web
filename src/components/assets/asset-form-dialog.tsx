@@ -110,6 +110,7 @@ const METHOD_OPTIONS: Array<{ value: DepreciationMethod; label: string }> = [
 ];
 
 interface AssetFormDialogProps {
+  heading?: React.ReactNode;
   presentation?: "dialog" | "page";
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -148,6 +149,7 @@ function toFormValues(asset?: Asset | null): AssetFormValues {
 export function AssetFormDialog({
   open,
   presentation = "dialog",
+  heading,
   onOpenChange,
   asset,
   onSaved,
@@ -243,7 +245,7 @@ export function AssetFormDialog({
   const RecordForm = presentation === "page" ? GuidedRecordForm : ValidatedForm;
   const editor = (
     <Form {...form}>
-      <RecordForm schemaValidation onSubmit={form.handleSubmit(onSubmit)} className={cn(presentation === "page" ? CREATE_FORM_LAYOUT : "grid gap-4")}>
+      <RecordForm {...(presentation === "page" ? { heading } : {})} schemaValidation onSubmit={form.handleSubmit(onSubmit)} className={cn(presentation === "page" ? CREATE_FORM_LAYOUT : "grid gap-4")}>
         {(categoriesQuery.error ||
           branchesQuery.error ||
           departmentsQuery.error) && (
@@ -702,7 +704,7 @@ export function AssetFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending} className="sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Edit Asset" : "Register New Asset"}

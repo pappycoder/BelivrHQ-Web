@@ -1,0 +1,1521 @@
+{
+  "unitTestFiles": 97,
+  "unitTests": 922,
+  "browserCases": [
+    {
+      "file": "form-system.e2e.ts",
+      "title": "paper modal preserves submission, modal discard and mobile containment",
+      "status": "passed",
+      "durationMs": 32161,
+      "server": "production :3107"
+    },
+    {
+      "file": "form-system.e2e.ts",
+      "title": "paper page back navigation keeps a draft until discard is confirmed",
+      "status": "passed",
+      "durationMs": 20183,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-components.e2e.ts",
+      "title": "glass toast, validation, discard, controls and tooltip at 390px in light",
+      "status": "passed",
+      "durationMs": 27636,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-components.e2e.ts",
+      "title": "glass toast, validation, discard, controls and tooltip at 390px in dark",
+      "status": "passed",
+      "durationMs": 21653,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-components.e2e.ts",
+      "title": "glass toast, validation, discard, controls and tooltip at 1440px in light",
+      "status": "passed",
+      "durationMs": 26563,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-components.e2e.ts",
+      "title": "glass toast, validation, discard, controls and tooltip at 1440px in dark",
+      "status": "passed",
+      "durationMs": 54785,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-components.e2e.ts",
+      "title": "glass respects reduced transparency and print media",
+      "status": "passed",
+      "durationMs": 11100,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "product preview supports selection and keyboard navigation",
+      "status": "passed",
+      "durationMs": 9710,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing switches billing periods and reviews a plan without buying anything",
+      "status": "passed",
+      "durationMs": 12838,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 320px",
+      "status": "passed",
+      "durationMs": 11370,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 900px",
+      "status": "passed",
+      "durationMs": 16883,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing cards share comparison rows and fit 1440px",
+      "status": "passed",
+      "durationMs": 10326,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "pricing uses glass surfaces and price transitions respect motion preferences",
+      "status": "passed",
+      "durationMs": 10887,
+      "server": "production :3107"
+    },
+    {
+      "file": "marketing-landing.e2e.ts",
+      "title": "FAQ topics support keyboard navigation and a focusable answer",
+      "status": "passed",
+      "durationMs": 7472,
+      "server": "production :3107"
+    },
+    {
+      "file": "neutral-dark-theme.e2e.ts",
+      "title": "neutral dark surfaces and selected accent at 390px",
+      "status": "passed",
+      "durationMs": 18424,
+      "server": "production :3107"
+    },
+    {
+      "file": "neutral-dark-theme.e2e.ts",
+      "title": "neutral dark surfaces and selected accent at 1440px",
+      "status": "passed",
+      "durationMs": 23021,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 320px",
+      "status": "passed",
+      "durationMs": 59353,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 390px",
+      "status": "passed",
+      "durationMs": 59975,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "public pages share a persistent theme switch and solid surfaces at 1440px",
+      "status": "passed",
+      "durationMs": 84628,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "login form retains typed values across theme flips at 390px",
+      "status": "passed",
+      "durationMs": 4715,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "community form retains typed values across theme flips at 390px",
+      "status": "passed",
+      "durationMs": 5949,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "login form retains typed values across theme flips at 1440px",
+      "status": "passed",
+      "durationMs": 4728,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "community form retains typed values across theme flips at 1440px",
+      "status": "passed",
+      "durationMs": 5001,
+      "server": "production :3107"
+    },
+    {
+      "file": "public-theme.e2e.ts",
+      "title": "the selected theme and accent continue between public pages and the workspace",
+      "status": "passed",
+      "durationMs": 12095,
+      "server": "production :3107"
+    },
+    {
+      "file": "register-reference-design.e2e.ts",
+      "title": "reference register design at 1440px",
+      "status": "passed",
+      "durationMs": 35442,
+      "server": "production :3107"
+    },
+    {
+      "file": "register-reference-design.e2e.ts",
+      "title": "reference register design at 390px",
+      "status": "passed",
+      "durationMs": 25841,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: modal, edit form, dropdown, menu and date popover are neutral at 390px",
+      "status": "passed",
+      "durationMs": 44866,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 1\u201322",
+      "status": "passed",
+      "durationMs": 207453,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 23\u201344",
+      "status": "passed",
+      "durationMs": 207137,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 45\u201366",
+      "status": "passed",
+      "durationMs": 138999,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 67\u201388",
+      "status": "passed",
+      "durationMs": 158738,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "light: modal, edit form, dropdown, menu and date popover are neutral at 1440px",
+      "status": "passed",
+      "durationMs": 41721,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 1\u201322",
+      "status": "passed",
+      "durationMs": 74004,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 23\u201344",
+      "status": "passed",
+      "durationMs": 218128,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 45\u201366",
+      "status": "passed",
+      "durationMs": 147265,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 67\u201388",
+      "status": "passed",
+      "durationMs": 79315,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: modal, edit form, dropdown, menu and date popover are neutral at 390px",
+      "status": "passed",
+      "durationMs": 29424,
+      "server": "production :3107"
+    },
+    {
+      "file": "dark-surface-coverage.e2e.ts",
+      "title": "dark: modal, edit form, dropdown, menu and date popover are neutral at 1440px",
+      "status": "passed",
+      "durationMs": 26361,
+      "server": "production :3107"
+    },
+    {
+      "file": "glass-register-contrast.e2e.ts",
+      "title": "glass register selection keeps opaque primary foregrounds in light",
+      "status": "passed",
+      "durationMs": 98777,
+      "server": "live source :3000"
+    },
+    {
+      "file": "glass-register-contrast.e2e.ts",
+      "title": "glass register selection keeps opaque primary foregrounds in dark",
+      "status": "passed",
+      "durationMs": 7286,
+      "server": "live source :3000"
+    }
+  ],
+  "routeChecks": {
+    "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 1\u201322": [
+      {
+        "route": "/admin/channels",
+        "heading": "Your tools, working together."
+      },
+      {
+        "route": "/admin/church",
+        "heading": "Church settings"
+      },
+      {
+        "route": "/admin/locations",
+        "heading": "Locations & Branches Register"
+      },
+      {
+        "route": "/admin/locations/branch-a",
+        "heading": "Victoria Island Branch"
+      },
+      {
+        "route": "/admin/permissions",
+        "heading": "Roles & Permissions Register"
+      },
+      {
+        "route": "/admin/permissions/secretary",
+        "heading": "Secretary"
+      },
+      {
+        "route": "/admin/team",
+        "heading": "Team & Staff Register"
+      },
+      {
+        "route": "/admin/team/staff-a",
+        "heading": "Ada Okoro"
+      },
+      {
+        "route": "/connect/appointments",
+        "heading": "Appointments Register"
+      },
+      {
+        "route": "/connect/broadcasts",
+        "heading": "Broadcasts Register"
+      },
+      {
+        "route": "/connect/inbox",
+        "heading": "A little more room for conversation."
+      },
+      {
+        "route": "/connect/messages",
+        "heading": "Messages Register"
+      },
+      {
+        "route": "/connect/templates",
+        "heading": "Message Templates Register"
+      },
+      {
+        "route": "/gatherings/attendance",
+        "heading": "Who gathers, week by week."
+      },
+      {
+        "route": "/gatherings/attendance/check-in",
+        "heading": "Service attendance"
+      },
+      {
+        "route": "/gatherings/attendance/records",
+        "heading": "Attendance Records Register"
+      },
+      {
+        "route": "/gatherings/attendance/reports",
+        "heading": "The room, reported."
+      },
+      {
+        "route": "/gatherings/attendance/services",
+        "heading": "Service Register"
+      },
+      {
+        "route": "/gatherings/attendance/services/service-a",
+        "heading": "Sunday Community"
+      },
+      {
+        "route": "/gatherings/events",
+        "heading": "The season, laid out gently."
+      },
+      {
+        "route": "/gatherings/events/check-in",
+        "heading": "Event attendance"
+      },
+      {
+        "route": "/gatherings/events/event-a",
+        "heading": "Community Sunday"
+      }
+    ],
+    "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 23\u201344": [
+      {
+        "route": "/gatherings/events/event-a/edit",
+        "heading": "Amend the plan."
+      },
+      {
+        "route": "/gatherings/events/list",
+        "heading": "Events Register"
+      },
+      {
+        "route": "/gatherings/events/new",
+        "heading": "Plan something new."
+      },
+      {
+        "route": "/gatherings/events/registrations",
+        "heading": "Event Registrations Register"
+      },
+      {
+        "route": "/gatherings/events/tickets",
+        "heading": "Event Tickets Register"
+      },
+      {
+        "route": "/gatherings/events/tiers",
+        "heading": "Event Ticket Tiers & Issued Tickets"
+      },
+      {
+        "route": "/gatherings/groups",
+        "heading": "Departments Register"
+      },
+      {
+        "route": "/gatherings/groups/cell",
+        "heading": "Cell Groups Register"
+      },
+      {
+        "route": "/gatherings/groups/cell/group-a",
+        "heading": "Island Home Group"
+      },
+      {
+        "route": "/gatherings/groups/department-a",
+        "heading": "Welcome Team"
+      },
+      {
+        "route": "/giving/donations",
+        "heading": "Giving Transactions & Donations"
+      },
+      {
+        "route": "/giving/funds",
+        "heading": "Giving Funds Register"
+      },
+      {
+        "route": "/giving/overview",
+        "heading": "Generosity, seen clearly."
+      },
+      {
+        "route": "/giving/schedules",
+        "heading": "Recurring Giving Schedules"
+      },
+      {
+        "route": "/giving/statements",
+        "heading": "Receipts-ready, year after year."
+      },
+      {
+        "route": "/home",
+        "heading": "Good evening, Grace."
+      },
+      {
+        "route": "/insights/analytics",
+        "heading": "The story the numbers tell."
+      },
+      {
+        "route": "/insights/analytics/attendance",
+        "heading": "Attendance, in depth."
+      },
+      {
+        "route": "/insights/analytics/giving",
+        "heading": "Giving, in depth."
+      },
+      {
+        "route": "/insights/analytics/members",
+        "heading": "The growing family."
+      },
+      {
+        "route": "/insights/reports",
+        "heading": "A useful report, ready next time."
+      },
+      {
+        "route": "/library/forms",
+        "heading": "Forms Register"
+      }
+    ],
+    "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 45\u201366": [
+      {
+        "route": "/library/forms/form-a",
+        "heading": "Volunteer Signup"
+      },
+      {
+        "route": "/library/forms/form-a/edit",
+        "heading": "Amend the form."
+      },
+      {
+        "route": "/library/forms/form-a/fill",
+        "heading": "Volunteer Signup"
+      },
+      {
+        "route": "/library/forms/new",
+        "heading": "Build a form."
+      },
+      {
+        "route": "/library/forms/submissions",
+        "heading": "Form Submissions Register"
+      },
+      {
+        "route": "/library/media",
+        "heading": "Media Library Register"
+      },
+      {
+        "route": "/library/media/folders",
+        "heading": "Media Folders Register"
+      },
+      {
+        "route": "/library/sermons",
+        "heading": "Sermons Register"
+      },
+      {
+        "route": "/library/sermons/new",
+        "heading": "Publish this week's message."
+      },
+      {
+        "route": "/library/sermons/series",
+        "heading": "Sermon Series Register"
+      },
+      {
+        "route": "/library/sermons/sermon-a",
+        "heading": "Grace for Today"
+      },
+      {
+        "route": "/library/sermons/sermon-a/edit",
+        "heading": "Amend the record."
+      },
+      {
+        "route": "/library/sermons/speakers",
+        "heading": "Sermon Speakers Register"
+      },
+      {
+        "route": "/notifications",
+        "heading": "Stay in the know, without the noise."
+      },
+      {
+        "route": "/operations/assets",
+        "heading": "Asset Register"
+      },
+      {
+        "route": "/operations/assets/asset-a",
+        "heading": "Main Hall Projector"
+      },
+      {
+        "route": "/operations/assets/asset-a/edit",
+        "heading": "Amend Main Hall Projector."
+      },
+      {
+        "route": "/operations/assets/categories",
+        "heading": "Asset Categories Register"
+      },
+      {
+        "route": "/operations/assets/loans",
+        "heading": "Asset Loans Worklist"
+      },
+      {
+        "route": "/operations/assets/maintenance",
+        "heading": "Asset Maintenance Worklist"
+      },
+      {
+        "route": "/operations/assets/new",
+        "heading": "Register a new asset."
+      },
+      {
+        "route": "/people/families",
+        "heading": "Family & Household Register"
+      }
+    ],
+    "light: all workspace page surfaces are neutral and texture-free at 1440px, routes 67\u201388": [
+      {
+        "route": "/people/families/family-a",
+        "heading": "Adeyemi Family"
+      },
+      {
+        "route": "/people/members",
+        "heading": "Member Directory & Register"
+      },
+      {
+        "route": "/people/members/import",
+        "heading": "Bring your people across."
+      },
+      {
+        "route": "/people/members/member-a",
+        "heading": "Grace Adeyemi"
+      },
+      {
+        "route": "/people/members/new",
+        "heading": "Create Member"
+      },
+      {
+        "route": "/people/pastoral",
+        "heading": "The quiet record of caring."
+      },
+      {
+        "route": "/people/pastoral/care",
+        "heading": "Care, kept on purpose."
+      },
+      {
+        "route": "/people/pastoral/engagement",
+        "heading": "Member Engagement Register"
+      },
+      {
+        "route": "/people/pastoral/life-events",
+        "heading": "Life Events Register"
+      },
+      {
+        "route": "/people/pastoral/risk",
+        "heading": "Pastoral Care & Risk Register"
+      },
+      {
+        "route": "/people/segments",
+        "heading": "People at a glance."
+      },
+      {
+        "route": "/people/visitors",
+        "heading": "Visitor Directory & Register"
+      },
+      {
+        "route": "/people/visitors/follow-up",
+        "heading": "Visitor Follow-up Register"
+      },
+      {
+        "route": "/people/visitors/import",
+        "heading": "Bring last season's guests across."
+      },
+      {
+        "route": "/people/visitors/record-a",
+        "heading": "Grace Adeyemi"
+      },
+      {
+        "route": "/search",
+        "heading": "Who or what are you looking for?"
+      },
+      {
+        "route": "/settings/appearance",
+        "heading": "The light you work in, the colour you lead with."
+      },
+      {
+        "route": "/settings/billing",
+        "heading": "The plainest receipt the church ever kept."
+      },
+      {
+        "route": "/settings/notifications",
+        "heading": "Stay in the know, without the noise."
+      },
+      {
+        "route": "/settings/profile",
+        "heading": "My profile"
+      },
+      {
+        "route": "/settings/security",
+        "heading": "Security"
+      },
+      {
+        "route": "/support",
+        "heading": "We're a message away."
+      }
+    ],
+    "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 23\u201344": [
+      {
+        "route": "/gatherings/events/event-a/edit",
+        "heading": "Amend the plan."
+      },
+      {
+        "route": "/gatherings/events/list",
+        "heading": "Events Register"
+      },
+      {
+        "route": "/gatherings/events/new",
+        "heading": "Plan something new."
+      },
+      {
+        "route": "/gatherings/events/registrations",
+        "heading": "Event Registrations Register"
+      },
+      {
+        "route": "/gatherings/events/tickets",
+        "heading": "Event Tickets Register"
+      },
+      {
+        "route": "/gatherings/events/tiers",
+        "heading": "Event Ticket Tiers & Issued Tickets"
+      },
+      {
+        "route": "/gatherings/groups",
+        "heading": "Departments Register"
+      },
+      {
+        "route": "/gatherings/groups/cell",
+        "heading": "Cell Groups Register"
+      },
+      {
+        "route": "/gatherings/groups/cell/group-a",
+        "heading": "Island Home Group"
+      },
+      {
+        "route": "/gatherings/groups/department-a",
+        "heading": "Welcome Team"
+      },
+      {
+        "route": "/giving/donations",
+        "heading": "Giving Transactions & Donations"
+      },
+      {
+        "route": "/giving/funds",
+        "heading": "Giving Funds Register"
+      },
+      {
+        "route": "/giving/overview",
+        "heading": "Generosity, seen clearly."
+      },
+      {
+        "route": "/giving/schedules",
+        "heading": "Recurring Giving Schedules"
+      },
+      {
+        "route": "/giving/statements",
+        "heading": "Receipts-ready, year after year."
+      },
+      {
+        "route": "/home",
+        "heading": "Good evening, Grace."
+      },
+      {
+        "route": "/insights/analytics",
+        "heading": "The story the numbers tell."
+      },
+      {
+        "route": "/insights/analytics/attendance",
+        "heading": "Attendance, in depth."
+      },
+      {
+        "route": "/insights/analytics/giving",
+        "heading": "Giving, in depth."
+      },
+      {
+        "route": "/insights/analytics/members",
+        "heading": "The growing family."
+      },
+      {
+        "route": "/insights/reports",
+        "heading": "A useful report, ready next time."
+      },
+      {
+        "route": "/library/forms",
+        "heading": "Forms Register"
+      }
+    ],
+    "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 45\u201366": [
+      {
+        "route": "/library/forms/form-a",
+        "heading": "Volunteer Signup"
+      },
+      {
+        "route": "/library/forms/form-a/edit",
+        "heading": "Amend the form."
+      },
+      {
+        "route": "/library/forms/form-a/fill",
+        "heading": "Volunteer Signup"
+      },
+      {
+        "route": "/library/forms/new",
+        "heading": "Build a form."
+      },
+      {
+        "route": "/library/forms/submissions",
+        "heading": "Form Submissions Register"
+      },
+      {
+        "route": "/library/media",
+        "heading": "Media Library Register"
+      },
+      {
+        "route": "/library/media/folders",
+        "heading": "Media Folders Register"
+      },
+      {
+        "route": "/library/sermons",
+        "heading": "Sermons Register"
+      },
+      {
+        "route": "/library/sermons/new",
+        "heading": "Publish this week's message."
+      },
+      {
+        "route": "/library/sermons/series",
+        "heading": "Sermon Series Register"
+      },
+      {
+        "route": "/library/sermons/sermon-a",
+        "heading": "Grace for Today"
+      },
+      {
+        "route": "/library/sermons/sermon-a/edit",
+        "heading": "Amend the record."
+      },
+      {
+        "route": "/library/sermons/speakers",
+        "heading": "Sermon Speakers Register"
+      },
+      {
+        "route": "/notifications",
+        "heading": "Stay in the know, without the noise."
+      },
+      {
+        "route": "/operations/assets",
+        "heading": "Asset Register"
+      },
+      {
+        "route": "/operations/assets/asset-a",
+        "heading": "Main Hall Projector"
+      },
+      {
+        "route": "/operations/assets/asset-a/edit",
+        "heading": "Amend Main Hall Projector."
+      },
+      {
+        "route": "/operations/assets/categories",
+        "heading": "Asset Categories Register"
+      },
+      {
+        "route": "/operations/assets/loans",
+        "heading": "Asset Loans Worklist"
+      },
+      {
+        "route": "/operations/assets/maintenance",
+        "heading": "Asset Maintenance Worklist"
+      },
+      {
+        "route": "/operations/assets/new",
+        "heading": "Register a new asset."
+      },
+      {
+        "route": "/people/families",
+        "heading": "Family & Household Register"
+      }
+    ],
+    "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 67\u201388": [
+      {
+        "route": "/people/families/family-a",
+        "heading": "Adeyemi Family"
+      },
+      {
+        "route": "/people/members",
+        "heading": "Member Directory & Register"
+      },
+      {
+        "route": "/people/members/import",
+        "heading": "Bring your people across."
+      },
+      {
+        "route": "/people/members/member-a",
+        "heading": "Grace Adeyemi"
+      },
+      {
+        "route": "/people/members/new",
+        "heading": "Create Member"
+      },
+      {
+        "route": "/people/pastoral",
+        "heading": "The quiet record of caring."
+      },
+      {
+        "route": "/people/pastoral/care",
+        "heading": "Care, kept on purpose."
+      },
+      {
+        "route": "/people/pastoral/engagement",
+        "heading": "Member Engagement Register"
+      },
+      {
+        "route": "/people/pastoral/life-events",
+        "heading": "Life Events Register"
+      },
+      {
+        "route": "/people/pastoral/risk",
+        "heading": "Pastoral Care & Risk Register"
+      },
+      {
+        "route": "/people/segments",
+        "heading": "People at a glance."
+      },
+      {
+        "route": "/people/visitors",
+        "heading": "Visitor Directory & Register"
+      },
+      {
+        "route": "/people/visitors/follow-up",
+        "heading": "Visitor Follow-up Register"
+      },
+      {
+        "route": "/people/visitors/import",
+        "heading": "Bring last season's guests across."
+      },
+      {
+        "route": "/people/visitors/record-a",
+        "heading": "Grace Adeyemi"
+      },
+      {
+        "route": "/search",
+        "heading": "Who or what are you looking for?"
+      },
+      {
+        "route": "/settings/appearance",
+        "heading": "The light you work in, the colour you lead with."
+      },
+      {
+        "route": "/settings/billing",
+        "heading": "The plainest receipt the church ever kept."
+      },
+      {
+        "route": "/settings/notifications",
+        "heading": "Stay in the know, without the noise."
+      },
+      {
+        "route": "/settings/profile",
+        "heading": "My profile"
+      },
+      {
+        "route": "/settings/security",
+        "heading": "Security"
+      },
+      {
+        "route": "/support",
+        "heading": "We're a message away."
+      }
+    ],
+    "dark: all workspace page surfaces are neutral and texture-free at 390px, routes 1\u201322": [
+      {
+        "route": "/admin/channels",
+        "heading": "Your tools, working together."
+      },
+      {
+        "route": "/admin/church",
+        "heading": "Church settings"
+      },
+      {
+        "route": "/admin/locations",
+        "heading": "Locations & Branches Register"
+      },
+      {
+        "route": "/admin/locations/branch-a",
+        "heading": "Victoria Island Branch"
+      },
+      {
+        "route": "/admin/permissions",
+        "heading": "Roles & Permissions Register"
+      },
+      {
+        "route": "/admin/permissions/secretary",
+        "heading": "Secretary"
+      },
+      {
+        "route": "/admin/team",
+        "heading": "Team & Staff Register"
+      },
+      {
+        "route": "/admin/team/staff-a",
+        "heading": "Ada Okoro"
+      },
+      {
+        "route": "/connect/appointments",
+        "heading": "Appointments Register"
+      },
+      {
+        "route": "/connect/broadcasts",
+        "heading": "Broadcasts Register"
+      },
+      {
+        "route": "/connect/inbox",
+        "heading": "A little more room for conversation."
+      },
+      {
+        "route": "/connect/messages",
+        "heading": "Messages Register"
+      },
+      {
+        "route": "/connect/templates",
+        "heading": "Message Templates Register"
+      },
+      {
+        "route": "/gatherings/attendance",
+        "heading": "Who gathers, week by week."
+      },
+      {
+        "route": "/gatherings/attendance/check-in",
+        "heading": "Service attendance"
+      },
+      {
+        "route": "/gatherings/attendance/records",
+        "heading": "Attendance Records Register"
+      },
+      {
+        "route": "/gatherings/attendance/reports",
+        "heading": "The room, reported."
+      },
+      {
+        "route": "/gatherings/attendance/services",
+        "heading": "Service Register"
+      },
+      {
+        "route": "/gatherings/attendance/services/service-a",
+        "heading": "Sunday Community"
+      },
+      {
+        "route": "/gatherings/events",
+        "heading": "The season, laid out gently."
+      },
+      {
+        "route": "/gatherings/events/check-in",
+        "heading": "Event attendance"
+      },
+      {
+        "route": "/gatherings/events/event-a",
+        "heading": "Community Sunday"
+      }
+    ],
+    "public pages share a persistent theme switch and solid surfaces at 320px": [
+      {
+        "route": "/",
+        "theme": "light"
+      },
+      {
+        "route": "/",
+        "theme": "dark"
+      },
+      {
+        "route": "/help",
+        "theme": "light"
+      },
+      {
+        "route": "/help",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "light"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "light"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "dark"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "light"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "dark"
+      },
+      {
+        "route": "/login",
+        "theme": "light"
+      },
+      {
+        "route": "/login",
+        "theme": "dark"
+      },
+      {
+        "route": "/register",
+        "theme": "light"
+      },
+      {
+        "route": "/register",
+        "theme": "dark"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "light"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "light"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "light"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "dark"
+      },
+      {
+        "route": "/subscription",
+        "theme": "light"
+      },
+      {
+        "route": "/subscription",
+        "theme": "dark"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "light"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "dark"
+      },
+      {
+        "route": "/offline",
+        "theme": "light"
+      },
+      {
+        "route": "/offline",
+        "theme": "dark"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "light"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "dark"
+      }
+    ],
+    "public pages share a persistent theme switch and solid surfaces at 390px": [
+      {
+        "route": "/",
+        "theme": "light"
+      },
+      {
+        "route": "/",
+        "theme": "dark"
+      },
+      {
+        "route": "/help",
+        "theme": "light"
+      },
+      {
+        "route": "/help",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "light"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "light"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "dark"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "light"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "dark"
+      },
+      {
+        "route": "/login",
+        "theme": "light"
+      },
+      {
+        "route": "/login",
+        "theme": "dark"
+      },
+      {
+        "route": "/register",
+        "theme": "light"
+      },
+      {
+        "route": "/register",
+        "theme": "dark"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "light"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "light"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "light"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "dark"
+      },
+      {
+        "route": "/subscription",
+        "theme": "light"
+      },
+      {
+        "route": "/subscription",
+        "theme": "dark"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "light"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "dark"
+      },
+      {
+        "route": "/offline",
+        "theme": "light"
+      },
+      {
+        "route": "/offline",
+        "theme": "dark"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "light"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "dark"
+      }
+    ],
+    "public pages share a persistent theme switch and solid surfaces at 1440px": [
+      {
+        "route": "/",
+        "theme": "light"
+      },
+      {
+        "route": "/",
+        "theme": "dark"
+      },
+      {
+        "route": "/help",
+        "theme": "light"
+      },
+      {
+        "route": "/help",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "light"
+      },
+      {
+        "route": "/help/contact-support",
+        "theme": "dark"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "light"
+      },
+      {
+        "route": "/help/set-up-your-church",
+        "theme": "dark"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "light"
+      },
+      {
+        "route": "/privacy-policy",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-of-service",
+        "theme": "dark"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "light"
+      },
+      {
+        "route": "/terms-and-conditions",
+        "theme": "dark"
+      },
+      {
+        "route": "/login",
+        "theme": "light"
+      },
+      {
+        "route": "/login",
+        "theme": "dark"
+      },
+      {
+        "route": "/register",
+        "theme": "light"
+      },
+      {
+        "route": "/register",
+        "theme": "dark"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "light"
+      },
+      {
+        "route": "/forgot-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "light"
+      },
+      {
+        "route": "/reset-password",
+        "theme": "dark"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "light"
+      },
+      {
+        "route": "/accept-invitation",
+        "theme": "dark"
+      },
+      {
+        "route": "/subscription",
+        "theme": "light"
+      },
+      {
+        "route": "/subscription",
+        "theme": "dark"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "light"
+      },
+      {
+        "route": "/payment/complete",
+        "theme": "dark"
+      },
+      {
+        "route": "/offline",
+        "theme": "light"
+      },
+      {
+        "route": "/offline",
+        "theme": "dark"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/forms/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "light"
+      },
+      {
+        "route": "/register/public/theme-token",
+        "theme": "dark"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "light"
+      },
+      {
+        "route": "/missing-theme-page",
+        "theme": "dark"
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/app/layout.tsx": "93957d9f6cc6b17a0004c5c10e3c01f43c291e87e8c8fb1fba4e28ac89242b75",
+    "src/app/paper-tokens.css": "a5dff23870d6ec628d4caeef14b6b8345ebdf7abd55885150da784ae95a90db4",
+    "src/app/register-table.css": "a86addd65cf97bf8a9612ef7ab8118c93e1db630fb427b80b3696d989b0a21e8",
+    "src/components/marketing/landing-interactions.tsx": "90f9015fd69858978472bf01af308d9fdfd4df0a05ba5e323619c68fbbcc9806",
+    "src/components/marketing/landing.module.css": "0eb57cd4e54ed3aaf6c315b9833a1b51c9b5f1f9e0de6cc9254d3d576c8032ea",
+    "src/components/paper/shell/context-bar.tsx": "fb1792830e02fa72be9402c10788ec2cd4f843aeb65662e841d420fe17060fc2",
+    "src/components/shared/auth-shell.module.css": "c80f64ecbda931388571a0ed7e17818e7e5571e426fe1a0a29257a2c40633364",
+    "src/components/shared/discard-changes-dialog.tsx": "cb85fe061b0aa2b0a838efb718e3995b36b4ec00b5aa95d27533dcf1b25c9db7",
+    "src/components/ui/chart.tsx": "57e88921af4704296b57573fceb424a019b7215c493589a0d2b7e1ed33bc9f9f",
+    "src/app/glass-system.css": "3631702e8a8e79930403b1d5c28baca186a6d19bbd01a36d4078fd9ebb812605"
+  },
+  "screenshots": [
+    "action-menu-dark-1440.png",
+    "action-menu-dark-390.png",
+    "action-menu-light-1440.png",
+    "action-menu-light-390.png",
+    "date-popover-dark-1440.png",
+    "date-popover-dark-390.png",
+    "date-popover-light-1440.png",
+    "date-popover-light-390.png",
+    "edit-modal-dark-1440.png",
+    "edit-modal-dark-390.png",
+    "edit-modal-light-1440.png",
+    "edit-modal-light-390.png",
+    "form-dropdown-dark-1440.png",
+    "form-dropdown-dark-390.png",
+    "form-dropdown-light-1440.png",
+    "form-dropdown-light-390.png",
+    "glass-discard-dark-1440.png",
+    "glass-discard-dark-390.png",
+    "glass-discard-light-1440.png",
+    "glass-discard-light-390.png",
+    "glass-integrations-dark-1440.png",
+    "glass-integrations-dark-320.png",
+    "glass-integrations-dark-630.png",
+    "glass-integrations-light-1440.png",
+    "glass-integrations-light-320.png",
+    "glass-integrations-light-630.png",
+    "glass-pricing-label-dark-1440.png",
+    "glass-pricing-label-dark-320.png",
+    "glass-pricing-label-dark-630.png",
+    "glass-pricing-label-light-1440.png",
+    "glass-pricing-label-light-320.png",
+    "glass-pricing-label-light-630.png",
+    "glass-toast-dark-1440.png",
+    "glass-toast-dark-390.png",
+    "glass-toast-light-1440.png",
+    "glass-toast-light-390.png",
+    "glass-tooltip-dark-1440.png",
+    "glass-tooltip-light-1440.png",
+    "glass-verified-members-dark.png",
+    "glass-verified-members-light.png",
+    "glass-verified-registry-dark.png",
+    "glass-verified-registry-light.png",
+    "landing-dark-1440.png",
+    "landing-dark-320.png",
+    "landing-dark-390.png",
+    "landing-light-1440.png",
+    "landing-light-320.png",
+    "landing-light-390.png",
+    "login-dark-320.png",
+    "login-dark-390.png",
+    "login-light-320.png",
+    "login-light-390.png",
+    "pricing-dialog-dark-1440.png",
+    "pricing-dialog-dark-320.png",
+    "pricing-dialog-dark-390.png"
+  ],
+  "validationNotes": [
+    "Glass system production build and TypeScript checks passed.",
+    "Final integration-card padding/corners and pricing-badge opacity were visually checked against live source at 320px, 630px and 1440px in both themes.",
+    "Scoped ESLint and whitespace checks passed.",
+    "All business writes were mocked or blocked."
+  ]
+}

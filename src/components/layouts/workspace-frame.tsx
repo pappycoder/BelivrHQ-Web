@@ -1,14 +1,16 @@
 "use client";
-import { PlanLimitDialog } from "@/components/billing/plan-limit-dialog";
 import { BillingNotice } from "@/components/billing/billing-notice";
-import { usePathname } from "next/navigation";
-import { TableColumnsProvider } from "@/contexts/table-columns-context";
-import { Sidebar } from "@/components/layouts/sidebar";
+import { PlanLimitDialog } from "@/components/billing/plan-limit-dialog";
 import { Header } from "@/components/layouts/header";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { Sidebar } from "@/components/layouts/sidebar";
 import { TopProgressBar } from "@/components/layouts/top-progress-bar";
 import { PermissionRouteGate } from "@/components/shared/permission-route-gate";
+import { SidebarInset,SidebarProvider } from "@/components/ui/sidebar";
 import { WorkspaceMotion } from "@/components/workspace/workspace-motion";
+import { RegisterPageSurface } from "@/components/shared/register-page-surface";
+import { TableColumnsProvider } from "@/contexts/table-columns-context";
+import { RegisterPreferenceScopeProvider } from "@/hooks/use-register-preferences";
+import { usePathname } from "next/navigation";
 // Temporarily hidden until offline workspace returns in a future build.
 // import { OfflineEntry } from "@/components/offline/offline-entry";
 
@@ -34,9 +36,9 @@ export function WorkspaceFrame({ children }: { children: React.ReactNode }) {
             {/* <OfflineEntry /> */}
             <BillingNotice />
             <PlanLimitDialog />
-            <TableColumnsProvider key={pathname}>
-              <PermissionRouteGate><WorkspaceMotion>{children}</WorkspaceMotion></PermissionRouteGate>
-            </TableColumnsProvider>
+            <RegisterPreferenceScopeProvider><TableColumnsProvider key={pathname}>
+              <PermissionRouteGate><WorkspaceMotion><RegisterPageSurface>{children}</RegisterPageSurface></WorkspaceMotion></PermissionRouteGate>
+            </TableColumnsProvider></RegisterPreferenceScopeProvider>
           </main>
         </SidebarInset>
       </SidebarProvider>

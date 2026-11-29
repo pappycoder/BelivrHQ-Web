@@ -204,7 +204,7 @@ export function VisitorFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={createMutation.isPending || updateMutation.isPending}
         className={`${presentationClassName ?? ""} ${presentationClassName ? "max-h-[90dvh] overflow-y-auto" : ""} sm:max-w-[520px]`}
         onCloseAutoFocus={
           returnFocusRef

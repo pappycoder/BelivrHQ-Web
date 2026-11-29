@@ -5,6 +5,8 @@
 import * as React from "react";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { useDetailPresentation } from "@/components/details/detail-context";
+import { FormHeadingPortal } from "@/components/shared/form-presentation";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,13 +27,16 @@ export function SettingsSection({
   title: string;
   children: React.ReactNode;
 }) {
+  const detail = useDetailPresentation();
+  const Heading = detail ? "h2" : "h3";
+  const heading = <Heading className="text-lg font-medium">{title}</Heading>;
   return (
     <section
       id={id}
       data-settings-section=""
       className="scroll-mt-28 border-b border-border pb-6 [&:not(:first-child)]:pt-6"
     >
-      <h3 className="mb-4 text-lg font-medium">{title}</h3>
+      {detail ? heading : <FormHeadingPortal>{heading}</FormHeadingPortal>}
       {children}
     </section>
   );

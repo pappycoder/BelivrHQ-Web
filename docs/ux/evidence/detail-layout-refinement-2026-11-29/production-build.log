@@ -1,0 +1,156 @@
+
+> belivrhq-web@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · clientTraceMetadata
+
+   Creating an optimized production build ...
+ ✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...
+(node:274374) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ Compiled successfully in 3.1min
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/114) ...
+   Generating static pages (28/114)
+   Generating static pages (56/114)
+   Generating static pages (85/114)
+ ✓ Generating static pages (114/114)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                         Size  First Load JS
+┌ ○ /                                              416 B         297 kB
+├ ○ /_not-found                                  1.16 kB         214 kB
+├ ● /[legalPage]                                   970 B         298 kB
+├   ├ /privacy-policy
+├   ├ /terms-of-service
+├   └ /terms-and-conditions
+├ ○ /accept-invitation                           2.74 kB         380 kB
+├ ○ /admin/channels                              17.9 kB         416 kB
+├ ○ /admin/church                                10.1 kB         533 kB
+├ ○ /admin/locations                             7.68 kB         727 kB
+├ ƒ /admin/locations/[branchId]                  7.09 kB         705 kB
+├ ○ /admin/permissions                             13 kB         476 kB
+├ ƒ /admin/permissions/[roleName]                14.4 kB         413 kB
+├ ○ /admin/team                                  16.3 kB         485 kB
+├ ƒ /admin/team/[profileId]                        16 kB         535 kB
+├ ƒ /api/backend/[...path]                         367 B         213 kB
+├ ƒ /api/health/ready                              365 B         213 kB
+├ ƒ /api/registration-checkout                     367 B         213 kB
+├ ƒ /api/sentry-test                               364 B         213 kB
+├ ƒ /api/session                                   367 B         213 kB
+├ ○ /connect/appointments                        26.5 kB         600 kB
+├ ○ /connect/broadcasts                          7.67 kB         435 kB
+├ ○ /connect/inbox                               24.9 kB         423 kB
+├ ○ /connect/messages                            6.56 kB         428 kB
+├ ○ /connect/templates                           6.03 kB         434 kB
+├ ○ /docs                                        4.12 kB         229 kB
+├ ○ /forgot-password                             2.04 kB         379 kB
+├ ƒ /forms/public/[publicToken]                   8.4 kB         355 kB
+├ ○ /gatherings/attendance                       9.49 kB         526 kB
+├ ○ /gatherings/attendance/check-in              11.1 kB         454 kB
+├ ○ /gatherings/attendance/records               10.2 kB         438 kB
+├ ○ /gatherings/attendance/reports                 16 kB         539 kB
+├ ○ /gatherings/attendance/services              10.6 kB         439 kB
+├ ƒ /gatherings/attendance/services/[serviceId]  14.1 kB         457 kB
+├ ○ /gatherings/events                             15 kB         420 kB
+├ ƒ /gatherings/events/[eventId]                   11 kB         454 kB
+├ ƒ /gatherings/events/[eventId]/edit            12.4 kB         428 kB
+├ ○ /gatherings/events/check-in                  10.9 kB         458 kB
+├ ○ /gatherings/events/list                      10.9 kB         433 kB
+├ ○ /gatherings/events/new                       13.2 kB         369 kB
+├ ○ /gatherings/events/registrations             19.6 kB         452 kB
+├ ○ /gatherings/events/tickets                    165 kB         590 kB
+├ ○ /gatherings/events/tiers                     10.2 kB         436 kB
+├ ○ /gatherings/groups                            6.6 kB         601 kB
+├ ƒ /gatherings/groups/[deptId]                  7.46 kB         625 kB
+├ ○ /gatherings/groups/cell                      11.3 kB         599 kB
+├ ƒ /gatherings/groups/cell/[groupId]            18.2 kB         634 kB
+├ ○ /giving/donations                             9.9 kB         460 kB
+├ ○ /giving/funds                                9.76 kB         431 kB
+├ ○ /giving/overview                             9.32 kB         548 kB
+├ ○ /giving/schedules                            10.5 kB         448 kB
+├ ○ /giving/statements                           10.6 kB         556 kB
+├ ○ /help                                        9.09 kB         317 kB
+├ ● /help/[slug]                                 5.24 kB         340 kB
+├   ├ /help/set-up-your-church
+├   ├ /help/sign-in-and-account-recovery
+├   ├ /help/invite-staff-and-manage-access
+├   └ [+17 more paths]
+├ ○ /help/contact-support                        6.72 kB         284 kB
+├ ○ /home                                          11 kB         529 kB
+├ ○ /insights/analytics                          7.33 kB         524 kB
+├ ○ /insights/analytics/attendance               6.25 kB         522 kB
+├ ○ /insights/analytics/giving                   6.56 kB         523 kB
+├ ○ /insights/analytics/members                  5.98 kB         522 kB
+├ ○ /insights/reports                            16.5 kB         539 kB
+├ ○ /library/forms                                 14 kB         442 kB
+├ ƒ /library/forms/[formId]                      5.16 kB         446 kB
+├ ƒ /library/forms/[formId]/edit                 2.62 kB         465 kB
+├ ƒ /library/forms/[formId]/fill                 3.17 kB         414 kB
+├ ○ /library/forms/new                           1.18 kB         464 kB
+├ ○ /library/forms/submissions                   5.97 kB         444 kB
+├ ○ /library/media                               9.81 kB         435 kB
+├ ○ /library/media/folders                        9.7 kB         431 kB
+├ ○ /library/sermons                             10.1 kB         438 kB
+├ ƒ /library/sermons/[sermonId]                  9.58 kB         411 kB
+├ ƒ /library/sermons/[sermonId]/edit             2.84 kB         467 kB
+├ ○ /library/sermons/new                         1.22 kB         465 kB
+├ ○ /library/sermons/series                      1.57 kB         437 kB
+├ ○ /library/sermons/speakers                    1.36 kB         437 kB
+├ ○ /login                                       8.62 kB         386 kB
+├ ○ /notifications                               16.1 kB         416 kB
+├ ○ /offline                                       710 B         298 kB
+├ ○ /operations/assets                           9.35 kB         440 kB
+├ ƒ /operations/assets/[assetId]                 12.9 kB         452 kB
+├ ƒ /operations/assets/[assetId]/edit            1.63 kB         474 kB
+├ ○ /operations/assets/categories                10.4 kB         473 kB
+├ ○ /operations/assets/loans                       985 B         599 kB
+├ ○ /operations/assets/maintenance                 881 B         599 kB
+├ ○ /operations/assets/new                        1.1 kB         474 kB
+├ ○ /payment/complete                            2.77 kB         300 kB
+├ ○ /people/families                             14.6 kB         497 kB
+├ ƒ /people/families/[familyId]                  5.51 kB         488 kB
+├ ○ /people/members                              16.7 kB         502 kB
+├ ƒ /people/members/[memberId]                   18.6 kB         606 kB
+├ ○ /people/members/import                         923 B         457 kB
+├ ○ /people/members/new                          8.64 kB         463 kB
+├ ○ /people/pastoral                             22.4 kB         579 kB
+├ ○ /people/pastoral/care                        5.89 kB         404 kB
+├ ○ /people/pastoral/engagement                  3.78 kB         431 kB
+├ ○ /people/pastoral/life-events                   22 kB         596 kB
+├ ○ /people/pastoral/risk                        3.23 kB         431 kB
+├ ○ /people/segments                             10.2 kB         409 kB
+├ ○ /people/visitors                             12.6 kB         511 kB
+├ ƒ /people/visitors/[visitorId]                 14.8 kB         465 kB
+├ ○ /people/visitors/follow-up                   9.78 kB         499 kB
+├ ○ /people/visitors/import                        934 B         457 kB
+├ ○ /register                                    18.1 kB         395 kB
+├ ƒ /register/public/[token]                     6.19 kB         351 kB
+├ ○ /reset-password                              5.72 kB         383 kB
+├ ○ /robots.txt                                    366 B         213 kB
+├ ○ /search                                      17.5 kB         416 kB
+├ ○ /settings/appearance                         15.6 kB         348 kB
+├ ○ /settings/billing                            10.4 kB         432 kB
+├ ○ /settings/notifications                        367 B         213 kB
+├ ○ /settings/profile                            11.1 kB         410 kB
+├ ○ /settings/security                           13.2 kB         393 kB
+├ ○ /sitemap.xml                                   365 B         213 kB
+├ ○ /subscription                                21.6 kB         453 kB
+└ ○ /support                                     6.64 kB         309 kB
++ First Load JS shared by all                     213 kB
+  ├ chunks/7322-a5ada64d57427e54.js               114 kB
+  ├ chunks/812238bb-a21521678f9dfac7.js          38.3 kB
+  ├ chunks/be2117d1-defb698da8499a5d.js          54.4 kB
+  └ other shared chunks (total)                  5.98 kB
+
+
+ƒ Middleware                                     85.4 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

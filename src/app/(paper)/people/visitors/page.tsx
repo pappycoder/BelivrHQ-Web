@@ -1,78 +1,78 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
+import { VisitorKanbanBoard } from "@/components/visitors/visitor-kanban-board";
+import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { IntakeRegister, PublicRegistrationLink } from "@/components/intake/intake-register";
-import Link from "next/link";
+import { IntakeRegister,PublicRegistrationLink } from "@/components/intake/intake-register";
 import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  CalendarDays,
-  HandCoins,
-  LayoutGrid,
-  PencilLine,
-  RefreshCw,
-  Rows3,
-  Search,
-  Trash2,
-  UserRoundCheck,
-  UserRoundPlus,
-  Users,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  DataList,
-  EmptyState,
-  FieldRow,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
 } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import Link from "next/link";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useVisitorsList,
-  useVisitorsStats,
-  useUpdateVisitorById,
-  useDeleteVisitor,
-  useArchiveVisitor,
-  useRestoreArchiveVisitor,
-  type Visitor,
-  type FollowUpStatus,
-  type ListVisitorsParams,
-} from "@/hooks/use-visitors";
-import { VisitorFormDialog } from "@/components/visitors/visitor-form-dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ConvertVisitorDialog } from "@/components/visitors/convert-visitor-dialog";
 import { DeleteVisitorDialog } from "@/components/visitors/delete-visitor-dialog";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
+import { VisitorFormDialog } from "@/components/visitors/visitor-form-dialog";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import {
+useArchiveVisitor,
+useUpdateVisitorById,
+useDeleteVisitor,
+useRestoreArchiveVisitor,
+useVisitorsList,
+useVisitorsStats,
+type FollowUpStatus,
+type ListVisitorsParams,
+type Visitor,
+} from "@/hooks/use-visitors";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+CalendarDays,
+Columns3,
+HandCoins,
+LayoutGrid,
+PencilLine,
+RefreshCw,
+Rows3,
+Search,
+Trash2,
+UserRoundCheck,
+UserRoundPlus,
+Users,
+} from "lucide-react";
+
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -83,9 +83,9 @@ const VISITORS_TOUR_STEPS: TourStep[] = [
   { target: ".visitors-tour-search", title: "Find a guest", description: "After the tour, type a name, email address or phone number. The register updates after a short pause and returns to page one. Search combines with the status and Archived filters." },
   { target: ".visitors-tour-status", title: "Filter by follow-up stage", description: "Choose New, Contacted, Scheduled, Interested, Converted or Dropped off to narrow the register. These buttons filter the list; they do not update anyone's status. All clears only the stage filter." },
   { target: ".visitors-tour-archive", title: "Review archived guests", description: "Archived switches to archived guest records. Turn it off to return to the regular register. Archiving retains a record for restoration; deleting a guest is permanent. Available actions depend on your account." },
-  { target: ".visitors-tour-display", title: "Arrange the register", description: "Sort by First name, Last name, First visit, Status or Date added, then reverse the order with the Sort order dropdown. List view and Card view show the same filtered guests. Cards are useful on small screens; tables can scroll horizontally." },
+  { target: ".visitors-tour-display", title: "Arrange the register", description: "Sort by First name, Last name, First visit, Status or Date added, then reverse the order with the Sort order dropdown. Kanban is the default and groups the current page of filtered guests by follow-up stage. Table and Cards show those same guests. Scroll the board horizontally on smaller screens. Use a stage dropdown or drag a card to propose a status change, then confirm before saving." },
   { target: "[data-list-table='people-visitors-1'] > [data-export-ignore]", title: "Columns and selected guests", description: "Columns chooses the fields shown in List view. Checkboxes select guests on this page and reveal available bulk actions and exports. Selection alone changes nothing. Review the confirmation carefully before applying any action." },
-  { target: ".visitors-tour-preview", title: "Preview a guest", description: "After the tour, select a guest's name for a side preview of their first visit, contact details and assignment. Full record opens the detailed page. Mark contacted, Edit and Convert are separate actions that can change records; opening the preview does not." },
+  { target: ".visitors-tour-preview", title: "Open a guest", description: "Select a guest's name to open their detailed record, including their first visit, contact details and assignment. Mark contacted, Edit and Convert are separate actions that can change records; opening the record does not." },
   { target: ".visitors-tour-manage", title: "Understand the guest actions", description: "In List view, hover a row or focus its controls to reveal actions. Manage offers Open guest record. Your account may also offer Edit, Convert to member, Archive, Restore or Delete. Conversion creates an active member and removes the visitor from this register. Archive keeps the guest for restoration; Delete permanently removes it. The tour performs none of these actions." },
   { target: ".visitors-tour-empty", title: "When no guests match", description: "Try a different search or loosen the filters. Clear filters resets the search, follow-up stage and Archived view and returns to page one. Your account's access restrictions still apply." },
   { target: ".visitors-tour-intake [aria-label='Pending registration summary']", title: "Read the review queue", description: "Awaiting review counts pending visitor registrations in the selected branch scope. On this page counts the responses currently displayed. A pending response is not yet a guest record; return to Records to view existing guests." },
@@ -131,8 +131,8 @@ function fullName(v: Visitor) {
 }
 
 export default function VisitorsPage() {
-  const { confirm, dialog } = useManageConfirmation();
-  const { open, close, isOpen: inspectorOpen } = useInspector();
+  const { confirm, dialog, isOpen: confirmationOpen } = useManageConfirmation();
+  const updateVisitor = useUpdateVisitorById();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canCreate = ready && can("visitors:new", "create");
@@ -147,7 +147,7 @@ export default function VisitorsPage() {
   const [archivedView, setArchivedView] = useListFilterState("archivedView", false);
   const [page, setPage] = useListFilterState("page", 1);
   const [perPage, setPerPage] = useListFilterState("perPage", PAGE_SIZE);
-  const [view, setView] = useListFilterState<"table" | "cards">("view", "table");
+  const [view, setView] = useListFilterState<"board" | "table" | "cards">("view", "board");
   const [formOpen, setFormOpen] = React.useState(false);
   const [editTarget, setEditTarget] = React.useState<Visitor | null>(null);
   const [convertTarget, setConvertTarget] = React.useState<Visitor | null>(null);
@@ -173,7 +173,6 @@ export default function VisitorsPage() {
 
   const list = useVisitorsList(params);
   const stats = useVisitorsStats();
-  const updateVisitor = useUpdateVisitorById();
   const archive = useArchiveVisitor();
   const bulkDelete = useDeleteVisitor();
   const restoreArchive = useRestoreArchiveVisitor();
@@ -225,70 +224,14 @@ export default function VisitorsPage() {
     },
   ];
 
-  const peek = (visitor: Visitor) =>
-    open({
-      eyebrow: `Visitor · ${label(visitor.followUpStatus)}`,
-      title: fullName(visitor),
-      subtitle: visitor.email ?? visitor.phone ?? "No contact on file",
-      content: (
-        <div className="space-y-5">
-          <div className="flex items-center gap-4">
-            <PersonAvatar name={fullName(visitor)} size="lg" />
-            <div className="space-y-1.5">
-              <Tag tone={STATUS_TONES[visitor.followUpStatus]} dot>{label(visitor.followUpStatus)}</Tag>
-              <p className="text-xs text-ink-faint">First visit {formatRecordDate(visitor.firstVisitDate)}</p>
-            </div>
-          </div>
-          <DataList>
-            {visitor.email ? <FieldRow label="Email">{visitor.email}</FieldRow> : null}
-            {visitor.phone ? <FieldRow label="Phone">{visitor.phone}</FieldRow> : null}
-            {visitor.whatsappNumber ? <FieldRow label="WhatsApp">{visitor.whatsappNumber}</FieldRow> : null}
-            {visitor.assignedToName ? <FieldRow label="Assigned to">{visitor.assignedToName}</FieldRow> : null}
-          </DataList>
-          {visitor.notes ? (
-            <p className="rounded-lg border border-line bg-card p-3 text-sm leading-relaxed text-ink-soft">{visitor.notes}</p>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="sm" className="h-9 rounded-lg text-sm">
-              <Link href={`/people/visitors/${visitor.id}`}>Full record</Link>
-            </Button>
-            {canUpdate ? (
-              <Button
-                size="sm"
-                className="h-9 rounded-lg text-sm"
-                disabled={updateVisitor.isPending}
-                onClick={() => confirm({ title: "Mark guest contacted?", subject: [visitor.firstName, visitor.lastName].filter(Boolean).join(" "), onConfirm: () => updateVisitor.mutateAsync(
-                    { visitorId: visitor.id, input: { followUpStatus: "contacted" } },
-                    { onSuccess: () => toast(`${visitor.firstName} marked as contacted.`) },
-                  ) })}
-              >
-                Mark contacted
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button variant="outline" size="sm" className="h-9 rounded-lg border-line text-sm" onClick={() => { close(); setEditTarget(visitor); setFormOpen(true); }}>
-                Edit
-              </Button>
-            ) : null}
-            {canUpdate && !visitor.convertedMemberId && !visitor.archivedAt ? (
-              <Button variant="outline" size="sm" className="h-9 rounded-lg border-line text-sm" onClick={() => { close(); setConvertTarget(visitor); }}>
-                Convert
-              </Button>
-            ) : null}
-          </div>
-          {canDelete && !visitor.archivedAt ? (
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full rounded-lg border-line text-sm text-destructive"
-              onClick={() => { close(); setDeleteTarget([visitor]); }}
-            >
-              Remove guest
-            </Button>
-          ) : null}
-        </div>
-      ),
-    });
+
+  const moveVisitor = (visitor: Visitor, next: FollowUpStatus) => {
+    if (!canUpdate || visitor.archivedAt || visitor.followUpStatus === next) return;
+    confirm({ title: "Update follow-up status?", subject: fullName(visitor), description: `Change follow-up status to ${label(next)}?`, onConfirm: () => updateVisitor.mutateAsync(
+      { visitorId: visitor.id, input: { followUpStatus: next } },
+      { onSuccess: () => toast(`${visitor.firstName} moved to ${label(next)}.`), onError: () => toast.error("Couldn't update the follow-up status.") },
+    ) });
+  };
 
   return (
     <div className="space-y-6">
@@ -299,7 +242,7 @@ export default function VisitorsPage() {
         title="Guests in the room."
         description="Every first-time guest, their follow-up status, and who&apos;s carrying the conversation."
         actions={<>
-          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget && !inspectorOpen} steps={VISITORS_TOUR_STEPS} />
+          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget && !confirmationOpen} steps={VISITORS_TOUR_STEPS} />
           <div className="visitors-tour-public inline-flex"><PublicRegistrationLink kind="visitors" /></div>{canCreate ? (
             <Button className="visitors-tour-add h-9 gap-1.5 rounded-full text-sm" onClick={() => { setEditTarget(null); setFormOpen(true); }}>
               <UserRoundPlus className="size-3.5" /> Add a guest
@@ -341,6 +284,7 @@ export default function VisitorsPage() {
             value={view}
             onChange={setView}
             options={[
+              { value: "board", label: "Kanban", icon: <Columns3 /> },
               { value: "table", label: "Table", icon: <Rows3 /> },
               { value: "cards", label: "Cards", icon: <LayoutGrid /> },
             ]}
@@ -377,10 +321,16 @@ export default function VisitorsPage() {
           action={<Button variant="outline" size="sm" className="rounded-full border-line text-sm" onClick={() => { setSearchInput(""); setSearch(""); setStatus("all"); setArchivedView(false); setPage(1); }}>Clear filters</Button>}
         />
         </div>
+      ) : view === "board" ? (
+        <div className="space-y-3">
+          <p className="text-sm text-ink-faint">Guests on this page, grouped by follow-up stage. Use the page controls to see more guests.</p>
+          <VisitorKanbanBoard totalCount={total} visitors={rows} canUpdate={canUpdate && !archivedView && !updateVisitor.isPending} onMove={moveVisitor} renderActions={visitor => <RowActions reveal={false} actions={manageActions(visitor)} />} />
+          <ListPaginationFooter page={page} perPage={perPage} total={total} onPageChange={setPage} onPerPageChange={setPerPage} itemName="guests" pending={list.isFetching} />
+        </div>
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[680px]" tableId="people-visitors-1" records={rows ?? []} recordKey="id">
+            <RegisterListAdapter className="min-w-[680px]" tableId="people-visitors-1" records={rows ?? []} recordKey="id">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                 <span>Guest</span>
                 <span>Status</span>
@@ -391,13 +341,13 @@ export default function VisitorsPage() {
               <div className="divide-y divide-line/70">
                 {rows.map((visitor) => (
                   <div key={visitor.id} className="group grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-muted/40">
-                    <button type="button" onClick={() => peek(visitor)} className="visitors-tour-preview flex min-w-0 items-center gap-3 text-left">
+                    <Link href={`/people/visitors/${visitor.id}`}   className="visitors-tour-preview flex min-w-0 items-center gap-3 text-left">
                       <PersonAvatar name={fullName(visitor)} size="sm" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">{fullName(visitor)}</span>
                         <span className="block truncate text-sm text-ink-faint">{visitor.email ?? visitor.phone ?? "No contact"}</span>
                       </span>
-                    </button>
+                    </Link>
                     <span><Tag tone={STATUS_TONES[visitor.followUpStatus]} dot>{label(visitor.followUpStatus)}</Tag></span>
                     <span className="num text-sm text-ink-soft">{formatRecordDate(visitor.firstVisitDate)}</span>
                     <span className="truncate text-sm text-ink-faint">{visitor.assignedToName ?? "Not available"}</span>
@@ -405,7 +355,7 @@ export default function VisitorsPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}
@@ -423,13 +373,13 @@ export default function VisitorsPage() {
             {rows.map((visitor) => (
               <div key={visitor.id} className="paper-card lift flex h-full flex-col rounded-2xl p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <button type="button" onClick={() => peek(visitor)} className="visitors-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
+                  <Link href={`/people/visitors/${visitor.id}`}   className="visitors-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
                     <PersonAvatar name={fullName(visitor)} size="md" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{fullName(visitor)}</p>
                       <p className="truncate text-sm text-ink-faint">{visitor.email ?? visitor.phone ?? "No contact"}</p>
                     </div>
-                  </button>
+                  </Link>
                   <RowActions className="visitors-tour-manage" reveal={false} actions={manageActions(visitor)} />
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-ink-faint">

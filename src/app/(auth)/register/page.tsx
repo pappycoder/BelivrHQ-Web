@@ -249,7 +249,7 @@ export default function RegisterPage() {
           ))}
         </ol>
       </nav>
-      <ValidatedForm
+      <ValidatedForm presentation="default"
         onSubmit={submit}
         className="space-y-5"
         aria-busy={register.isPending}

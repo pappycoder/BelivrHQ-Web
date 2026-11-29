@@ -2,56 +2,56 @@
 import { SearchNoResults } from "@/components/shared/search-no-results";
 import { useListSearch } from "@/hooks/use-list-search";
 
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { PageQueryError } from "@/components/shared/page-query-error";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
-  ArrowUpRight,
-  KeyRound,
-  LayoutGrid,
-  Lock,
-  Plus,
-  Rows3,
-  ShieldCheck,
-  SlidersHorizontal,
-} from "lucide-react";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  ViewToggle,
-} from "@/components/paper/primitives";
-import {
-  StaggerGroup,
-  StaggerItem,
+StaggerGroup,
+StaggerItem,
 } from "@/components/paper/motion/primitives";
+import {
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+ViewToggle,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { CreateRoleDialog } from "@/components/roles/create-role-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CreateRoleDialog } from "@/components/roles/create-role-dialog";
-import { useCurrentProfile } from "@/hooks/use-profile";
 import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
 import {
-  useRolesSummary,
-  useAllPermissions,
-  ROLE_ORDER,
-  sortRolesByOrder,
-  getRoleLabel,
-  type RoleWithPermissions,
+getRoleLabel,
+ROLE_ORDER,
+sortRolesByOrder,
+useAllPermissions,
+useRolesSummary,
+type RoleWithPermissions,
 } from "@/hooks/use-roles";
 import { number } from "@/lib/paper/format";
+import {
+ArrowUpRight,
+KeyRound,
+LayoutGrid,
+Lock,
+Plus,
+Rows3,
+ShieldCheck,
+SlidersHorizontal,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 export default function AdminRolesPage() {
   const router = useRouter();
@@ -205,7 +205,7 @@ export default function AdminRolesPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable
+            <RegisterListAdapter
               className="min-w-[620px]"
               tableId="admin-permissions-1"
               records={paged ?? []}
@@ -283,7 +283,7 @@ export default function AdminRolesPage() {
                   );
                 })}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
         </div>
       ) : (

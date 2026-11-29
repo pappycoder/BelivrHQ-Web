@@ -123,7 +123,7 @@ export function PeopleArchivedBadge() {
   return (
     <Badge
       variant="outline"
-      className="gap-1 rounded-full border-amber-600/20 bg-amber-500/8 text-amber-800 dark:text-amber-300"
+      className="gap-1 rounded-full border-amber-600/20 bg-amber-500/8 dark:bg-muted text-amber-800 dark:text-amber-300"
     >
       <Archive className="size-3" />
       Archived

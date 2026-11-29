@@ -1,6 +1,6 @@
 import { UserStatusBadge } from "@/components/users/user-status-badge";
 import { formatRecordDate } from "@/lib/record-date";
-import { DetailHeading } from "@/components/paper/section";
+
 import { Tag } from "@/components/paper/stat";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +22,7 @@ function InfoRow({
   return (
     <div className="flex items-start gap-3">
       <span className="text-muted-foreground mt-0.5">{icon}</span>
-      <div>
+      <div className="min-w-0 break-words">
         <p className="text-sm text-muted-foreground">{label}</p>
         <p className="text-sm font-medium">{value}</p>
       </div>
@@ -60,9 +60,9 @@ export function UserDetailSidebar({ user }: UserDetailSidebarProps) {
           photoUrl={user.avatarUrl ?? user.member?.photoUrl}
           className="mx-auto size-14"
         />
-        <DetailHeading className="mt-2">
+        <h2 className="mt-2 font-display text-lg leading-tight font-semibold tracking-tight">
           {user.firstName} {user.lastName}
-        </DetailHeading>
+        </h2>
         <div className="flex flex-wrap justify-center gap-2 mt-1">
           <UserStatusBadge status={user.status} />
           {user.mfaEnabled && <Badge variant="secondary">MFA Enabled</Badge>}

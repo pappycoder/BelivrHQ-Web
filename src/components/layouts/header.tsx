@@ -51,7 +51,7 @@ export function Header() {
     <CommandDialog open={searchOpen} onOpenChange={setSearchOpen} title="Search navigation" description="Find pages in your BelivrHQ workspace.">
       <CommandInput placeholder="Search pages..." /><CommandList><CommandEmpty>No accessible pages found.</CommandEmpty>
         {groups.map((group) => <CommandGroup heading={group.section} key={group.section}>
-          {navigationLeaves(group.items).map((item) => <CommandItem key={item.href} value={`${item.title} ${item.href}`} onSelect={() => { if (!confirmDiscardChanges()) return; setSearchOpen(false); router.push(item.href!); }}>{item.icon && <item.icon className="size-4" />}<span>{item.title}</span><span className="ms-auto text-xs text-muted-foreground">{item.href}</span></CommandItem>)}
+          {navigationLeaves(group.items).map((item) => <CommandItem key={item.href} value={`${item.title} ${item.href}`} onSelect={async () => { if (!(await confirmDiscardChanges())) return; setSearchOpen(false); router.push(item.href!); }}>{item.icon && <item.icon className="size-4" />}<span>{item.title}</span><span className="ms-auto text-xs text-muted-foreground">{item.href}</span></CommandItem>)}
         </CommandGroup>)}
       </CommandList>
     </CommandDialog>

@@ -1,50 +1,45 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { PageQueryError } from "@/components/shared/page-query-error";
 
-import * as React from "react";
 import {
-  CalendarClock,
-  CheckCircle2,
-  CircleDashed,
-  Clock,
-  Plus,
-  Video,
-} from "lucide-react";
-import { PageHeader } from "@/components/paper/section";
+AppointmentDetailDialog,
+} from "@/components/appointments/appointment-detail-dialog";
+import { AppointmentFormDialog } from "@/components/appointments/appointment-form-dialog";
 import { AppointmentStatusBadge } from "@/components/appointments/appointment-status-badge";
-import { StatCard, Tag } from "@/components/paper/stat";
 import {
-  EmptyState,
-  FilterChip,
-  PersonAvatar,
-  SearchField,
+EmptyState,
+FilterChip,
+PersonAvatar,
+SearchField,
 } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  AppointmentDetailDialog,
-} from "@/components/appointments/appointment-detail-dialog";
-import { AppointmentFormDialog } from "@/components/appointments/appointment-form-dialog";
+APPOINTMENT_STATUSES,
+APPOINTMENT_STATUS_LABELS,
+useAppointments,
+type Appointment,
+} from "@/hooks/use-appointments";
 import { usePermissions } from "@/hooks/use-permissions";
 import {
-  useAppointments,
-  APPOINTMENT_STATUSES,
-  APPOINTMENT_STATUS_LABELS,
-  type Appointment,
-} from "@/hooks/use-appointments";
+CalendarClock,
+CheckCircle2,
+CircleDashed,
+Clock,
+Plus,
+Video,
+} from "lucide-react";
+import * as React from "react";
 
 
-
-function dayKey(value: string) {
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toISOString().slice(0, 10);
-}
 
 function dayLabel(value: string) {
   const d = new Date(value);
@@ -88,14 +83,6 @@ export default function AppointmentsPage() {
     return list.sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
   }, [appointments.data]);
 
-  const grouped = React.useMemo(() => {
-    const map = new Map<string, Appointment[]>();
-    for (const a of rows) {
-      const key = dayKey(a.scheduledAt);
-      map.set(key, [...(map.get(key) ?? []), a]);
-    }
-    return [...map.entries()];
-  }, [rows]);
 
   const summary = appointments.data?.summary ?? {};
 
@@ -135,35 +122,19 @@ export default function AppointmentsPage() {
 
       {appointments.isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl" />)}</div>
-      ) : grouped.length === 0 ? (
+      ) : rows.length === 0 ? (
         <EmptyState
           icon={<CalendarClock />}
           title="Nothing booked"
           description="A quiet book means people are being met elsewhere, or the invitations need sending."
         />
       ) : (
-        <div className="space-y-5">
-          {grouped.map(([day, items]) => (
-            <section key={day}>
-              <p className="rule-label mb-2">{dayLabel(items[0]!.scheduledAt)}</p>
-              <StaggerGroup className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-                {items.map((appointment) => {
-                  const who = appointment.whoKind === "visitor" && appointment.visitorName
+        <section>
+              <UnifiedRegisterTable extraFields tableId="appointments" label="Appointments" mode="server" embedded records={rows} recordId={(appointment) => String(appointment.id)} columns={[{ id: "appointment", label: "Appointment", fixed: "left", cell: (appointment) => { const who = appointment.whoKind === "visitor" && appointment.visitorName
                     ? appointment.visitorName
                     : appointment.personName ?? "Someone";
-                  return (
-                    <StaggerItem key={appointment.id}>
-                      <button
-                        type="button"
-                        onClick={() => { setTarget(appointment); setDetailOpen(true); }}
-                        className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-muted/40"
-                      >
-                        <div className="w-14 shrink-0 text-right">
-                          <p className="num text-sm font-semibold">{timeOf(appointment.scheduledAt)}</p>
-                        </div>
-                        <span className="h-8 w-px bg-line" />
-                        <PersonAvatar name={who} size="sm" />
-                        <div className="min-w-0 flex-1">
+return (<button type="button" onClick={() => { setTarget(appointment); setDetailOpen(true); }} className="flex min-w-0 items-center gap-2 text-left"><PersonAvatar name={who} size="sm" />
+<div className="min-w-0 flex-1">
                           <p className="flex flex-wrap items-center gap-2">
                             <span className="truncate text-sm font-semibold">{appointment.title}</span>
                             {appointment.whoKind === "visitor" ? <Tag tone="gold">visitor</Tag> : null}
@@ -175,21 +146,21 @@ export default function AppointmentsPage() {
                             {who} · with {appointment.pastorName ?? "unassigned"}
                             {appointment.location ? ` · ${appointment.location}` : ""}
                           </p>
-                        </div>
-                        <AppointmentStatusBadge status={appointment.status} />
-                        {canUpdate && !appointment.archivedAt ? (
-                          <span className="shrink-0 rounded-full px-2 py-1 text-xs text-brand opacity-0 transition-opacity [.paper-card:hover_&]:opacity-100 hover:underline">
+                        </div></button>); } },
+{ id: "date", label: "Date", cell: (appointment) => dayLabel(appointment.scheduledAt) },
+{ id: "time", label: "Time", cell: (appointment) => {
+return (<div className="flex min-w-0 items-center gap-2"><div className="w-14 shrink-0 text-right">
+                          <p className="num text-sm font-semibold">{timeOf(appointment.scheduledAt)}</p>
+                        </div></div>); } },
+{ id: "status", label: "Status", cell: (appointment) => {
+return (<div className="flex min-w-0 items-center gap-2"><AppointmentStatusBadge status={appointment.status} /></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (appointment) => {
+return (<div className="flex min-w-0 items-center gap-2">{canUpdate && !appointment.archivedAt ? (
+                          <button type="button" onClick={() => { setTarget(appointment); setDetailOpen(true); }} className="shrink-0 rounded-full px-2 py-1 text-xs text-brand hover:underline">
                             Manage
-                          </span>
-                        ) : null}
-                      </button>
-                    </StaggerItem>
-                  );
-                })}
-              </StaggerGroup>
-            </section>
-          ))}
-        </div>
+                          </button>
+                        ) : null}</div>); } }]} />
+        </section>
       )}
 
       <AppointmentFormDialog open={formOpen} onOpenChange={setFormOpen} appointment={target} />

@@ -85,7 +85,7 @@ export default function AcceptInvitationPage() {
           </Button>
         </div>
       ) : (
-        <ValidatedForm onSubmit={submit} className="space-y-5">
+        <ValidatedForm presentation="default" onSubmit={submit} className="space-y-5">
           <AuthField
             label="Your Password"
             type="password"

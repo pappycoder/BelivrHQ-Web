@@ -7,26 +7,25 @@ import { formatRecordDate } from "@/lib/record-date";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import Link from "next/link";
-import {
-  Check,
-  CreditCard,
-  Download,
-  Sparkles,
-} from "lucide-react";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
-import { EmptyState } from "@/components/paper/primitives";
 import { PageQueryError } from "@/components/shared/page-query-error";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBillingStatus } from "@/hooks/use-billing";
 import { subscriptionMoney } from "@/hooks/use-subscription-pricing";
-import { number, percent } from "@/lib/paper/format";
+import { number,percent } from "@/lib/paper/format";
 import { cn } from "@/lib/utils";
+import {
+Check,
+CreditCard,
+Download,
+Sparkles,
+} from "lucide-react";
+import Link from "next/link";
 
 /**
  * Plan & Billing — the Abide billing layout on live data: current-plan band
@@ -225,7 +224,7 @@ export default function SettingsBillingPage() {
                 No payments recorded yet.
               </div>
             ) : (
-              <ListTable className="min-w-[800px] divide-y divide-line/70" tableId="settings-billing-1" records={d.payments.slice(0, 12) ?? []} recordKey="reference"><StaggerGroup className="divide-y divide-line/70">
+              <RegisterListAdapter className="min-w-[800px] divide-y divide-line/70" tableId="settings-billing-1" records={d.payments.slice(0, 12) ?? []} recordKey="reference"><StaggerGroup className="divide-y divide-line/70">
                 <div className="rule-label grid grid-cols-[1.2fr_1fr_0.8fr_1fr_minmax(200px,0.9fr)] items-center gap-3 border-b border-line px-5 py-2.5">
                   <span>Invoice</span>
                   <span>Date</span>
@@ -253,7 +252,7 @@ export default function SettingsBillingPage() {
                     <Download className="size-3" /> Guide to billing &amp; renewals
                   </Link>
                 </div>
-              </StaggerGroup></ListTable>
+              </StaggerGroup></RegisterListAdapter>
             )}
           </div>
         </div>

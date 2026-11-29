@@ -1,5 +1,6 @@
-import { test, expect, type BrowserContext, type Page } from "@playwright/test";
+import { expect,test,type BrowserContext,type Page } from "@playwright/test";
 import { workspaceFixture } from "../fixtures/workspace-redesign";
+import { openRegisterDisplay, chooseRegisterControl, chooseRegisterView } from "./register-display";
 
 async function fixture(context: BrowserContext, options: { readOnly?: boolean; noSubmissions?: boolean; failStatus?: boolean; failReview?: boolean } = {}) {
   await workspaceFixture(context, { navigation: true });
@@ -40,9 +41,8 @@ async function fixture(context: BrowserContext, options: { readOnly?: boolean; n
   });
   return { writes, reads };
 }
-async function choose(page: Page, label: string, value: string) {
-  await page.getByRole("combobox", { name: label, exact: true }).click();
-  await page.getByRole("option", { name: value, exact: true }).click();
+async function choose(page: import("@playwright/test").Page, label: string, value: string) {
+  await chooseRegisterControl(page, label, value);
 }
 async function openInbox(page: Page, embedded: boolean) {
   await page.goto(embedded ? "/library/forms/form-a" : "/library/forms/submissions");
@@ -57,9 +57,9 @@ for (const embedded of [false, true]) {
     await openInbox(page, embedded);
     const table = page.getByRole("table", { name: "Form submissions", exact: true });
     await expect(table.getByRole("columnheader", { name: "Manage", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Choose visible columns", exact: true }).click();
-    await page.getByRole("textbox", { name: "Find columns" }).fill("Team");
-    await page.getByRole("menuitemcheckbox", { name: "Team", exact: true }).click();
+    await openRegisterDisplay(page);
+    await page.getByRole("searchbox", { name: "Find columns" }).fill("Team");
+    await page.getByRole("checkbox", { name: "Team", exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(table.getByRole("columnheader", { name: "Team", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Read answer", exact: true }).first().click();
@@ -81,20 +81,20 @@ for (const embedded of [false, true]) {
     await page.getByPlaceholder("Search answers or reference…").fill("Zebra");
     await expect.poll(() => state.reads.some(url => url.searchParams.get("search") === "Zebra")).toBe(true);
     await expect(page.getByPlaceholder("Search answers or reference…")).toHaveValue("Zebra");
-    await expect(table.locator('[data-list-column="column-0"]').getByText("Zebra Volunteer", { exact: true })).toBeVisible();
+    await expect(table.locator('[data-register-column="column-0"]').getByText("Zebra Volunteer", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Clear filters", exact: true }).click();
     await choose(page, "Submission source", "Signed in");
     await choose(page, "Submission status", "Pending");
     await choose(page, "Sort submissions", "Status");
-    await page.getByRole("button", { name: "Sort ascending", exact: true }).click();
+    await choose(page, "Sort order", "Ascending");
     await expect.poll(() => state.reads.some(url => url.searchParams.get("source") === "member" && url.searchParams.get("sortBy") === "status" && url.searchParams.get("sortOrder") === "asc")).toBe(true);
     await page.screenshot({ path: info.outputPath(`submissions-${embedded ? "embedded" : "main"}-desktop.png`), fullPage: true });
-    await page.getByRole("button", { name: "Card view", exact: true }).click();
+    await chooseRegisterView(page, "Card view");
     await expect(table).toHaveCount(0);
     await page.setViewportSize({ width: 320, height: 1000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`submissions-${embedded ? "embedded" : "main"}-mobile.png`), fullPage: true });
-    await page.getByRole("button", { name: "List view", exact: true }).click();
+    await chooseRegisterView(page, "List view");
     await expect(table).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole("button", { name: "Clear filters", exact: true }).click();
@@ -110,6 +110,7 @@ test("form status changes confirm in cards, list and details; failure retains th
   await choose(page, "New status", "Published");
   expect(state.writes).toEqual([]);
   await page.getByRole("dialog").getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Discard & close", exact: true }).click();
   expect(state.writes).toEqual([]);
   await page.getByRole("button", { name: "Change form status", exact: true }).click();
   await choose(page, "New status", "Published");
@@ -119,7 +120,7 @@ test("form status changes confirm in cards, list and details; failure retains th
   await page.getByRole("button", { name: "Confirm status change", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(state.writes.at(-1)?.body).toEqual({ status: "published" });
-  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await chooseRegisterView(page, "List view");
   await page.getByRole("button", { name: "Change form status", exact: true }).click();
   await choose(page, "New status", "Closed");
   await page.getByRole("button", { name: "Confirm status change", exact: true }).click();
@@ -135,9 +136,9 @@ test("bulk rejection requires confirmation and a reason; failed rows stay select
   const state = await fixture(context, { failReview: true });
   await openInbox(page, true);
   await choose(page, "Sort submissions", "Reference");
-  await page.getByRole("button", { name: "Sort ascending", exact: true }).click();
+  await choose(page, "Sort order", "Ascending");
   const table = page.getByRole("table", { name: "Form submissions", exact: true });
-  await expect(table.locator('[data-list-column="column-0"]').getByText("Volunteer 00", { exact: true })).toBeVisible();
+  await expect(table.locator('[data-register-column="column-0"]').getByText("Volunteer 00", { exact: true })).toBeVisible();
   await table.getByRole("checkbox", { name: /Select Volunteer 00/ }).check();
   await table.getByRole("checkbox", { name: /Select Volunteer 01/ }).check();
   await page.getByRole("button", { name: "Reject selected answers", exact: true }).click();

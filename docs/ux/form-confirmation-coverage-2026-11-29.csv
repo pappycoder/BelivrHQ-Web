@@ -1,0 +1,91 @@
+id,form,file,coverage
+F01,Member — create page,src/app/(paper)/people/members/new/page.tsx,Shared page presenter and/or async draft guard
+F02,Member — add/edit dialog,src/components/members/member-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F03,Visitor,src/components/visitors/visitor-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F04,Convert visitor to member,src/components/visitors/convert-visitor-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F05,Family,src/components/families/family-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F06,Add family member,src/components/families/add-family-member-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F07,Branch/location,src/components/branches/branch-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F08,Department,src/components/departments/department-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F09,Add department member,src/components/departments/department-detail-content.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F10,Cell group,src/components/departments/cell-group-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F11,Add cell-group member,src/components/departments/cell-group-member-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F12,Invite user / change role,src/components/users/user-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F13,Team account details,src/components/users/user-detail-content.tsx,Shared page presenter and/or async draft guard
+F14,Create custom role,src/components/roles/create-role-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F15,Role permission matrix,src/components/roles/permission-matrix-editor.tsx,Shared page presenter and/or async draft guard
+F16,Service/gathering,src/components/attendance/service-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F17,Event — create page,src/app/(paper)/gatherings/events/new/page.tsx,Shared page presenter and/or async draft guard
+F18,Event — edit page,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,Shared page presenter and/or async draft guard
+F19,Register event attendee,src/components/events/register-attendee-button.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F20,Assign ticket manually,src/app/(paper)/gatherings/events/tickets/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F21,Ticket tier,src/app/(paper)/gatherings/events/tiers/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F22,Cell-group meeting attendance,src/components/departments/cell-group-attendance-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F23,Department meeting attendance,src/components/departments/department-attendance-panel.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F24,Reported headcount,src/components/attendance/general-attendance-panel.tsx,Shared async confirmation for cancelling edits and context changes
+F25,Service walk-in,src/app/(paper)/gatherings/attendance/check-in/page.tsx,Shared async confirmation for cancelling edits and context changes
+F26,Event walk-in,src/app/(paper)/gatherings/events/check-in/page.tsx,Shared async confirmation for cancelling edits and context changes
+F27,Named attendance roster editor,src/components/attendance/attendance-roster-table.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F28,Meeting attendance table — supporting view,src/components/departments/meeting-attendance-table.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F29,Record giving,src/components/giving/record-cash-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F30,Recurring giving,src/components/giving/recurring-giving-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F31,Cell-group meeting giving,src/components/giving/cell-group-giving-panel.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F32,Giving fund/category,src/app/(paper)/giving/funds/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F33,Asset record,src/components/assets/asset-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F34,Asset category,src/components/assets/category-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F35,Loan asset,src/components/assets/loan-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F36,Return loan,src/components/assets/return-loan-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F37,Maintenance,src/components/assets/maintenance-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F38,Sermon,src/components/sermons/sermon-form.tsx,Shared page presenter and/or async draft guard
+F39,Form builder,src/components/forms/form-form.tsx,Shared page presenter and/or async draft guard
+F40,Question/field editor,src/components/forms/form-fields-editor.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F41,Form settings editor,src/components/forms/form-settings-card.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F42,Staff form submission,src/app/(paper)/library/forms/[formId]/fill/page.tsx,Shared page presenter and/or async draft guard
+F43,Public form submission,src/app/forms/public/[publicToken]/page.tsx,Shared page presenter and/or async draft guard
+F44,Public member/visitor registration,src/app/register/public/[token]/page.tsx,Shared page presenter and/or async draft guard
+F45,Change form status,src/components/forms/form-status-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F46,Review/reject submission,src/components/forms/submission-status-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F47,Review intake registration,src/components/intake/intake-register.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F48,Media upload / new folder name,src/app/(paper)/library/media/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F49,Media visibility,src/app/(paper)/library/media/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F50,Message template — active register dialog,src/app/(paper)/connect/templates/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F51,Message template — alternate component,src/components/communication/template-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F52,Broadcast composer,src/app/(paper)/connect/broadcasts/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F53,Broadcast branch editor,src/components/communication/broadcast-branch-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F54,Text/WhatsApp composer,src/app/(paper)/connect/messages/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F55,Internal email composer,src/components/email/compose-email-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F56,Pastoral note,src/components/pastoral/note-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F57,Life event,src/components/pastoral/life-event-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F58,Segment builder,src/app/(paper)/people/segments/page.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F59,Own profile,src/app/(paper)/settings/profile/page.tsx,Shared page presenter and/or async draft guard
+F60,Church details,src/components/settings/general-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F61,Church email,src/components/settings/general-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F62,Church preferences,src/components/settings/general-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F63,Provider account creation,src/components/settings/integration-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F64,Channel configuration,src/components/settings/integration-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F65,Service routing,src/components/settings/integration-settings-tab.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F66,Appearance preferences,src/app/(paper)/settings/appearance/page.tsx,Shared page presenter and/or async draft guard
+F67,Change password — active page,src/app/(paper)/settings/security/page.tsx,Shared page presenter and/or async draft guard
+F68,Change password — alternate dialog,src/components/settings/change-password-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F69,"MFA setup, disable and recovery regeneration",src/app/(paper)/settings/security/page.tsx,Shared page presenter and/or async draft guard
+F70,Sign in and second factor,src/app/(auth)/login/page.tsx,Original auth presentation restored; shared validation retained
+F71,Church registration wizard,src/app/(auth)/register/page.tsx,Original auth presentation restored; shared validation retained
+F72,Forgot password,src/app/(auth)/forgot-password/page.tsx,Original auth presentation restored; shared validation retained
+F73,Reset password,src/app/(auth)/reset-password/page.tsx,Original auth presentation restored; shared validation retained
+F74,Accept invitation,src/app/(auth)/accept-invitation/page.tsx,Original auth presentation restored; shared validation retained
+F75,Subscription checkout,src/components/billing/registration-checkout.tsx,Original auth checkout presentation restored; subscription page owns payment actions
+F76,People spreadsheet import,src/components/shared/people-import-page.tsx,Shared page presenter and/or async draft guard
+F77,Public registration-link setup,src/components/intake/intake-register.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F78,Save list view,src/components/shared/saved-list-views.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F79,Save report preset,src/components/reports/report-presets.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F80,Offline workspace editors,src/components/offline/offline-workspace.tsx,Hidden source-only editor; inherited page/modal guard
+F81,Assistant question composer,src/components/assistant/ask-belivrhq.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F82,Member quick admin note,src/app/(paper)/people/members/[memberId]/member-detail.tsx,Shared page presenter and/or async draft guard
+F83,Team roles and HQ access,src/components/users/user-detail-content.tsx,Shared page presenter and/or async draft guard
+F84,Visitor follow-up stage,src/app/(paper)/people/visitors/follow-up/page.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F85,Member custom fields,src/components/members/custom-fields-editor.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F86,Appointment,src/components/appointments/appointment-form-dialog.tsx,Shared ModalForm confirmation; composed fields inherit owner guard
+F87,Signed-in subscription management,src/app/(auth)/subscription/page.tsx,Original auth presentation restored; shared validation retained
+F88,Report studio configuration,src/app/(paper)/insights/reports/page.tsx,Shared page presenter and/or async draft guard
+F89,Meeting/church member roster picker,src/components/attendance/member-attendance-roster.tsx,Supporting editor or immediate action; inherits containing form guard; no independent cancel/save lifecycle
+F90,Choose equipment — asset selection step,src/components/assets/asset-worklist.tsx,Shared ModalForm confirmation; composed fields inherit owner guard

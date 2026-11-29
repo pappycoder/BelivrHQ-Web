@@ -42,7 +42,8 @@ export default function NewSermonPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+
+      <SermonForm heading={<PageHeader
         eyebrow={
           <Link href="/library/sermons" className="flex items-center gap-1.5 hover:text-ink">
             <ArrowLeft className="size-3" /> Library · Sermons
@@ -55,8 +56,7 @@ export default function NewSermonPage() {
             <Link href="/library/sermons">Cancel</Link>
           </Button>
         }
-      />
-      <SermonForm withPreview onSubmit={onSubmit} />
+      />} withPreview onSubmit={onSubmit} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -91,6 +92,7 @@ const formSchema = z
 type FormValues = z.infer<typeof formSchema>;
 
 export interface FormFormProps {
+  heading?: React.ReactNode;
   withPreview?: boolean;
   form?: FormType;
   onSubmit: (input: CreateFormInput) => Promise<void>;
@@ -150,7 +152,7 @@ function FormBuilderProgress({
   );
 }
 
-export function FormForm({ form, onSubmit, submitLabel, withPreview = false }: FormFormProps) {
+export function FormForm({ heading, form, onSubmit, submitLabel, withPreview = false }: FormFormProps) {
   const branchAssignment = useBranchAssignment(form);
   const { data: profile } = useCurrentProfile();
   const builderId = useId();
@@ -263,7 +265,7 @@ export function FormForm({ form, onSubmit, submitLabel, withPreview = false }: F
   };
 
   return (
-    <Form {...formControl}>
+    <PageForm isDirty={formControl.formState.isDirty} heading={heading}><Form {...formControl}>
       <div data-form-builder className="space-y-5">
         <div className="paper-card flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
@@ -443,7 +445,7 @@ export function FormForm({ form, onSubmit, submitLabel, withPreview = false }: F
               </div>
             </ValidatedForm>
             {builderStep === 3 && <div data-builder-step={3} className="min-w-0"><FormBuilderPreview title={formControl.watch("title")} description={formControl.watch("description")} fields={builderFields} churchName={profile?.church?.name} churchLogoUrl={profile?.church?.logoUrl} /></div>}
-            <nav aria-label="Form builder navigation" className="flex min-w-0 flex-wrap items-center justify-between gap-2 pt-1">
+            <nav data-form-step-navigation aria-label="Form builder navigation" className="flex min-w-0 flex-wrap items-center justify-between gap-2 pt-1">
               <Button type="button" variant="outline" className="min-w-0" disabled={builderStep === 0 || saving} onClick={() => goToBuilderStep(builderStep - 1)}><ArrowLeft className="size-4" />Previous</Button>
               {builderStep < 3 ? <Button type="button" className="min-w-0" disabled={saving} onClick={() => goToBuilderStep(builderStep + 1)}>Continue<ArrowRight className="size-4" /></Button> : <Button type="submit" form={builderId} className="min-w-0" disabled={saving} loading={saving}>{submitLabel}</Button>}
             </nav>
@@ -492,6 +494,6 @@ export function FormForm({ form, onSubmit, submitLabel, withPreview = false }: F
           )}
         </div>
       </div>
-    </Form>
+    </Form></PageForm>
   );
 }

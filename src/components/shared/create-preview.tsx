@@ -18,7 +18,7 @@ export function CreatePreviewSidebar({ children, className }: { children: ReactN
   </FormPreviewContext.Provider>;
 }
 
-export function CreatePreviewCard({ title, eyebrow = "Preview", children, className, editing = false }: {
+export function CreatePreviewCard({ title, eyebrow = "Preview", children, className }: {
   editing?: boolean;
   title: ReactNode;
   eyebrow?: string;
@@ -29,7 +29,6 @@ export function CreatePreviewCard({ title, eyebrow = "Preview", children, classN
     <div data-create-preview className={className}>
       <SectionCard eyebrow={eyebrow} title={title} bodyClassName="space-y-4">
         {children}
-        <p className="text-sm leading-relaxed text-ink-soft">{editing ? "Review your changes before saving. The record updates only when you save." : "Review the details before saving. This preview has not been saved."}</p>
       </SectionCard>
     </div>
   );

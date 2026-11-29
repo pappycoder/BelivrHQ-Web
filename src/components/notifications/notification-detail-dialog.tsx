@@ -1,4 +1,5 @@
 "use client";
+import { DetailDialogContent as DialogContent } from "@/components/details/detail-page";
 
 import { formatRecordDateTime } from "@/lib/record-date";
 
@@ -8,7 +9,7 @@ import { useCurrentProfile } from "@/hooks/use-profile";
 import { usePermissions } from "@/hooks/use-permissions";
 import { toast } from "@/lib/toast";
 import { notificationContext, notificationLabel, notificationLink } from "@/lib/notification-details";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -58,19 +59,19 @@ export function NotificationDetailDialog({ notification, open, onOpenChange, onD
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogContent data-paper-root className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl sm:p-8">
           <DialogHeader>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Badge variant="secondary">{NOTIFICATION_TYPE_LABELS[item?.type ?? notification.type] ?? notificationLabel(item?.type ?? notification.type)}</Badge>
               {item && !detail.isError && <Badge role="status" variant={readAt ? "secondary" : "outline"}>{read.isPending ? "Marking as read…" : readAt ? "Read" : "Unread"}</Badge>}
             </div>
-            <DialogTitle className="break-words text-xl leading-snug">{item?.title ?? notification.title}</DialogTitle>
+            <DialogTitle className="break-words text-2xl leading-snug">{item?.title ?? notification.title}</DialogTitle>
             <DialogDescription>
               {item ? <>Received <time dateTime={item.createdAt}>{formatRecordDateTime(item.createdAt)}</time></> : "Loading the full notification."}
             </DialogDescription>
           </DialogHeader>
           {detail.isError ? (
-            <div role="alert" className="space-y-3 rounded-xl border border-line p-4 text-sm">
+            <div role="alert" className="space-y-3 rounded-xl border border-line p-4 text-base">
               <p>This notification could not be loaded. It has not been marked as read by opening this view.</p>
               <Button variant="outline" onClick={() => void detail.refetch()} disabled={detail.isFetching}>Retry loading</Button>
             </div>
@@ -78,11 +79,11 @@ export function NotificationDetailDialog({ notification, open, onOpenChange, onD
             <div aria-label="Loading notification" className="space-y-3"><Skeleton className="h-6 w-3/4" /><Skeleton className="h-28 w-full" /></div>
           ) : (
             <>
-              <div className="rounded-xl border border-line bg-muted/20 p-4 sm:p-5"><p className="whitespace-pre-wrap break-words text-sm leading-7">{item.body}</p></div>
-              {context.length > 0 && <dl className="grid gap-x-6 gap-y-4 rounded-xl border border-line p-4 text-sm sm:grid-cols-2">
-                {context.map(field => <div key={field.label} className="min-w-0 space-y-1"><dt className="text-sm text-muted-foreground">{field.label}</dt><dd className="break-words font-medium">{field.value}</dd></div>)}
+              <div className="rounded-xl border border-line bg-muted/20 p-4 sm:p-5"><p className="whitespace-pre-wrap break-words text-base leading-7">{item.body}</p></div>
+              {context.length > 0 && <dl className="grid gap-x-6 gap-y-4 rounded-xl border border-line p-4 text-base sm:grid-cols-2">
+                {context.map(field => <div key={field.label} className="min-w-0 space-y-1"><dt className="text-base text-muted-foreground">{field.label}</dt><dd className="break-words font-medium">{field.value}</dd></div>)}
               </dl>}
-              {read.isError && <div role="alert" className="space-y-2 rounded-xl border border-destructive/30 p-3 text-sm">
+              {read.isError && <div role="alert" className="space-y-2 rounded-xl border border-destructive/30 p-3 text-base">
                 <p>The notification opened, but its read status could not be saved.</p>
                 <Button size="sm" variant="outline" onClick={() => markRead(item.id)} disabled={read.isPending}>Retry marking as read</Button>
               </div>}

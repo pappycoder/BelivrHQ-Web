@@ -1,4 +1,7 @@
 "use client";
+import { confirmDiscardChanges } from "@/hooks/use-unsaved-changes";
+import { FormActions } from "@/components/shared/form-actions";
+import { PageForm } from "@/components/shared/page-form";
 
 import { formatStatusLabel } from "@/lib/status-label";
 
@@ -383,10 +386,10 @@ function ProviderAccounts({
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
   );
-  const closeAdd = () => {
+  const closeAdd = async () => {
     if (
       !busy &&
-      (!draft || window.confirm("Discard the unsaved provider account?"))
+      (!draft || await confirmDiscardChanges(true))
     ) {
       setAddOpen(false);
       setDraft(false);
@@ -686,14 +689,13 @@ function ProviderAccounts({
                     <select
                       id="integration-provider"
                       value={provider.id}
-                      onChange={(event) => {
+                      onChange={async (event) => {
+                        const nextProvider = event.currentTarget.value;
                         if (
                           !draft ||
-                          window.confirm(
-                            "Change provider and discard the entered account details?",
-                          )
+                          await confirmDiscardChanges(true)
                         ) {
-                          setProviderId(event.currentTarget.value);
+                          setProviderId(nextProvider);
                           setDraft(false);
                           setNotice("");
                         }
@@ -944,7 +946,7 @@ function ChannelSettings({
     }
   }
   return (
-    <section
+    <PageForm isDirty={dirty}><section
       id={`channel-${channel}`}
       data-settings-section
       className="paper-card min-w-0 space-y-5 rounded-2xl p-5 sm:p-6"
@@ -1131,7 +1133,7 @@ function ChannelSettings({
             </>
           )}
           {canManage && (
-            <Button
+            <FormActions><Button
               type="submit"
               className="h-9 rounded-full text-sm"
               loading={busy}
@@ -1145,7 +1147,7 @@ function ChannelSettings({
               }
             >
               Save {label.toLowerCase()} settings
-            </Button>
+            </Button></FormActions>
           )}
         </fieldset>
       </ValidatedForm>
@@ -1210,14 +1212,14 @@ function ChannelSettings({
                 className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
               />
             </div>
-            <Button
+            <FormActions placement="inline"><Button
               type="submit"
               variant="outline"
               className="h-9 rounded-full border-line text-sm"
               disabled={busy || !recipient.trim() || dirty}
             >
               {channel === "voice" ? "Connect test call" : "Send test message"}
-            </Button>
+            </Button></FormActions>
           </ValidatedForm>
         )}
       {notice && (
@@ -1225,6 +1227,6 @@ function ChannelSettings({
           {notice}
         </p>
       )}
-    </section>
+    </section></PageForm>
   );
 }

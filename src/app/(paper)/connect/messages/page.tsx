@@ -1,4 +1,5 @@
 "use client";
+import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
@@ -10,7 +11,7 @@ import { ErrorState } from "@/components/shared/error-state";
 import { formatStatusLabel } from "@/lib/status-label";
 
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -20,44 +21,44 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
-import * as React from "react";
 import {
-  ArrowDownLeft,
-  ArrowUpRight,
-  MessageCircle,
-  Smartphone,
-  Send,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FilterChip,
-  SearchField,
+EmptyState,
+FilterChip,
+SearchField,
 } from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import { StatCard,Tag } from "@/components/paper/stat";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogDescription,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useMessagesList,
-  useCommunicationAnalytics,
-  useSendMessage,
-  MESSAGE_CHANNELS,
-  MESSAGE_CHANNEL_LABELS,
-  MESSAGE_STATUS_LABELS,
-  type MessageChannel,
-  type MessageDirection,
+MESSAGE_CHANNELS,
+MESSAGE_CHANNEL_LABELS,
+MESSAGE_STATUS_LABELS,
+useCommunicationAnalytics,
+useMessagesList,
+useSendMessage,
+type MessageChannel,
+type MessageDirection,
 } from "@/hooks/use-communication";
+import { usePermissions } from "@/hooks/use-permissions";
+import { getToastErrorMessage,toast } from "@/lib/toast";
+import {
+ArrowDownLeft,
+ArrowUpRight,
+MessageCircle,
+Send,
+Smartphone,
+} from "lucide-react";
+import * as React from "react";
 
 const CHANNEL_TONES: Record<MessageChannel, "moss" | "sky" | "gold"> = {
   whatsapp: "moss",
@@ -156,10 +157,8 @@ export default function MessagesPage() {
           description="Texts sent from the phone bridges land in this stream."
         />
       ) : (
-        <div className="paper-card divide-y divide-line/70 overflow-hidden rounded-2xl">
-          {rows.map((message) => (
-            <div key={message.messageId} className="flex items-center gap-3 px-5 py-3">
-              <span className={
+        <UnifiedRegisterTable extraFields tableId={"connect-messages"} label="Messages" mode="server" embedded records={rows} recordId={(message) => String(message.messageId)} columns={[{ id: "message", label: "Message", fixed: "left", cell: (message) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className={
                 message.direction === "outbound"
                   ? "grid size-8 shrink-0 place-items-center rounded-lg bg-moss-soft text-moss"
                   : "grid size-8 shrink-0 place-items-center rounded-lg bg-gold-soft text-gold"
@@ -167,7 +166,7 @@ export default function MessagesPage() {
               >
                 {message.direction === "outbound" ? <ArrowUpRight className="size-3.5" /> : <ArrowDownLeft className="size-3.5" />}
               </span>
-              <div className="min-w-0 flex-1">
+<div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2">
                   <span className="num truncate text-sm font-medium">{message.phone}</span>
                   <Tag tone={CHANNEL_TONES[message.channel]}>{MESSAGE_CHANNEL_LABELS[message.channel]}</Tag>
@@ -175,21 +174,21 @@ export default function MessagesPage() {
                 {message.content ? (
                   <p className="mt-0.5 truncate text-sm text-ink-soft">{message.content}</p>
                 ) : null}
-              </div>
-              <Tag tone={message.status === "failed" ? "rose" : "neutral"}>{MESSAGE_STATUS_LABELS[message.status] ?? formatStatusLabel(message.status)}</Tag>
-              <span className="num hidden w-32 shrink-0 text-right text-xs text-ink-faint sm:block">{stamp(message.createdAt)}</span>
-              {canSend && message.direction === "inbound" ? (
+              </div></div>); } },
+{ id: "status", label: "Status", cell: (message) => {
+return (<div className="flex min-w-0 items-center gap-2"><Tag tone={message.status === "failed" ? "rose" : "neutral"}>{MESSAGE_STATUS_LABELS[message.status] ?? formatStatusLabel(message.status)}</Tag></div>); } },
+{ id: "sent", label: "Sent", cell: (message) => {
+return (<div className="flex min-w-0 items-center gap-2"><span className="num w-32 shrink-0 text-right text-xs text-ink-faint">{stamp(message.createdAt)}</span></div>); } },
+{ id: "actions", label: "Actions", fixed: "right", cell: (message) => {
+return (<div className="flex min-w-0 items-center gap-2">{canSend && message.direction === "inbound" ? (
                 <button
                   type="button"
                   onClick={() => { setDraft({ to: message.phone, text: "" }); setSendOpen(true); }}
-                  className="shrink-0 rounded-full px-2 py-1 text-xs text-brand opacity-0 transition-opacity hover:underline md:opacity-100"
+                  className="shrink-0 rounded-full px-2 py-1 text-xs text-brand transition-opacity hover:underline"
                 >
                   Reply
                 </button>
-              ) : null}
-            </div>
-          ))}
-        </div>
+              ) : null}</div>); } }]} />
       )}
 
       <Dialog open={sendOpen} onOpenChange={setSendOpen}>

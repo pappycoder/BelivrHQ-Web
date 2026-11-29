@@ -1,4 +1,5 @@
 "use client";
+import { DetailHeader } from "@/components/details/detail-page";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
@@ -10,7 +11,7 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DetailNavigation, DetailHeading } from "@/components/paper/section";
+import { DetailNavigation } from "@/components/paper/section";
 
 import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
@@ -115,7 +116,7 @@ export default function VisitorDetailPage({
   const visitsRows = visits.data?.data ?? [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {dialog}
       <DetailNavigation><Link
         href="/people/visitors"
@@ -124,70 +125,12 @@ export default function VisitorDetailPage({
         <ArrowLeft className="size-3" /> People · Visitors
       </Link></DetailNavigation>
 
-      <div className="paper-card rounded-2xl p-5 md:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <PersonAvatar name={fullName} size="xl" />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <DetailHeading>{fullName}</DetailHeading>
-                <Tag tone={v.followUpStatus === "converted" ? "moss" : v.followUpStatus === "dropped_off" ? "neutral" : "gold"} dot>
-                  {FOLLOW_UP_OPTIONS.find((o) => o.value === v.followUpStatus)?.label ?? formatStatusLabel(v.followUpStatus)}
-                </Tag>
-                {v.convertedMemberId ? (
-                  <Link href={`/people/members/${v.convertedMemberId}`}>
-                    <Tag tone="brand">
-                      <Sparkles className="size-2.5" /> Member profile
-                    </Tag>
-                  </Link>
-                ) : null}
-              </div>
-              <p className="text-sm text-ink-soft">
-                First visit {formatDate(v.firstVisitDate)}
-                {v.branchName ? ` · ${v.branchName}` : ""}
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {v.email ? (
-                  <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                    <a href={`mailto:${v.email}`}>
-                      <Mail className="size-3.5" /> Email
-                    </a>
-                  </Button>
-                ) : null}
-                {v.phone ? (
-                  <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm">
-                    <a href={`tel:${v.phone.replace(/[^\d+]/g, "")}`}>
-                      <Phone className="size-3.5" /> Call
-                    </a>
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {canUpdate ? (
-              <>
-                <Button size="sm" className="h-8 gap-1.5 rounded-full text-sm" onClick={() => setEditOpen(true)}>
-                  <PencilLine className="size-3.5" /> Edit
-                </Button>
-                {!v.convertedMemberId ? (
-                  <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm" onClick={() => setConvertOpen(true)}>
-                    Convert to member
-                  </Button>
-                ) : null}
-              </>
-            ) : null}
-            {canDelete ? (
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 rounded-full border-line bg-card text-sm text-destructive" onClick={() => setDeleteOpen(true)}>
-                Delete
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <DetailHeader eyebrow="Visitor profile" title={fullName} avatar={<PersonAvatar name={fullName} size="xl"/>} badges={<><Tag tone={v.followUpStatus==="converted"?"moss":v.followUpStatus==="dropped_off"?"neutral":"gold"} dot>{FOLLOW_UP_OPTIONS.find(o=>o.value===v.followUpStatus)?.label??formatStatusLabel(v.followUpStatus)}</Tag>{v.convertedMemberId&&<Link href={`/people/members/${v.convertedMemberId}`}><Tag tone="brand"><Sparkles className="size-2.5"/>Member profile</Tag></Link>}</>} subtitle={`First visit ${formatDate(v.firstVisitDate)}${v.branchName?` · ${v.branchName}`:""}`}
+primary={[canUpdate&&{id:"edit",label:"Edit",intent:"primary",icon:<PencilLine/>,onSelect:()=>setEditOpen(true)},v.email&&{id:"email",label:"Email",icon:<Mail/>,href:`mailto:${v.email}`}]}
+overflow={[v.phone&&{id:"call",label:"Call",icon:<Phone/>,href:`tel:${v.phone.replace(/[^\d+]/g,"")}`},canUpdate&&!v.convertedMemberId&&{id:"convert",label:"Convert to member",onSelect:()=>setConvertOpen(true)},canDelete&&{id:"delete",label:"Delete",intent:"destructive",onSelect:()=>setDeleteOpen(true)}]}/>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <SectionCard eyebrow="Contact" title="How to reach them">
+      <div data-detail-layout="visitor" className="grid items-start gap-5 lg:grid-cols-2">
+        <SectionCard eyebrow="Contact" title="Contact information">
           <DataList>
             <FieldRow label="Email">{v.email ?? "Not available"}</FieldRow>
             <FieldRow label="Phone">{v.phone ?? "Not available"}</FieldRow>
@@ -196,7 +139,7 @@ export default function VisitorDetailPage({
           </DataList>
         </SectionCard>
 
-        <SectionCard eyebrow="Visit & follow-up" title="Where the conversation stands">
+        <SectionCard eyebrow="Visit & follow-up" title="Follow-up & assignment" className="lg:row-span-2">
           <div className="space-y-1.5">
             <span className="text-sm text-ink-faint">Follow-up status</span>
             {canUpdate ? (
@@ -257,16 +200,16 @@ export default function VisitorDetailPage({
             <div className="space-y-2 p-5">
               {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-10 rounded-lg" />)}
             </div>
-          ) : visitsRows.length ? (
+          ) : visits.isError ? <div role="alert" className="space-y-2 p-5"><p className="text-sm text-ink-soft">Visit history could not be loaded.</p><Button variant="outline" onClick={()=>void visits.refetch()}>Retry</Button></div> : visitsRows.length ? (
             <div className="divide-y divide-line/70">
               {visitsRows.map((record) => (
-                <div key={record.attendanceId} className="flex items-center gap-3 px-5 py-3 text-sm">
+                <div key={record.attendanceId} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-5 py-4 text-sm sm:flex">
                   <CalendarCheck className="size-3.5 shrink-0 text-ink-faint" />
                   <span className="min-w-0 flex-1 truncate font-medium">
                     {record.serviceName ?? record.eventName ?? "A gathering"}
                   </span>
                   <Tag tone="neutral">{record.category ?? "Not available"}</Tag>
-                  <span className="num w-36 shrink-0 text-right text-sm text-ink-faint">
+                  <span className="num col-start-2 text-sm text-ink-faint sm:ml-auto sm:shrink-0 sm:text-right">
                     {formatDate(record.checkInAt)}
                   </span>
                 </div>

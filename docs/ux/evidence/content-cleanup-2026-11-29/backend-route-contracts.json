@@ -1,0 +1,905 @@
+{
+  "scope": "Read-only source contract check; backend unchanged",
+  "routes": [
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 41,
+      "decorator": "Controller",
+      "route": "'visitors'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 45,
+      "decorator": "Post",
+      "route": ""
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 58,
+      "decorator": "Post",
+      "route": "'bulk-import'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 79,
+      "decorator": "Get",
+      "route": ""
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 100,
+      "decorator": "Get",
+      "route": "'stats'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 117,
+      "decorator": "Get",
+      "route": "':visitorId'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 128,
+      "decorator": "Patch",
+      "route": "':visitorId'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 141,
+      "decorator": "Post",
+      "route": "':visitorId/convert'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 159,
+      "decorator": "Post",
+      "route": "':visitorId/archive'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 175,
+      "decorator": "Post",
+      "route": "':visitorId/restore'"
+    },
+    {
+      "file": "src/visitors/visitors.controller.ts",
+      "line": 191,
+      "decorator": "Delete",
+      "route": "':visitorId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 55,
+      "decorator": "Controller",
+      "route": "'pastoral'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 72,
+      "decorator": "Post",
+      "route": "'notes'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 97,
+      "decorator": "Get",
+      "route": "'notes'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 124,
+      "decorator": "Get",
+      "route": "'notes/:noteId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 152,
+      "decorator": "Patch",
+      "route": "'notes/:noteId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 180,
+      "decorator": "Delete",
+      "route": "'notes/:noteId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 208,
+      "decorator": "Post",
+      "route": "'notes/:noteId/archive'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 232,
+      "decorator": "Post",
+      "route": "'notes/:noteId/restore'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 258,
+      "decorator": "Post",
+      "route": "'life-events'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 280,
+      "decorator": "Get",
+      "route": "'life-events'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 298,
+      "decorator": "Get",
+      "route": "'life-events/upcoming'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 318,
+      "decorator": "Get",
+      "route": "'life-events/:eventId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 339,
+      "decorator": "Delete",
+      "route": "'life-events/:eventId'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 362,
+      "decorator": "Post",
+      "route": "'life-events/:lifeEventId/archive'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 385,
+      "decorator": "Post",
+      "route": "'life-events/:lifeEventId/restore'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 410,
+      "decorator": "Get",
+      "route": "'risk-scores'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 428,
+      "decorator": "Get",
+      "route": "'engagement-scores'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 448,
+      "decorator": "Get",
+      "route": "'engagement/summary'"
+    },
+    {
+      "file": "src/pastoral/pastoral.controller.ts",
+      "line": 465,
+      "decorator": "Get",
+      "route": "'members/:memberId/scoring'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 49,
+      "decorator": "Controller",
+      "route": "'sermons'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 56,
+      "decorator": "Post",
+      "route": ""
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 71,
+      "decorator": "Get",
+      "route": "'bookmarks/me'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 87,
+      "decorator": "Get",
+      "route": ""
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 105,
+      "decorator": "Get",
+      "route": "'series'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 121,
+      "decorator": "Get",
+      "route": "'speakers'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 135,
+      "decorator": "Get",
+      "route": "'new/options'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 142,
+      "decorator": "Get",
+      "route": "'edit/options'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 152,
+      "decorator": "Get",
+      "route": "':sermonId'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 167,
+      "decorator": "Patch",
+      "route": "':sermonId'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 184,
+      "decorator": "Delete",
+      "route": "':sermonId'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 200,
+      "decorator": "Post",
+      "route": "':sermonId/archive'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 217,
+      "decorator": "Post",
+      "route": "':sermonId/restore'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 236,
+      "decorator": "Post",
+      "route": "':sermonId/bookmark'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 255,
+      "decorator": "Delete",
+      "route": "':sermonId/bookmark'"
+    },
+    {
+      "file": "src/sermons/sermons.controller.ts",
+      "line": 272,
+      "decorator": "Get",
+      "route": "':sermonId/bookmark'"
+    },
+    {
+      "file": "src/events/event-webhooks.controller.ts",
+      "line": 23,
+      "decorator": "Controller",
+      "route": "'events'"
+    },
+    {
+      "file": "src/events/event-webhooks.controller.ts",
+      "line": 27,
+      "decorator": "Post",
+      "route": "':eventId/webhook/paystack'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 59,
+      "decorator": "Controller",
+      "route": "'events'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 73,
+      "decorator": "Post",
+      "route": ""
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 91,
+      "decorator": "Get",
+      "route": ""
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 117,
+      "decorator": "Get",
+      "route": "'management/tickets'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 160,
+      "decorator": "Get",
+      "route": "':eventId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 180,
+      "decorator": "Patch",
+      "route": "':eventId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 201,
+      "decorator": "Post",
+      "route": "':eventId/archive'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 221,
+      "decorator": "Post",
+      "route": "':eventId/restore'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 241,
+      "decorator": "Delete",
+      "route": "':eventId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 265,
+      "decorator": "Post",
+      "route": "':eventId/tiers'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 295,
+      "decorator": "Get",
+      "route": "':eventId/tiers'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 313,
+      "decorator": "Patch",
+      "route": "':eventId/tiers/:tierId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 344,
+      "decorator": "Post",
+      "route": "':eventId/tiers/:tierId/archive'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 367,
+      "decorator": "Post",
+      "route": "':eventId/tiers/:tierId/restore'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 390,
+      "decorator": "Delete",
+      "route": "':eventId/tiers/:tierId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 419,
+      "decorator": "Post",
+      "route": "':eventId/register'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 447,
+      "decorator": "Get",
+      "route": "':eventId/registrations'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 468,
+      "decorator": "Delete",
+      "route": "':eventId/register/:memberId'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 497,
+      "decorator": "Post",
+      "route": "':eventId/tickets'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 548,
+      "decorator": "Post",
+      "route": "':eventId/tickets/validate'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 566,
+      "decorator": "Post",
+      "route": "':eventId/check-in'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 590,
+      "decorator": "Post",
+      "route": "':eventId/check-in/walk-in'"
+    },
+    {
+      "file": "src/events/events.controller.ts",
+      "line": 608,
+      "decorator": "Get",
+      "route": "':eventId/attendance'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 75,
+      "decorator": "Controller",
+      "route": "'giving'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 80,
+      "decorator": "Get",
+      "route": "'payment-options'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 87,
+      "decorator": "Get",
+      "route": "'cell-groups/:groupId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 103,
+      "decorator": "Post",
+      "route": "'cell-groups/:groupId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 127,
+      "decorator": "Post",
+      "route": "'categories'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 143,
+      "decorator": "Get",
+      "route": "'categories'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 178,
+      "decorator": "Get",
+      "route": "'categories/:categoryId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 193,
+      "decorator": "Patch",
+      "route": "'categories/:categoryId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 210,
+      "decorator": "Delete",
+      "route": "'categories/:categoryId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 227,
+      "decorator": "Post",
+      "route": "'categories/:categoryId/archive'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 244,
+      "decorator": "Post",
+      "route": "'categories/:categoryId/restore'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 263,
+      "decorator": "Post",
+      "route": "'initialize'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 282,
+      "decorator": "Get",
+      "route": "'verify/:reference'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 302,
+      "decorator": "Post",
+      "route": "'webhook/paystack'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 327,
+      "decorator": "Post",
+      "route": "'webhook/flutterwave'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 361,
+      "decorator": "Post",
+      "route": "'cash'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 383,
+      "decorator": "Post",
+      "route": "'recurring'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 403,
+      "decorator": "Get",
+      "route": "'recurring'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 431,
+      "decorator": "Get",
+      "route": "'recurring/:id'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 446,
+      "decorator": "Patch",
+      "route": "'recurring/:id/cancel'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 463,
+      "decorator": "Patch",
+      "route": "'recurring/:id/pause'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 481,
+      "decorator": "Patch",
+      "route": "'recurring/:id/resume'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 498,
+      "decorator": "Patch",
+      "route": "'transactions/:transactionId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 517,
+      "decorator": "Delete",
+      "route": "'transactions/:transactionId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 539,
+      "decorator": "Get",
+      "route": "'transactions'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 567,
+      "decorator": "Get",
+      "route": "'dashboard'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 587,
+      "decorator": "Get",
+      "route": "'dashboard/charts'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 601,
+      "decorator": "Get",
+      "route": "'transactions/summary'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 623,
+      "decorator": "Get",
+      "route": "'transactions/:transactionId'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 638,
+      "decorator": "Get",
+      "route": "'transactions/:transactionId/receipt'"
+    },
+    {
+      "file": "src/giving/giving.controller.ts",
+      "line": 665,
+      "decorator": "Post",
+      "route": "'transactions/:transactionId/send-receipt'"
+    },
+    {
+      "file": "src/forms/forms-public.controller.ts",
+      "line": 20,
+      "decorator": "Controller",
+      "route": "'forms/public'"
+    },
+    {
+      "file": "src/forms/forms-public.controller.ts",
+      "line": 27,
+      "decorator": "Get",
+      "route": "':publicToken/meta'"
+    },
+    {
+      "file": "src/forms/forms-public.controller.ts",
+      "line": 41,
+      "decorator": "Post",
+      "route": "':publicToken/submit'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 57,
+      "decorator": "Controller",
+      "route": "'forms'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 68,
+      "decorator": "Post",
+      "route": ""
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 83,
+      "decorator": "Get",
+      "route": ""
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 109,
+      "decorator": "Get",
+      "route": "':formId'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 122,
+      "decorator": "Patch",
+      "route": "':formId'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 138,
+      "decorator": "Delete",
+      "route": "':formId'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 155,
+      "decorator": "Post",
+      "route": "':formId/archive'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 171,
+      "decorator": "Post",
+      "route": "':formId/restore'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 187,
+      "decorator": "Post",
+      "route": "':formId/regenerate-link'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 203,
+      "decorator": "Post",
+      "route": "':formId/close'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 219,
+      "decorator": "Post",
+      "route": "':formId/reopen'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 235,
+      "decorator": "Post",
+      "route": "':formId/clone'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 251,
+      "decorator": "Post",
+      "route": "':formId/submit'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 267,
+      "decorator": "Get",
+      "route": "':formId/submissions'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 301,
+      "decorator": "Get",
+      "route": "':formId/submissions/:submissionId'"
+    },
+    {
+      "file": "src/forms/forms.controller.ts",
+      "line": 317,
+      "decorator": "Patch",
+      "route": "':formId/submissions/:submissionId/status'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 72,
+      "decorator": "Controller",
+      "route": "'assets'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 83,
+      "decorator": "Post",
+      "route": "'categories'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 98,
+      "decorator": "Get",
+      "route": "'categories'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 111,
+      "decorator": "Patch",
+      "route": "'categories/:categoryId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 127,
+      "decorator": "Delete",
+      "route": "'categories/:categoryId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 144,
+      "decorator": "Post",
+      "route": "'categories/:categoryId/archive'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 160,
+      "decorator": "Post",
+      "route": "'categories/:categoryId/restore'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 176,
+      "decorator": "Post",
+      "route": ""
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 191,
+      "decorator": "Get",
+      "route": ""
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 222,
+      "decorator": "Get",
+      "route": "'stats'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 242,
+      "decorator": "Get",
+      "route": "'worklists/loans'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 249,
+      "decorator": "Get",
+      "route": "'worklists/maintenance'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 259,
+      "decorator": "Get",
+      "route": "':assetId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 273,
+      "decorator": "Patch",
+      "route": "':assetId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 289,
+      "decorator": "Delete",
+      "route": "':assetId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 306,
+      "decorator": "Post",
+      "route": "':assetId/archive'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 322,
+      "decorator": "Post",
+      "route": "':assetId/restore'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 338,
+      "decorator": "Post",
+      "route": "':assetId/qr'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 352,
+      "decorator": "Get",
+      "route": "':assetId/qr'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 366,
+      "decorator": "Post",
+      "route": "'scan'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 395,
+      "decorator": "Post",
+      "route": "':assetId/maintenance'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 412,
+      "decorator": "Get",
+      "route": "':assetId/maintenance'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 426,
+      "decorator": "Patch",
+      "route": "':assetId/maintenance/:maintenanceId'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 450,
+      "decorator": "Post",
+      "route": "':assetId/depreciation'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 466,
+      "decorator": "Get",
+      "route": "':assetId/depreciation'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 480,
+      "decorator": "Get",
+      "route": "':assetId/depreciation/summary'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 494,
+      "decorator": "Post",
+      "route": "':assetId/loans'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 511,
+      "decorator": "Get",
+      "route": "':assetId/loans'"
+    },
+    {
+      "file": "src/assets/assets.controller.ts",
+      "line": 525,
+      "decorator": "Patch",
+      "route": "':assetId/loans/:loanId/return'"
+    }
+  ]
+}

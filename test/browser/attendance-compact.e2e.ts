@@ -303,31 +303,30 @@ test("inline entry preserves failed values, validates subtotals and clears count
 test("changing service confirms and discards only after approval", async ({
   context,
   page,
-}) => {
+}, testInfo) => {
   await fixture(context);
-  await page.goto("/attendance/check-in");
-  await selectService(page);
+  await context.addInitScript(() => {
+    const getStored = Storage.prototype.getItem;
+    Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : getStored.call(this,key); };
+  });
+  await page.goto("/gatherings/attendance/check-in");
+  await page.getByRole("combobox", {name:"Choose service"}).selectOption("service-a");
+  await page.getByRole("tab", {name:/^Record headcount/}).click();
   const form = page.getByRole("form", {
     name: "Reported headcount",
     exact: true,
   });
   await form.getByLabel("Total attendance", { exact: true }).fill("75");
-  page.once("dialog", (dialog) => dialog.dismiss());
-  await page.getByRole("combobox").first().click();
-  await page
-    .getByRole("option", { name: "Evening Service", exact: true })
-    .click();
+  await page.getByRole("combobox", {name:"Choose service"}).selectOption("service-b");
+  await expect(page.getByRole("alertdialog")).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath("confirmation-headcount-light.png"), animations:"disabled"});
+  await page.getByRole("alertdialog").getByRole("button", {name: "Keep editing"}).click();
   await expect(
     form.getByLabel("Total attendance", { exact: true }),
   ).toHaveValue("75");
-  await expect(page.getByRole("combobox").first()).toContainText(
-    "Family Service",
-  );
-  page.once("dialog", (dialog) => dialog.accept());
-  await page.getByRole("combobox").first().click();
-  await page
-    .getByRole("option", { name: "Evening Service", exact: true })
-    .click();
+  await expect(page.getByRole("combobox", {name:"Choose service"})).toHaveValue("service-a");
+  await page.getByRole("combobox", {name:"Choose service"}).selectOption("service-b");
+  await page.getByRole("alertdialog").getByRole("button", {name: "Discard changes", exact: true}).click();
   await expect(
     form.getByLabel("Total attendance", { exact: true }),
   ).toHaveValue("");

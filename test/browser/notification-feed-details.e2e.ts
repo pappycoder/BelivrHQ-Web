@@ -50,7 +50,7 @@ for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/settings/notifications');
     await expect(page).toHaveURL('http://127.0.0.1:3107/notifications');
-    await expect(page.getByRole('heading', { name: 'Notifications', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stay in the know, without the noise.', exact: true })).toBeVisible();
     await expect(page.getByText('An offering was recorded. Open this notification for the receipt and service information.', { exact: true })).toBeVisible();
     expect(state.readCalls).toHaveLength(0);
     expect(state.detailCalls).toHaveLength(0);
@@ -126,5 +126,5 @@ test('a viewed message stays open after it leaves the unread filter', async ({ p
   await expect.poll(() => state.readCalls.length).toBe(1);
   await expect(dialog).toContainText(longBody);
   await dialog.getByRole('button', { name: 'Close', exact: true }).last().click();
-  await expect(page.getByText('Nothing needs you', { exact: true })).toBeVisible();
+  await expect(page.getByText('You are all caught up', { exact: true })).toBeVisible();
 });

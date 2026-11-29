@@ -1,10 +1,12 @@
 "use client";
+import { FormDialogContent } from "@/components/shared/form-dialog";
+
 
 import { useRef, useState } from "react";
 import { getToastErrorMessage, toast } from "@/lib/toast";
 import {
   Dialog,
-  DialogContent,
+
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -80,7 +82,7 @@ export function SubmissionStatusDialog({
         if (!mutation.isPending) onOpenChange(value);
       }}
     >
-      <DialogContent className="sm:max-w-[440px]">
+      <FormDialogContent className="sm:max-w-[440px]">
         <DialogHeader>
           <DialogTitle>
             {intent === "reject" ? "Reject answer?" : "Review submission"}
@@ -141,7 +143,7 @@ export function SubmissionStatusDialog({
             )}
           </div>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

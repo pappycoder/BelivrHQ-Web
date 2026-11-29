@@ -1,43 +1,43 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { useRouter } from "next/navigation";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-  ArrowUpDown as ArrowUpDownIcon,
-  LayoutGrid,
-  Rows3,
-  Search,
-} from "lucide-react";
+EmptyState,
+ListPaginationFooter,
+ManageHeading,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+} from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
 import { StatCard } from "@/components/paper/stat";
-import {
-  EmptyState,
-  ListPaginationFooter,
-  ManageHeading,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/hooks/use-media";
 import type { AggregatedItem } from "@/hooks/use-sermons";
+import {
+ArrowUpDown as ArrowUpDownIcon,
+LayoutGrid,
+Rows3,
+Search,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -187,7 +187,7 @@ export function SermonAggregateBrowser({
 </>}
 >
 <Select value={sortBy} onValueChange={(value) => { setSortBy(value as SortValue); setPage(1); }}>
-            <SelectTrigger className="h-9 w-44 rounded-full border-line bg-card text-sm shadow-none">
+            <SelectTrigger aria-label={`Sort ${nounPlural.toLowerCase()}`} className="h-9 w-44 rounded-full border-line bg-card text-sm shadow-none">
               <ArrowUpDownIcon /> <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -214,7 +214,7 @@ export function SermonAggregateBrowser({
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[560px]" tableId="sermons-sermon-aggregate-browser-1" recordType="aggregate" records={rowsPage ?? []} recordKey="name">
+            <RegisterListAdapter embedded className="min-w-[560px]" tableId="sermons-sermon-aggregate-browser-1" recordType="aggregate" records={rowsPage ?? []} recordKey="name">
               <div className="rule-label grid grid-cols-[minmax(0,2.2fr)_0.8fr_1.2fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>{nameColumnLabel}</span>
                 <span className="text-right">Sermons</span>
@@ -238,7 +238,7 @@ export function SermonAggregateBrowser({
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <div className="border-t border-line px-5 py-3">
             <ListPaginationFooter

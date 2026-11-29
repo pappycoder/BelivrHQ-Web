@@ -180,7 +180,7 @@ export function CellGroupFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent
+      <FormDialogContent isDirty={form.formState.isDirty} isPending={createMutation.isPending || updateMutation.isPending}
         onCloseAutoFocus={
           returnFocusRef
             ? (event) => {

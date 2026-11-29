@@ -1,41 +1,41 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
+import Link from "next/link";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { ListToolbar } from "@/components/shared/list-toolbar";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { PermissionLink } from "@/components/shared/permission-link";
-import { useRouter } from "next/navigation";
-import { Archive, ArchiveRestore, ArrowUpRight, Boxes, Download, Plus, QrCode } from "lucide-react";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
+import { StatusBadge } from "@/components/assets/status-badge";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState,FilterChip,ListPaginationFooter,ManageHeading,RowActions,SearchField } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, FilterChip, ListPaginationFooter, ManageHeading, RowActions, SearchField } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ErrorState } from "@/components/shared/error-state";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { PermissionLink } from "@/components/shared/permission-link";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { StatusBadge } from "@/components/assets/status-badge";
-import { AssetDetailDrawer } from "@/components/assets/asset-detail-drawer";
-import { ErrorState } from "@/components/shared/error-state";
-import { usePermissions } from "@/hooks/use-permissions";
-import {
-  useArchiveAsset,
-  useRestoreAsset,
-  useAssetsList,
-  useAssetStats,
-  useAssetCategories,
-  ASSET_STATUS_LABELS,
-  ASSET_CONDITION_LABELS,
-  type Asset,
-  type AssetStatus,
-} from "@/hooks/use-assets";
 import { formatNaira } from "@/hooks/use-analytics";
+import {
+ASSET_CONDITION_LABELS,
+ASSET_STATUS_LABELS,
+useArchiveAsset,
+useAssetCategories,
+useAssetsList,
+useAssetStats,
+useRestoreAsset,
+type Asset,
+type AssetStatus,
+} from "@/hooks/use-assets";
+import { usePermissions } from "@/hooks/use-permissions";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { Archive,ArchiveRestore,ArrowUpRight,Boxes,Download,Plus,QrCode } from "lucide-react";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -78,7 +78,6 @@ export default function AssetsPage() {
   const [archivedView, setArchivedView] = useListFilterState("archivedView", false);
   const [page, setPage] = useListFilterState("page", 1);
   const [perPage, setPerPage] = useListFilterState("perPage", PAGE_SIZE);
-  const [drawerAssetId, setDrawerAssetId] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const t = setTimeout(() => { setSearch(query); setPage(1); }, 350);
@@ -172,7 +171,7 @@ export default function AssetsPage() {
       ) : (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[760px]" tableId="operations-assets-1" records={rows ?? []} recordKey="id">
+            <RegisterListAdapter className="min-w-[760px]" tableId="operations-assets-1" records={rows ?? []} recordKey="id">
               <div className="rule-label grid grid-cols-[minmax(0,1.8fr)_0.9fr_0.9fr_1fr_0.8fr_0.8fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
                 <span>Asset</span>
                 <span>Category</span>
@@ -189,7 +188,7 @@ export default function AssetsPage() {
 
                       className="grid w-full grid-cols-[minmax(0,1.8fr)_0.9fr_0.9fr_1fr_0.8fr_0.8fr_auto] items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-muted/40"
                     >
-                      <button className="flex min-w-0 items-center gap-2.5" type="button" onClick={() => setDrawerAssetId(asset.id)}>
+                      <Link href={`/operations/assets/${asset.id}`} className="flex min-w-0 items-center gap-2.5"  >
                         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-ink-faint">
                           <QrCode className="size-3.5" />
                         </span>
@@ -197,7 +196,7 @@ export default function AssetsPage() {
                           <span className="block truncate text-sm font-medium">{asset.name}</span>
                           <span className="block font-mono text-xs text-ink-faint">{asset.assetTag}{asset.serialNumber ? ` · ${asset.serialNumber}` : ""}</span>
                         </span>
-                      </button>
+                      </Link>
                       <span className="truncate text-sm text-ink-soft">{asset.categoryName ?? "Not available"}</span>
                       <span>
                         {asset.archivedAt ? <Tag dot>Archived</Tag> : <StatusBadge kind="status" value={asset.status} />}
@@ -206,7 +205,7 @@ export default function AssetsPage() {
                       <span className="text-right text-sm text-ink-faint">{ASSET_CONDITION_LABELS[asset.condition]}</span>
                       <span className="num text-right text-sm font-semibold">{asset.currentValue ? formatNaira(asset.currentValue) : "Not available"}</span>
                     <RowActions actions={[
- { label: "View asset", icon: <ArrowUpRight />, onSelect: () => setDrawerAssetId(asset.id) },
+ { label: "View asset", icon: <ArrowUpRight />, href: `/operations/assets/${asset.id}` },
  canUpdate && { label: asset.archivedAt ? "Restore asset" : "Archive asset", confirmation: { subject: asset.name }, icon: asset.archivedAt ? <ArchiveRestore /> : <Archive />,
  onSelect: () => asset.archivedAt ? restore.mutateAsync(asset.id) : archive.mutateAsync(asset.id),
  bulk: { key: asset.archivedAt ? "restore" : "archive", label: asset.archivedAt ? "Restore selected assets" : "Archive selected assets", run: () => asset.archivedAt ? restore.mutateAsync(asset.id) : archive.mutateAsync(asset.id) } },
@@ -214,7 +213,7 @@ export default function AssetsPage() {
                   </StaggerItem>
                 ))}
               </StaggerGroup>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}
@@ -235,11 +234,6 @@ export default function AssetsPage() {
         <Download className="ml-auto size-3 self-center text-ink-faint" />
       </div>
 
-      <AssetDetailDrawer
-        open={!!drawerAssetId}
-        onOpenChange={(value) => !value && setDrawerAssetId(null)}
-        assetId={drawerAssetId ?? ""}
-      />
     </div>
   );
 }

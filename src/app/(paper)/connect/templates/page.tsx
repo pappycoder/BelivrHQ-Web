@@ -4,7 +4,7 @@ import { CompactListSummary } from "@/components/shared/compact-list-summary";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { DialogClose,DialogFooter } from "@/components/ui/dialog";
 
 import { useId as useFormFieldId } from "react";
 
@@ -14,54 +14,54 @@ import { FormDialogContent } from "@/components/shared/form-dialog";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
-import * as React from "react";
-import { ListTable } from "@/components/shared/list-table";
-import { CommunicationRegisterControls, useCommunicationRegister } from "@/components/communication/register-controls";
-import { useCurrentProfile } from "@/hooks/use-profile";
-import { useBranchesList } from "@/hooks/use-branches";
-import {
-  Archive,
-  ArchiveRestore,
-  FileText,
-  PencilLine,
-  Plus,
-  Rocket,
-  Search,
-  Trash2,
-} from "lucide-react";
-import { getToastErrorMessage, toast } from "@/lib/toast";
+import { CommunicationRegisterControls,useCommunicationRegister } from "@/components/communication/register-controls";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import { EmptyState,ListPaginationFooter,ManageHeading,RowActions } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
-import { EmptyState, ListPaginationFooter, ManageHeading, RowActions } from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { Button } from "@/components/ui/button";
+import {
+Dialog,
+DialogHeader,
+DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Dialog,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { ConfirmDeleteDialog } from "@/components/pastoral/confirm-delete-dialog";
+import { useBranchesList } from "@/hooks/use-branches";
 import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
 import {
-  useTemplatesList,
-  useCreateTemplate,
-  useUpdateTemplate,
-  usePublishTemplate,
-  useArchiveTemplate,
-  useRestoreTemplate,
-  useDeleteTemplate,
-  TEMPLATE_CHANNELS,
-  TEMPLATE_CHANNEL_LABELS,
-  TEMPLATE_STATUS_LABELS,
-  type Template,
-  type TemplateChannel,
-  type ListTemplatesParams,
+TEMPLATE_CHANNELS,
+TEMPLATE_CHANNEL_LABELS,
+TEMPLATE_STATUS_LABELS,
+useArchiveTemplate,
+useCreateTemplate,
+useDeleteTemplate,
+usePublishTemplate,
+useRestoreTemplate,
+useTemplatesList,
+useUpdateTemplate,
+type ListTemplatesParams,
+type Template,
+type TemplateChannel,
 } from "@/hooks/use-templates";
+import { getToastErrorMessage,toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import {
+Archive,
+ArchiveRestore,
+FileText,
+PencilLine,
+Plus,
+Rocket,
+Search,
+Trash2,
+} from "lucide-react";
+import * as React from "react";
 
 const CHANNEL_TONES: Record<TemplateChannel, "moss" | "sky" | "gold"> = {
   whatsapp: "moss",
@@ -249,7 +249,7 @@ export default function TemplatesPage() {
           action={canCreate ? <Button size="sm" variant="outline" className="rounded-full border-line text-sm" onClick={() => openForm(null)}>Write the first</Button> : undefined}
         />
       ) : controls.view === "table" ? (
-        <ListTable tableId="connect-templates-1" label="Templates" records={rows} recordKey="templateId" recordType="template" className="paper-card min-w-[900px] overflow-hidden rounded-2xl">
+        <RegisterListAdapter tableId="connect-templates-1" label="Templates" records={rows} recordKey="templateId" recordType="template" className="paper-card min-w-[900px] overflow-hidden rounded-2xl">
           <div className="rule-label grid grid-cols-[minmax(0,2fr)_1fr_1fr_1fr_1fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-3">
             <span>Template</span><span>Channel</span><span>Status</span><span>Category</span><span>Branch</span><span>Last updated</span><ManageHeading />
           </div>
@@ -262,7 +262,7 @@ export default function TemplatesPage() {
             <span className="text-ink-faint">{formatRecordDate(new Date(t.updatedAt))}</span>
             {actionsFor(t, true)}
           </div>)}
-        </ListTable>
+        </RegisterListAdapter>
       ) : (
         <StaggerGroup className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((t) => (

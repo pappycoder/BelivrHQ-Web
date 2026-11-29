@@ -1,6 +1,6 @@
 "use client";
-import { useListFilterState } from "@/hooks/use-list-filter-state";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
+import { useListFilterState } from "@/hooks/use-list-filter-state";
 
 
 import { formatStatusLabel } from "@/lib/status-label";
@@ -10,69 +10,65 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { ListTable } from "@/components/shared/list-table";
-import * as React from "react";
-import { IntakeRegister, PublicRegistrationLink } from "@/components/intake/intake-register";
-import Link from "next/link";
-import {
-  Archive,
-  ArchiveRestore,
-  ArrowUpRight,
-  LayoutGrid,
-  Mail,
-  PencilLine,
-  Phone,
-  Rows3,
-  UserRoundPlus,
-  UserRoundX,
-} from "lucide-react";
-import { toast } from "@/lib/toast";
-import { api } from "@/lib/api";
-import { fetchAllPages, listUrl } from "@/lib/export-all";
-import type { ExportColumn } from "@/lib/export-utils";
-import { PageHeader } from "@/components/paper/section";
-import { PageTour, type TourStep } from "@/components/tours/page-tour";
-import { StatCard, Tag } from "@/components/paper/stat";
-import {
-  EmptyState,
-  FieldRow,
-  DataList,
-  FilterChip,
-  ListPaginationFooter,
-  ManageHeading,
-  PersonAvatar,
-  RowActions,
-  SearchField,
-  SortDirectionToggle,
-  ViewToggle,
-  type RowAction,
-} from "@/components/paper/primitives";
-import { StaggerGroup, StaggerItem } from "@/components/paper/motion/primitives";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ExportDropdown } from "@/components/shared/export-dropdown";
-import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { IntakeRegister,PublicRegistrationLink } from "@/components/intake/intake-register";
 import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
-import { usePermissions } from "@/hooks/use-permissions";
-import { useCurrentProfile } from "@/hooks/use-profile";
+import { MemberFormDialog } from "@/components/members/member-form-dialog";
+import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
+import {
+EmptyState,
+FilterChip,
+ListPaginationFooter,
+ManageHeading,
+PersonAvatar,
+RowActions,
+SearchField,
+SortDirectionToggle,
+ViewToggle,
+type RowAction,
+} from "@/components/paper/primitives";
+import { PageHeader } from "@/components/paper/section";
+import Link from "next/link";
+import { StatCard,Tag } from "@/components/paper/stat";
+import { ExportDropdown } from "@/components/shared/export-dropdown";
+import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
+import { PageTour,type TourStep } from "@/components/tours/page-tour";
+import { Button } from "@/components/ui/button";
+import {
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useBranchesList } from "@/hooks/use-branches";
 import {
-  useMembersList,
-  useDeleteMember,
-  useArchiveMember,
-  useRestoreArchiveMember,
-  type Member,
-  type MemberStatus,
-  type ListMembersParams,
+useArchiveMember,
+useDeleteMember,
+useMembersList,
+useRestoreArchiveMember,
+type ListMembersParams,
+type Member,
+type MemberStatus,
 } from "@/hooks/use-members";
+import { usePermissions } from "@/hooks/use-permissions";
+import { useCurrentProfile } from "@/hooks/use-profile";
+import { api } from "@/lib/api";
+import { fetchAllPages,listUrl } from "@/lib/export-all";
+import type { ExportColumn } from "@/lib/export-utils";
+import { toast } from "@/lib/toast";
+import {
+Archive,
+ArchiveRestore,
+ArrowUpRight,
+LayoutGrid,
+PencilLine,
+Rows3,
+UserRoundPlus,
+UserRoundX,
+} from "lucide-react";
+
+import * as React from "react";
 
 const PAGE_SIZE = 15;
 
@@ -85,7 +81,7 @@ const DIRECTORY_TOUR_STEPS: TourStep[] = [
   { target: ".members-tour-scope", title: "Choose the register and branch", description: "Archived switches to archived member records; turn it off to return to the regular register. HQ accounts can also choose a branch. Other accounts remain within their assigned scope." },
   { target: ".members-tour-display", title: "Arrange the directory", description: "Choose a sort field and use the Sort order dropdown to reverse its order. List view and Card view show the same filtered records. Cards can be easier on small screens; tables can scroll horizontally." },
   { target: "[data-list-table='people-members-1'] > [data-export-ignore]", title: "Columns and selected records", description: "Columns lets you choose which fields to show. The checkboxes select records on this page and reveal available bulk actions. Selecting a row alone changes nothing. Review the confirmation before applying any bulk action." },
-  { target: ".members-tour-preview", title: "Preview a member", description: "After the tour, select a person's name for a side preview. Full profile opens the detailed record. Depending on your permissions, Manage may also offer Edit, Archive, Restore or Deactivate. These are separate actions from viewing." },
+  { target: ".members-tour-preview", title: "Open a member", description: "Select a person's name to open their detailed record. Depending on your permissions, Manage may also offer Edit, Archive, Restore or Deactivate. These are separate actions from viewing." },
   { target: ".members-tour-empty", title: "When nobody matches", description: "Try another search or loosen the filters. Clear filters resets the search, status, branch and archived view so you can start again. Your account's access restrictions still apply." },
   { target: ".members-tour-intake [aria-label='Pending registration summary']", title: "Review your registration queue", description: "These totals describe registrations waiting for review and the current branch scope. A pending response is not yet a member record. Use Records to return to the existing member directory." },
   { target: ".members-tour-intake [aria-label='Pending registration filters']", title: "Find a pending registration", description: "Search submitted names, email addresses or phone numbers. Use the available branch and sorting controls to narrow and arrange the queue. These filters are separate from the Records tab." },
@@ -145,7 +141,6 @@ function buildExportRows(
 }
 
 export default function PeopleMembersPage() {
-  const { open, close: closeInspector, isOpen: inspectorOpen } = useInspector();
   const { can, canAny, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canUpdate = ready && can("members:all", "update");
@@ -203,73 +198,6 @@ export default function PeopleMembersPage() {
   const rows = list.data?.data ?? [];
   const total = list.data?.meta?.total ?? 0;
 
-  const peek = (member: Member) =>
-    open({
-      eyebrow: `${member.status === "active" ? "Member" : STATUS_OPTIONS.find((s) => s.value === member.status)?.label} · ${
-        (member.branchId && branchNames.get(member.branchId)) || (isHq ? "No branch" : profile?.branch?.name ?? "Your branch")
-      }`,
-      title: `${member.firstName} ${member.lastName}`,
-      subtitle: member.email ?? member.phone ?? "No contact on file",
-      content: (
-        <div className="space-y-5">
-          <div className="flex items-center gap-4">
-            <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="lg" />
-            <div className="space-y-1.5">
-              <Tag tone={STATUS_TONES[member.status]} dot>{formatStatusLabel(member.status)}</Tag>
-              {member.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-            </div>
-          </div>
-          <DataList>
-            {member.email ? <FieldRow label="Email">{member.email}</FieldRow> : null}
-            {member.phone ? <FieldRow label="Phone">{member.phone}</FieldRow> : null}
-            {member.whatsappNumber ? <FieldRow label="WhatsApp">{member.whatsappNumber}</FieldRow> : null}
-            {member.city || member.state ? (
-              <FieldRow label="Location">{[member.city, member.state].filter(Boolean).join(", ")}</FieldRow>
-            ) : null}
-            <FieldRow label="Member since">{formatRecordDate(member.memberSince)}</FieldRow>
-            {member.dateOfBirth ? <FieldRow label="Birthday">{member.dateOfBirth}</FieldRow> : null}
-          </DataList>
-          {member.notes ? (
-            <div className="rounded-lg border border-line bg-card p-3 text-sm leading-relaxed text-ink-soft">
-              {member.notes}
-            </div>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="sm" className="h-9 rounded-lg text-sm">
-              <Link href={`/people/members/${member.memberId}`}>Full profile</Link>
-            </Button>
-            {canUpdate && !member.archivedAt ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 gap-1.5 rounded-lg text-sm"
-                onClick={() => {
-                  closeInspector();
-                  setEditTarget(member);
-                  setFormOpen(true);
-                }}
-              >
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            {member.email ? (
-              <Button variant="outline" size="sm" className="h-9 gap-1.5 rounded-lg text-sm" asChild>
-                <a href={`mailto:${member.email}`}>
-                  <Mail className="size-3.5" /> Email
-                </a>
-              </Button>
-            ) : null}
-            {member.phone ? (
-              <Button variant="outline" size="sm" className="h-9 gap-1.5 rounded-lg text-sm" asChild>
-                <a href={`tel:${member.phone.replace(/[^\d+]/g, "")}`}>
-                  <Phone className="size-3.5" /> Call
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      ),
-    });
 
   const toggleArchive = (member: Member) => {
     if (member.archivedAt) {
@@ -324,7 +252,7 @@ export default function PeopleMembersPage() {
         description="Find people, households and member details in one church directory."
         actions={
           <>
-            <PageTour page="Member directory" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !deactivateTarget && !inspectorOpen} steps={DIRECTORY_TOUR_STEPS} />
+            <PageTour page="Member directory" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !deactivateTarget} steps={DIRECTORY_TOUR_STEPS} />
             <div className="members-tour-public inline-flex"><PublicRegistrationLink kind="members" /></div>
             <div className="members-tour-export inline-flex">
             <ExportDropdown
@@ -450,7 +378,7 @@ export default function PeopleMembersPage() {
       ) : view === "table" ? (
         <div className="paper-card overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
-            <ListTable className="min-w-[720px]" tableId="people-members-1" records={rows ?? []} recordKey="memberId">
+            <RegisterListAdapter className="min-w-[720px]" tableId="people-members-1" records={rows ?? []} recordKey="memberId">
               <div className="rule-label grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 border-b border-line px-5 py-2.5">
                 <span>Person</span>
                 <span>Status</span>
@@ -464,7 +392,7 @@ export default function PeopleMembersPage() {
                     key={member.memberId}
                     className="group grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-muted/40"
                   >
-                    <button type="button" onClick={() => peek(member)} className="members-tour-preview flex min-w-0 items-center gap-3 text-left">
+                    <Link href={`/people/members/${member.memberId}`}   className="members-tour-preview flex min-w-0 items-center gap-3 text-left">
                       <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="sm" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">
@@ -474,7 +402,7 @@ export default function PeopleMembersPage() {
                           {member.email ?? member.phone ?? "No contact on file"}
                         </span>
                       </span>
-                    </button>
+                    </Link>
                     <span>
                       <Tag tone={STATUS_TONES[member.status]} dot>{formatStatusLabel(member.status)}</Tag>
                     </span>
@@ -488,7 +416,7 @@ export default function PeopleMembersPage() {
                   </div>
                 ))}
               </div>
-            </ListTable>
+            </RegisterListAdapter>
           </div>
           <ListPaginationFooter
             page={page}
@@ -507,13 +435,13 @@ export default function PeopleMembersPage() {
               <StaggerItem key={member.memberId}>
                 <div className="paper-card lift flex h-full flex-col rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <button type="button" onClick={() => peek(member)} className="members-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
+                    <Link href={`/people/members/${member.memberId}`}   className="members-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
                       <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="md" />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold">{member.firstName} {member.lastName}</p>
                         <p className="truncate text-sm text-ink-faint">{member.email ?? member.phone ?? "Not available"}</p>
                       </div>
-                    </button>
+                    </Link>
                     <RowActions reveal={false} actions={manageActions(member)} />
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-ink-faint">

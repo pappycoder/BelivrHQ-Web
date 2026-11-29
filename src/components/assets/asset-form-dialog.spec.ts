@@ -30,14 +30,14 @@ it("loads a populated asset into the edit preview without creating or saving a r
   expect(html).toContain("Existing notes");
   expect(html).toContain("Test branch");
   expect(html).toContain("Save Changes");
-  expect(html).toContain("The record updates only when you save.");
+  expect(html).not.toContain("The record updates only when you save.");
   expect(html).not.toContain("Register Asset");
   expect(state.create).not.toHaveBeenCalled(); expect(state.update).not.toHaveBeenCalled();
 });
-it("omits the footer cancel and keeps save disabled while an asset update is pending", () => {
+it("keeps both footer actions disabled while an asset update is pending", () => {
   state.pending = true;
   const html = renderToStaticMarkup(createElement(AssetFormDialog, { open: true, presentation: "page", onOpenChange: vi.fn(), asset }));
-  expect(html).not.toMatch(/<button[^>]*>Cancel<\/button>/);
+  expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Cancel<\/button>/);
   expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Saving\.\.\.<\/button>/);
   expect(state.update).not.toHaveBeenCalled();
 });

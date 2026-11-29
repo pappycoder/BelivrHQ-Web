@@ -1,0 +1,1535 @@
+[
+  {
+    "file": "accent-dark.png",
+    "key": "accent",
+    "label": "Selected accent",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "accent-light.png",
+    "key": "accent",
+    "label": "Selected accent",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "action-menu-dark-1440.png",
+    "key": "action-menu",
+    "label": "action-menu",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "action-menu-dark-390.png",
+    "key": "action-menu",
+    "label": "action-menu",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "appointment-dark-1440.png",
+    "key": "appointment",
+    "label": "Appointment",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "appointment-dark-390.png",
+    "key": "appointment",
+    "label": "Appointment",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "appointment-light-1440.png",
+    "key": "appointment",
+    "label": "Appointment",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "appointment-light-390.png",
+    "key": "appointment",
+    "label": "Appointment",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "asset-dark-1440.png",
+    "key": "asset",
+    "label": "Asset",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "asset-dark-390.png",
+    "key": "asset",
+    "label": "Asset",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "asset-light-1440.png",
+    "key": "asset",
+    "label": "Asset",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "asset-light-390.png",
+    "key": "asset",
+    "label": "Asset",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "authentication-dark-1440.png",
+    "key": "authentication",
+    "label": "authentication",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "authentication-dark-390.png",
+    "key": "authentication",
+    "label": "authentication",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "branch-dark-1440.png",
+    "key": "branch",
+    "label": "Branch",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "branch-dark-390.png",
+    "key": "branch",
+    "label": "Branch",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "branch-light-1440.png",
+    "key": "branch",
+    "label": "Branch",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "branch-light-390.png",
+    "key": "branch",
+    "label": "Branch",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "care-dark-1440.png",
+    "key": "care",
+    "label": "Care calendar",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "care-dark-390.png",
+    "key": "care",
+    "label": "Care calendar",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "care-light-1440.png",
+    "key": "care",
+    "label": "Care calendar",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "care-light-390.png",
+    "key": "care",
+    "label": "Care calendar",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "cell-dark-1440.png",
+    "key": "cell",
+    "label": "Cell group",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "cell-dark-390.png",
+    "key": "cell",
+    "label": "Cell group",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "cell-light-1440.png",
+    "key": "cell",
+    "label": "Cell group",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "cell-light-390.png",
+    "key": "cell",
+    "label": "Cell group",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "church-dark-1440.png",
+    "key": "church",
+    "label": "Church settings",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "church-dark-390.png",
+    "key": "church",
+    "label": "Church settings",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "church-light-1440.png",
+    "key": "church",
+    "label": "Church settings",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "church-light-390.png",
+    "key": "church",
+    "label": "Church settings",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "date-popover-dark-1440.png",
+    "key": "date-popover",
+    "label": "date-popover",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "date-popover-dark-390.png",
+    "key": "date-popover",
+    "label": "date-popover",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "department-dark-1440.png",
+    "key": "department",
+    "label": "Department",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "department-dark-390.png",
+    "key": "department",
+    "label": "Department",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "department-light-1440.png",
+    "key": "department",
+    "label": "Department",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "department-light-390.png",
+    "key": "department",
+    "label": "Department",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "edit-modal-dark-1440.png",
+    "key": "edit-modal",
+    "label": "edit-modal",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "edit-modal-dark-390.png",
+    "key": "edit-modal",
+    "label": "edit-modal",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "event-dark-1440.png",
+    "key": "event",
+    "label": "Event",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "event-dark-390.png",
+    "key": "event",
+    "label": "Event",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "event-light-1440.png",
+    "key": "event",
+    "label": "Event",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "event-light-390.png",
+    "key": "event",
+    "label": "Event",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "family-dark-1440.png",
+    "key": "family",
+    "label": "Family",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "family-dark-390.png",
+    "key": "family",
+    "label": "Family",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "family-light-1440.png",
+    "key": "family",
+    "label": "Family",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "family-light-390.png",
+    "key": "family",
+    "label": "Family",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "form-dark-1440.png",
+    "key": "form",
+    "label": "Form",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "form-dark-390.png",
+    "key": "form",
+    "label": "Form",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "form-dropdown-dark-1440.png",
+    "key": "form-dropdown",
+    "label": "form-dropdown",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "form-dropdown-dark-390.png",
+    "key": "form-dropdown",
+    "label": "form-dropdown",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "form-light-1440.png",
+    "key": "form",
+    "label": "Form",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "form-light-390.png",
+    "key": "form",
+    "label": "Form",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "forms-public-theme-check-dark-1440.png",
+    "key": "forms-public-theme-check",
+    "label": "forms-public-theme-check",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "forms-public-theme-check-dark-390.png",
+    "key": "forms-public-theme-check",
+    "label": "forms-public-theme-check",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "gatherings-events-event-a-edit-dark-1440.png",
+    "key": "gatherings-events-event-a-edit",
+    "label": "gatherings-events-event-a-edit",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "gatherings-events-event-a-edit-dark-390.png",
+    "key": "gatherings-events-event-a-edit",
+    "label": "gatherings-events-event-a-edit",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "inbox-dark-1440.png",
+    "key": "inbox",
+    "label": "Inbox",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "inbox-dark-390.png",
+    "key": "inbox",
+    "label": "Inbox",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "inbox-light-1440.png",
+    "key": "inbox",
+    "label": "Inbox",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "inbox-light-390.png",
+    "key": "inbox",
+    "label": "Inbox",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "insights-reports-dark-1440.png",
+    "key": "insights-reports",
+    "label": "insights-reports",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "insights-reports-dark-390.png",
+    "key": "insights-reports",
+    "label": "insights-reports",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "media-dark-1440.png",
+    "key": "media",
+    "label": "Media preview",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "media-dark-390.png",
+    "key": "media",
+    "label": "Media preview",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "media-light-1440.png",
+    "key": "media",
+    "label": "Media preview",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "media-light-390.png",
+    "key": "media",
+    "label": "Media preview",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "member-dark-1440.png",
+    "key": "member",
+    "label": "Member",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "member-dark-390.png",
+    "key": "member",
+    "label": "Member",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "member-light-1440.png",
+    "key": "member",
+    "label": "Member",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "member-light-390.png",
+    "key": "member",
+    "label": "Member",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "neutral-detail-dark-1440.png",
+    "key": "neutral-detail",
+    "label": "Neutral dark \u00b7 Detail",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "neutral-detail-dark-390.png",
+    "key": "neutral-detail",
+    "label": "Neutral dark \u00b7 Detail",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "neutral-form-dark-1440.png",
+    "key": "neutral-form",
+    "label": "Neutral dark \u00b7 Modal form",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "neutral-form-dark-390.png",
+    "key": "neutral-form",
+    "label": "Neutral dark \u00b7 Modal form",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "neutral-page-form-dark-1440.png",
+    "key": "neutral-page-form",
+    "label": "Neutral dark \u00b7 Page form",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "neutral-page-form-dark-390.png",
+    "key": "neutral-page-form",
+    "label": "Neutral dark \u00b7 Page form",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "neutral-table-dark-1440.png",
+    "key": "neutral-table",
+    "label": "Neutral dark \u00b7 Table",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "neutral-table-dark-390.png",
+    "key": "neutral-table",
+    "label": "Neutral dark \u00b7 Table",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "notification-dark-1440.png",
+    "key": "notification",
+    "label": "Notification",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "notification-dark-390.png",
+    "key": "notification",
+    "label": "Notification",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "notification-light-1440.png",
+    "key": "notification",
+    "label": "Notification",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "notification-light-390.png",
+    "key": "notification",
+    "label": "Notification",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "pending-members-dark-1440.png",
+    "key": "pending-members",
+    "label": "Pending members",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "pending-members-dark-390.png",
+    "key": "pending-members",
+    "label": "Pending members",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "pending-members-light-1440.png",
+    "key": "pending-members",
+    "label": "Pending members",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "pending-members-light-390.png",
+    "key": "pending-members",
+    "label": "Pending members",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "pending-visitors-dark-1440.png",
+    "key": "pending-visitors",
+    "label": "Pending visitors",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "pending-visitors-dark-390.png",
+    "key": "pending-visitors",
+    "label": "Pending visitors",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "pending-visitors-light-1440.png",
+    "key": "pending-visitors",
+    "label": "Pending visitors",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "pending-visitors-light-390.png",
+    "key": "pending-visitors",
+    "label": "Pending visitors",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "people-members-new-dark-1440.png",
+    "key": "people-members-new",
+    "label": "people-members-new",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "people-members-new-dark-390.png",
+    "key": "people-members-new",
+    "label": "people-members-new",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "permission-draft-dark-1440.png",
+    "key": "permission-draft",
+    "label": "Permission draft",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "permission-draft-dark-390.png",
+    "key": "permission-draft",
+    "label": "Permission draft",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "permission-draft-light-1440.png",
+    "key": "permission-draft",
+    "label": "Permission draft",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "permission-draft-light-390.png",
+    "key": "permission-draft",
+    "label": "Permission draft",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "pipeline-dark-1440.png",
+    "key": "pipeline",
+    "label": "Visitor pipeline \u00b7 Kanban",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "pipeline-dark-390.png",
+    "key": "pipeline",
+    "label": "Visitor pipeline \u00b7 Kanban",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "pipeline-drag-confirmation-light-1440.png",
+    "key": "pipeline-drag-confirmation",
+    "label": "Visitor drag confirmation",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "pipeline-light-1440.png",
+    "key": "pipeline",
+    "label": "Visitor pipeline \u00b7 Kanban",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "pipeline-light-390.png",
+    "key": "pipeline",
+    "label": "Visitor pipeline \u00b7 Kanban",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "profile-dark-1440.png",
+    "key": "profile",
+    "label": "My profile",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "profile-dark-390.png",
+    "key": "profile",
+    "label": "My profile",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "profile-light-1440.png",
+    "key": "profile",
+    "label": "My profile",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "profile-light-390.png",
+    "key": "profile",
+    "label": "My profile",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-admin-locations-light-1440.png",
+    "key": "register-admin-locations",
+    "label": "Admin Locations \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-admin-locations-light-390.png",
+    "key": "register-admin-locations",
+    "label": "Admin Locations \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-admin-permissions-light-1440.png",
+    "key": "register-admin-permissions",
+    "label": "Admin Permissions \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-admin-permissions-light-390.png",
+    "key": "register-admin-permissions",
+    "label": "Admin Permissions \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-admin-team-light-1440.png",
+    "key": "register-admin-team",
+    "label": "Admin Team \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-admin-team-light-390.png",
+    "key": "register-admin-team",
+    "label": "Admin Team \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-connect-appointments-light-1440.png",
+    "key": "register-connect-appointments",
+    "label": "Connect Appointments \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-connect-appointments-light-390.png",
+    "key": "register-connect-appointments",
+    "label": "Connect Appointments \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-connect-broadcasts-light-1440.png",
+    "key": "register-connect-broadcasts",
+    "label": "Connect Broadcasts \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-connect-broadcasts-light-390.png",
+    "key": "register-connect-broadcasts",
+    "label": "Connect Broadcasts \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-connect-messages-light-1440.png",
+    "key": "register-connect-messages",
+    "label": "Connect Messages \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-connect-messages-light-390.png",
+    "key": "register-connect-messages",
+    "label": "Connect Messages \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-connect-templates-light-1440.png",
+    "key": "register-connect-templates",
+    "label": "Connect Templates \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-connect-templates-light-390.png",
+    "key": "register-connect-templates",
+    "label": "Connect Templates \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-attendance-records-light-1440.png",
+    "key": "register-gatherings-attendance-records",
+    "label": "Gatherings Attendance Records \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-attendance-records-light-390.png",
+    "key": "register-gatherings-attendance-records",
+    "label": "Gatherings Attendance Records \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-attendance-services-light-1440.png",
+    "key": "register-gatherings-attendance-services",
+    "label": "Gatherings Attendance Services \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-attendance-services-light-390.png",
+    "key": "register-gatherings-attendance-services",
+    "label": "Gatherings Attendance Services \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-events-list-light-1440.png",
+    "key": "register-gatherings-events-list",
+    "label": "Gatherings Events List \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-events-list-light-390.png",
+    "key": "register-gatherings-events-list",
+    "label": "Gatherings Events List \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-events-registrations-light-1440.png",
+    "key": "register-gatherings-events-registrations",
+    "label": "Gatherings Events Registrations \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-events-registrations-light-390.png",
+    "key": "register-gatherings-events-registrations",
+    "label": "Gatherings Events Registrations \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-events-tickets-light-1440.png",
+    "key": "register-gatherings-events-tickets",
+    "label": "Gatherings Events Tickets \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-events-tickets-light-390.png",
+    "key": "register-gatherings-events-tickets",
+    "label": "Gatherings Events Tickets \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-events-tiers-light-1440.png",
+    "key": "register-gatherings-events-tiers",
+    "label": "Gatherings Events Tiers \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-events-tiers-light-390.png",
+    "key": "register-gatherings-events-tiers",
+    "label": "Gatherings Events Tiers \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-groups-cell-light-1440.png",
+    "key": "register-gatherings-groups-cell",
+    "label": "Gatherings Groups Cell \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-groups-cell-light-390.png",
+    "key": "register-gatherings-groups-cell",
+    "label": "Gatherings Groups Cell \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-gatherings-groups-light-1440.png",
+    "key": "register-gatherings-groups",
+    "label": "Gatherings Groups \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-gatherings-groups-light-390.png",
+    "key": "register-gatherings-groups",
+    "label": "Gatherings Groups \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-giving-donations-light-1440.png",
+    "key": "register-giving-donations",
+    "label": "Giving Donations \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-giving-donations-light-390.png",
+    "key": "register-giving-donations",
+    "label": "Giving Donations \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-giving-funds-light-1440.png",
+    "key": "register-giving-funds",
+    "label": "Giving Funds \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-giving-funds-light-390.png",
+    "key": "register-giving-funds",
+    "label": "Giving Funds \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-giving-schedules-light-1440.png",
+    "key": "register-giving-schedules",
+    "label": "Giving Schedules \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-giving-schedules-light-390.png",
+    "key": "register-giving-schedules",
+    "label": "Giving Schedules \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-forms-light-1440.png",
+    "key": "register-library-forms",
+    "label": "Library Forms \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-forms-light-390.png",
+    "key": "register-library-forms",
+    "label": "Library Forms \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-forms-submissions-light-1440.png",
+    "key": "register-library-forms-submissions",
+    "label": "Library Forms Submissions \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-forms-submissions-light-390.png",
+    "key": "register-library-forms-submissions",
+    "label": "Library Forms Submissions \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-media-folders-light-1440.png",
+    "key": "register-library-media-folders",
+    "label": "Library Media Folders \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-media-folders-light-390.png",
+    "key": "register-library-media-folders",
+    "label": "Library Media Folders \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-media-light-1440.png",
+    "key": "register-library-media",
+    "label": "Library Media \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-media-light-390.png",
+    "key": "register-library-media",
+    "label": "Library Media \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-sermons-light-1440.png",
+    "key": "register-library-sermons",
+    "label": "Library Sermons \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-sermons-light-390.png",
+    "key": "register-library-sermons",
+    "label": "Library Sermons \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-sermons-series-light-1440.png",
+    "key": "register-library-sermons-series",
+    "label": "Library Sermons Series \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-sermons-series-light-390.png",
+    "key": "register-library-sermons-series",
+    "label": "Library Sermons Series \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-library-sermons-speakers-light-1440.png",
+    "key": "register-library-sermons-speakers",
+    "label": "Library Sermons Speakers \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-library-sermons-speakers-light-390.png",
+    "key": "register-library-sermons-speakers",
+    "label": "Library Sermons Speakers \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-operations-assets-categories-light-1440.png",
+    "key": "register-operations-assets-categories",
+    "label": "Operations Assets Categories \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-operations-assets-categories-light-390.png",
+    "key": "register-operations-assets-categories",
+    "label": "Operations Assets Categories \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-operations-assets-light-1440.png",
+    "key": "register-operations-assets",
+    "label": "Operations Assets \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-operations-assets-light-390.png",
+    "key": "register-operations-assets",
+    "label": "Operations Assets \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-operations-assets-loans-light-1440.png",
+    "key": "register-operations-assets-loans",
+    "label": "Operations Assets Loans \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-operations-assets-loans-light-390.png",
+    "key": "register-operations-assets-loans",
+    "label": "Operations Assets Loans \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-operations-assets-maintenance-light-1440.png",
+    "key": "register-operations-assets-maintenance",
+    "label": "Operations Assets Maintenance \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-operations-assets-maintenance-light-390.png",
+    "key": "register-operations-assets-maintenance",
+    "label": "Operations Assets Maintenance \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-families-light-1440.png",
+    "key": "register-people-families",
+    "label": "People Families \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-families-light-390.png",
+    "key": "register-people-families",
+    "label": "People Families \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-members-light-1440.png",
+    "key": "register-people-members",
+    "label": "People Members \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-members-light-390.png",
+    "key": "register-people-members",
+    "label": "People Members \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-pastoral-engagement-light-1440.png",
+    "key": "register-people-pastoral-engagement",
+    "label": "People Pastoral Engagement \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-pastoral-engagement-light-390.png",
+    "key": "register-people-pastoral-engagement",
+    "label": "People Pastoral Engagement \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-pastoral-life-events-light-1440.png",
+    "key": "register-people-pastoral-life-events",
+    "label": "People Pastoral Life Events \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-pastoral-life-events-light-390.png",
+    "key": "register-people-pastoral-life-events",
+    "label": "People Pastoral Life Events \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-pastoral-risk-light-1440.png",
+    "key": "register-people-pastoral-risk",
+    "label": "People Pastoral Risk \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-pastoral-risk-light-390.png",
+    "key": "register-people-pastoral-risk",
+    "label": "People Pastoral Risk \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-visitors-follow-up-light-1440.png",
+    "key": "register-people-visitors-follow-up",
+    "label": "People Visitors Follow Up \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-visitors-follow-up-light-390.png",
+    "key": "register-people-visitors-follow-up",
+    "label": "People Visitors Follow Up \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-people-visitors-light-1440.png",
+    "key": "register-people-visitors",
+    "label": "People Visitors \u00b7 Register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "register-people-visitors-light-390.png",
+    "key": "register-people-visitors",
+    "label": "People Visitors \u00b7 Register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "register-public-theme-check-dark-1440.png",
+    "key": "register-public-theme-check",
+    "label": "Public Theme Check \u00b7 Register",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "register-public-theme-check-dark-390.png",
+    "key": "register-public-theme-check",
+    "label": "Public Theme Check \u00b7 Register",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "risk-dark-1440.png",
+    "key": "risk",
+    "label": "Risk register",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "risk-dark-390.png",
+    "key": "risk",
+    "label": "Risk register",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "risk-light-1440.png",
+    "key": "risk",
+    "label": "Risk register",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "risk-light-390.png",
+    "key": "risk",
+    "label": "Risk register",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "role-dark-1440.png",
+    "key": "role",
+    "label": "Role permissions",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "role-dark-390.png",
+    "key": "role",
+    "label": "Role permissions",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "role-light-1440.png",
+    "key": "role",
+    "label": "Role permissions",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "role-light-390.png",
+    "key": "role",
+    "label": "Role permissions",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "scoring-dark-1440.png",
+    "key": "scoring",
+    "label": "Risk/engagement",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "scoring-dark-390.png",
+    "key": "scoring",
+    "label": "Risk/engagement",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "scoring-light-1440.png",
+    "key": "scoring",
+    "label": "Risk/engagement",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "scoring-light-390.png",
+    "key": "scoring",
+    "label": "Risk/engagement",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "segments-dark-1440.png",
+    "key": "segments",
+    "label": "People summaries",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "segments-dark-390.png",
+    "key": "segments",
+    "label": "People summaries",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "segments-light-1440.png",
+    "key": "segments",
+    "label": "People summaries",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "segments-light-390.png",
+    "key": "segments",
+    "label": "People summaries",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "sermon-dark-1440.png",
+    "key": "sermon",
+    "label": "Sermon",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "sermon-dark-390.png",
+    "key": "sermon",
+    "label": "Sermon",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "sermon-light-1440.png",
+    "key": "sermon",
+    "label": "Sermon",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "sermon-light-390.png",
+    "key": "sermon",
+    "label": "Sermon",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "service-dark-1440.png",
+    "key": "service",
+    "label": "Service",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "service-dark-390.png",
+    "key": "service",
+    "label": "Service",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "service-light-1440.png",
+    "key": "service",
+    "label": "Service",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "service-light-390.png",
+    "key": "service",
+    "label": "Service",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "settings-appearance-dark-1440.png",
+    "key": "settings-appearance",
+    "label": "settings-appearance",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "settings-appearance-dark-390.png",
+    "key": "settings-appearance",
+    "label": "settings-appearance",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "settings-security-dark-1440.png",
+    "key": "settings-security",
+    "label": "settings-security",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "settings-security-dark-390.png",
+    "key": "settings-security",
+    "label": "settings-security",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "submission-dark-1440.png",
+    "key": "submission",
+    "label": "Submission",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "submission-dark-390.png",
+    "key": "submission",
+    "label": "Submission",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "submission-light-1440.png",
+    "key": "submission",
+    "label": "Submission",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "submission-light-390.png",
+    "key": "submission",
+    "label": "Submission",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "team-dark-1440.png",
+    "key": "team",
+    "label": "Team member",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "team-dark-390.png",
+    "key": "team",
+    "label": "Team member",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "team-light-1440.png",
+    "key": "team",
+    "label": "Team member",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "team-light-390.png",
+    "key": "team",
+    "label": "Team member",
+    "theme": "light",
+    "width": "390"
+  },
+  {
+    "file": "visitor-dark-1440.png",
+    "key": "visitor",
+    "label": "Visitor",
+    "theme": "dark",
+    "width": "1440"
+  },
+  {
+    "file": "visitor-dark-390.png",
+    "key": "visitor",
+    "label": "Visitor",
+    "theme": "dark",
+    "width": "390"
+  },
+  {
+    "file": "visitor-light-1440.png",
+    "key": "visitor",
+    "label": "Visitor",
+    "theme": "light",
+    "width": "1440"
+  },
+  {
+    "file": "visitor-light-390.png",
+    "key": "visitor",
+    "label": "Visitor",
+    "theme": "light",
+    "width": "390"
+  }
+]

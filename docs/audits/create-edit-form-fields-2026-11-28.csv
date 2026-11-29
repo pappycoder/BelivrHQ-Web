@@ -1,0 +1,620 @@
+Family ID,Title,Label,Binding / ID,Control,Type,Picker,Required attribute / expression,Read only,Disabled expression,Min,Max,Min length,Max length,Step,Pattern,Accept,Multiple,Options,Conditions,Source file,Line
+F01,Member — create page,First name,firstName,RhfField,,,True,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,198
+F01,Member — create page,Last name,lastName,RhfField,,,True,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,199
+F01,Member — create page,Birthday,dateOfBirth,RhfField,date,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,200
+F01,Member — create page,Gender,gender,SelectField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,201
+F01,Member — create page,Email,email,RhfField,email,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,201
+F01,Member — create page,Phone,phone,RhfField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,202
+F01,Member — create page,WhatsApp,whatsappNumber,RhfField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,203
+F01,Member — create page,Address,address,RhfField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,204
+F01,Member — create page,City,city,RhfField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,205
+F01,Member — create page,State,state,RhfField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,206
+F01,Member — create page,Branch,branchId,SelectField,,,,,!isHq,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,206
+F01,Member — create page,,familyId,FormField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,207
+F01,Member — create page,,,FamilyCombobox,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel className=""text-sm"">Household</FormLabel> <FormControl> ",src/app/(paper)/people/members/new/page.tsx,214
+F01,Member — create page,Relationship,familyRelationship,SelectField,,,,,,,,,,,,,,[],"form.watch(""familyId"") ? ( <div className=""grid gap-3 sm:grid-cols-2""> ",src/app/(paper)/people/members/new/page.tsx,230
+F01,Member — create page,,isFamilyHead,FormField,,,,,,,,,,,,,,[],"form.watch(""familyId"") ? ( <div className=""grid gap-3 sm:grid-cols-2""> <SelectField name=""familyRelationship"" label=""Relationship"" options={RELATIONSHIP_OPTIONS} /> ",src/app/(paper)/people/members/new/page.tsx,231
+F01,Member — create page,,,Switch,,,,,,,,,,,,,,[],"({ field }) => ( <div className=""flex items-center justify-between rounded-lg border border-line px-3 py-2.5""> <span className=""text-sm"">Head of household</span> 
+form.watch(""familyId"") ? ( <div className=""grid gap-3 sm:grid-cols-2""> <SelectField name=""familyRelationship"" label=""Relationship"" options={RELATIONSHIP_OPTIONS} /> <FormField ",src/app/(paper)/people/members/new/page.tsx,237
+F01,Member — create page,,,CustomFieldsEditor,,,,,,,,,,,,,,[],customRows.length ? ( ,src/app/(paper)/people/members/new/page.tsx,261
+F01,Member — create page,,notes,FormField,,,,,,,,,,,,,,[],,src/app/(paper)/people/members/new/page.tsx,266
+F01,Member — create page,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormControl> ,src/app/(paper)/people/members/new/page.tsx,272
+F01,Member — create page,,,input,file,,,,,,,,,,,image/*,,[],,src/app/(paper)/people/members/new/page.tsx,304
+F02,Member — add/edit dialog,,firstName,FormField,,,True,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,222
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>First Name *</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,229
+F02,Member — add/edit dialog,,lastName,FormField,,,True,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,235
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Last Name *</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,242
+F02,Member — add/edit dialog,,email,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,251
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,258
+F02,Member — add/edit dialog,,phone,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,264
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Phone</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,271
+F02,Member — add/edit dialog,,whatsappNumber,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,280
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>WhatsApp Number</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,287
+F02,Member — add/edit dialog,,dateOfBirth,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,293
+F02,Member — add/edit dialog,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Date of Birth</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,300
+F02,Member — add/edit dialog,,gender,FormField,,,,,,,,,,,,,,"[{""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}, {""value"": ""other"", ""label"": ""Other""}]",,src/components/members/member-form-dialog.tsx,310
+F02,Member — add/edit dialog,,,Select,,,,,,,,,,,,,,"[{""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}, {""value"": ""other"", ""label"": ""Other""}]",({ field }) => ( <FormItem> <FormLabel>Gender</FormLabel> ,src/components/members/member-form-dialog.tsx,316
+F02,Member — add/edit dialog,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",,src/components/members/member-form-dialog.tsx,335
+F02,Member — add/edit dialog,,,Select,,,,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> ,src/components/members/member-form-dialog.tsx,341
+F02,Member — add/edit dialog,,address,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,367
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Address</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,374
+F02,Member — add/edit dialog,,city,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,382
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>City</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,389
+F02,Member — add/edit dialog,,state,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,395
+F02,Member — add/edit dialog,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>State</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,402
+F02,Member — add/edit dialog,,status,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",isEdit && ( ,src/components/members/member-form-dialog.tsx,411
+F02,Member — add/edit dialog,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]","({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> 
+isEdit && ( <FormField control={form.control} name=""status"" render={({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> ",src/components/members/member-form-dialog.tsx,417
+F02,Member — add/edit dialog,,notes,FormField,,,,,,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,441
+F02,Member — add/edit dialog,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/members/member-form-dialog.tsx,448
+F02,Member — add/edit dialog,,,CustomFieldsEditor,,,,,pending,,,,,,,,,[],,src/components/members/member-form-dialog.tsx,465
+F03,Visitor,,firstName,FormField,,,True,,,,,,,,,,,[],,src/components/visitors/visitor-form-dialog.tsx,235
+F03,Visitor,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>First Name *</FormLabel> <FormControl> ,src/components/visitors/visitor-form-dialog.tsx,242
+F03,Visitor,,lastName,FormField,,,,,,,,,,,,,,[],,src/components/visitors/visitor-form-dialog.tsx,248
+F03,Visitor,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Last Name</FormLabel> <FormControl> ,src/components/visitors/visitor-form-dialog.tsx,255
+F03,Visitor,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""visitor.branchId"", ""label"": ""{visitor.branchName ?? \""Current branch\""}""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",,src/components/visitors/visitor-form-dialog.tsx,263
+F03,Visitor,,,Select,,,,,pending || branchesQuery.isLoading,,,,,,,,,"[{""value"": ""visitor.branchId"", ""label"": ""{visitor.branchName ?? \""Current branch\""}""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]","isAdminHq ? ( 
+({ field }) => ( <FormItem> <FormLabel>Branch *</FormLabel> {isAdminHq ? ( ",src/components/visitors/visitor-form-dialog.tsx,270
+F03,Visitor,,,Input,,,,True,,,,,,,,,,[],"isAdminHq ? ( <Select value={field.value} onValueChange={field.onChange} disabled={pending || branchesQuery.isLoading} > 
+({ field }) => ( <FormItem> <FormLabel>Branch *</FormLabel> {isAdminHq ? ( <Select value={field.value} onValueCh",src/components/visitors/visitor-form-dialog.tsx,301
+F03,Visitor,,gender,FormField,,,,,,,,,,,,,,"[{""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}]",,src/components/visitors/visitor-form-dialog.tsx,341
+F03,Visitor,,,Select,,,,,,,,,,,,,,"[{""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}]",({ field }) => ( <FormItem> <FormLabel>Gender</FormLabel> ,src/components/visitors/visitor-form-dialog.tsx,347
+F03,Visitor,,phone,FormField,,,,,,,,,,,,,,[],,src/components/visitors/visitor-form-dialog.tsx,364
+F03,Visitor,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Phone</FormLabel> <FormControl> ,src/components/visitors/visitor-form-dialog.tsx,371
+F03,Visitor,,whatsappNumber,FormField,,,,,,,,,,,,,,[],,src/components/visitors/visitor-form-dialog.tsx,377
+F03,Visitor,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>WhatsApp Number</FormLabel> <FormControl> ,src/components/visitors/visitor-form-dialog.tsx,384
+F03,Visitor,,email,FormField,,,,,,,,,,,,,,[],!isEdit && ( ,src/components/visitors/visitor-form-dialog.tsx,393
+F03,Visitor,,,Input,email,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> <FormControl> 
+!isEdit && ( <FormField control={form.control} name=""email"" render={({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> ",src/components/visitors/visitor-form-dialog.tsx,400
+F03,Visitor,,assignedToId,FormField,,,,,,,,,,,,,,"[{""value"": ""none"", ""label"": ""Unassigned""}, {""value"": ""visitor.assignedToId!"", ""label"": ""{visitor.assignedToName || \""Current assignee\""}""}, {""value"": ""user.profileId"", ""label"": ""{user.firstName} {user.lastName}""}]",,src/components/visitors/visitor-form-dialog.tsx,413
+F03,Visitor,,,Select,,,,,pending || usersQuery.isLoading,,,,,,,,,"[{""value"": ""none"", ""label"": ""Unassigned""}, {""value"": ""visitor.assignedToId!"", ""label"": ""{visitor.assignedToName || \""Current assignee\""}""}, {""value"": ""user.profileId"", ""label"": ""{user.firstName} {user.lastName}""}]",({ field }) => ( <FormItem> <FormLabel>Assigned To</FormLabel> ,src/components/visitors/visitor-form-dialog.tsx,419
+F04,Convert visitor to member,,firstName,FormField,,,True,,,,,,,,,,,[],,src/components/visitors/convert-visitor-dialog.tsx,165
+F04,Convert visitor to member,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>First Name *</FormLabel> <FormControl> ,src/components/visitors/convert-visitor-dialog.tsx,172
+F04,Convert visitor to member,,lastName,FormField,,,True,,,,,,,,,,,[],,src/components/visitors/convert-visitor-dialog.tsx,178
+F04,Convert visitor to member,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Last Name *</FormLabel> <FormControl> ,src/components/visitors/convert-visitor-dialog.tsx,185
+F04,Convert visitor to member,,email,FormField,,,,,,,,,,,,,,[],,src/components/visitors/convert-visitor-dialog.tsx,194
+F04,Convert visitor to member,,,Input,email,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> <FormControl> ,src/components/visitors/convert-visitor-dialog.tsx,201
+F04,Convert visitor to member,,phone,FormField,,,,,,,,,,,,,,[],,src/components/visitors/convert-visitor-dialog.tsx,211
+F04,Convert visitor to member,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Phone</FormLabel> <FormControl> ,src/components/visitors/convert-visitor-dialog.tsx,218
+F04,Convert visitor to member,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",,src/components/visitors/convert-visitor-dialog.tsx,227
+F04,Convert visitor to member,,,Select,,,,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> ,src/components/visitors/convert-visitor-dialog.tsx,233
+F05,Family,,name,FormField,,,True,,,,,,,,,,,[],,src/components/families/family-form-dialog.tsx,144
+F05,Family,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Family Name *</FormLabel> <FormControl> ,src/components/families/family-form-dialog.tsx,151
+F05,Family,,headId,FormField,,,,,,,,,,,,,,[],,src/components/families/family-form-dialog.tsx,162
+F05,Family,,,MemberCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Head of Family</FormLabel> <FormControl> <div> ,src/components/families/family-form-dialog.tsx,170
+F06,Add family member,,memberId,FormField,,,True,,,,,,,,,,,[],,src/components/families/add-family-member-dialog.tsx,124
+F06,Add family member,,,MemberCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Member *</FormLabel> <FormControl> <div> ,src/components/families/add-family-member-dialog.tsx,132
+F06,Add family member,,relationship,FormField,,,True,,,,,,,,,,,"[{""value"": ""rel"", ""label"": ""{rel.charAt(0).toUpperCase() + rel.slice(1)}""}]",,src/components/families/add-family-member-dialog.tsx,158
+F06,Add family member,,,Select,,,,,,,,,,,,,,"[{""value"": ""rel"", ""label"": ""{rel.charAt(0).toUpperCase() + rel.slice(1)}""}]",({ field }) => ( <FormItem> <FormLabel>Relationship to Head *</FormLabel> ,src/components/families/add-family-member-dialog.tsx,164
+F06,Add family member,,isHead,FormField,,,,,,,,,,,,,,[],,src/components/families/add-family-member-dialog.tsx,183
+F06,Add family member,,,Switch,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <div className=""flex items-center justify-between rounded-md border p-3""> <div> <FormLabel>Head of Family</FormLabel> ",src/components/families/add-family-member-dialog.tsx,195
+F07,Branch/location,,name,FormField,,,True,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,161
+F07,Branch/location,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Branch Name *</FormLabel> <FormControl> ,src/components/branches/branch-form-dialog.tsx,168
+F07,Branch/location,,isHeadquarters,FormField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,175
+F07,Branch/location,,,Switch,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem className=""flex flex-row items-center justify-between rounded-lg border p-3""> <div className=""space-y-0.5""> <FormLabel>Headquarters</FormLabel> ",src/components/branches/branch-form-dialog.tsx,187
+F07,Branch/location,,address,FormField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,198
+F07,Branch/location,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Address</FormLabel> <FormControl> ,src/components/branches/branch-form-dialog.tsx,205
+F07,Branch/location,,city,FormField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,213
+F07,Branch/location,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>City</FormLabel> <FormControl> ,src/components/branches/branch-form-dialog.tsx,220
+F07,Branch/location,,state,StateSelectField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,226
+F07,Branch/location,,country,CountrySelectField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,234
+F07,Branch/location,,phone,FormField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,235
+F07,Branch/location,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Phone</FormLabel> <FormControl> ,src/components/branches/branch-form-dialog.tsx,242
+F07,Branch/location,,email,FormField,,,,,,,,,,,,,,[],,src/components/branches/branch-form-dialog.tsx,248
+F07,Branch/location,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> <FormControl> ,src/components/branches/branch-form-dialog.tsx,255
+F08,Department,,name,FormField,,,True,,,,,,,,,,,[],,src/components/departments/department-form-dialog.tsx,196
+F08,Department,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Department Name *</FormLabel> <FormControl> ,src/components/departments/department-form-dialog.tsx,203
+F08,Department,,parentId,FormField,,,,,,,,,,,,,,"[{""value"": ""d.id"", ""label"": ""{d.name}""}]",,src/components/departments/department-form-dialog.tsx,210
+F08,Department,,,Select,,,,,parentOptions.length === 0,,,,,,,,,"[{""value"": ""d.id"", ""label"": ""{d.name}""}]",({ field }) => ( <FormItem> <FormLabel>Parent Department</FormLabel> ,src/components/departments/department-form-dialog.tsx,216
+F08,Department,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""b.branchId"", ""label"": ""{b.name}""}]",,src/components/departments/department-form-dialog.tsx,247
+F08,Department,,,Select,,,,,branchLocked,,,,,,,,,"[{""value"": ""b.branchId"", ""label"": ""{b.name}""}]",({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> ,src/components/departments/department-form-dialog.tsx,253
+F08,Department,,headMemberId,FormField,,,,,,,,,,,,,,[],,src/components/departments/department-form-dialog.tsx,281
+F08,Department,,,MemberCombobox,,,,,lockedLeaderBranch || !selectedBranchId,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Head</FormLabel> <FormControl> ,src/components/departments/department-form-dialog.tsx,288
+F08,Department,,description,FormField,,,,,,,,,,,,,,[],,src/components/departments/department-form-dialog.tsx,311
+F08,Department,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/departments/department-form-dialog.tsx,318
+F09,Add department member,,,MemberCombobox,,,,,,,,,,,,,,[],"canManage ? ( <Dialog open={addOpen} onOpenChange={setAddOpen}> <DialogTrigger asChild> <Button className=""h-8 rounded-full text-sm"" variant=""",src/components/departments/department-detail-content.tsx,295
+F09,Add department member,,,Select,,,,,,,,,,,,,,"[{""value"": ""member"", ""label"": ""Member""}, {""value"": ""leader"", ""label"": ""Leader""}, {""value"": ""assistant_leader"", ""label"": ""Assistant Leader""}]","canManage ? ( <Dialog open={addOpen} onOpenChange={setAddOpen}> <DialogTrigger asChild> <Button className=""h-8 rounded-full text-sm"" variant=""",src/components/departments/department-detail-content.tsx,310
+F10,Cell group,,name,FormField,,,True,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,211
+F10,Cell group,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Name *</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,218
+F10,Cell group,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""b.branchId"", ""label"": ""{b.name}""}]",,src/components/departments/cell-group-form-dialog.tsx,226
+F10,Cell group,,,Select,,,,,lockedLeaderBranch,,,,,,,,,"[{""value"": ""b.branchId"", ""label"": ""{b.name}""}]",({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> ,src/components/departments/cell-group-form-dialog.tsx,232
+F10,Cell group,,leaderId,FormField,,,,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,255
+F10,Cell group,,,MemberCombobox,,,,,lockedLeaderBranch,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Leader</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,262
+F10,Cell group,,meetingDay,FormField,,,,,,,,,,,,,,"[{""value"": ""day"", ""label"": ""{day}""}]",,src/components/departments/cell-group-form-dialog.tsx,285
+F10,Cell group,,,Select,,,,,,,,,,,,,,"[{""value"": ""day"", ""label"": ""{day}""}]",({ field }) => ( <FormItem> <FormLabel>Meeting Day</FormLabel> ,src/components/departments/cell-group-form-dialog.tsx,291
+F10,Cell group,,meetingTime,FormField,,,,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,313
+F10,Cell group,,,Input,time,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Meeting Time</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,320
+F10,Cell group,,address,FormField,,,,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,332
+F10,Cell group,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Address</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,339
+F10,Cell group,,latitude,FormField,,,,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,351
+F10,Cell group,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Latitude</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,358
+F10,Cell group,,longitude,FormField,,,,,,,,,,,,,,[],,src/components/departments/cell-group-form-dialog.tsx,365
+F10,Cell group,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Longitude</FormLabel> <FormControl> ,src/components/departments/cell-group-form-dialog.tsx,372
+F11,Add cell-group member,Member,`${formFieldId}-field-1`,MemberCombobox,,,,,,,,,,,,,,[],,src/components/departments/cell-group-member-dialog.tsx,95
+F11,Add cell-group member,,,Select,,,,,,,,,,,,,,"[{""value"": ""member"", ""label"": ""Member""}, {""value"": ""leader"", ""label"": ""Leader""}, {""value"": ""assistant_leader"", ""label"": ""Assistant Leader""}]",,src/components/departments/cell-group-member-dialog.tsx,106
+F12,Invite user / change role,,firstName,FormField,,,True,,,,,,,,,,,[],"mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,197
+F12,Invite user / change role,,,Input,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel>First Name</FormLabel> <FormControl> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,204
+F12,Invite user / change role,,lastName,FormField,,,True,,,,,,,,,,,[],"mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,210
+F12,Invite user / change role,,,Input,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel>Last Name</FormLabel> <FormControl> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,217
+F12,Invite user / change role,,email,FormField,,,True,,,,,,,,,,,[],"mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,225
+F12,Invite user / change role,,,Input,email,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel>Email</FormLabel> <FormControl> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,232
+F12,Invite user / change role,,phone,FormField,,,,,,,,,,,,,,[],"mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,239
+F12,Invite user / change role,,,Input,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel>Phone (Optional)</FormLabel> <FormControl> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,246
+F12,Invite user / change role,,role,FormField,,,True,,,,,,,,,,,"[{""value"": ""role.value"", ""label"": ""{role.label}""}]","mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,253
+F12,Invite user / change role,,,Select,,,,,isPending,,,,,,,,,"[{""value"": ""role.value"", ""label"": ""{role.label}""}]","({ field }) => ( <FormItem> <FormLabel>Role</FormLabel> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,259
+F12,Invite user / change role,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name} {branch.isHeadquarters ? \"" (HQ)\"" : \""\""}""}]","mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,278
+F12,Invite user / change role,,,Select,,,,,isPending || branchQuery.isLoading || !profile?.isAdminHq,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name} {branch.isHeadquarters ? \"" (HQ)\"" : \""\""}""}]","({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,284
+F12,Invite user / change role,,role,FormField,,,True,,,,,,,,,,,"[{""value"": ""role.value"", ""label"": ""{role.label}""}]","mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,335
+F12,Invite user / change role,,,Select,,,,,,,,,,,,,,"[{""value"": ""role.value"", ""label"": ""{role.label}""}]","({ field }) => ( <FormItem> <FormLabel>Role</FormLabel> 
+mode === ""invite"" ? ( <Form {...inviteForm}> <ValidatedForm schemaValidation onSubmit={inviteForm.handleSubmit(handleInviteSubmit)} className=""space-y-4"" > <FormSec",src/components/users/user-form-dialog.tsx,341
+F13,Team account details,,,Input,,,,,,,,,,,,,,[],"editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,183
+F13,Team account details,,,Input,,,,,,,,,,,,,,[],"editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,190
+F13,Team account details,,,Input,email,,,,,,,,,,,,,[],"editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,197
+F13,Team account details,,,Input,,,,,,,,,,,,,,[],"editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,206
+F13,Team account details,,,Select,,,,,,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name} {branch.isHeadquarters ? \"" (HQ)\"" : \""\""}""}]","editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,214
+F13,Team account details,,,Select,,,,,,,,,,,,,,"[{""value"": ""active"", ""label"": ""Active""}, {""value"": ""inactive"", ""label"": ""Inactive""}]","editing && canUpdate ? ( <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <RequiredFieldsNotice className=""col-span-full"" /> <div className=""space-y-1.5""> <label className=""text",src/components/users/user-detail-content.tsx,235
+F14,Create custom role,,label,FormField,,,True,,,,,,,,,,,[],,src/components/roles/create-role-dialog.tsx,112
+F14,Create custom role,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Role Name</FormLabel> <FormControl> ,src/components/roles/create-role-dialog.tsx,119
+F14,Create custom role,,description,FormField,,,,,,,,,,,,,,[],,src/components/roles/create-role-dialog.tsx,130
+F14,Create custom role,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/roles/create-role-dialog.tsx,137
+F15,Role permission matrix,,,Checkbox,,,,,locked || isBlocked,,,,,,,,,[],,src/components/roles/permission-matrix-editor.tsx,79
+F15,Role permission matrix,,,Input,,,,,,,,,,,,,,[],,src/components/roles/permission-matrix-editor.tsx,151
+F16,Service/gathering,Name,`${formFieldId}-field-1`,Input,,,True,,,,,,,,,,,[],,src/components/attendance/service-form-dialog.tsx,207
+F16,Service/gathering,Category,`${formFieldId}-field-2`,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Mixed""}, {""value"": ""c.value"", ""label"": ""{c.label}""}]",,src/components/attendance/service-form-dialog.tsx,211
+F16,Service/gathering,Day,`${formFieldId}-field-4`,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Any day""}, {""value"": ""i"", ""label"": ""{d}""}]","draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,234
+F16,Service/gathering,Starts,`${formFieldId}-field-5`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,241
+F16,Service/gathering,Ends,`${formFieldId}-field-6`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,245
+F16,Service/gathering,From (optional),`${formFieldId}-field-7`,Input,date,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,249
+F16,Service/gathering,Until (optional),`${formFieldId}-field-8`,Input,date,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,253
+F16,Service/gathering,Date,`${formFieldId}-field-9`,Input,date,wheel,True,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,260
+F16,Service/gathering,Starts,`${formFieldId}-field-10`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,264
+F16,Service/gathering,Ends,`${formFieldId}-field-11`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,268
+F16,Service/gathering,Start date,`${formFieldId}-field-12`,Input,date,wheel,True,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,275
+F16,Service/gathering,End date,`${formFieldId}-field-13`,Input,date,wheel,True,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,279
+F16,Service/gathering,Starts,`${formFieldId}-field-14`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,283
+F16,Service/gathering,Ends,`${formFieldId}-field-15`,Input,time,wheel,,,,,,,,,,,,[],"draft.recurrence === ""weekly"" ? ( <div className=""grid grid-cols-2 gap-3""> <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-4`} className=""text-sm"">Day</Label> ",src/components/attendance/service-form-dialog.tsx,287
+F16,Service/gathering,Branch,`${formFieldId}-field-16`,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select a branch""}, {""value"": ""b.branchId"", ""label"": ""{b.name}""}]","isHq ? ( <div className=""space-y-1.5""> <Label htmlFor={`${formFieldId}-field-16`} required className=""text-sm"">Branch</Label> ",src/components/attendance/service-form-dialog.tsx,294
+F16,Service/gathering,,,Switch,,,,,,,,,,,,,,[],,src/components/attendance/service-form-dialog.tsx,302
+F17,Event — create page,Title,new-event-title,Input,,,True,,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,156
+F17,Event — create page,Description,new-event-description,Textarea,,,,,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,179
+F17,Event — create page,Starts,new-event-start,Input,datetime-local,wheel,True,,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,216
+F17,Event — create page,"{form.recurrence === ""one_time"" ? ""Ends (same day)"" : form.recurrence === ""multi_day"" ? ""Ends"" : ""Until (optional)""}",new-event-end,Input,datetime-local,wheel,"form.recurrence === ""multi_day""",,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,226
+F17,Event — create page,Location,new-event-location,Input,,,,,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,230
+F17,Event — create page,Capacity,new-event-capacity,Input,number,,,,,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,234
+F17,Event — create page,Branch,new-event-branch,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select a branch""}, {""value"": ""b.branchId"", ""label"": ""{b.name}""}]","isHq ? ( <div className=""new-event-tour-branch space-y-1.5 sm:col-span-2""> <Label required className=""text-sm"" htmlFor=""new-event-branch"">Branch</Label> 
+!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,239
+F17,Event — create page,,,Switch,,,,,!canCreatePaidEvents,,,,,,,,,[],"!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,257
+F17,Event — create page,Price,new-event-price,Input,number,,,,,,,,,,,,,[],"!form.isFree ? ( <div className=""mt-3 grid gap-4 sm:grid-cols-2""> <div className=""new-event-tour-price space-y-1.5""> <Label className=""text-sm"" htmlFor=""new-event-price"">Price</Label> 
+!canCreate ? ( <p className=""rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-soft""> Your role can view the calendar but not create events. </p> ) : ( <GuidedRecordForm onS",src/app/(paper)/gatherings/events/new/page.tsx,264
+F18,Event — edit page,Title,edit-event-title,Input,,,True,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,196
+F18,Event — edit page,Description,edit-event-description,Textarea,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,219
+F18,Event — edit page,Starts,edit-event-start,Input,datetime-local,wheel,True,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,255
+F18,Event — edit page,"{form.recurrence === ""one_time"" ? ""Ends (same day)"" : form.recurrence === ""multi_day"" ? ""Ends"" : ""Until (optional)""}",edit-event-end,Input,datetime-local,wheel,"form.recurrence === ""multi_day""",,,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,265
+F18,Event — edit page,Location,edit-event-location,Input,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,269
+F18,Event — edit page,Capacity,edit-event-capacity,Input,,,,,!canCreatePaidEvents,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,273
+F18,Event — edit page,,,Switch,,,,,!canCreatePaidEvents,,,,,,,,,[],,src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,280
+F18,Event — edit page,Ticket price (₦),edit-event-price,Input,,,,,!canCreatePaidEvents,,,,,,,,,[],"!form.isFree ? ( <div className=""mt-3 space-y-1.5""> <Label className=""text-sm"" htmlFor=""edit-event-price"">Ticket price (₦)</Label> ",src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,286
+F18,Event — edit page,,edit-event-branch,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select a branch""}, {""value"": ""b.branchId"", ""label"": ""{b.name}""}]","isHq ? ( <SectionCard eyebrow=""Home"" title={<span>Branch <RequiredIndicator /></span>}> ",src/app/(paper)/gatherings/events/[eventId]/edit/page.tsx,294
+F19,Register event attendee,,,MemberCombobox,,,,,registration.isPending,,,,,,,,,[],,src/components/events/register-attendee-button.tsx,109
+F20,Assign ticket manually,,,MemberCombobox,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/tickets/page.tsx,233
+F20,Assign ticket manually,,,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""General (no tier)""}, {""value"": ""t.id"", ""label"": ""{t.name} \u00b7 {formatNaira(t.price)}""}]","paidEvent && (tiers.data ?? []).length ? ( <div className=""space-y-1.5""> <p className=""text-sm font-medium"">Tier</p> ",src/app/(paper)/gatherings/events/tickets/page.tsx,242
+F21,Ticket tier,Tier name,`${formFieldId}-field-1`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/tiers/page.tsx,293
+F21,Ticket tier,Price (₦),`${formFieldId}-field-2`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/tiers/page.tsx,298
+F21,Ticket tier,Capacity (optional),`${formFieldId}-field-3`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/tiers/page.tsx,302
+F21,Ticket tier,Note (optional),`${formFieldId}-field-4`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/gatherings/events/tiers/page.tsx,307
+F22,Cell-group meeting attendance,Meeting Date *,meeting-date,Input,date,wheel,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,190
+F22,Cell-group meeting attendance,,,Select,,,,,,,,,,,,,,"[{""value"": ""s.value"", ""label"": ""{s.label}""}]",,src/components/departments/cell-group-attendance-dialog.tsx,199
+F22,Cell-group meeting attendance,,,VisitorCombobox,,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,237
+F22,Cell-group meeting attendance,First Name *,new-first-name,Input,,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,261
+F22,Cell-group meeting attendance,Last Name,new-last-name,Input,,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,275
+F22,Cell-group meeting attendance,Phone,new-phone,Input,,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,286
+F22,Cell-group meeting attendance,Email,new-email,Input,email,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,297
+F22,Cell-group meeting attendance,Notes,attendance-notes,Input,,,,,,,,,,,,,,[],,src/components/departments/cell-group-attendance-dialog.tsx,327
+F23,Department meeting attendance,,,Input,date,wheel,True,,,,,,,,,,,[],,src/components/departments/department-attendance-panel.tsx,111
+F23,Department meeting attendance,,,Input,,,True,,,,,,200,,,,,[],"mode === ""visitor"" && ( <Label className=""grid gap-2""> Visitor name ",src/components/departments/department-attendance-panel.tsx,139
+F23,Department meeting attendance,,,select,,,,,,,,,,,,,,"[{""value"": ""value"", ""label"": ""{formatStatusLabel(value)}""}]",,src/components/departments/department-attendance-panel.tsx,150
+F23,Department meeting attendance,,,Input,,,,,,,,,1000,,,,,[],,src/components/departments/department-attendance-panel.tsx,165
+F24,Reported headcount,From date,`headcount-filter-${fieldId}-from`,Input,date,popover,,,!!filters.startDate,,dateDraft.to || undefined,,,,,,,[],"canRead && showRecords && ( <CardContent className=""space-y-3 px-4""> <ListToolbar role=""group"" aria-label=""Headcount record filters""> <Popover open={dateFilterOpen} onOpenChange={(va",src/components/attendance/general-attendance-panel.tsx,820
+F24,Reported headcount,To date,`headcount-filter-${fieldId}-to`,Input,date,popover,,,!!filters.endDate,dateDraft.from || undefined,,,,,,,,[],"canRead && showRecords && ( <CardContent className=""space-y-3 px-4""> <ListToolbar role=""group"" aria-label=""Headcount record filters""> <Popover open={dateFilterOpen} onOpenChange={(va",src/components/attendance/general-attendance-panel.tsx,839
+F25,Service walk-in,,,CheckInDatePicker,,,,,!activeService || saving,,,,,,,,,[],"<div className=""flex flex-wrap items-center gap-2""> ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,348
+F25,Service walk-in,,,select,,,,,saving,,,,,,,,,"[{""value"": ""service.serviceId"", ""label"": ""{service.name}""}, {""label"": ""No active services""}]","<div className=""flex flex-wrap items-center gap-2""> <CheckInDatePicker value={attendanceDate} onChange={(date) => changeContext(() => setAttendanceDate(date))} occursOn={occursOn} ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,354
+F25,Service walk-in,,,Input,,,True,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {roster.isError ? ( <div role=""alert"" className=""p-4 text-sm""> The roster could not be loaded.{"" ""} ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,555
+F25,Service walk-in,,,Input,,,True,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {roster.isError ? ( <div role=""alert"" className=""p-4 text-sm""> The roster could not be loaded.{"" ""} ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,571
+F25,Service walk-in,,,Input,,,,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {roster.isError ? ( <div role=""alert"" className=""p-4 text-sm""> The roster could not be loaded.{"" ""} ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,585
+F25,Service walk-in,,,Input,,,,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {roster.isError ? ( <div role=""alert"" className=""p-4 text-sm""> The roster could not be loaded.{"" ""} ",src/app/(paper)/gatherings/attendance/check-in/page.tsx,599
+F26,Event walk-in,Event date,,CheckInDatePicker,,,,,!activeEvent || saving,,,,,,,,,[],"<div className=""flex flex-wrap items-center gap-2""> <PageTour page=""Event check-in"" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && events.isSuccess && (!activeId || (registrations.isSu",src/app/(paper)/gatherings/events/check-in/page.tsx,262
+F26,Event walk-in,Choose event,,EventPicker,,,,,saving,,,,,,,,,[],"<div className=""flex flex-wrap items-center gap-2""> <PageTour page=""Event check-in"" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && events.isSuccess && (!activeId || (registrations.isSu",src/app/(paper)/gatherings/events/check-in/page.tsx,270
+F26,Event walk-in,First name,event-walkin-firstName,Input,,,True,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {registrations.isError ? <div role=""alert"" className=""p-4 text-sm"">The roster could not be loaded. <Button type=""button"" variant=""outline"" onClick={() => r
+activeEvent ? <div className=""event-checkin-tour-workspace""> <AttendanceWorkspace name={activeEvent?.title ?? ""Choose a gathering""} scope=""Event"" canSeeHeadcount={canSeeReported} busy={saving}> <TabsContent value=""individual"" ",src/app/(paper)/gatherings/events/check-in/page.tsx,325
+F26,Event walk-in,Last name,event-walkin-lastName,Input,,,True,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {registrations.isError ? <div role=""alert"" className=""p-4 text-sm"">The roster could not be loaded. <Button type=""button"" variant=""outline"" onClick={() => r
+activeEvent ? <div className=""event-checkin-tour-workspace""> <AttendanceWorkspace name={activeEvent?.title ?? ""Choose a gathering""} scope=""Event"" canSeeHeadcount={canSeeReported} busy={saving}> <TabsContent value=""individual"" ",src/app/(paper)/gatherings/events/check-in/page.tsx,329
+F26,Event walk-in,Phone,event-walkin-phone,Input,,,True,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {registrations.isError ? <div role=""alert"" className=""p-4 text-sm"">The roster could not be loaded. <Button type=""button"" variant=""outline"" onClick={() => r
+activeEvent ? <div className=""event-checkin-tour-workspace""> <AttendanceWorkspace name={activeEvent?.title ?? ""Choose a gathering""} scope=""Event"" canSeeHeadcount={canSeeReported} busy={saving}> <TabsContent value=""individual"" ",src/app/(paper)/gatherings/events/check-in/page.tsx,333
+F26,Event walk-in,Email (optional),event-walkin-email,Input,,,,,,,,,,,,,,[],"tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {registrations.isError ? <div role=""alert"" className=""p-4 text-sm"">The roster could not be loaded. <Button type=""button"" variant=""outline"" onClick={() => r
+activeEvent ? <div className=""event-checkin-tour-workspace""> <AttendanceWorkspace name={activeEvent?.title ?? ""Choose a gathering""} scope=""Event"" canSeeHeadcount={canSeeReported} busy={saving}> <TabsContent value=""individual"" ",src/app/(paper)/gatherings/events/check-in/page.tsx,337
+F26,Event walk-in,Gender (optional),event-walkin-gender,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Not said""}, {""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}]","tab === ""roster"" ? ( <div className=""paper-card rounded-2xl""> {registrations.isError ? <div role=""alert"" className=""p-4 text-sm"">The roster could not be loaded. <Button type=""button"" variant=""outline"" onClick={() => r
+activeEvent ? <div className=""event-checkin-tour-workspace""> <AttendanceWorkspace name={activeEvent?.title ?? ""Choose a gathering""} scope=""Event"" canSeeHeadcount={canSeeReported} busy={saving}> <TabsContent value=""individual"" ",src/app/(paper)/gatherings/events/check-in/page.tsx,341
+F27,Named attendance roster editor,,,Checkbox,,,,,!editable || busy || !available.length,,,,,,,,,[],"[ { id: ""draft-selection"", label: """", hideable: false, width: 44, header: ",src/components/attendance/attendance-roster-table.tsx,133
+F27,Named attendance roster editor,,,Checkbox,,,,,!editable || busy || row.recorded,,,,,,,,,[],"[ { id: ""draft-selection"", label: """", hideable: false, width: 44, header: <Checkbox aria-label=""Select all visible people"" disabled={!editable || busy || !available.length} checked={allSelected ? true : anySelected ? """,src/components/attendance/attendance-roster-table.tsx,134
+F28,Meeting attendance table — supporting view,,,Select,,,,,,,,,,,,,,"[{""value"": ""all"", ""label"": ""All attendees""}, {""value"": ""Member"", ""label"": ""Members""}, {""value"": ""Visitor"", ""label"": ""Visitors""}]",,src/components/departments/meeting-attendance-table.tsx,131
+F28,Meeting attendance table — supporting view,,,Select,,,,,,,,,,,,,,"[{""value"": ""all"", ""label"": ""All statuses""}, {""value"": ""value"", ""label"": ""{formatStatusLabel(value)}""}]",,src/components/departments/meeting-attendance-table.tsx,150
+F28,Meeting attendance table — supporting view,,,Select,,,,,,,,,,,,,,"[{""value"": ""date"", ""label"": ""Meeting date""}, {""value"": ""attendee"", ""label"": ""Attendee name""}, {""value"": ""type"", ""label"": ""Attendee type""}, {""value"": ""status"", ""label"": ""Status""}]",,src/components/departments/meeting-attendance-table.tsx,172
+F28,Meeting attendance table — supporting view,,,Input,date,popover,,,,,,,,,,,,[],,src/components/departments/meeting-attendance-table.tsx,198
+F29,Record giving,,,Input,date,wheel,True,,pending,,,,,,,,,[],,src/components/giving/record-cash-dialog.tsx,265
+F29,Record giving,,,AvailableSelect,,,,,!profile?.isAdminHq || branchesQuery.isLoading,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}, {""value"": ""profile.branchId"", ""label"": ""{profile.branch?.name ?? \""Your branch\""}""}]",,src/components/giving/record-cash-dialog.tsx,276
+F29,Record giving,,,Input,number,,,,,1,,,,,,,,[],,src/components/giving/record-cash-dialog.tsx,317
+F29,Record giving,,,Select,,,,,,,,,,,,,,"[{""value"": ""cash"", ""label"": ""Cash""}, {""value"": ""bank_transfer"", ""label"": ""Bank transfer""}]",,src/components/giving/record-cash-dialog.tsx,328
+F29,Record giving,,,Select,,,,,,,,,,,,,,"[{""value"": ""c.categoryId"", ""label"": ""{c.name}""}, {""value"": ""OVERALL_TOTAL_VALUE"", ""label"": ""{OVERALL_TOTAL_CATEGORY} (day/event total)""}, {""value"": ""__new_category__"", ""label"": ""+ Add new category\u2026""}]",,src/components/giving/record-cash-dialog.tsx,347
+F29,Record giving,,,Input,,,,,,,,,,,,,,[],"categorySelectValue === ""__new_category__"" && ( ",src/components/giving/record-cash-dialog.tsx,374
+F29,Record giving,,,MemberCombobox,,,,,!branchId,,,,,,,,,[],"linkTo === ""member"" && ( <div className=""pt-1""> ",src/components/giving/record-cash-dialog.tsx,411
+F29,Record giving,,,AvailableSelect,,,,,servicesQuery.isLoading,,,,,,,,,"[{""value"": ""s.serviceId"", ""label"": ""{s.name}""}]","linkTo === ""service"" && ( ",src/components/giving/record-cash-dialog.tsx,421
+F29,Record giving,,,AvailableSelect,,,,,eventsQuery.isLoading,,,,,,,,,"[{""value"": ""ev.eventId"", ""label"": ""{ev.title}""}]","linkTo === ""event"" && ( ",src/components/giving/record-cash-dialog.tsx,446
+F29,Record giving,,,Textarea,,,,,,,,,,,,,,[],,src/components/giving/record-cash-dialog.tsx,475
+F30,Recurring giving,,,AvailableSelect,,,,, !profile?.isAdminHq || branches.isLoading || mutation.isPending ,,,,,,,,,"[{""value"": ""branch.branchId"", ""label"": ""{branch.name}""}, {""value"": ""branchId"", ""label"": ""{profile?.branch?.name ?? \""Your branch\""}""}]",,src/components/giving/recurring-giving-dialog.tsx,157
+F30,Recurring giving,Member,`${formFieldId}-field-2`,MemberCombobox,,,,,!branchId || mutation.isPending,,,,,,,,,[],,src/components/giving/recurring-giving-dialog.tsx,197
+F30,Recurring giving,,,AvailableSelect,,,,, !branchId || categories.isLoading || mutation.isPending ,,,,,,,,,"[{""value"": ""category.categoryId"", ""label"": ""{category.name}""}]",,src/components/giving/recurring-giving-dialog.tsx,215
+F30,Recurring giving,Payer email,recurring-email,Input,email,,True,,mutation.isPending,,,,,,,,,[],,src/components/giving/recurring-giving-dialog.tsx,252
+F30,Recurring giving,Amount (NGN),recurring-amount,Input,number,,True,,mutation.isPending,100,,,,0.01,,,,[],,src/components/giving/recurring-giving-dialog.tsx,263
+F30,Recurring giving,,,Select,,,,,mutation.isPending,,,,,,,,,"[{""value"": ""value"", ""label"": ""{value.charAt(0).toUpperCase() + value.slice(1)}""}]",,src/components/giving/recurring-giving-dialog.tsx,276
+F31,Cell-group meeting giving,Meeting date,group-giving-meeting,Input,date,wheel,True,,mutation.isPending,,,,,,,,,[],,src/components/giving/cell-group-giving-panel.tsx,73
+F31,Cell-group meeting giving,Combined group total (NGN),group-giving-amount,Input,number,,True,,mutation.isPending,1,,,,0.01,,,,[],,src/components/giving/cell-group-giving-panel.tsx,74
+F31,Cell-group meeting giving,,,Select,,,,,mutation.isPending,,,,,,,,,"[{""value"": ""category.categoryId"", ""label"": ""{category.name}""}]",,src/components/giving/cell-group-giving-panel.tsx,75
+F31,Cell-group meeting giving,,,Select,,,,,mutation.isPending,,,,,,,,,"[{""value"": ""cash"", ""label"": ""Cash""}, {""value"": ""bank_transfer"", ""label"": ""Bank transfer""}]",,src/components/giving/cell-group-giving-panel.tsx,76
+F31,Cell-group meeting giving,Notes,group-giving-notes,Input,,,,,mutation.isPending,,,,,,,,,[],,src/components/giving/cell-group-giving-panel.tsx,77
+F32,Giving fund/category,Category name,`${formFieldId}-field-1`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/giving/funds/page.tsx,371
+F32,Giving fund/category,Purpose (optional),`${formFieldId}-field-2`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/giving/funds/page.tsx,380
+F33,Asset record,,name,FormField,,,True,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,259
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Asset Name *</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,266
+F33,Asset record,,assetTag,FormField,,,True,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,272
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Asset Tag *</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,279
+F33,Asset record,,categoryId,FormField,,,,,,,,,,,,,,"[{""value"": ""category.id"", ""label"": ""{category.name}""}]",,src/components/assets/asset-form-dialog.tsx,285
+F33,Asset record,,,Select,,,,,,,,,,,,,,"[{""value"": ""category.id"", ""label"": ""{category.name}""}]",({ field }) => ( <FormItem> <FormLabel>Category</FormLabel> ,src/components/assets/asset-form-dialog.tsx,291
+F33,Asset record,,brand,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,309
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Brand</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,316
+F33,Asset record,,model,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,322
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Model</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,329
+F33,Asset record,,serialNumber,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,335
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Serial Number</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,342
+F33,Asset record,,description,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,349
+F33,Asset record,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,356
+F33,Asset record,,,AssetImageField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,368
+F33,Asset record,,branchId,FormField,,,True,,,,,,,,,,,"[{""value"": ""all"", ""label"": ""All branches""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",,src/components/assets/asset-form-dialog.tsx,382
+F33,Asset record,,,Select,,,,,!profile?.isAdminHq,,,,,,,,,"[{""value"": ""all"", ""label"": ""All branches""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",({ field }) => ( <FormItem> <FormLabel>Branch</FormLabel> ,src/components/assets/asset-form-dialog.tsx,388
+F33,Asset record,,departmentId,FormField,,,,,,,,,,,,,,"[{""value"": ""dept.id"", ""label"": ""{dept.name}""}]",,src/components/assets/asset-form-dialog.tsx,424
+F33,Asset record,,,Select,,,,,,,,,,,,,,"[{""value"": ""dept.id"", ""label"": ""{dept.name}""}]",({ field }) => ( <FormItem> <FormLabel>Department</FormLabel> ,src/components/assets/asset-form-dialog.tsx,430
+F33,Asset record,,custodianId,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,448
+F33,Asset record,,,MemberCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Custodian</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,455
+F33,Asset record,,location,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,475
+F33,Asset record,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Storage Location</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,482
+F33,Asset record,,condition,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/assets/asset-form-dialog.tsx,488
+F33,Asset record,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Condition</FormLabel> ,src/components/assets/asset-form-dialog.tsx,494
+F33,Asset record,,status,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",isEdit && ( ,src/components/assets/asset-form-dialog.tsx,513
+F33,Asset record,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]","({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> 
+isEdit && ( <FormField control={form.control} name=""status"" render={({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> ",src/components/assets/asset-form-dialog.tsx,519
+F33,Asset record,,purchaseDate,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,542
+F33,Asset record,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Purchase Date</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,549
+F33,Asset record,,purchasePrice,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,555
+F33,Asset record,,,Input,number,,,,,0,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Purchase Price (₦)</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,562
+F33,Asset record,,currentValue,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,573
+F33,Asset record,,,Input,number,,,,,0,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Current Value (₦)</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,580
+F33,Asset record,,salvageValue,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,591
+F33,Asset record,,,Input,number,,,,,0,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Salvage Value (₦)</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,598
+F33,Asset record,,usefulLifeYears,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,604
+F33,Asset record,,,Input,number,,,,,1,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Useful Life (years)</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,611
+F33,Asset record,,depreciationMethod,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/assets/asset-form-dialog.tsx,617
+F33,Asset record,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Depreciation Method</FormLabel> ,src/components/assets/asset-form-dialog.tsx,623
+F33,Asset record,,notes,FormField,,,,,,,,,,,,,,[],,src/components/assets/asset-form-dialog.tsx,646
+F33,Asset record,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/assets/asset-form-dialog.tsx,653
+F34,Asset category,,name,FormField,,,True,,,,,,,,,,,[],,src/components/assets/category-form-dialog.tsx,140
+F34,Asset category,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Category Name *</FormLabel> <FormControl> ,src/components/assets/category-form-dialog.tsx,147
+F34,Asset category,,description,FormField,,,,,,,,,,,,,,[],,src/components/assets/category-form-dialog.tsx,153
+F34,Asset category,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/assets/category-form-dialog.tsx,160
+F35,Loan asset,,borrowerMemberId,FormField,,,,,,,,,,,,,,[],,src/components/assets/loan-form-dialog.tsx,136
+F35,Loan asset,,,MemberCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Borrower (Member)</FormLabel> <FormControl> ,src/components/assets/loan-form-dialog.tsx,143
+F35,Loan asset,,borrowedByName,FormField,,,,,,,,,,,,,,[],,src/components/assets/loan-form-dialog.tsx,162
+F35,Loan asset,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Or Borrower (External)</FormLabel> <FormControl> ,src/components/assets/loan-form-dialog.tsx,169
+F35,Loan asset,,expectedReturnDate,FormField,,,True,,,,,,,,,,,[],,src/components/assets/loan-form-dialog.tsx,181
+F35,Loan asset,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Expected Return Date *</FormLabel> <FormControl> ,src/components/assets/loan-form-dialog.tsx,188
+F35,Loan asset,,conditionBefore,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/assets/loan-form-dialog.tsx,194
+F35,Loan asset,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Condition Before</FormLabel> ,src/components/assets/loan-form-dialog.tsx,200
+F35,Loan asset,,notes,FormField,,,,,,,,,,,,,,[],,src/components/assets/loan-form-dialog.tsx,224
+F35,Loan asset,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/assets/loan-form-dialog.tsx,231
+F36,Return loan,,actualReturnDate,FormField,,,True,,,,,,,,,,,[],,src/components/assets/return-loan-dialog.tsx,131
+F36,Return loan,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Return Date *</FormLabel> <FormControl> ,src/components/assets/return-loan-dialog.tsx,138
+F36,Return loan,,conditionAfter,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/assets/return-loan-dialog.tsx,144
+F36,Return loan,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Condition After</FormLabel> ,src/components/assets/return-loan-dialog.tsx,150
+F36,Return loan,,notes,FormField,,,,,,,,,,,,,,[],,src/components/assets/return-loan-dialog.tsx,170
+F36,Return loan,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/assets/return-loan-dialog.tsx,177
+F37,Maintenance,,type,FormField,,,True,,,,,,,,,,,"[{""value"": ""type"", ""label"": ""{type}""}]",,src/components/assets/maintenance-form-dialog.tsx,178
+F37,Maintenance,,,Select,,,,,,,,,,,,,,"[{""value"": ""type"", ""label"": ""{type}""}]",({ field }) => ( <FormItem> <FormLabel>Maintenance Type *</FormLabel> ,src/components/assets/maintenance-form-dialog.tsx,184
+F37,Maintenance,,scheduledDate,FormField,,,True,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,205
+F37,Maintenance,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Scheduled Date *</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,212
+F37,Maintenance,,status,FormField,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/assets/maintenance-form-dialog.tsx,220
+F37,Maintenance,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> ,src/components/assets/maintenance-form-dialog.tsx,226
+F37,Maintenance,,completedDate,FormField,,,,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,247
+F37,Maintenance,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Completed Date</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,254
+F37,Maintenance,,cost,FormField,,,,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,260
+F37,Maintenance,,,Input,number,,,,,0,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Cost (₦)</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,267
+F37,Maintenance,,performedBy,FormField,,,,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,278
+F37,Maintenance,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Performed By</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,285
+F37,Maintenance,,description,FormField,,,,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,297
+F37,Maintenance,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,304
+F37,Maintenance,,notes,FormField,,,,,,,,,,,,,,[],,src/components/assets/maintenance-form-dialog.tsx,315
+F37,Maintenance,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/assets/maintenance-form-dialog.tsx,322
+F38,Sermon,,,BranchAssignmentField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,323
+F38,Sermon,,title,FormField,,,True,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,324
+F38,Sermon,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Title *</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,331
+F38,Sermon,,speaker,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,341
+F38,Sermon,Speakers,,FreeTextCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Speaker</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,348
+F38,Sermon,,sermonDate,FormField,,,True,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,354
+F38,Sermon,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Date *</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,361
+F38,Sermon,,scriptureReference,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,368
+F38,Sermon,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Scripture Reference</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,375
+F38,Sermon,,seriesName,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,393
+F38,Sermon,Series,,FreeTextCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Series</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,400
+F38,Sermon,,,Input,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,409
+F38,Sermon,,durationMinutes,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,460
+F38,Sermon,,,Input,number,,,,,0,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Duration (minutes)</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,467
+F38,Sermon,,durationSeconds,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,478
+F38,Sermon,,,Input,number,,,,,0,59,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Duration (seconds)</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,485
+F38,Sermon,,description,FormField,,,,,,,,,,,,,,[],,src/components/sermons/sermon-form.tsx,498
+F38,Sermon,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/sermons/sermon-form.tsx,505
+F38,Sermon,Audio,,MediaUploadField,,,,,saving,,,,,,,audio/*,,[],,src/components/sermons/sermon-form.tsx,528
+F38,Sermon,Video,,MediaUploadField,,,,,saving,,,,,,,video/*,,[],,src/components/sermons/sermon-form.tsx,556
+F39,Form builder,,,BranchAssignmentField,,,,,saving,,,,,,,,,[],,src/components/forms/form-form.tsx,354
+F39,Form builder,,title,FormField,,,True,,,,,,,,,,,[],,src/components/forms/form-form.tsx,358
+F39,Form builder,,,Input,,,,,saving,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Title</FormLabel> <FormControl> ,src/components/forms/form-form.tsx,365
+F39,Form builder,,description,FormField,,,,,,,,,,,,,,[],,src/components/forms/form-form.tsx,375
+F39,Form builder,,,Textarea,,,,,saving,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Description</FormLabel> <FormControl> ,src/components/forms/form-form.tsx,382
+F39,Form builder,,fields,FormField,,,True,,,,,,,,,,,[],,src/components/forms/form-form.tsx,401
+F40,Question/field editor,Question label,`${prefix}-label`,Input,,,,,disabled,,,,,,,,,[],"expanded && ( <div id={`${prefix}-editor`} className=""space-y-4 border-t border-line bg-card p-4"" > <div className=""space-y-2""> <Label required ht
+fields.map((field, index) => { const prefix = `${id}-${index}`; const expanded = active === index || showErrors; const duplicate = fields.some( (other, i) => i !== index && other.key === field.key, ",src/components/forms/form-fields-editor.tsx,171
+F40,Question/field editor,,,Select,,,,,disabled,,,,,,,,,"[{""value"": ""type"", ""label"": ""{FIELD_TYPE_LABELS[type]}""}]","expanded && ( <div id={`${prefix}-editor`} className=""space-y-4 border-t border-line bg-card p-4"" > <div className=""space-y-2""> <Label required ht
+fields.map((field, index) => { const prefix = `${id}-${index}`; const expanded = active === index || showErrors; const duplicate = fields.some( (other, i) => i !== index && other.key === field.key, ",src/components/forms/form-fields-editor.tsx,188
+F40,Question/field editor,Required answer,`${prefix}-required`,Switch,,,,,disabled,,,,,,,,,[],"expanded && ( <div id={`${prefix}-editor`} className=""space-y-4 border-t border-line bg-card p-4"" > <div className=""space-y-2""> <Label required ht
+fields.map((field, index) => { const prefix = `${id}-${index}`; const expanded = active === index || showErrors; const duplicate = fields.some( (other, i) => i !== index && other.key === field.key, ",src/components/forms/form-fields-editor.tsx,212
+F40,Question/field editor,Options (one per line),`${prefix}-options`,textarea,,,,,disabled,,,,,,,,,[],"(field.type === ""dropdown"" || field.type === ""checkbox"") && ( <div className=""space-y-2""> <Label required htmlFor={`${prefix}-options`}> Options (one per line) 
+expanded && ( <div id={`${prefix}-editor`} className=""space-y-4 border-t border-line bg-card p-4"" > <div className=""space-y-2""> <Label required ht
+fields.map((field, index) => { const prefix = `${id}-${index}`; const expanded = active === index || showErrors; const duplicate = fields.some( (other, i) => i !== index && other.key === field.key, ",src/components/forms/form-fields-editor.tsx,228
+F40,Question/field editor,Field Key,`${prefix}-key`,Input,,,,,disabled,,,,,,,,,[],"expanded && ( <div id={`${prefix}-editor`} className=""space-y-4 border-t border-line bg-card p-4"" > <div className=""space-y-2""> <Label required ht
+fields.map((field, index) => { const prefix = `${id}-${index}`; const expanded = active === index || showErrors; const duplicate = fields.some( (other, i) => i !== index && other.key === field.key, ",src/components/forms/form-fields-editor.tsx,255
+F41,Form settings editor,,,Select,,,,,disabled,,,,,,,,,"[{""value"": ""s"", ""label"": ""{FORM_STATUS_LABELS[s]}""}]",,src/components/forms/form-settings-card.tsx,51
+F41,Form settings editor,,,Select,,,,,disabled,,,,,,,,,"[{""value"": ""none"", ""label"": ""None""}, {""value"": ""f.key"", ""label"": ""{f.label || f.key}""}]",,src/components/forms/form-settings-card.tsx,75
+F41,Form settings editor,Submission Limit (0 = unlimited),`${id}-limit`,Input,number,,,,disabled,0,,,,,,,,[],,src/components/forms/form-settings-card.tsx,101
+F41,Form settings editor,Reusable Template,`${id}-template`,Switch,,,,,disabled,,,,,,,,,[],,src/components/forms/form-settings-card.tsx,121
+F41,Form settings editor,Public Submissions,`${id}-public`,Switch,,,,,disabled,,,,,,,,,[],,src/components/forms/form-settings-card.tsx,135
+F42,Staff form submission,,,FormFieldsRenderer,,,,,submit.isPending,,,,,,,,,[],,src/app/(paper)/library/forms/[formId]/fill/page.tsx,150
+F43,Public form submission,,,FormFieldsRenderer,,,,,sending,,,,,,,,,[],"isPending ? ( <div role=""status"" aria-label=""Loading form"" className=""space-y-7""> <Skeleton className=""h-7 w-40"" /> {[0, 1, 2].map((index) => ( <div key={index} className=""space-y-3""> ",src/app/forms/public/[publicToken]/page.tsx,270
+F44,Public member/visitor registration,,,FormFieldsRenderer,,,,,sending,,,,,,,,,[],"sent ? ( <div role=""status"" className=""flex min-h-72 flex-col justify-center gap-3"" > <h2 className=""text-2xl font-semibold"">Registration received</h2> <p className=""text-sm leading-7 ",src/app/register/public/[token]/page.tsx,147
+F45,Change form status,,,Select,,,,,update.isPending,,,,,,,,,"[{""value"": ""value"", ""label"": ""{FORM_STATUS_LABELS[value]}""}]",,src/components/forms/form-status-dialog.tsx,96
+F46,Review/reject submission,Rejection reason (required when rejecting),rejectionReason,Textarea,,,,,mutation.isPending,,,,1000,,,,,[],,src/components/forms/submission-status-dialog.tsx,99
+F47,Review intake registration,,,Select,,,,,,,,,,,,,,"[{""value"": ""all"", ""label"": ""All branches""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]","profile?.isAdminHq && ( 
+<> {profile?.isAdminHq && ( ",src/components/intake/intake-register.tsx,419
+F47,Review intake registration,,,Select,,,,,,,,,,,,,,"[{""value"": ""value"", ""label"": ""{label}""}]","<> {profile?.isAdminHq && ( <Select value={branchId || ""all""} onValueChange={(value) => { setBranchId(value === ""all"" ? """" : value); setPage(1); }}> <SelectTrigger aria-label=""Filter registrations by branch"" da",src/components/intake/intake-register.tsx,429
+F47,Review intake registration,,,FormFieldsRenderer,,,,,review.isPending,,,,,,,,,[],detail && ( ,src/components/intake/intake-register.tsx,507
+F48,Media upload / new folder name,,,input,file,,,,,,,,,,,"image/*,audio/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx",True,[],,src/app/(paper)/library/media/page.tsx,456
+F48,Media upload / new folder name,Folder,`${formFieldId}-field-1`,select,,,,,,,,,,,,,,"[{""value"": ""f"", ""label"": ""{f}""}]",,src/app/(paper)/library/media/page.tsx,477
+F48,Media upload / new folder name,…or new folder,`${formFieldId}-field-2`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/library/media/page.tsx,483
+F50,Message template — active register dialog,Name,`${formFieldId}-field-1`,Input,,,True,,,,,,,,,,,[],,src/app/(paper)/connect/templates/page.tsx,311
+F50,Message template — active register dialog,Channel,`${formFieldId}-field-2`,select,,,True,,,,,,,,,,,"[{""value"": ""c"", ""label"": ""{TEMPLATE_CHANNEL_LABELS[c]}""}]",,src/app/(paper)/connect/templates/page.tsx,316
+F50,Message template — active register dialog,Category,`${formFieldId}-field-3`,select,,,,,,,,,,,,,,"[{""value"": ""MARKETING"", ""label"": ""Marketing""}, {""value"": ""UTILITY"", ""label"": ""Utility""}, {""value"": ""AUTHENTICATION"", ""label"": ""Authentication""}]",,src/app/(paper)/connect/templates/page.tsx,322
+F50,Message template — active register dialog,Language,`${formFieldId}-field-4`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/connect/templates/page.tsx,330
+F50,Message template — active register dialog,Content,`${formFieldId}-field-5`,Textarea,,,True,,,,,,,,,,,[],,src/app/(paper)/connect/templates/page.tsx,335
+F50,Message template — active register dialog,Variables (comma separated),`${formFieldId}-field-6`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/connect/templates/page.tsx,339
+F50,Message template — active register dialog,,,input,checkbox,,,,,,,,,,,,,[],,src/app/(paper)/connect/templates/page.tsx,343
+F51,Message template — alternate component,,,BranchAssignmentField,,,,,,,,,,,,,,[],,src/components/communication/template-form-dialog.tsx,173
+F51,Message template — alternate component,,name,FormField,,,True,,,,,,,,,,,[],,src/components/communication/template-form-dialog.tsx,174
+F51,Message template — alternate component,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Template Name *</FormLabel> <FormControl> ,src/components/communication/template-form-dialog.tsx,181
+F51,Message template — alternate component,,channel,FormField,,,True,,,,,,,,,,,"[{""value"": ""ch"", ""label"": ""{TEMPLATE_CHANNEL_LABELS[ch]}""}]",,src/components/communication/template-form-dialog.tsx,191
+F51,Message template — alternate component,,,Select,,,,,,,,,,,,,,"[{""value"": ""ch"", ""label"": ""{TEMPLATE_CHANNEL_LABELS[ch]}""}]",({ field }) => ( <FormItem> <FormLabel>Channel *</FormLabel> ,src/components/communication/template-form-dialog.tsx,197
+F51,Message template — alternate component,,category,FormField,,,,,,,,,,,,,,"[{""value"": ""cat"", ""label"": ""{TEMPLATE_CATEGORY_LABELS[cat]}""}]",,src/components/communication/template-form-dialog.tsx,224
+F51,Message template — alternate component,,,Select,,,,,,,,,,,,,,"[{""value"": ""cat"", ""label"": ""{TEMPLATE_CATEGORY_LABELS[cat]}""}]",({ field }) => ( <FormItem> <FormLabel>Category</FormLabel> ,src/components/communication/template-form-dialog.tsx,230
+F51,Message template — alternate component,,language,FormField,,,,,,,,,,,,,,[],,src/components/communication/template-form-dialog.tsx,257
+F51,Message template — alternate component,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Language</FormLabel> <FormControl> ,src/components/communication/template-form-dialog.tsx,264
+F51,Message template — alternate component,,content,FormField,,,True,,,,,,,,,,,[],,src/components/communication/template-form-dialog.tsx,273
+F51,Message template — alternate component,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Content *</FormLabel> <FormControl> ,src/components/communication/template-form-dialog.tsx,280
+F51,Message template — alternate component,,variables,FormField,,,,,,,,,,,,,,[],,src/components/communication/template-form-dialog.tsx,291
+F51,Message template — alternate component,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Variables</FormLabel> <FormControl> ,src/components/communication/template-form-dialog.tsx,298
+F51,Message template — alternate component,,status,FormField,,,,,,,,,,,,,,"[{""value"": ""draft"", ""label"": ""Draft""}, {""value"": ""published"", ""label"": ""Published""}]",,src/components/communication/template-form-dialog.tsx,309
+F51,Message template — alternate component,,,Select,,,,,,,,,,,,,,"[{""value"": ""draft"", ""label"": ""Draft""}, {""value"": ""published"", ""label"": ""Published""}]",({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> ,src/components/communication/template-form-dialog.tsx,315
+F52,Broadcast composer,Name,`${formFieldId}-field-1`,Input,,,True,,,,,,,,,,,[],,src/app/(paper)/connect/broadcasts/page.tsx,282
+F52,Broadcast composer,Channel,`${formFieldId}-field-2`,select,,,True,,,,,,,,,,,"[{""value"": ""c"", ""label"": ""{BROADCAST_CHANNEL_LABELS[c]}""}]",,src/app/(paper)/connect/broadcasts/page.tsx,286
+F52,Broadcast composer,Template ( {TEMPLATE_CHANNEL_LABELS[draft.channel as TemplateChannel] ?? draft.channel} · published only),`${formFieldId}-field-3`,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Choose a template\u2026""}, {""value"": ""t.templateId"", ""label"": ""{t.name}""}]",channelTemplates.length ? ( ,src/app/(paper)/connect/broadcasts/page.tsx,294
+F52,Broadcast composer,Audience,`${formFieldId}-field-4`,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Everyone""}, {""value"": ""value"", ""label"": ""{label}""}]",,src/app/(paper)/connect/broadcasts/page.tsx,308
+F52,Broadcast composer,Branch,`${formFieldId}-field-5`,select,,,True,,!isHq,,,,,,,,,"[{""value"": """", ""label"": ""Select a branch""}, {""value"": ""b.branchId"", ""label"": ""{b.name}""}]",,src/app/(paper)/connect/broadcasts/page.tsx,315
+F52,Broadcast composer,Gender,`${formFieldId}-field-6`,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Any""}, {""value"": ""male"", ""label"": ""Male""}, {""value"": ""female"", ""label"": ""Female""}]",,src/app/(paper)/connect/broadcasts/page.tsx,322
+F52,Broadcast composer,Send later? (optional),`${formFieldId}-field-7`,Input,datetime-local,wheel,,,,,,,,,,,,[],,src/app/(paper)/connect/broadcasts/page.tsx,331
+F53,Broadcast branch editor,,,BranchAssignmentField,,,,,update.isPending,,,,,,,,,[],,src/components/communication/broadcast-branch-dialog.tsx,48
+F54,Text/WhatsApp composer,To (phone),`${formFieldId}-field-1`,Input,,,True,,,,,,,,,,,[],,src/app/(paper)/connect/messages/page.tsx,206
+F54,Text/WhatsApp composer,Message,`${formFieldId}-field-2`,Textarea,,,True,,,,,,,,,,,[],,src/app/(paper)/connect/messages/page.tsx,210
+F55,Internal email composer,To,`${formFieldId}-field-1`,RecipientCombobox,,,,,,,,,,,,,,[],,src/components/email/compose-email-dialog.tsx,144
+F55,Internal email composer,Subject,email-subject,Input,,,,,,,,,,,,,,[],,src/components/email/compose-email-dialog.tsx,154
+F55,Internal email composer,Message,email-body,Textarea,,,,,,,,,,,,,,[],,src/components/email/compose-email-dialog.tsx,165
+F56,Pastoral note,,memberId,FormField,,,True,,,,,,,,,,,[],,src/components/pastoral/note-form-dialog.tsx,171
+F56,Pastoral note,,,MemberCombobox,,,,,,,,,,,,,,[],"isEdit && note ? ( <div className=""flex h-10 items-center rounded-md border border-input bg-muted text-foreground px-3 py-2 text-sm""> {note.memberFirstName} {note.memberLastName} 
+({ field }) => ( <FormItem> <FormLabel>Member</FormLabel> {isEdit && note ? ( <div className=""flex h-10 items-center rounded-md border border-input bg-muted tex",src/components/pastoral/note-form-dialog.tsx,183
+F56,Pastoral note,,content,FormField,,,True,,,,,,,,,,,[],,src/components/pastoral/note-form-dialog.tsx,195
+F56,Pastoral note,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Content *</FormLabel> <FormControl> ,src/components/pastoral/note-form-dialog.tsx,202
+F56,Pastoral note,,confidentiality,FormField,,,True,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",,src/components/pastoral/note-form-dialog.tsx,214
+F56,Pastoral note,,,Select,,,,,,,,,,,,,,"[{""value"": ""opt.value"", ""label"": ""{opt.label}""}]",({ field }) => ( <FormItem> <FormLabel>Confidentiality</FormLabel> ,src/components/pastoral/note-form-dialog.tsx,220
+F56,Pastoral note,,tags,FormField,,,,,,,,,,,,,,[],,src/components/pastoral/note-form-dialog.tsx,246
+F56,Pastoral note,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Tags</FormLabel> <FormControl> ,src/components/pastoral/note-form-dialog.tsx,253
+F57,Life event,,memberId,FormField,,,True,,,,,,,,,,,[],,src/components/pastoral/life-event-form-dialog.tsx,126
+F57,Life event,,,MemberCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Member</FormLabel> <FormControl> ,src/components/pastoral/life-event-form-dialog.tsx,133
+F57,Life event,,type,FormField,,,True,,,,,,,,,,,"[{""value"": ""type"", ""label"": ""{LIFE_EVENT_TYPE_LABELS[type]}""}]",,src/components/pastoral/life-event-form-dialog.tsx,145
+F57,Life event,,,Select,,,,,,,,,,,,,,"[{""value"": ""type"", ""label"": ""{LIFE_EVENT_TYPE_LABELS[type]}""}]",({ field }) => ( <FormItem> <FormLabel>Type</FormLabel> ,src/components/pastoral/life-event-form-dialog.tsx,151
+F57,Life event,,date,FormField,,,True,,,,,,,,,,,[],,src/components/pastoral/life-event-form-dialog.tsx,172
+F57,Life event,,,Input,date,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Date *</FormLabel> <FormControl> ,src/components/pastoral/life-event-form-dialog.tsx,179
+F57,Life event,,notes,FormField,,,,,,,,,,,,,,[],,src/components/pastoral/life-event-form-dialog.tsx,188
+F57,Life event,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Notes</FormLabel> <FormControl> ,src/components/pastoral/life-event-form-dialog.tsx,195
+F58,Segment builder,Name,`${formFieldId}-field-1`,Input,,,,,,,,,,,,,,[],,src/app/(paper)/people/segments/page.tsx,339
+F58,Segment builder,,,select,,,,,,,,,,,,,,"[{""label"": ""{f}""}]",,src/app/(paper)/people/segments/page.tsx,344
+F58,Segment builder,,,select,,,,,,,,,,,,,,"[{""label"": ""{o}""}]",,src/app/(paper)/people/segments/page.tsx,347
+F58,Segment builder,,,Input,,,,,,,,,,,,,,[],,src/app/(paper)/people/segments/page.tsx,350
+F59,Own profile,,,input,file,,,,,,,,,,,image/*,,[],,src/app/(paper)/settings/profile/page.tsx,176
+F59,Own profile,First name,firstName,Input,text,,True,,,,,,,,,,,[],,src/app/(paper)/settings/profile/page.tsx,268
+F59,Own profile,Last name,lastName,Input,text,,True,,,,,,,,,,,[],,src/app/(paper)/settings/profile/page.tsx,284
+F59,Own profile,Phone,phone,Input,tel,,,,,,,,,,,,,[],,src/app/(paper)/settings/profile/page.tsx,300
+F59,Own profile,Email (admin-managed),email,Input,email,,,True,True,,,,,,,,,[],,src/app/(paper)/settings/profile/page.tsx,315
+F60,Church details,Church Name,name,InfoField,,,,,disabled || locked,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,240
+F60,Church details,Denomination,denomination,InfoField,,,,,disabled || locked,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,246
+F60,Church details,Phone,phone,InfoField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,253
+F60,Church details,Website,website,InfoField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,260
+F60,Church details,Address,address,InfoField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,269
+F60,Church details,City,city,InfoField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,276
+F60,Church details,State,state,StateSelectField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,282
+F60,Church details,Country,country,CountrySelectField,,,,,disabled,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,290
+F61,Church email,,email,FormField,,,True,,,,,,,,,,,[],,src/components/settings/general-settings-tab.tsx,398
+F61,Church email,,,Input,email,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>New email address</FormLabel> <FormControl> ,src/components/settings/general-settings-tab.tsx,405
+F62,Church preferences,,,Select,,,,,!canManage || updateMutation.isPending,,,,,,,,,"[{""value"": ""tz.value"", ""label"": ""{tz.label}""}]","configQuery.isLoading ? ( <div className=""space-y-3""> <Skeleton className=""h-9 w-full"" /> <Skeleton className=""h-9 w-full"" /> </div> ) : ( <div className=""space-y-3""> <FieldRow lab",src/components/settings/general-settings-tab.tsx,491
+F62,Church preferences,,,Select,,,,,!canManage || updateMutation.isPending,,,,,,,,,"[{""value"": ""c.value"", ""label"": ""{c.label}""}]","configQuery.isLoading ? ( <div className=""space-y-3""> <Skeleton className=""h-9 w-full"" /> <Skeleton className=""h-9 w-full"" /> </div> ) : ( <div className=""space-y-3""> <FieldRow lab",src/components/settings/general-settings-tab.tsx,509
+F63,Provider account creation,Provider,integration-provider,select,,,,,,,,,,,,,,"[{""value"": ""item.id"", ""label"": ""{item.label}""}]","canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,686
+F63,Provider account creation,Account name,label,Input,,,True,,,,,,80,,,,,[],"canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,717
+F63,Provider account creation,"{field.label} {field.optional ? "" (optional)"" : """"}",field.key,select,,,!field.optional,,,,,,,,,,,"[{""value"": ""value"", ""label"": ""{value}""}]","field.options ? ( 
+provider.fields.map((field) => ( <div className=""space-y-1.5"" key={field.key}> <Label required={!field.optional} htmlFor={`credential-${field.key}`} c
+canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,736
+F63,Provider account creation,"{field.label} {field.optional ? "" (optional)"" : """"}",field.key,Input,"field.secret ? ""password"" : ""text""",,!field.optional,,,,,,2048,,,,,[],"field.options ? ( <select id={`credential-${field.key}`} name={field.key} required={!field.optional} className={
+provider.fields.map((field) => ( <div className=""space-y-1.5"" key={field.key}> <Label required={!field.optional} htmlFor={`credential-${field.key}`} c
+canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,749
+F64,Channel configuration,Account source,`${channel}-mode`,select,,,,,,,,,,,,,,"[{""value"": ""custom"", ""label"": ""Choose provider account""}, {""value"": ""disabled"", ""label"": ""Disable this service""}]",,src/components/settings/integration-settings-tab.tsx,1007
+F64,Channel configuration,Provider account,`${channel}-account`,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select an account""}, {""value"": ""account.id"", ""label"": ""{account.label} ( {account.provider} ; {\"" \""} {formatStatusLabel(account.verification_status)} )""}]","mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1023
+F64,Channel configuration,{field.label},field.key,Input,"field.key === ""senderName"" ? ""text"" : ""email""",,field.required,,,,,,254,,,,,[],"[ { key: ""from"", label: ""Sender email"", required: true }, { key: ""senderName"", label: ""Sender name"", required: false, 
+channel === ""email"" && ( <div key={accountId} className=""grid gap-4 sm:grid-cols-2""> {[ { key: ""from"", label: ""Sender email"", required: true }, { 
+mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1082
+F64,Channel configuration,"{provider === ""termii"" ? channel === ""sms"" ? ""Approved SMS sender ID"" : ""WhatsApp device ID"" : ""Provider sender number (+country code)""}",from,Input,,,True,,,,,,128,,,,,[],"[""sms"", ""voice"", ""whatsapp""].includes(channel) && provider !== ""meta"" && ( <div className=""space-y-1.5"" key={accountId}> <Label required htmlFor={`${channel}-from`} className=""text-sm""> 
+mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1109
+F64,Channel configuration,"{channel === ""email"" ? ""Test email recipient"" : channel === ""voice"" ? ""Test call destination (+country code)"" : ""Test phone recipient (+country code)""}",`${channel}-recipient`,Input,"channel === ""email"" ? ""email"" : ""tel""",,True,,,,,,,,,,,[],"canManage && saved?.mode === ""custom"" && routeStatus.label !== ""Needs attention"" && channel !== ""payment"" && ( <ValidatedForm className=""space-y-3 rounded-xl border border-dashed border-line bg-",src/components/settings/integration-settings-tab.tsx,1204
+F65,Service routing,Provider,integration-provider,select,,,,,,,,,,,,,,"[{""value"": ""item.id"", ""label"": ""{item.label}""}]","canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,686
+F65,Service routing,Account name,label,Input,,,True,,,,,,80,,,,,[],"canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,717
+F65,Service routing,"{field.label} {field.optional ? "" (optional)"" : """"}",field.key,select,,,!field.optional,,,,,,,,,,,"[{""value"": ""value"", ""label"": ""{value}""}]","field.options ? ( 
+provider.fields.map((field) => ( <div className=""space-y-1.5"" key={field.key}> <Label required={!field.optional} htmlFor={`credential-${field.key}`} c
+canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,736
+F65,Service routing,"{field.label} {field.optional ? "" (optional)"" : """"}",field.key,Input,"field.secret ? ""password"" : ""text""",,!field.optional,,,,,,2048,,,,,[],"field.options ? ( <select id={`credential-${field.key}`} name={field.key} required={!field.optional} className={
+provider.fields.map((field) => ( <div className=""space-y-1.5"" key={field.key}> <Label required={!field.optional} htmlFor={`credential-${field.key}`} c
+canManage && provider && ( <Dialog open={addOpen} onOpenChange={(open) => { if (!open) closeAdd(); }} > <FormDialogContent className=""max-h-[85vh] overflow-y-au",src/components/settings/integration-settings-tab.tsx,749
+F65,Service routing,Account source,`${channel}-mode`,select,,,,,,,,,,,,,,"[{""value"": ""custom"", ""label"": ""Choose provider account""}, {""value"": ""disabled"", ""label"": ""Disable this service""}]",,src/components/settings/integration-settings-tab.tsx,1007
+F65,Service routing,Provider account,`${channel}-account`,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select an account""}, {""value"": ""account.id"", ""label"": ""{account.label} ( {account.provider} ; {\"" \""} {formatStatusLabel(account.verification_status)} )""}]","mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1023
+F65,Service routing,{field.label},field.key,Input,"field.key === ""senderName"" ? ""text"" : ""email""",,field.required,,,,,,254,,,,,[],"[ { key: ""from"", label: ""Sender email"", required: true }, { key: ""senderName"", label: ""Sender name"", required: false, 
+channel === ""email"" && ( <div key={accountId} className=""grid gap-4 sm:grid-cols-2""> {[ { key: ""from"", label: ""Sender email"", required: true }, { 
+mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1082
+F65,Service routing,"{provider === ""termii"" ? channel === ""sms"" ? ""Approved SMS sender ID"" : ""WhatsApp device ID"" : ""Provider sender number (+country code)""}",from,Input,,,True,,,,,,128,,,,,[],"[""sms"", ""voice"", ""whatsapp""].includes(channel) && provider !== ""meta"" && ( <div className=""space-y-1.5"" key={accountId}> <Label required htmlFor={`${channel}-from`} className=""text-sm""> 
+mode === ""custom"" && ( <> <div className=""space-y-1.5""> <Label required htmlFor={`${channel}-account`} className=""text-sm""> Provider account </Label> ",src/components/settings/integration-settings-tab.tsx,1109
+F65,Service routing,"{channel === ""email"" ? ""Test email recipient"" : channel === ""voice"" ? ""Test call destination (+country code)"" : ""Test phone recipient (+country code)""}",`${channel}-recipient`,Input,"channel === ""email"" ? ""email"" : ""tel""",,True,,,,,,,,,,,[],"canManage && saved?.mode === ""custom"" && routeStatus.label !== ""Needs attention"" && channel !== ""payment"" && ( <ValidatedForm className=""space-y-3 rounded-xl border border-dashed border-line bg-",src/components/settings/integration-settings-tab.tsx,1204
+F66,Appearance preferences,,,input,color,,,,,,,,,,,,,[],,src/app/(paper)/settings/appearance/page.tsx,94
+F67,Change password — active page,,,Input,"show ? ""text"" : ""password""",,,,,,,,,,,,,[],,src/app/(paper)/settings/security/page.tsx,67
+F67,Change password — active page,,,Input,"show ? ""text"" : ""password""",,,,,,,,,,,,,[],,src/app/(paper)/settings/security/page.tsx,93
+F67,Change password — active page,,,Input,"show ? ""text"" : ""password""",,,,,,,,,,,,,[],,src/app/(paper)/settings/security/page.tsx,108
+F68,Change password — alternate dialog,,currentPassword,FormField,,,True,,,,,,,,,,,[],,src/components/settings/change-password-dialog.tsx,135
+F68,Change password — alternate dialog,,newPassword,FormField,,,True,,,,,,,,,,,[],,src/components/settings/change-password-dialog.tsx,153
+F68,Change password — alternate dialog,,confirmPassword,FormField,,,True,,,,,,,,,,,[],,src/components/settings/change-password-dialog.tsx,171
+F69,"MFA setup, disable and recovery regeneration",,,Input,,,,,,,,,6,,,,,[],"action === ""enroll"" && setupData ? ( <div className=""mt-3 space-y-3 rounded-xl border border-line bg-muted/20 p-4""> <div className=""flex flex-wrap items-center gap-4""> {/* eslint-disable-next-line @next/next/no",src/app/(paper)/settings/security/page.tsx,267
+F69,"MFA setup, disable and recovery regeneration",,,Input,,,,,,,,,6,,,,,[],"action === ""disable"" ? ( <span className=""flex items-center gap-1.5""> 
+enabled && (action === ""idle"" || action === ""disable"") ? ( <div className=""mt-3 space-y-2.5""> {verified?.recoveryCodesRemaining !== undefined ? ( <div className=""flex items-center justify-between rounded-lg bor",src/app/(paper)/settings/security/page.tsx,317
+F69,"MFA setup, disable and recovery regeneration",,,Input,,,,,,,,,6,,,,,[],open ? ( <> ,src/app/(paper)/settings/security/page.tsx,388
+F70,Sign in and second factor,"useRecovery ? ""Recovery Code"" : ""Verification Code""",,AuthField,,,True,,,,,,useRecovery ? 35 : 6,,"useRecovery ? undefined : ""[0-9]*""",,,[],"otpStep ? ( <MotionForm key=""otp"" onSubmit={handleVerify} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} 
+recoverySession?.recoveryCodes?.length ? ( <RecoveryCodesPanel codes={recoverySession.recoveryCodes} onDone={async () => { await completeLogin(recoverySession).catch((error) => toast.err",src/app/(auth)/login/page.tsx,236
+F70,Sign in and second factor,Email Address,,AuthField,email,,True,,,,,,,,,,,[],"otpStep ? ( <MotionForm key=""otp"" onSubmit={handleVerify} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} 
+recoverySession?.recoveryCodes?.length ? ( <RecoveryCodesPanel codes={recoverySession.recoveryCodes} onDone={async () => { await completeLogin(recoverySession).catch((error) => toast.err",src/app/(auth)/login/page.tsx,321
+F70,Sign in and second factor,Password,,AuthField,password,,True,,,,,,,,,,,[],"otpStep ? ( <MotionForm key=""otp"" onSubmit={handleVerify} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} 
+recoverySession?.recoveryCodes?.length ? ( <RecoveryCodesPanel codes={recoverySession.recoveryCodes} onDone={async () => { await completeLogin(recoverySession).catch((error) => toast.err",src/app/(auth)/login/page.tsx,331
+F71,Church registration wizard,Church Name,,AuthField,,,True,,,,,,200,,,,,[],step === 0 && ( <> ,src/app/(auth)/register/page.tsx,289
+F71,Church registration wizard,"Denomination {"" ""} (optional)",registration-denomination,DenominationCombobox,,,,,,,,,,,,,,[],"step === 0 && ( <> <AuthField label=""Church Name"" placeholder=""e.g. Grace Community Church"" icon={<Building2 className=""size-4"" />} autoCo",src/app/(auth)/register/page.tsx,308
+F71,Church registration wizard,Church Address (optional),,AuthField,,,,,,,,,500,,,,,[],"step === 0 && ( <> <AuthField label=""Church Name"" placeholder=""e.g. Grace Community Church"" icon={<Building2 className=""size-4"" />} autoCo",src/app/(auth)/register/page.tsx,317
+F71,Church registration wizard,Phone Number (optional),,AuthField,tel,,,,,,,,,,,,,[],"step === 0 && ( <> <AuthField label=""Church Name"" placeholder=""e.g. Grace Community Church"" icon={<Building2 className=""size-4"" />} autoCo",src/app/(auth)/register/page.tsx,325
+F71,Church registration wizard,First Name,,AuthField,,,True,,,,,,100,,,,,[],"step === 1 && ( <> <div className=""grid grid-cols-2 gap-3""> ",src/app/(auth)/register/page.tsx,338
+F71,Church registration wizard,Last Name,,AuthField,,,True,,,,,,100,,,,,[],"step === 1 && ( <> <div className=""grid grid-cols-2 gap-3""> <AuthField label=""First Name"" icon={<User className=""size-4"" />} require",src/app/(auth)/register/page.tsx,346
+F71,Church registration wizard,Email Address,,AuthField,email,,True,,,,,,,,,,,[],"step === 1 && ( <> <div className=""grid grid-cols-2 gap-3""> <AuthField label=""First Name"" icon={<User className=""size-4"" />} require",src/app/(auth)/register/page.tsx,354
+F71,Church registration wizard,Password,,AuthField,password,,True,,,,,8,,,,,,[],"step === 1 && ( <> <div className=""grid grid-cols-2 gap-3""> <AuthField label=""First Name"" icon={<User className=""size-4"" />} require",src/app/(auth)/register/page.tsx,363
+F71,Church registration wizard,Confirm Password,,AuthField,password,,True,,,,,8,,,,,,[],"step === 1 && ( <> <div className=""grid grid-cols-2 gap-3""> <AuthField label=""First Name"" icon={<User className=""size-4"" />} require",src/app/(auth)/register/page.tsx,373
+F71,Church registration wizard,,plan,input,radio,,,,,,,,,,,,,[],"plans.map((p) => ( <label key={p.id} className={cn( ""flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors"", 
+step === 2 && ( <> <SubscriptionCurrencySwitcher /> <fieldset className=""flex rounded-xl border bg-card p-1""> <legend className=""sr-only"">Billing period</legend> ",src/app/(auth)/register/page.tsx,421
+F71,Church registration wizard,"{"" ""} I am at least 18 and authorised to act for this church. I agree to the {"" ""} Terms of Service and {"" ""} Website Terms and Conditions , and acknowledge the {"" ""} Privacy Policy .",accept-legal-terms,input,checkbox,,True,,,,,,,,,,,[],"step === 3 && ( <> <SubscriptionCurrencySwitcher /> <div className=""overflow-hidden rounded-2xl border bg-card/60""> <div className=""flex items-center justify-between border-b p",src/app/(auth)/register/page.tsx,516
+F72,Forgot password,Email Address,,AuthField,email,,True,,,,,,,,,,,[],"forgotPasswordMutation.isSuccess ? ( <motion.div variants={scaleIn} initial=""hidden"" animate=""visible"" className=""text-center""> <div className=""mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primar",src/app/(auth)/forgot-password/page.tsx,60
+F73,Reset password,New Password,,AuthField,password,,True,,,,,,,,,,,[],"!token ? ( <motion.div key=""invalid"" variants={scaleIn} initial=""hidden"" animate=""visible"" className=""text-center"" > <p className=""mb-4 text-sm text",src/app/(auth)/reset-password/page.tsx,149
+F73,Reset password,Confirm Password,,AuthField,password,,True,,,,,,,,,,,[],"!token ? ( <motion.div key=""invalid"" variants={scaleIn} initial=""hidden"" animate=""visible"" className=""text-center"" > <p className=""mb-4 text-sm text",src/app/(auth)/reset-password/page.tsx,178
+F74,Accept invitation,Your Password,,AuthField,password,,True,,accept.isPending,,,,,,,,,[],"!ready ? ( <LoadingState label=""Loading invitation"" variant=""form"" rows={3} className=""p-0 sm:p-0"" /> ) : accept.isSuccess ? ( <div className=""space-y-5 text-center""> <CheckCircle className=""mx-auto h-12 w-12",src/app/(auth)/accept-invitation/page.tsx,89
+F74,Accept invitation,Confirm Password,,AuthField,password,,True,,accept.isPending,,,,,,,,,[],"!ready ? ( <LoadingState label=""Loading invitation"" variant=""form"" rows={3} className=""p-0 sm:p-0"" /> ) : accept.isSuccess ? ( <div className=""space-y-5 text-center""> <CheckCircle className=""mx-auto h-12 w-12",src/app/(auth)/accept-invitation/page.tsx,98
+F75,Subscription checkout,,registration-plan,input,radio,,,,,,,,,,,,,[],"launchPlans .filter((item) => item.id !== ""enterprise"") .map((item) => { const limits = data.catalog?.find( (entry) => entry.id === item.id, )?.limits; return",src/components/billing/registration-checkout.tsx,142
+F75,Subscription checkout,,,select,,,,,busy,,,,,,,,,"[{""value"": ""monthly"", ""label"": ""Monthly""}, {""value"": ""annual"", ""label"": ""Yearly \u00b7 save 10%""}]",,src/components/billing/registration-checkout.tsx,179
+F75,Subscription checkout,,,select,,,,,!!pending || busy,,,,,,,,,"[{""value"": ""value"", ""label"": ""{value}""}]",,src/components/billing/registration-checkout.tsx,194
+F76,People spreadsheet import,,,input,file,,,,parsing,,,,,,,".csv,.xlsx",,[],"step === ""upload"" && ( <div className=""grid gap-4 lg:grid-cols-3""> {/* Dropzone */} <Card className=""lg:col-span-2""> <CardHeader> <CardTitle>Upload your file</CardTitle> <C",src/components/shared/people-import-page.tsx,588
+F76,People spreadsheet import,,,Select,,,,,,,,,,,,,,"[{""value"": ""__none__"", ""label"": ""-- Skip --""}, {""value"": ""h"", ""label"": ""{h}""}]","TARGET_FIELDS.map((field) => ( <div key={field.key} data-import-field={field.key}> <label className=""text-sm font-medium mb-1.5 block""> {field.label.replace(/ \*$/, """")} {field.required 
+step === ""map"" && ( <Card className=""people-import-map""> <CardHeader> <CardTitle>Map columns</CardTitle> <CardDescription> Match the columns in {fileName || ""your file""} to {singular}{",src/components/shared/people-import-page.tsx,672
+F77,Public registration-link setup,,,select,,,True,,,,,,,,,,,"[{""value"": """", ""label"": ""Select a branch""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]","profile?.isAdminHq ? ( <label className=""grid gap-2 text-sm""> <span>Branch <RequiredIndicator /></span> ",src/components/intake/intake-register.tsx,168
+F77,Public registration-link setup,,,Input,,,,True,,,,,,,,,,[],"url && ( <div className=""space-y-3 rounded-xl border p-4""> <p className=""text-sm font-medium"">{link?.branchName}</p> ",src/components/intake/intake-register.tsx,208
+F78,Save list view,,,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Saved views""}, {""value"": ""view.id"", ""label"": ""{view.name}""}]",,src/components/shared/saved-list-views.tsx,37
+F78,Save list view,,,Input,,,,,,,,,70,,,,,[],,src/components/shared/saved-list-views.tsx,43
+F79,Save report preset,,,select,,,,,!store.ready,,,,,,,,,"[{""value"": """", ""label"": ""Custom report""}, {""value"": ""preset.id"", ""label"": ""{preset.name}""}]",,src/components/reports/report-presets.tsx,15
+F79,Save report preset,,,Input,,,True,,,,,,60,,,,,[],,src/components/reports/report-presets.tsx,19
+F80,Offline workspace editors,Branch,offline-branch,select,,,,,branchLocked || busy || !online,,,,,,,,,"[{""value"": """", ""label"": ""Choose a branch""}, {""value"": ""branch.id"", ""label"": ""{branch.name}""}]","branches.length > 0 && ( <div className=""space-y-2""> <Label required htmlFor=""offline-branch"">Branch</Label> 
+!exists && ( <> <Button variant=""outline"" onClick={prepareBranches} disabled={!online || busy} > Load availa
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,463
+F80,Offline workspace editors,Offline passphrase,offline-passphrase,Input,password,,,,,,,,,,,,,[],"!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,484
+F80,Offline workspace editors,,,Input,,,,,,,,,,,,,,[],"!expired && (tab === ""member"" || tab === ""visitor"") && ( <Card> <CardHeader> <div className=""flex flex-wrap justify-between gap-3""> 
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,591
+F80,Offline workspace editors,{contactLabels[key]},`offline-${key}`,Input,,,,,,,,,,,,,,[],"Object.keys(contact).map((key) => ( <div className=""space-y-2"" key={key}> <Label required={key === ""firstName"" || (key === ""lastName"" && editor.entity === ""member"")} htmlFor={`offline-${key}`}> 
+!expired && editor && ( <Card> <CardHeader> <CardTitle> {editor.row ? ""Edit"" : ""Add""} {editor.entity} </CardTitle> </CardHeader> 
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,688
+F80,Offline workspace editors,,,input,checkbox,,,,,,,,,,,,,[],"field.options?.map((option) => ( <label className=""flex gap-2 text-sm"" key={option}> 
+field.type === ""checkbox"" ? ( <div className=""flex flex-wrap gap-3""> {field.options?.map((option) => ( <label className=""flex gap-2 text-sm"" key={option}> 
+form.fields?.map((field) => ( <div key={field.key} className=""space-y-2""> <Label required={field.required} htmlFor={`answer-${field.key}`}> {field.label} 
+!expired && form && ( <Card> <CardHeader> <CardTitle>{form.title}</CardTitle> </CardHeader> <CardContent className=""space-y-4""> <RequiredField
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,761
+F80,Offline workspace editors,{field.label},`answer-${field.key}`,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""Choose an option""}, {""label"": ""{option}""}]","field.type === ""checkbox"" ? ( <div className=""flex flex-wrap gap-3""> {field.options?.map((option) => ( <label className=""flex gap-2 text-sm"" key={option}> 
+form.fields?.map((field) => ( <div key={field.key} className=""space-y-2""> <Label required={field.required} htmlFor={`answer-${field.key}`}> {field.label} 
+!expired && form && ( <Card> <CardHeader> <CardTitle>{form.title}</CardTitle> </CardHeader> <CardContent className=""space-y-4""> <RequiredField
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,784
+F80,Offline workspace editors,{field.label},`answer-${field.key}`,Input," field.type === ""number"" ? ""number"" : field.type === ""date"" ? ""date"" : field.type === ""email"" ? ""email"" : ""text"" ",wheel,,,,,,,,,,,,[],"field.type === ""checkbox"" ? ( <div className=""flex flex-wrap gap-3""> {field.options?.map((option) => ( <label className=""flex gap-2 text-sm"" key={option}> 
+form.fields?.map((field) => ( <div key={field.key} className=""space-y-2""> <Label required={field.required} htmlFor={`answer-${field.key}`}> {field.label} 
+!expired && form && ( <Card> <CardHeader> <CardTitle>{form.title}</CardTitle> </CardHeader> <CardContent className=""space-y-4""> <RequiredField
+!workspace ? ( <Card className=""mx-auto max-w-lg""> <CardHeader> <CardTitle> {exists ? ""Unlock this device"" : ""Enable offline access""} </CardTitle> </CardHeader> ",src/components/offline/offline-workspace.tsx,801
+F81,Assistant question composer,Your BelivrHQ question,belivrhq-question,Textarea,,,,,!context || pending,,,,1200,,,,,[],,src/components/assistant/ask-belivrhq.tsx,165
+F82,Member quick admin note,,,Textarea,,,,,,,,,,,,,,[],"canUpdate ? ( <div className=""mt-3 space-y-2""> ",src/app/(paper)/people/members/[memberId]/member-detail.tsx,309
+F83,Team roles and HQ access,,,Switch,,,,,!canManageHq || updateUser.isPending,,,,,,,,,[],,src/components/users/user-detail-content.tsx,533
+F84,Visitor follow-up stage,,,select,,,,,!canUpdate || updateVisitor.isPending,,,,,,,,,"[{""value"": ""stage.value"", ""label"": ""{stage.label}""}]","rows.map((visitor) => ( <div key={visitor.id} className=""grid grid-cols-[minmax(0,2.2fr)_1.2fr_1fr_150px] items-center gap-3 px-5 py-3""> <Link href={`/people/visitors/${visitor.id}`} className=""flex min-w-0 flex-1 
+list.isError ? ( <EmptyState icon={<Check />} title=""Couldn't load follow-up"" description=""The visitor register could not be loaded. Please try again."" action={<Button variant=""outline"" size=""sm"" onClick={() => void list.refetch()}>",src/app/(paper)/people/visitors/follow-up/page.tsx,254
+F85,Member custom fields,,,Input,,,,,disabled,,,,,,,,,[],"rows.map((row, index) => ( <div key={index} className=""grid grid-cols-[1fr_1fr_auto] gap-2 items-center""> ",src/components/members/custom-fields-editor.tsx,76
+F85,Member custom fields,,,Input,,,,,disabled,,,,,,,,,[],"rows.map((row, index) => ( <div key={index} className=""grid grid-cols-[1fr_1fr_auto] gap-2 items-center""> <Input placeholder=""e.g. Occupation"" value={row.key} disabled={disabled} ",src/components/members/custom-fields-editor.tsx,82
+F86,Appointment,,withId,FormField,,,True,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,322
+F86,Appointment,,,ContactCombobox,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>With (Pastor) *</FormLabel> <FormControl> ,src/components/appointments/appointment-form-dialog.tsx,329
+F86,Appointment,,whoId,FormField,,,,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,342
+F86,Appointment,,,ContactCombobox,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,367
+F86,Appointment,,,VisitorCombobox,,,,,,,,,,,,,,[],"({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,378
+F86,Appointment,First Name *,apmt-new-first,Input,,,,,,,,,,,,,,[],"!isEdit && ( <TabsContent value=""new"" className=""pt-3 space-y-3""> <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <div className=""space-y-2""> 
+({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,393
+F86,Appointment,Last Name,apmt-new-last,Input,,,,,,,,,,,,,,[],"!isEdit && ( <TabsContent value=""new"" className=""pt-3 space-y-3""> <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <div className=""space-y-2""> 
+({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,407
+F86,Appointment,Phone,apmt-new-phone,Input,,,,,,,,,,,,,,[],"!isEdit && ( <TabsContent value=""new"" className=""pt-3 space-y-3""> <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <div className=""space-y-2""> 
+({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,421
+F86,Appointment,Email,apmt-new-email,Input,email,,,,,,,,,,,,,[],"!isEdit && ( <TabsContent value=""new"" className=""pt-3 space-y-3""> <div className=""grid grid-cols-1 sm:grid-cols-2 gap-4""> <div className=""space-y-2""> 
+({ field }) => ( <FormItem> <FormLabel {...(whoTab === ""new"" ? { htmlFor: ""apmt-new-first"" } : {})}>Who (Person / Visitor) *</FormLabel> <Tabs value={whoTab} ",src/components/appointments/appointment-form-dialog.tsx,435
+F86,Appointment,,title,FormField,,,True,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,474
+F86,Appointment,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Title *</FormLabel> <FormControl> ,src/components/appointments/appointment-form-dialog.tsx,481
+F86,Appointment,,scheduledAt,FormField,,,True,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,489
+F86,Appointment,,,Input,datetime-local,wheel,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Date & time *</FormLabel> <FormControl> ,src/components/appointments/appointment-form-dialog.tsx,496
+F86,Appointment,,location,FormField,,,,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,504
+F86,Appointment,,,Input,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Location</FormLabel> <FormControl> ,src/components/appointments/appointment-form-dialog.tsx,511
+F86,Appointment,,status,FormField,,,,,,,,,,,,,,"[{""value"": ""s"", ""label"": ""{APPOINTMENT_STATUS_LABELS[s]}""}]",isEdit && ( ,src/components/appointments/appointment-form-dialog.tsx,523
+F86,Appointment,,,Select,,,,,,,,,,,,,,"[{""value"": ""s"", ""label"": ""{APPOINTMENT_STATUS_LABELS[s]}""}]","({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> 
+isEdit && ( <FormField control={form.control} name=""status"" render={({ field }) => ( <FormItem> <FormLabel>Status</FormLabel> ",src/components/appointments/appointment-form-dialog.tsx,529
+F86,Appointment,,notes,FormField,,,,,,,,,,,,,,[],,src/components/appointments/appointment-form-dialog.tsx,558
+F86,Appointment,,,Textarea,,,,,,,,,,,,,,[],({ field }) => ( <FormItem> <FormLabel>Purpose / notes</FormLabel> <FormControl> ,src/components/appointments/appointment-form-dialog.tsx,565
+F87,Signed-in subscription management,,,select,,,,,,,,,,,,,,"[{""value"": ""monthly"", ""label"": ""Monthly""}, {""value"": ""annual"", ""label"": ""Yearly \u00b7 save 10%""}]","(manage || !data.active || pending) && ( <section id=""plan-comparison"" ref={comparison} tabIndex={-1} aria-label=""Manage plan"" className=""scroll-mt-24 space-y
+data && ( <> <section aria-label=""Current subscription"" className=""paper-card overflow-hidden rounded-2xl"" > <div className=""flex flex-wrap items-center justify-between gap-4 b",src/app/(auth)/subscription/page.tsx,830
+F87,Signed-in subscription management,,,select,,,,,True,,,,,,,,,"[{""value"": ""flutterwave"", ""label"": ""Flutterwave""}]","!downgrade && ( <> <label className=""grid gap-1.5 text-xs text-ink-soft""> Payment provider 
+(manage || !data.active || pending) && ( <section id=""plan-comparison"" ref={comparison} tabIndex={-1} aria-label=""Manage plan"" className=""scroll-mt-24 space-y
+data && ( <> <section aria-label=""Current subscription"" className=""paper-card overflow-hidden rounded-2xl"" > <div className=""flex flex-wrap items-center justify-between gap-4 b",src/app/(auth)/subscription/page.tsx,1013
+F87,Signed-in subscription management,,,select,,,,,!!pending,,,,,,,,,"[{""value"": ""currency"", ""label"": ""{currency}""}]","!downgrade && ( <> <label className=""grid gap-1.5 text-xs text-ink-soft""> Payment provider <select aria-label=""Pay
+(manage || !data.active || pending) && ( <section id=""plan-comparison"" ref={comparison} tabIndex={-1} aria-label=""Manage plan"" className=""scroll-mt-24 space-y
+data && ( <> <section aria-label=""Current subscription"" className=""paper-card overflow-hidden rounded-2xl"" > <div className=""flex flex-wrap items-center justify-between gap-4 b",src/app/(auth)/subscription/page.tsx,1024
+F88,Report studio configuration,,report-period,select,,,,,,,,,,,,,,"[{""label"": ""{item}""}]",,src/app/(paper)/insights/reports/page.tsx,242
+F88,Report studio configuration,,report-branch,select,,,,,,,,,,,,,,"[{""value"": """", ""label"": ""All branches""}, {""value"": ""branch.branchId"", ""label"": ""{branch.name}""}]",,src/app/(paper)/insights/reports/page.tsx,243
+F88,Report studio configuration,,,input,checkbox,,,,!canUse(block.id),,,,,,,,,[],"BLOCKS.map(block=><label key={block.id} className=""flex min-h-11 items-center gap-3 text-sm"">",src/app/(paper)/insights/reports/page.tsx,244
+F89,Meeting/church member roster picker,,,Input,,,,,busy,,,,,,,,,[],,src/components/attendance/member-attendance-roster.tsx,119
+F90,Choose equipment — asset selection step,,,AssetPicker,,,,,,,,,,,,,,[],pickerOpen && ( ,src/components/assets/asset-worklist.tsx,202
