@@ -327,8 +327,9 @@ test("asset list and details remain readable without maintenance, loans or write
   await installReadOnlySession(context, ["assets:list:read", "branches:read"]);
   await page.goto("/operations/assets");
   await expect(page.getByRole("heading", { name: "Asset Register", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /Read-only Asset/ }).click();
-  await expect(page.getByRole("heading", { name: "Asset Details", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Read-only Asset/ }).click();
+  await expect(page).toHaveURL(/\/operations\/assets\/asset-a$/);
+  await expect(page.getByRole("heading", { name: "Read-only Asset", exact: true, level: 1 })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Maintenance", exact: true })).toHaveCount(0);
   await expect(page.getByRole("tab", { name: "Loans", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Generate.*QR/ })).toHaveCount(0);

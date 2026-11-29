@@ -1,3 +1,5 @@
+- **2026-11-29 — Release browser regression alignment.** Update the read-only asset regression to follow the actual record link to its details page and assert the record heading. Maintenance, loan and write-grant checks remain enforced.
+
 - **2026-11-28 — Shared footer action correction.** Flatten sermon stage/navigation/save actions into the common wrapping footer, normalize margins across page forms, align Cancel before primary member/event actions, and keep section Back navigation inside the editor. Remove duplicate save-status paragraphs and generic preview-saving reminders; retain button loading and existing save handlers.
 
 - **2026-11-28 — Form/register theme and accent correction.** Preserve the supplied layout and app typography while adapting table/form surfaces, portal menus, errors and controls to dark mode. Derive primary/active/selector/focus colors from the existing selected workspace accent. Expose selected service/event recurrence using aria-pressed, including saved event edit values. Keep recurrence validation, API payloads and permissions unchanged.
