@@ -1212,14 +1212,14 @@ function ChannelSettings({
                 className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
               />
             </div>
-            <Button
+            <FormActions placement="inline"><Button
               type="submit"
               variant="outline"
               className="h-9 rounded-full border-line text-sm"
               disabled={busy || !recipient.trim() || dirty}
             >
               {channel === "voice" ? "Connect test call" : "Send test message"}
-            </Button>
+            </Button></FormActions>
           </ValidatedForm>
         )}
       {notice && (

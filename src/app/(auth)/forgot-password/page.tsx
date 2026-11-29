@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -69,9 +70,9 @@ export default function ForgotPasswordPage() {
               required
             />
             <BotProtection path="/auth/forgot-password" />
-            <Button type="submit" size="lg" className="w-full" disabled={forgotPasswordMutation.isPending || !captchaReady} loading={forgotPasswordMutation.isPending}>
+            <FormActions placement="inline" fullWidth><Button type="submit" size="lg" className="w-full" disabled={forgotPasswordMutation.isPending || !captchaReady} loading={forgotPasswordMutation.isPending}>
               {forgotPasswordMutation.isPending ? "Sending..." : "Send reset link"}
-            </Button>
+            </Button></FormActions>
             <div className="text-center text-sm text-muted-foreground">
               Return to{" "}
               <Link href="/login" className="font-medium text-primary hover:underline">

@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 
 import { EventPicker, useEventPickerEvents } from "@/components/events/event-picker";
 import { LoadingState } from "@/components/shared/loading-state";
@@ -345,9 +346,9 @@ export default function EventCheckInPage() {
                   </select>
                 </div>
               </div>
-              <Button type="submit" disabled={!activeEvent || walkInCheckIn.isPending} className="event-checkin-tour-walkin-save h-10 w-full gap-2 rounded-lg text-sm">
+              <FormActions placement="inline"><Button type="submit" disabled={!activeEvent || walkInCheckIn.isPending} className="event-checkin-tour-walkin-save h-10 w-full gap-2 rounded-lg text-sm">
                 <UserPlus className="size-4" /> {walkInCheckIn.isPending ? "Checking in…" : "Check in as guest"}
-              </Button>
+              </Button></FormActions>
               <p className="text-center text-xs text-ink-faint">
                 Walk-ins become visitor records. The follow-up desk will pick them up tomorrow.
               </p>

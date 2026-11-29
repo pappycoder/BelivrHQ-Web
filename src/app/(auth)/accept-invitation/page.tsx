@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -115,11 +116,11 @@ export default function AcceptInvitationPage() {
             </p>
           )}
           <BotProtection path="/auth/accept-invitation" />
-          <Button type="submit" className="w-full" disabled={accept.isPending || !captchaReady}>
+          <FormActions placement="inline" fullWidth><Button type="submit" className="w-full" disabled={accept.isPending || !captchaReady}>
             {accept.isPending
               ? "Setting up your account..."
               : "Accept invitation & set password"}
-          </Button>
+          </Button></FormActions>
           <p className="text-center text-sm text-muted-foreground">
             <Link
               href="/forgot-password"

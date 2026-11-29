@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 import { LoadingState } from "@/components/shared/loading-state";
@@ -608,7 +609,7 @@ export default function AttendanceCheckInPage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <FormActions placement="inline"><Button
                         type="submit"
                         disabled={
                           !activeService ||
@@ -621,7 +622,7 @@ export default function AttendanceCheckInPage() {
                         {createVisitor.isPending
                           ? "Welcoming…"
                           : "Check in as visitor"}
-                      </Button>
+                      </Button></FormActions>
                       <p className="text-center text-xs text-ink-faint">
                         Category is {attendanceCategoryLabel(category)}; change
                         it with the chips above before submitting.

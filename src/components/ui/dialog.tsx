@@ -105,6 +105,7 @@ function DialogFooter({
   return (
     <FormFooterPortal><div
       data-slot="dialog-footer"
+      data-form-actions
       className={cn(
         "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:flex-wrap sm:justify-end",
         className

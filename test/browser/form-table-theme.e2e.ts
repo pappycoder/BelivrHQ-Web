@@ -55,7 +55,7 @@ for (const mode of ["light", "dark"] as const) {
       await expectDarkSurface(dialog.getByLabel("Family Name", { exact: false }), mode === "dark");
       await expect(dialog.getByRole("button", { name: "Add Family", exact: true })).toHaveCSS("background-color", color);
       await dialog.getByRole("button", { name: "Add Family", exact: true }).click();
-      await expect(dialog.locator("[data-paper-error-summary]")).toBeVisible();
+      await expect(page.locator('[data-sonner-toast][data-type="error"]')).toBeVisible();
       await page.screenshot({path: testInfo.outputPath("modal.png"), animations: "disabled"});
       await page.setViewportSize({width: 390, height: 844});
       await expectDarkSurface(dialog, mode === "dark");

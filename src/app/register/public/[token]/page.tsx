@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -159,13 +160,13 @@ function Registration({ token }: { token: string }) {
             )}
             <div className="space-y-4 border-t pt-6">
               <BotProtection path={path} />
-              <Button
+              <FormActions placement="footer"><Button
                 type="submit"
                 className="w-full"
                 disabled={!ready || sending}
               >
                 {sending ? "Sending…" : "Send registration"}
-              </Button>
+              </Button></FormActions>
             </div>
           </ValidatedForm>
         </>

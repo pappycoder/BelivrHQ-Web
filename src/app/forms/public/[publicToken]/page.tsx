@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -282,7 +283,7 @@ function PublicFormContent({ token }: { token: string }) {
               )}
               <div className="border-t pt-6">
                 <BotProtection path={`/forms/public/${token}/submit`} />
-                <Button
+                <FormActions placement="inline" fullWidth>                <Button
                   type="submit"
                   size="lg"
                   className="w-full rounded-xl"
@@ -299,7 +300,7 @@ function PublicFormContent({ token }: { token: string }) {
                       <ArrowRight className="size-4" />
                     </>
                   )}
-                </Button>
+                </Button></FormActions>
                 <p className="mt-3 text-center text-xs leading-6 text-muted-foreground">
                   Review your details before sending your response.
                 </p>

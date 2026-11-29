@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 
 import { FormSection } from "@/components/shared/form-section";
 
@@ -676,7 +677,7 @@ export function GeneralAttendancePanel({
                   : "No saved headcount for this date."}
           </p>
           {entryEditable && (
-            <div className="flex gap-2">
+            <FormActions placement="inline">
               <Button
                 type="button"
                 variant="ghost"
@@ -697,7 +698,7 @@ export function GeneralAttendancePanel({
                     ? "Save changes"
                     : "Save headcount"}
               </Button>
-            </div>
+            </FormActions>
           )}
         </div>
       </ValidatedForm>

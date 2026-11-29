@@ -17,7 +17,7 @@ test("paper modal preserves submission, inline discard and mobile containment", 
   const dialog = page.getByRole("dialog");
   const name = dialog.getByLabel("Family Name", {exact: false});
   await dialog.getByRole("button", {name: "Add Family", exact: true}).click();
-  await expect(dialog.locator("[data-paper-error-summary]")).toContainText(/required/i);
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText(/required/i);
   expect(writes).toHaveLength(0);
   await page.screenshot({path: testInfo.outputPath("validation.png"), animations: "disabled"});
   await name.fill("Paper household");

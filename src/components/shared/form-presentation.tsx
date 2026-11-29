@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { AlertCircle } from "lucide-react";
+import { notifyFormError } from "@/lib/form-errors";
+import { toast } from "@/lib/toast";
 
 /** A footer stays in its domain's React context while sharing the presenter's fixed action rail. */
 export const FormPresentationContext = React.createContext<{
@@ -11,30 +12,37 @@ export const FormPresentationContext = React.createContext<{
   heading?: HTMLDivElement | null;
 } | null>(null);
 
-/** Present existing domain validation messages without adding or changing validation rules. */
+/** Legacy local-state validation uses the same dismissible toast as schema/native forms. */
 export function FormErrorSummary({ body }: { body: React.RefObject<HTMLDivElement | null> }) {
-  const [errors, setErrors] = React.useState<string[]>([]);
+  const notificationId = React.useId();
   React.useEffect(() => {
     const root = body.current;
     if (!root) return;
-    const update = () => {
-      const messages = [...new Set(Array.from(root.querySelectorAll('[data-slot="form-message"],p[role="alert"]'))
-        .filter(node => !node.closest('[data-paper-error-summary]'))
+    let previous = "";
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const id = `form-validation-${notificationId}`;
+    const update = (force = false) => {
+      const messages = [...new Set(Array.from(root.querySelectorAll('p[role="alert"]:not([data-slot="form-message"]):not([data-form-validation-error])'))
+        .filter(node => !node.closest('[data-bot-protection]'))
         .map(node => node.textContent?.trim() || "").filter(Boolean))];
-      setErrors(previous => JSON.stringify(previous) === JSON.stringify(messages) ? previous : messages);
+      const key = messages.join("\n");
+      if (!key) { previous = ""; toast.dismiss(id); return; }
+      if (!force && key === previous) return;
+      previous = key;
+      const alreadyVisible = Array.from(document.querySelectorAll('[data-sonner-toast][data-type="error"]')).some(node => messages.every(message => node.textContent?.includes(message)));
+      if (!alreadyVisible) notifyFormError(messages, id);
+    };
+    const onSubmit = () => {
+      const timer = setTimeout(() => { timers.delete(timer); update(true); }, 0);
+      timers.add(timer);
     };
     update();
-    const observer = new MutationObserver(update);
+    const observer = new MutationObserver(() => update());
     observer.observe(root, { subtree: true, childList: true, characterData: true });
-    return () => observer.disconnect();
-  }, [body]);
-  if (!errors.length) return null;
-  return <div data-paper-error-summary role="alert" aria-live="polite" className="paper-form-errors text-sm">
-    <div className="flex items-start gap-2.5"><AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><div>
-      <p className="font-semibold">Please review the following fields</p>
-      <ul>{errors.map(message => <li key={message}>{message}</li>)}</ul>
-    </div></div>
-  </div>;
+    root.addEventListener("submit", onSubmit, true);
+    return () => { observer.disconnect(); root.removeEventListener("submit", onSubmit, true); timers.forEach(clearTimeout); toast.dismiss(id); };
+  }, [body, notificationId]);
+  return null;
 }
 
 export function FormHeadingPortal({ children }: { children: React.ReactNode }) {

@@ -90,14 +90,14 @@
 :root [data-paper-form] [data-paper-page-fields] [data-register-section-header] .rule-label { display: none; }
 :root [data-paper-form] :is([data-form-section-header],[data-register-section-header]) :is(h2,h3) { color: var(--form-ink); letter-spacing: -.025em; }
 :root :is([data-paper-form],[data-paper-form-fields]) :is([data-slot="input"],[data-slot="textarea"],textarea,[data-slot="select-trigger"],button[role="combobox"],select:not([aria-hidden="true"]),input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="range"]):not([type="color"])) {
-  min-height: 44px !important; height: auto; padding: .625rem .875rem; border-radius: 8px !important; border: 1px solid var(--form-control-border) !important; background: var(--form-paper) !important; color: var(--form-ink) !important; box-shadow: none !important; max-width: 100%;
+  min-height: 44px !important; height: auto; padding: .625rem .875rem; border-radius: 8px !important; border-width: 1px !important; border-style: solid !important; border-color: var(--form-control-border); background: var(--form-paper) !important; color: var(--form-ink) !important; box-shadow: none !important; max-width: 100%;
 }
 :root :is([data-paper-form],[data-paper-form-fields]) :is(input,textarea,select,button[role="combobox"]):focus-visible { outline: 2px solid color-mix(in srgb, var(--form-action) 25%, transparent); outline-offset: 1px; border-color: var(--form-action) !important; }
 :root :is([data-paper-form],[data-paper-form-fields]) :is(input,textarea,select,button[role="combobox"])[aria-invalid="true"] { border-color: var(--form-danger) !important; background: var(--form-danger-wash) !important; color: var(--form-ink) !important; }
 :root :is([data-paper-form],[data-paper-form-fields]) :is(input,textarea,select,button[role="combobox"]):is(:disabled,[readonly],[data-disabled]) { background: var(--form-disabled) !important; color: var(--form-soft) !important; border-color: var(--form-border) !important; cursor: not-allowed; }
 :root :is([data-paper-form],[data-paper-form-fields]) label { color: var(--form-ink); font-style: normal; }
 :root [data-paper-form] :is([data-slot="button"],button[type="submit"]) { border-radius: 8px !important; }
-:root :is([data-paper-form-footer],[data-paper-page-footer]) :is(button,a[data-slot="button"]) { min-height: 40px; width: auto !important; padding: 8px 16px; }
+:root :is([data-paper-form-footer],[data-paper-page-footer]) :is(button,a[data-slot="button"]) { min-height: 40px; height: auto; width: auto !important; padding: 8px 16px; }
 :root [data-paper-form] [data-slot="button"][data-variant="default"], :root [data-paper-form] button[type="submit"] { background: var(--form-action); color: var(--primary-foreground); }
 :root [data-paper-form] [data-slot="button"][data-variant="outline"] { background: var(--form-paper); border-color: var(--form-control-border); color: var(--form-ink); }
 .paper-form-errors { padding: 14px; margin-bottom: 16px; border: 1px solid var(--form-danger-border); border-radius: 8px; background: var(--form-danger-wash); color: var(--form-danger); }
@@ -182,7 +182,6 @@
 :root [data-paper-form="modal"] [data-register-section-header] .rule-label { display: none; }
 :root [data-paper-form="modal"] [data-create-sidebar]:not(:has([data-create-preview])) { display: none; }
 /* Decorative input prefixes are absent from the supplied design; trailing reveal/picker actions remain. */
-:root [data-paper-form] .relative > svg[class*="left-"] { display: none; }
 
 :root [data-paper-form] .guided-record-nav strong { font-weight: 500; }
 /* The sermon editor uses the same flush field/preview columns as the guided page presenter. */
@@ -223,3 +222,25 @@
 @media(max-width:639px) {
   :root :is([data-paper-form-footer],[data-paper-page-footer]) [data-form-actions] { width: 100%; }
 }
+
+/* Modal, page and contextual inline actions share one row contract. */
+:root [data-form-actions],
+:root :is([data-paper-form-footer],[data-paper-page-footer]) [data-slot="dialog-footer"] {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  gap: 10px; min-width: 0; max-width: 100%;
+}
+:root [data-form-actions] :is(button,a[data-slot="button"]) {
+  min-height: 40px; height: auto; width: auto !important; max-width: 100%; padding: 8px 16px;
+  border-radius: 8px !important; margin-block: 0 !important; white-space: normal;
+}
+/* Preserve real leading/trailing adornments when shared form padding applies. */
+:root .app-field[data-field-overlay-prefix="true"] { padding-inline-start: 2.5rem !important; }
+:root .app-field[data-field-overlay-suffix="true"] { padding-inline-end: 2.75rem !important; }
+/* Error details remain available to aria-describedby; their visible notification is a toast. */
+:root :is([data-paper-form],[data-paper-form-fields]) p[role="alert"]:not([data-bot-protection] *) {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip-path: inset(50%); white-space: nowrap;
+}
+
+:root [data-form-actions][data-form-actions-full] { width: 100%; }
+:root [data-form-actions][data-form-actions-full] > [data-slot="button"] { width: 100% !important; }

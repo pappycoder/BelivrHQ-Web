@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -198,9 +199,9 @@ function ResetPasswordForm() {
               )}
 
               <BotProtection path="/auth/reset-password" method="PATCH" />
-              <Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
+              <FormActions placement="inline" fullWidth><Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
                 {resetPasswordMutation.isPending ? "Resetting..." : "Save new password"}
-              </Button>
+              </Button></FormActions>
             </div>
           </MotionForm>
         )}

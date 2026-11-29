@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredIndicator } from "@/components/ui/required-fields";
@@ -540,7 +541,7 @@ export default function RegisterPage() {
           </p>
         )}
         {step === 3 && <BotProtection path="/auth/register" followUpPath="/auth/login" />}
-        <div className="flex gap-3">
+        <FormActions placement="inline" data-form-step-navigation className="w-full">
           {step > 0 && (
             <Button
               type="button"
@@ -564,7 +565,7 @@ export default function RegisterPage() {
             {step === 3 ? "Create account & continue" : "Continue"}
             <ArrowRight className="size-4" />
           </Button>
-        </div>
+        </FormActions>
         <p className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
           <ShieldCheck className="size-3.5" />
           Your account details stay private.

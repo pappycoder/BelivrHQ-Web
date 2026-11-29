@@ -18,6 +18,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={resolvedTheme as ToasterProps["theme"]}
       position="top-right"
       closeButton
+      duration={3000}
       gap={12}
       offset={24}
       mobileOffset={16}
@@ -35,6 +36,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           // Keep the application viewport anchored even if modal/page CSS
           // overrides Sonner's injected positioning stylesheet.
           position: "fixed",
+          pointerEvents: "auto",
           top: "var(--app-toast-top, 24px)",
           right: "var(--app-toast-right, 24px)",
           left: "var(--app-toast-left, auto)",

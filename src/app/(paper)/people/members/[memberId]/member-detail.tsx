@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { RecordTabsList,RecordTabsTrigger } from "@/components/shared/record-tabs";
 import { UnifiedRegisterTable } from "@/components/shared/unified-register-table";
 import { formatMoney } from "@/lib/money";
@@ -313,7 +314,7 @@ export default function MemberDetail({
                   placeholder="Add an admin note for this member…"
                   className="resize-none rounded-lg border-line bg-card text-sm shadow-none"
                 />
-                <div className="flex justify-end">
+                <FormActions placement="inline">
                   <Button
                     size="sm"
                     className="h-8 gap-1.5 rounded-full text-sm"
@@ -330,7 +331,7 @@ export default function MemberDetail({
                   >
                     <StickyNote className="size-3" /> Save note
                   </Button>
-                </div>
+                </FormActions>
               </div>
             ) : null}
           </SectionCard>

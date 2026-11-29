@@ -1,4 +1,5 @@
 "use client";
+import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -277,7 +278,7 @@ export default function LoginPage() {
               )}
               <div className="mt-5">
                 <BotProtection path="/auth/login/2fa" />
-                <Button
+                <FormActions placement="inline" fullWidth><Button
                   type="submit"
                   size="lg"
                   className="w-full"
@@ -287,7 +288,7 @@ export default function LoginPage() {
                   {verifyMutation.isPending
                     ? "Verifying..."
                     : "Verify & Sign In"}
-                </Button>
+                </Button></FormActions>
               </div>
 
               <div className="mt-4 text-center">
@@ -355,7 +356,7 @@ export default function LoginPage() {
 
               <div className="mt-5">
                 <BotProtection path="/auth/login" />
-                <Button
+                <FormActions placement="inline" fullWidth><Button
                   type="submit"
                   size="lg"
                   className="w-full"
@@ -363,7 +364,7 @@ export default function LoginPage() {
                   loading={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? "Signing in..." : "Sign In"}
-                </Button>
+                </Button></FormActions>
               </div>
 
               <div className="mt-4 text-center text-sm text-muted-foreground">

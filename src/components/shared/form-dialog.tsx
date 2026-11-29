@@ -28,7 +28,10 @@ export function ModalForm({ className, children, isDirty, isPending, size = "md"
     if (event.defaultPrevented) return;
     const field = Array.from(body.current?.querySelectorAll<HTMLElement>('input:not([type="hidden"]):not(:disabled),textarea:not(:disabled),select:not(:disabled),button[role="combobox"]:not(:disabled)') || []).find(control => control.getClientRects().length > 0);
     if (field) { event.preventDefault(); field.focus({preventScroll: true}); }
-  }} onEscapeKeyDown={event => { onEscapeKeyDown?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownOutside={event => { onPointerDownOutside?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onClickCapture={event => {
+  }} onEscapeKeyDown={event => { onEscapeKeyDown?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownOutside={event => {
+    const target = event.detail.originalEvent.target;
+    if (target instanceof Element && target.closest('[data-sonner-toaster]')) { event.preventDefault(); return; }
+    onPointerDownOutside?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onClickCapture={event => {
     const button = (event.target as HTMLElement).closest('button,a');
     if (button && /^(cancel|close)$/i.test(button.textContent?.trim() || "")) { event.preventDefault(); event.stopPropagation(); requestClose(); }
   }} data-form-dialog data-form-size={formSize} data-paper-form="modal" className={cn("min-w-0 grid-cols-[minmax(0,1fr)] sm:max-w-xl", className)}>
