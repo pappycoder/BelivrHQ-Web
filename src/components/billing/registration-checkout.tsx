@@ -1,5 +1,4 @@
 "use client";
-import { PageForm } from "@/components/shared/page-form";
 
 import { PaymentStateCard } from "./payment-state-card";
 
@@ -65,7 +64,7 @@ export function RegistrationCheckout(props: Props) {
   const field =
     "h-12 w-full rounded-xl border border-input bg-card/60 px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading="Activate your workspace"
       subtitle="Your account is ready. Complete payment, then sign in to bring your church together."
       footer={
@@ -359,6 +358,6 @@ export function RegistrationCheckout(props: Props) {
           </p>
         </details>
       </div>
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }

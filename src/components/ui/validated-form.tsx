@@ -6,13 +6,13 @@ import { RequiredFieldsNotice } from "./required-fields";
 import { missingRequiredControls } from "@/lib/required-fields";
 
 /** Complements schema validation for native inputs and custom select controls. */
-export function ValidatedForm({ children, onSubmit, onChange, schemaValidation = false, ...props }: React.ComponentProps<"form"> & { schemaValidation?: boolean }) {
+export function ValidatedForm({ children, onSubmit, onChange, schemaValidation = false, presentation = "paper", ...props }: React.ComponentProps<"form"> & { schemaValidation?: boolean; presentation?: "paper" | "default" }) {
   const [error, setError] = React.useState("");
   const notificationId = React.useId();
   return (
     <form
       {...props}
-      data-paper-form-fields
+      data-paper-form-fields={presentation === "paper" || undefined}
       noValidate
       onChange={(event) => {
         setError("");

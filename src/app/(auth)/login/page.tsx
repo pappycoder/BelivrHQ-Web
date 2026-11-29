@@ -1,6 +1,4 @@
 "use client";
-import { FormActions } from "@/components/shared/form-actions";
-import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -137,7 +135,7 @@ export default function LoginPage() {
   };
 
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading={
         recoverySession
           ? "Save Recovery Codes"
@@ -180,7 +178,7 @@ export default function LoginPage() {
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           {otpStep ? (
-            <MotionForm
+            <MotionForm presentation="default"
               key="otp"
               onSubmit={handleVerify}
               initial={{ opacity: 0, x: 24 }}
@@ -278,7 +276,7 @@ export default function LoginPage() {
               )}
               <div className="mt-5">
                 <BotProtection path="/auth/login/2fa" />
-                <FormActions placement="inline" fullWidth><Button
+                <Button
                   type="submit"
                   size="lg"
                   className="w-full"
@@ -288,7 +286,7 @@ export default function LoginPage() {
                   {verifyMutation.isPending
                     ? "Verifying..."
                     : "Verify & Sign In"}
-                </Button></FormActions>
+                </Button>
               </div>
 
               <div className="mt-4 text-center">
@@ -311,7 +309,7 @@ export default function LoginPage() {
               </div>
             </MotionForm>
           ) : (
-            <MotionForm
+            <MotionForm presentation="default"
               key="credentials"
               onSubmit={handleSubmit}
               initial={{ opacity: 0, x: -24 }}
@@ -356,7 +354,7 @@ export default function LoginPage() {
 
               <div className="mt-5">
                 <BotProtection path="/auth/login" />
-                <FormActions placement="inline" fullWidth><Button
+                <Button
                   type="submit"
                   size="lg"
                   className="w-full"
@@ -364,7 +362,7 @@ export default function LoginPage() {
                   loading={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? "Signing in..." : "Sign In"}
-                </Button></FormActions>
+                </Button>
               </div>
 
               <div className="mt-4 text-center text-sm text-muted-foreground">
@@ -380,6 +378,6 @@ export default function LoginPage() {
           )}
         </AnimatePresence>
       )}
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }

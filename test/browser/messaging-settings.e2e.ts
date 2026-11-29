@@ -447,3 +447,36 @@ test("live member calls require an explicit staff confirmation", async ({
     ),
   ).toBeVisible();
 });
+
+test("provider account discard uses the shared modal for changing provider and cancelling", async ({page, context}, testInfo) => {
+  await session(context, ["integrations:read", "integrations:update"]);
+  await context.addInitScript(() => {
+    const getStored = Storage.prototype.getItem;
+    Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : getStored.call(this,key); };
+  });
+  await page.goto("/admin/channels");
+  await page.getByRole("button", {name:"Add provider account", exact:true}).click();
+  const editor = page.getByRole("dialog", {name:"Add provider account", exact:true});
+  const name = editor.getByLabel("Account name", {exact:true});
+  await name.fill("Unsaved provider account");
+  const picker = editor.getByLabel("Provider", {exact:true});
+  const current = await picker.inputValue();
+  const alternative = providers.find(provider => provider.id !== current)!;
+  await picker.selectOption(alternative.id);
+  const confirmation = page.getByRole("alertdialog");
+  await expect(confirmation).toHaveCount(1);
+  await page.screenshot({path:testInfo.outputPath("confirmation-provider-light.png"), animations:"disabled"});
+  await confirmation.getByRole("button", {name:"Keep editing"}).click();
+  await expect(picker).toHaveValue(current);
+  await expect(name).toHaveValue("Unsaved provider account");
+  await picker.selectOption(alternative.id);
+  await confirmation.getByRole("button", {name:"Discard changes", exact:true}).click();
+  await expect(picker).toHaveValue(alternative.id);
+  await expect(name).toHaveValue("");
+  await name.fill("Another unsaved provider account");
+  await editor.getByRole("button", {name:"Cancel", exact:true}).click();
+  await expect(confirmation).toHaveCount(1);
+  await confirmation.getByRole("button", {name:"Discard & close", exact:true}).click();
+  await expect(editor).toHaveCount(0);
+  await expect(confirmation).toHaveCount(0);
+});

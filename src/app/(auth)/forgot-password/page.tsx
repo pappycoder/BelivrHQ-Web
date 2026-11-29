@@ -1,6 +1,4 @@
 "use client";
-import { FormActions } from "@/components/shared/form-actions";
-import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -39,7 +37,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading="Forgot Password?"
       subtitle="A fresh start is one email away. Enter your account email and we’ll help you get back in."
     >
@@ -57,7 +55,7 @@ export default function ForgotPasswordPage() {
           </Button>
         </motion.div>
       ) : (
-        <ValidatedForm onSubmit={handleSubmit}>
+        <ValidatedForm presentation="default" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <AuthField
               label="Email Address"
@@ -70,9 +68,9 @@ export default function ForgotPasswordPage() {
               required
             />
             <BotProtection path="/auth/forgot-password" />
-            <FormActions placement="inline" fullWidth><Button type="submit" size="lg" className="w-full" disabled={forgotPasswordMutation.isPending || !captchaReady} loading={forgotPasswordMutation.isPending}>
+            <Button type="submit" size="lg" className="w-full" disabled={forgotPasswordMutation.isPending || !captchaReady} loading={forgotPasswordMutation.isPending}>
               {forgotPasswordMutation.isPending ? "Sending..." : "Send reset link"}
-            </Button></FormActions>
+            </Button>
             <div className="text-center text-sm text-muted-foreground">
               Return to{" "}
               <Link href="/login" className="font-medium text-primary hover:underline">
@@ -82,6 +80,6 @@ export default function ForgotPasswordPage() {
           </div>
         </ValidatedForm>
       )}
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }

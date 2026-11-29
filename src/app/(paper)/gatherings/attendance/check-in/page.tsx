@@ -1,4 +1,5 @@
 "use client";
+import { confirmDiscardChanges, useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { FormActions } from "@/components/shared/form-actions";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -299,7 +300,9 @@ export default function AttendanceCheckInPage() {
     recordBulk.isPending ||
     recordOne.isPending ||
     createVisitor.isPending;
-  const changeContext = (change: () => void) => {
+  const hasUnsavedEntry = selected.size > 0 || headcountDirty || Object.values(walkIn).some(value => value.trim());
+  useUnsavedChanges(hasUnsavedEntry && !saving);
+  const changeContext = async (change: () => void) => {
     if (saving) return;
     const hasDraft =
       selected.size > 0 ||
@@ -307,9 +310,7 @@ export default function AttendanceCheckInPage() {
       Object.values(walkIn).some((value) => value.trim());
     if (
       hasDraft &&
-      !window.confirm(
-        "Discard unsaved attendance selections and form entries before changing the gathering or date?",
-      )
+      !(await confirmDiscardChanges(true))
     )
       return;
     setSelected(new Set());
@@ -355,9 +356,7 @@ export default function AttendanceCheckInPage() {
             <select
               value={activeId}
               disabled={saving}
-              onChange={(event) =>
-                changeContext(() => setServiceId(event.target.value))
-              }
+              onChange={event => { const value = event.target.value; void changeContext(() => setServiceId(value)); }}
               className="h-9 min-w-[200px] rounded-full border border-line bg-card px-3 text-sm outline-none"
               aria-label="Choose service"
             >
@@ -483,7 +482,7 @@ export default function AttendanceCheckInPage() {
                       editable={editable}
                       busy={savingRoster}
                       onEdit={() => setEditable(true)}
-                      onCancel={() => {
+                      onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return;
                         setSelected(new Set());
                         setEditable(false);
                       }}
@@ -530,7 +529,7 @@ export default function AttendanceCheckInPage() {
                       editable={editable}
                       busy={saving}
                       onEdit={() => setEditable(true)}
-                      onCancel={() => {
+                      onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return;
                         setEditable(false);
                         setSelected(new Set());
                         setWalkIn({

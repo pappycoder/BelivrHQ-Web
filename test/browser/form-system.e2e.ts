@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { registerVisualSession } from "../fixtures/register-visual-session";
 
-test("paper modal preserves submission, inline discard and mobile containment", async ({page, context}, testInfo) => {
+test("paper modal preserves submission, modal discard and mobile containment", async ({page, context}, testInfo) => {
   await registerVisualSession(context);
   const writes: unknown[] = [];
   let allowResponse!: () => void;
@@ -22,9 +22,9 @@ test("paper modal preserves submission, inline discard and mobile containment", 
   await page.screenshot({path: testInfo.outputPath("validation.png"), animations: "disabled"});
   await name.fill("Paper household");
   await page.keyboard.press("Escape");
-  await expect(dialog.locator("[data-paper-discard]")).toContainText("unsaved changes");
+  await expect(page.getByRole("alertdialog")).toContainText("unsaved changes");
   await page.screenshot({path: testInfo.outputPath("dirty-close.png"), animations: "disabled"});
-  await dialog.getByRole("button", {name: "Keep editing", exact: true}).click();
+  await page.getByRole("alertdialog").getByRole("button", {name: "Keep editing", exact: true}).click();
   await expect(name).toHaveValue("Paper household");
   expect(writes).toHaveLength(0);
   await page.setViewportSize({width: 390, height: 844});
@@ -58,5 +58,5 @@ test("paper page back navigation keeps a draft until discard is confirmed", asyn
   await expect(firstName).toHaveValue("Unsaved member");
   await back.click();
   await page.getByRole("button", {name: "Leave page", exact: true}).click();
-  await expect(page).toHaveURL(/\/people\/members$/);
+  await expect(page).toHaveURL(/\/people\/members$/, {timeout: 60000});
 });

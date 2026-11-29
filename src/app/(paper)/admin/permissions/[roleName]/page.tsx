@@ -112,8 +112,8 @@ export default function RoleMatrixPage({
     });
   };
 
-  const cancel = () => {
-    if (confirmDiscardChanges()) setSelectedIds(new Set(grantedIds));
+  const cancel = async () => {
+    if (await confirmDiscardChanges()) setSelectedIds(new Set(grantedIds));
   };
 
   if (!canRead) {

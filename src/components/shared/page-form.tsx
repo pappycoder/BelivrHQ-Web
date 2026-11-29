@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { FormErrorSummary, FormPresentationContext } from "./form-presentation";
+import { DiscardChangesDialog } from "./discard-changes-dialog";
 import { withConfirmedDiscard } from "@/hooks/use-unsaved-changes";
 
 /** The supplied page presentation; domain code supplies its real header, fields and actions. */
@@ -22,12 +23,12 @@ export function PageForm({ heading, navigation, footer, children, isDirty }: {
   return <div data-paper-form="page" data-paper-form-dirty={(isDirty ?? dirty) || undefined} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onResetCapture={() => setDirty(false)} onClickCapture={event => {
     if (confirmed.current || !(isDirty ?? dirty)) return;
     const action = (event.target as HTMLElement).closest<HTMLButtonElement | HTMLAnchorElement>('a[href],button');
-    if (!action || action.closest('[data-paper-discard],[data-form-step-navigation]') || (action instanceof HTMLAnchorElement && (action.target === '_blank' || action.hasAttribute('download'))) || (action instanceof HTMLButtonElement && !/^(cancel|back(?: .*)?)$/i.test(action.textContent?.trim() || ''))) return;
+    if (!action || action.closest('[data-paper-discard],[data-form-step-navigation]') || (action instanceof HTMLAnchorElement && (action.target === '_blank' || action.hasAttribute('download'))) || (action instanceof HTMLButtonElement && !/^(cancel|close|back(?: .*)?)$/i.test(action.textContent?.trim() || ''))) return;
     event.preventDefault(); event.stopPropagation();
     setLeave(() => () => { confirmed.current = true; withConfirmedDiscard(() => action.click()); confirmed.current = false; });
   }}><FormPresentationContext.Provider value={{ body, footer: footerHost, heading: headingHost }}>
     <div data-paper-page-header><div ref={setHeading}>{heading}</div>{navigation}</div>
-    {leave && <div data-paper-discard role="alert"><p className="text-sm font-medium">Unsaved form changes will be lost. Leave this page?</p><div><button type="button" className="text-xs font-semibold" onClick={() => setLeave(null)}>Keep editing</button><button type="button" className="text-xs font-semibold" data-discard onClick={() => { leave(); setLeave(null); }}>Leave page</button></div></div>}
+    <DiscardChangesDialog open={!!leave} onOpenChange={open => { if (!open) setLeave(null); }} onDiscard={() => { leave?.(); setLeave(null); }} description="Unsaved form changes will be lost. Leave this page?" actionLabel="Leave page" />
     <div ref={body} data-paper-page-content><FormErrorSummary body={body} />{children}</div>
     <div data-paper-page-footer ref={setFooter}><span className="text-xs font-medium" data-paper-dirty hidden={!(isDirty ?? dirty)}><i />Unsaved changes</span>{footer}</div>
   </FormPresentationContext.Provider></div>;

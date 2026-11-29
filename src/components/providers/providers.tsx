@@ -8,6 +8,8 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { SettingsProvider } from "@/contexts/settings-context";
 import { SupportChatProvider } from "@/components/support/support-chat-provider";
 
+import { DiscardConfirmationHost } from "@/components/shared/discard-changes-dialog";
+
 export function Providers({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     const ended = () => window.dispatchEvent(new Event('belivrhq-session-ended'));
@@ -21,7 +23,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AppInstallProvider>
         <AuthProvider>
           <TooltipProvider delayDuration={0}>
-            <SupportChatProvider>{children}</SupportChatProvider>
+            <SupportChatProvider>{children}<DiscardConfirmationHost /></SupportChatProvider>
           </TooltipProvider>
         </AuthProvider>
       </AppInstallProvider>

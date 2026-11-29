@@ -491,8 +491,8 @@ export function PeopleImportPage({
           <Button
             className="people-import-back"
             variant="outline"
-            onClick={() => {
-              if (confirmDiscardChanges()) router.push(directoryHref);
+            onClick={async () => {
+              if (await confirmDiscardChanges()) router.push(directoryHref);
             }}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -873,8 +873,8 @@ export function PeopleImportPage({
                 Import Another File
               </Button>
               <Button
-                onClick={() => {
-                  if (confirmDiscardChanges()) router.push(directoryHref);
+                onClick={async () => {
+                  if (await confirmDiscardChanges()) router.push(directoryHref);
                 }}
               >
                 Go to {plural}

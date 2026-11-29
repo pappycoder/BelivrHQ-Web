@@ -1,4 +1,5 @@
 "use client";
+import { confirmDiscardChanges } from "@/hooks/use-unsaved-changes";
 import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
 
@@ -385,10 +386,10 @@ function ProviderAccounts({
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
   );
-  const closeAdd = () => {
+  const closeAdd = async () => {
     if (
       !busy &&
-      (!draft || window.confirm("Discard the unsaved provider account?"))
+      (!draft || await confirmDiscardChanges(true))
     ) {
       setAddOpen(false);
       setDraft(false);
@@ -688,14 +689,13 @@ function ProviderAccounts({
                     <select
                       id="integration-provider"
                       value={provider.id}
-                      onChange={(event) => {
+                      onChange={async (event) => {
+                        const nextProvider = event.currentTarget.value;
                         if (
                           !draft ||
-                          window.confirm(
-                            "Change provider and discard the entered account details?",
-                          )
+                          await confirmDiscardChanges(true)
                         ) {
-                          setProviderId(event.currentTarget.value);
+                          setProviderId(nextProvider);
                           setDraft(false);
                           setNotice("");
                         }

@@ -9,7 +9,7 @@ for (const kind of ["service", "event"] as const) {
     const writes = await fixture(context);
     const path = kind === "service" ? "/gatherings/attendance/check-in?service=second" : "/gatherings/events/check-in?event=second";
     await page.goto(path);
-    await expect(page.getByRole("combobox", { name: `Choose ${kind}` })).toHaveValue("second");
+    await expect(page.getByRole("combobox", {name: `Choose ${kind}`})).toHaveValue("second");
     const methods = page.getByRole("tablist", { name: "Attendance method", exact: true });
     await methods.getByRole("tab", { name: /^Record headcount/ }).click();
     const form = page.getByRole("form", { name: "Reported headcount", exact: true });
@@ -22,9 +22,9 @@ for (const kind of ["service", "event"] as const) {
     await expect(page.getByText("Selection has not been saved yet.", { exact: true })).toBeVisible();
     await methods.getByRole("tab", { name: /^Record headcount/ }).click();
     await expect(form.getByLabel("Total attendance", { exact: true })).toHaveValue("42");
-    page.once("dialog", dialog => dialog.dismiss());
-    await page.getByRole("combobox", { name: `Choose ${kind}` }).selectOption("first");
-    await expect(page.getByRole("combobox", { name: `Choose ${kind}` })).toHaveValue("second");
+    await page.getByRole("combobox", {name: `Choose ${kind}`}).selectOption("first");
+    await page.getByRole("alertdialog").getByRole("button", {name: "Keep editing"}).click();
+    await expect(page.getByRole("combobox", {name: `Choose ${kind}`})).toHaveValue("second");
     expect(writes).toHaveLength(0);
     await form.getByRole("button", { name: "Save headcount", exact: true }).click();
     await expect.poll(() => writes.length).toBe(1);

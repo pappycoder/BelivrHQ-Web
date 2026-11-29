@@ -11,15 +11,17 @@ async function guest(context: BrowserContext) {
 
 for (const width of [390, 922, 1440, 1920]) {
   for (const path of ["/login", "/register", "/forgot-password"]) {
-    test(`${path} uses fluid width and separates icons at ${width}px`, async ({page, context}, testInfo) => {
+    test(`${path} retains the original auth layout and separates icons at ${width}px`, async ({page, context}, testInfo) => {
       await guest(context);
       await page.setViewportSize({width, height: 1000});
       await page.goto(path);
       const area = page.locator('[data-auth-form-area]');
-      const card = area.locator('> [data-paper-form="page"]');
+      const card = area.locator('> div').first();
+      await expect(area.locator('[data-paper-form],[data-paper-form-fields]')).toHaveCount(0);
       await expect(card).toBeVisible();
-      const ratio = await card.evaluate(el => el.getBoundingClientRect().width / el.parentElement!.getBoundingClientRect().width);
-      expect(ratio).toBeGreaterThan(.89); expect(ratio).toBeLessThan(.91);
+      const maximum = width >= 1440 ? 470 : 450;
+      await expect(card).toHaveCSS("max-width", `${maximum}px`);
+      expect((await card.boundingBox())!.width).toBeLessThanOrEqual(maximum + 1);
       const controls = page.locator('input[data-field-overlay-prefix="true"]');
       await expect(controls.first()).toBeAttached();
       for (const input of await controls.all()) {
@@ -81,3 +83,21 @@ test("native page validation uses a closable three-second toast", async ({page, 
   await expect(page.locator('[data-paper-error-summary]')).toHaveCount(0);
   await expect(notification).toHaveCount(0, {timeout: 4500});
 });
+
+for (const width of [390, 1440]) for (const route of ['/reset-password?token=fixture-only', '/accept-invitation#token_hash=fixture-only', '/subscription']) {
+  test(`${route.split(/[?#]/)[0]} retains its original auth surface at ${width}px`, async ({page, context}, testInfo) => {
+    await guest(context);
+    if (route === '/subscription') {
+      await context.route('**/api/backend/billing/registration/subscription', request => request.fulfill({json:{success:true,data:{registrationChurchId:'fixture-church',active:false,subscription:{plan:'essentials',cycle:'monthly',paid_until:null},gateways:['flutterwave'],gatewayCurrencies:{flutterwave:['USD']},latestPayment:null,payments:[]}}}));
+      await context.route('**/api/backend/billing/registration/quote', request => request.fulfill({json:{success:true,data:{quoteId:'fixture-quote',amount:10,currency:'USD',expiresAt:new Date(Date.now()+900000).toISOString(),intent:'renewal'}}}));
+    }
+    await page.setViewportSize({width, height:1000});
+    await page.goto(route);
+    const area = page.locator('[data-auth-form-area]');
+    await expect(area).toBeVisible();
+    await expect(area.locator('h1').first()).toBeVisible();
+    await expect(area.locator('[data-paper-form],[data-paper-form-fields]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({path:testInfo.outputPath(`auth-${route.split(/[?#]/)[0].slice(1)}-${width}.png`), animations:'disabled'});
+  });
+}

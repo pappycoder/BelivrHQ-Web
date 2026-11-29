@@ -1,4 +1,5 @@
 "use client";
+import { confirmDiscardChanges, useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { FormActions } from "@/components/shared/form-actions";
 
 import { EventPicker, useEventPickerEvents } from "@/components/events/event-picker";
@@ -229,10 +230,12 @@ export default function EventCheckInPage() {
   };
 
   const saving = savingRoster || headcountBusy || bulkCheckIn.isPending || walkInCheckIn.isPending;
-  const changeContext = (change: () => void) => {
+  const hasUnsavedEntry = selected.size > 0 || headcountDirty || Object.values(walkIn).some(value => value.trim());
+  useUnsavedChanges(hasUnsavedEntry && !saving);
+  const changeContext = async (change: () => void) => {
     if (saving) return;
     const hasDraft = selected.size > 0 || headcountDirty || Object.values(walkIn).some((value) => value.trim());
-    if (hasDraft && !window.confirm("Discard unsaved attendance selections and form entries before changing the gathering or date?")) return;
+    if (hasDraft && !(await confirmDiscardChanges(true))) return;
     setSelected(new Set());
     setWalkIn({ firstName: "", lastName: "", phone: "", email: "", gender: "" });
     setHeadcountDirty(false);
@@ -309,7 +312,7 @@ export default function EventCheckInPage() {
                 editable={editable}
                 busy={savingRoster}
                 onEdit={() => setEditable(true)}
-                onCancel={() => { setSelected(new Set()); setEditable(false); }}
+                onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return; setSelected(new Set()); setEditable(false); }}
                 onToggle={toggle}
                 onSelectAll={(ids, checked) => setSelected(previous => { const next = new Set(previous); ids.forEach(id => checked ? next.add(id) : next.delete(id)); return next; })}
               /></div>
@@ -317,7 +320,7 @@ export default function EventCheckInPage() {
             <div className="event-checkin-tour-save"><AttendanceSelectionBar editable={editable} count={selected.size} busy={savingRoster} disabled={!activeEvent} onSave={doBulk} onClear={() => setSelected(new Set())} /></div>
           </div>
         ) : (
-          <SectionCard className="event-checkin-tour-walkin" eyebrow="No ticket? No problem" title="Walk someone in" bodyClassName="p-5" actions={<AttendanceEditToggle editable={editable} busy={saving} onEdit={() => setEditable(true)} onCancel={() => { setEditable(false); setSelected(new Set()); setWalkIn({ firstName: "", lastName: "", phone: "", email: "", gender: "" }); }} />}>
+          <SectionCard className="event-checkin-tour-walkin" eyebrow="No ticket? No problem" title="Walk someone in" bodyClassName="p-5" actions={<AttendanceEditToggle editable={editable} busy={saving} onEdit={() => setEditable(true)} onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return; setEditable(false); setSelected(new Set()); setWalkIn({ firstName: "", lastName: "", phone: "", email: "", gender: "" }); }} />}>
             <ValidatedForm onSubmit={doWalkIn} className="space-y-4">
               <fieldset disabled={!editable || saving} className="space-y-4">
               <div className="event-checkin-tour-walkin-fields grid gap-4 sm:grid-cols-2">

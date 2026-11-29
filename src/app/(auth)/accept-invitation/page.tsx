@@ -1,6 +1,4 @@
 "use client";
-import { FormActions } from "@/components/shared/form-actions";
-import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -58,7 +56,7 @@ export default function AcceptInvitationPage() {
     );
   };
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading={
         accept.isSuccess
           ? "You’re ready to join your team"
@@ -87,7 +85,7 @@ export default function AcceptInvitationPage() {
           </Button>
         </div>
       ) : (
-        <ValidatedForm onSubmit={submit} className="space-y-5">
+        <ValidatedForm presentation="default" onSubmit={submit} className="space-y-5">
           <AuthField
             label="Your Password"
             type="password"
@@ -116,11 +114,11 @@ export default function AcceptInvitationPage() {
             </p>
           )}
           <BotProtection path="/auth/accept-invitation" />
-          <FormActions placement="inline" fullWidth><Button type="submit" className="w-full" disabled={accept.isPending || !captchaReady}>
+          <Button type="submit" className="w-full" disabled={accept.isPending || !captchaReady}>
             {accept.isPending
               ? "Setting up your account..."
               : "Accept invitation & set password"}
-          </Button></FormActions>
+          </Button>
           <p className="text-center text-sm text-muted-foreground">
             <Link
               href="/forgot-password"
@@ -131,6 +129,6 @@ export default function AcceptInvitationPage() {
           </p>
         </ValidatedForm>
       )}
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }

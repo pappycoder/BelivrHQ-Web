@@ -75,8 +75,8 @@ export default function EditAssetPage({
         presentation="page"
         open
         asset={asset.data}
-        onOpenChange={() => {
-          if (confirmDiscardChanges()) router.push(`/operations/assets/${assetId}`);
+        onOpenChange={async () => {
+          if (await confirmDiscardChanges()) router.push(`/operations/assets/${assetId}`);
         }}
         onSaved={() => router.push(`/operations/assets/${assetId}`)}
       />

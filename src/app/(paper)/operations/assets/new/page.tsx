@@ -45,8 +45,8 @@ export default function NewAssetPage() {
       />}
         presentation="page"
         open
-        onOpenChange={() => {
-          if (confirmDiscardChanges()) router.push("/operations/assets");
+        onOpenChange={async () => {
+          if (await confirmDiscardChanges()) router.push("/operations/assets");
         }}
         onSaved={(asset) => router.push(`/operations/assets/${asset.id}`)}
       />

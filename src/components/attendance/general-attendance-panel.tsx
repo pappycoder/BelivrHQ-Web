@@ -53,7 +53,7 @@ type GeneralAttendanceRecord,
 } from "@/hooks/use-attendance";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
-import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
+import { confirmDiscardChanges, useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { fetchAllPages } from "@/lib/export-all";
 import { defaultServiceDate,serviceOccursOn } from "@/lib/schedule-occurrence";
 import { getToastErrorMessage,toast } from "@/lib/toast";
@@ -480,7 +480,8 @@ export function GeneralAttendancePanel({
         />
       </div>
     );
-    const cancelEditing = () => {
+    const cancelEditing = async () => {
+      if (dirty && !(await confirmDiscardChanges(true))) return;
       setValues(savedRecord ? valuesFrom(savedRecord) : { ...emptyCounts });
       setEntryEditing(false);
       setError("");
@@ -567,17 +568,16 @@ export function GeneralAttendancePanel({
                   required
                   value={date}
                   disabled={save.isPending}
-                  onChange={(event) => {
+                  onChange={async (event) => {
+                    const nextDate = event.target.value;
                     if (
                       dirty &&
-                      !window.confirm(
-                        "Discard unsaved headcount changes before changing the date?",
-                      )
+                      !(await confirmDiscardChanges(true))
                     )
                       return;
                     setMatched(null);
                     setValues({ ...emptyCounts });
-                    setDate(event.target.value);
+                    setDate(nextDate);
                   }}
                 />
               )}
@@ -589,12 +589,10 @@ export function GeneralAttendancePanel({
                 </Label>
                 <BranchFilter
                   value={recordBranch}
-                  onChange={(value) => {
+                  onChange={async (value) => {
                     if (
                       dirty &&
-                      !window.confirm(
-                        "Discard unsaved headcount changes before changing the branch?",
-                      )
+                      !(await confirmDiscardChanges(true))
                     )
                       return;
                     setRecordBranch(value);

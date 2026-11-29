@@ -1,6 +1,4 @@
 "use client";
-import { FormActions } from "@/components/shared/form-actions";
-import { PageForm } from "@/components/shared/page-form";
 
 import { ValidatedForm } from "@/components/ui/validated-form";
 
@@ -87,7 +85,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading="Reset Password"
       subtitle={
         !token
@@ -138,7 +136,7 @@ function ResetPasswordForm() {
             </Button>
           </motion.div>
         ) : (
-          <MotionForm
+          <MotionForm presentation="default"
             key="form"
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 12 }}
@@ -199,14 +197,14 @@ function ResetPasswordForm() {
               )}
 
               <BotProtection path="/auth/reset-password" method="PATCH" />
-              <FormActions placement="inline" fullWidth><Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
+              <Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
                 {resetPasswordMutation.isPending ? "Resetting..." : "Save new password"}
-              </Button></FormActions>
+              </Button>
             </div>
           </MotionForm>
         )}
       </AnimatePresence>
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }
 

@@ -1,6 +1,4 @@
 "use client";
-import { FormActions } from "@/components/shared/form-actions";
-import { PageForm } from "@/components/shared/page-form";
 
 import { RequiredIndicator } from "@/components/ui/required-fields";
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -192,7 +190,7 @@ export default function RegisterPage() {
       </AuthFormWrapper>
     );
   return (
-    <PageForm><AuthFormWrapper
+    <AuthFormWrapper
       heading="Create your workspace"
       subtitle="One connected home for your people, teams and ministry."
       footer={
@@ -251,7 +249,7 @@ export default function RegisterPage() {
           ))}
         </ol>
       </nav>
-      <ValidatedForm
+      <ValidatedForm presentation="default"
         onSubmit={submit}
         className="space-y-5"
         aria-busy={register.isPending}
@@ -541,7 +539,7 @@ export default function RegisterPage() {
           </p>
         )}
         {step === 3 && <BotProtection path="/auth/register" followUpPath="/auth/login" />}
-        <FormActions placement="inline" data-form-step-navigation className="w-full">
+        <div className="flex gap-3">
           {step > 0 && (
             <Button
               type="button"
@@ -565,12 +563,12 @@ export default function RegisterPage() {
             {step === 3 ? "Create account & continue" : "Continue"}
             <ArrowRight className="size-4" />
           </Button>
-        </FormActions>
+        </div>
         <p className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
           <ShieldCheck className="size-3.5" />
           Your account details stay private.
         </p>
       </ValidatedForm>
-    </AuthFormWrapper></PageForm>
+    </AuthFormWrapper>
   );
 }

@@ -4,6 +4,7 @@ import * as React from "react";
 import { DialogContent, DialogHeader, DialogController } from "@/components/ui/dialog";
 import { FormErrorSummary, FormPresentationContext } from "./form-presentation";
 import { X } from "lucide-react";
+import { DiscardChangesDialog } from "./discard-changes-dialog";
 import { withConfirmedDiscard } from "@/hooks/use-unsaved-changes";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +31,7 @@ export function ModalForm({ className, children, isDirty, isPending, size = "md"
     if (field) { event.preventDefault(); field.focus({preventScroll: true}); }
   }} onEscapeKeyDown={event => { onEscapeKeyDown?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownOutside={event => {
     const target = event.detail.originalEvent.target;
-    if (target instanceof Element && target.closest('[data-sonner-toaster]')) { event.preventDefault(); return; }
+    if (target instanceof Element && target.closest('[data-sonner-toaster],[data-paper-discard]')) { event.preventDefault(); return; }
     onPointerDownOutside?.(event); if (!event.defaultPrevented) { event.preventDefault(); requestClose(); } }} onPointerDownCapture={() => { interacted.current = true; }} onKeyDownCapture={() => { interacted.current = true; }} onInputCapture={() => setDirty(true)} onChangeCapture={() => { if (interacted.current) setDirty(true); }} onClickCapture={event => {
     const button = (event.target as HTMLElement).closest('button,a');
     if (button && /^(cancel|close)$/i.test(button.textContent?.trim() || "")) { event.preventDefault(); event.stopPropagation(); requestClose(); }
@@ -38,7 +39,7 @@ export function ModalForm({ className, children, isDirty, isPending, size = "md"
     <FormPresentationContext.Provider value={{ footer, body }}>
       {heading}
       <button type="button" data-paper-form-close aria-label="Close" onClick={requestClose}><X className="size-5" /></button>
-      {confirm && <div data-paper-discard role="alert"><p className="text-sm font-medium">You have unsaved changes. Discard them and close?</p><div><button type="button" className="text-xs font-semibold" onClick={() => setConfirm(false)}>Keep editing</button><button type="button" className="text-xs font-semibold" data-discard onClick={dismiss}>Discard &amp; close</button></div></div>}
+      <DiscardChangesDialog open={confirm} onOpenChange={setConfirm} onDiscard={dismiss} />
       <div ref={body} data-paper-form-body><FormErrorSummary body={body} />{content}</div>
       <div data-paper-form-action-rail><span className="text-xs font-medium" data-paper-dirty hidden={!changed}><i />Unsaved changes</span><div ref={setFooter} data-paper-form-footer /></div>
     </FormPresentationContext.Provider>
