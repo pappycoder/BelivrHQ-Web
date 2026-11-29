@@ -15,9 +15,7 @@ import { DeleteMemberDialog } from "@/components/members/delete-member-dialog";
 import { MemberFormDialog } from "@/components/members/member-form-dialog";
 import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
-DataList,
 EmptyState,
-FieldRow,
 FilterChip,
 ListPaginationFooter,
 ManageHeading,
@@ -29,7 +27,7 @@ ViewToggle,
 type RowAction,
 } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
+import Link from "next/link";
 import { StatCard,Tag } from "@/components/paper/stat";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
@@ -64,14 +62,12 @@ Archive,
 ArchiveRestore,
 ArrowUpRight,
 LayoutGrid,
-Mail,
 PencilLine,
-Phone,
 Rows3,
 UserRoundPlus,
 UserRoundX,
 } from "lucide-react";
-import Link from "next/link";
+
 import * as React from "react";
 
 const PAGE_SIZE = 15;
@@ -145,7 +141,6 @@ function buildExportRows(
 }
 
 export default function PeopleMembersPage() {
-  const { open, close: closeInspector, isOpen: inspectorOpen } = useInspector();
   const { can, canAny, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canUpdate = ready && can("members:all", "update");
@@ -203,73 +198,6 @@ export default function PeopleMembersPage() {
   const rows = list.data?.data ?? [];
   const total = list.data?.meta?.total ?? 0;
 
-  const peek = (member: Member) =>
-    open({
-      eyebrow: `${member.status === "active" ? "Member" : STATUS_OPTIONS.find((s) => s.value === member.status)?.label} · ${
-        (member.branchId && branchNames.get(member.branchId)) || (isHq ? "No branch" : profile?.branch?.name ?? "Your branch")
-      }`,
-      title: `${member.firstName} ${member.lastName}`,
-      subtitle: member.email ?? member.phone ?? "No contact on file",
-      content: (
-        <div className="space-y-5">
-          <div className="flex items-center gap-4">
-            <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="lg" />
-            <div className="space-y-1.5">
-              <Tag tone={STATUS_TONES[member.status]} dot>{formatStatusLabel(member.status)}</Tag>
-              {member.archivedAt ? <Tag tone="neutral">Archived</Tag> : null}
-            </div>
-          </div>
-          <DataList>
-            {member.email ? <FieldRow label="Email">{member.email}</FieldRow> : null}
-            {member.phone ? <FieldRow label="Phone">{member.phone}</FieldRow> : null}
-            {member.whatsappNumber ? <FieldRow label="WhatsApp">{member.whatsappNumber}</FieldRow> : null}
-            {member.city || member.state ? (
-              <FieldRow label="Location">{[member.city, member.state].filter(Boolean).join(", ")}</FieldRow>
-            ) : null}
-            <FieldRow label="Member since">{formatRecordDate(member.memberSince)}</FieldRow>
-            {member.dateOfBirth ? <FieldRow label="Birthday">{member.dateOfBirth}</FieldRow> : null}
-          </DataList>
-          {member.notes ? (
-            <div className="rounded-lg border border-line bg-card p-3 text-sm leading-relaxed text-ink-soft">
-              {member.notes}
-            </div>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="sm" className="h-9 rounded-lg text-sm">
-              <Link href={`/people/members/${member.memberId}`}>Full profile</Link>
-            </Button>
-            {canUpdate && !member.archivedAt ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 gap-1.5 rounded-lg text-sm"
-                onClick={() => {
-                  closeInspector();
-                  setEditTarget(member);
-                  setFormOpen(true);
-                }}
-              >
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            {member.email ? (
-              <Button variant="outline" size="sm" className="h-9 gap-1.5 rounded-lg text-sm" asChild>
-                <a href={`mailto:${member.email}`}>
-                  <Mail className="size-3.5" /> Email
-                </a>
-              </Button>
-            ) : null}
-            {member.phone ? (
-              <Button variant="outline" size="sm" className="h-9 gap-1.5 rounded-lg text-sm" asChild>
-                <a href={`tel:${member.phone.replace(/[^\d+]/g, "")}`}>
-                  <Phone className="size-3.5" /> Call
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      ),
-    });
 
   const toggleArchive = (member: Member) => {
     if (member.archivedAt) {
@@ -324,7 +252,7 @@ export default function PeopleMembersPage() {
         description="Find people, households and member details in one church directory."
         actions={
           <>
-            <PageTour page="Member directory" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !deactivateTarget && !inspectorOpen} steps={DIRECTORY_TOUR_STEPS} />
+            <PageTour page="Member directory" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !deactivateTarget} steps={DIRECTORY_TOUR_STEPS} />
             <div className="members-tour-public inline-flex"><PublicRegistrationLink kind="members" /></div>
             <div className="members-tour-export inline-flex">
             <ExportDropdown
@@ -464,7 +392,7 @@ export default function PeopleMembersPage() {
                     key={member.memberId}
                     className="group grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-muted/40"
                   >
-                    <button type="button" onClick={() => peek(member)} className="members-tour-preview flex min-w-0 items-center gap-3 text-left">
+                    <Link href={`/people/members/${member.memberId}`}   className="members-tour-preview flex min-w-0 items-center gap-3 text-left">
                       <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="sm" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">
@@ -474,7 +402,7 @@ export default function PeopleMembersPage() {
                           {member.email ?? member.phone ?? "No contact on file"}
                         </span>
                       </span>
-                    </button>
+                    </Link>
                     <span>
                       <Tag tone={STATUS_TONES[member.status]} dot>{formatStatusLabel(member.status)}</Tag>
                     </span>
@@ -507,13 +435,13 @@ export default function PeopleMembersPage() {
               <StaggerItem key={member.memberId}>
                 <div className="paper-card lift flex h-full flex-col rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <button type="button" onClick={() => peek(member)} className="members-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
+                    <Link href={`/people/members/${member.memberId}`}   className="members-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
                       <PersonAvatar name={`${member.firstName} ${member.lastName}`} src={member.photoUrl} size="md" />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold">{member.firstName} {member.lastName}</p>
                         <p className="truncate text-sm text-ink-faint">{member.email ?? member.phone ?? "Not available"}</p>
                       </div>
-                    </button>
+                    </Link>
                     <RowActions reveal={false} actions={manageActions(member)} />
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-ink-faint">

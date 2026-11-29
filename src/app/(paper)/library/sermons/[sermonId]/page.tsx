@@ -1,4 +1,7 @@
 "use client";
+import { useRouter } from "next/navigation";
+import { RowActions } from "@/components/paper/primitives";
+import { useSermonManagement } from "@/components/sermons/use-sermon-management";
 
 import { RecordQueryError } from "@/components/shared/record-query-error";
 import { isMissingRecordError } from "@/lib/record-query-error";
@@ -58,6 +61,8 @@ export default function SermonDetailPage({
   params: Promise<{ sermonId: string }>;
 }) {
   const { sermonId } = React.use(params);
+  const router = useRouter();
+  const management = useSermonManagement(() => router.push("/library/sermons"));
   const { can, ready } = usePermissions();
   const canUpdate = ready && can("sermons", "update");
 
@@ -103,6 +108,7 @@ export default function SermonDetailPage({
 
   return (
     <div className="space-y-6">
+      {management.dialog}
       <DetailNavigation><Link href="/library/sermons" className="inline-flex items-center gap-1.5 text-sm text-ink-faint hover:text-ink">
         <ArrowLeft className="size-3" /> Library · Sermons
       </Link></DetailNavigation>
@@ -136,6 +142,7 @@ export default function SermonDetailPage({
             ) : null}
           </div>
           <div className="flex flex-wrap gap-2">
+            <RowActions actions={management.actions(s)} />
             <Button
               variant={isBookmarked ? "default" : "outline"}
               size="sm"

@@ -330,9 +330,10 @@ export function AppointmentFormDialog({
                         kind="with"
                         value={field.value}
                         onSelect={pickWith}
-                        placeholder="Search by name, role, or branch…"
+                        placeholder="Search branch or senior pastors…"
                       />
                     </FormControl>
+                    <FormDescription>Choose a branch pastor or senior pastor.</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

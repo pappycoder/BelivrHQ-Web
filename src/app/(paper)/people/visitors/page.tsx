@@ -7,13 +7,10 @@ import { ListToolbar } from "@/components/shared/list-toolbar";
 
 import { formatRecordDate } from "@/lib/record-date";
 
-import { useManageConfirmation } from "@/components/shared/manage-confirmation";
 
 import { IntakeRegister,PublicRegistrationLink } from "@/components/intake/intake-register";
 import {
-DataList,
 EmptyState,
-FieldRow,
 FilterChip,
 ListPaginationFooter,
 ManageHeading,
@@ -25,7 +22,7 @@ ViewToggle,
 type RowAction,
 } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
+import Link from "next/link";
 import { StatCard,Tag } from "@/components/paper/stat";
 import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
 import { PageTour,type TourStep } from "@/components/tours/page-tour";
@@ -47,7 +44,6 @@ import {
 useArchiveVisitor,
 useDeleteVisitor,
 useRestoreArchiveVisitor,
-useUpdateVisitorById,
 useVisitorsList,
 useVisitorsStats,
 type FollowUpStatus,
@@ -71,7 +67,7 @@ UserRoundCheck,
 UserRoundPlus,
 Users,
 } from "lucide-react";
-import Link from "next/link";
+
 import * as React from "react";
 
 const PAGE_SIZE = 15;
@@ -131,8 +127,6 @@ function fullName(v: Visitor) {
 }
 
 export default function VisitorsPage() {
-  const { confirm, dialog } = useManageConfirmation();
-  const { open, close, isOpen: inspectorOpen } = useInspector();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canCreate = ready && can("visitors:new", "create");
@@ -173,7 +167,6 @@ export default function VisitorsPage() {
 
   const list = useVisitorsList(params);
   const stats = useVisitorsStats();
-  const updateVisitor = useUpdateVisitorById();
   const archive = useArchiveVisitor();
   const bulkDelete = useDeleteVisitor();
   const restoreArchive = useRestoreArchiveVisitor();
@@ -225,81 +218,16 @@ export default function VisitorsPage() {
     },
   ];
 
-  const peek = (visitor: Visitor) =>
-    open({
-      eyebrow: `Visitor · ${label(visitor.followUpStatus)}`,
-      title: fullName(visitor),
-      subtitle: visitor.email ?? visitor.phone ?? "No contact on file",
-      content: (
-        <div className="space-y-5">
-          <div className="flex items-center gap-4">
-            <PersonAvatar name={fullName(visitor)} size="lg" />
-            <div className="space-y-1.5">
-              <Tag tone={STATUS_TONES[visitor.followUpStatus]} dot>{label(visitor.followUpStatus)}</Tag>
-              <p className="text-xs text-ink-faint">First visit {formatRecordDate(visitor.firstVisitDate)}</p>
-            </div>
-          </div>
-          <DataList>
-            {visitor.email ? <FieldRow label="Email">{visitor.email}</FieldRow> : null}
-            {visitor.phone ? <FieldRow label="Phone">{visitor.phone}</FieldRow> : null}
-            {visitor.whatsappNumber ? <FieldRow label="WhatsApp">{visitor.whatsappNumber}</FieldRow> : null}
-            {visitor.assignedToName ? <FieldRow label="Assigned to">{visitor.assignedToName}</FieldRow> : null}
-          </DataList>
-          {visitor.notes ? (
-            <p className="rounded-lg border border-line bg-card p-3 text-sm leading-relaxed text-ink-soft">{visitor.notes}</p>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="sm" className="h-9 rounded-lg text-sm">
-              <Link href={`/people/visitors/${visitor.id}`}>Full record</Link>
-            </Button>
-            {canUpdate ? (
-              <Button
-                size="sm"
-                className="h-9 rounded-lg text-sm"
-                disabled={updateVisitor.isPending}
-                onClick={() => confirm({ title: "Mark guest contacted?", subject: [visitor.firstName, visitor.lastName].filter(Boolean).join(" "), onConfirm: () => updateVisitor.mutateAsync(
-                    { visitorId: visitor.id, input: { followUpStatus: "contacted" } },
-                    { onSuccess: () => toast(`${visitor.firstName} marked as contacted.`) },
-                  ) })}
-              >
-                Mark contacted
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button variant="outline" size="sm" className="h-9 rounded-lg border-line text-sm" onClick={() => { close(); setEditTarget(visitor); setFormOpen(true); }}>
-                Edit
-              </Button>
-            ) : null}
-            {canUpdate && !visitor.convertedMemberId && !visitor.archivedAt ? (
-              <Button variant="outline" size="sm" className="h-9 rounded-lg border-line text-sm" onClick={() => { close(); setConvertTarget(visitor); }}>
-                Convert
-              </Button>
-            ) : null}
-          </div>
-          {canDelete && !visitor.archivedAt ? (
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full rounded-lg border-line text-sm text-destructive"
-              onClick={() => { close(); setDeleteTarget([visitor]); }}
-            >
-              Remove guest
-            </Button>
-          ) : null}
-        </div>
-      ),
-    });
 
   return (
     <div className="space-y-6">
-      {dialog}
       <PageHeader
         className="visitors-tour-heading"
         eyebrow="People · Visitors"
         title="Guests in the room."
         description="Every first-time guest, their follow-up status, and who&apos;s carrying the conversation."
         actions={<>
-          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget && !inspectorOpen} steps={VISITORS_TOUR_STEPS} />
+          <PageTour page="Visitor pipeline" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !convertTarget && !deleteTarget} steps={VISITORS_TOUR_STEPS} />
           <div className="visitors-tour-public inline-flex"><PublicRegistrationLink kind="visitors" /></div>{canCreate ? (
             <Button className="visitors-tour-add h-9 gap-1.5 rounded-full text-sm" onClick={() => { setEditTarget(null); setFormOpen(true); }}>
               <UserRoundPlus className="size-3.5" /> Add a guest
@@ -391,13 +319,13 @@ export default function VisitorsPage() {
               <div className="divide-y divide-line/70">
                 {rows.map((visitor) => (
                   <div key={visitor.id} className="group grid grid-cols-[minmax(0,2fr)_1fr_1.1fr_0.9fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-muted/40">
-                    <button type="button" onClick={() => peek(visitor)} className="visitors-tour-preview flex min-w-0 items-center gap-3 text-left">
+                    <Link href={`/people/visitors/${visitor.id}`}   className="visitors-tour-preview flex min-w-0 items-center gap-3 text-left">
                       <PersonAvatar name={fullName(visitor)} size="sm" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">{fullName(visitor)}</span>
                         <span className="block truncate text-sm text-ink-faint">{visitor.email ?? visitor.phone ?? "No contact"}</span>
                       </span>
-                    </button>
+                    </Link>
                     <span><Tag tone={STATUS_TONES[visitor.followUpStatus]} dot>{label(visitor.followUpStatus)}</Tag></span>
                     <span className="num text-sm text-ink-soft">{formatRecordDate(visitor.firstVisitDate)}</span>
                     <span className="truncate text-sm text-ink-faint">{visitor.assignedToName ?? "Not available"}</span>
@@ -423,13 +351,13 @@ export default function VisitorsPage() {
             {rows.map((visitor) => (
               <div key={visitor.id} className="paper-card lift flex h-full flex-col rounded-2xl p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <button type="button" onClick={() => peek(visitor)} className="visitors-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
+                  <Link href={`/people/visitors/${visitor.id}`}   className="visitors-tour-preview flex min-w-0 flex-1 items-center gap-3 text-left">
                     <PersonAvatar name={fullName(visitor)} size="md" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{fullName(visitor)}</p>
                       <p className="truncate text-sm text-ink-faint">{visitor.email ?? visitor.phone ?? "No contact"}</p>
                     </div>
-                  </button>
+                  </Link>
                   <RowActions className="visitors-tour-manage" reveal={false} actions={manageActions(visitor)} />
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-ink-faint">

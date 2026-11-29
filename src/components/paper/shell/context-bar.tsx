@@ -182,9 +182,9 @@ function AccountMenu() {
           <DropdownMenuItem asChild>
             <Link href="/settings/profile" className="gap-2">Your profile</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
+          {profile?.role.includes("church_admin") && <DropdownMenuItem asChild>
             <Link href="/subscription" className="gap-2">Plan &amp; billing</Link>
-          </DropdownMenuItem>
+          </DropdownMenuItem>}
           <DropdownMenuItem asChild>
             <Link href="/support" className="gap-2">Help &amp; support</Link>
           </DropdownMenuItem>

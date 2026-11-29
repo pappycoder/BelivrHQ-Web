@@ -1,4 +1,7 @@
 "use client";
+import { EditGivingDialog } from "@/components/giving/edit-giving-dialog";
+import { useDeleteGivingTransaction } from "@/hooks/use-giving";
+import { PencilLine, Trash2 } from "lucide-react";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { SearchNoResults } from "@/components/shared/search-no-results";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
@@ -112,9 +115,12 @@ function exportRows(rows: GivingTransaction[]) {
   }));
 }
 
-function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
+function TransactionActions({ transaction }: { transaction: GivingTransaction }) {
   const { confirm, dialog } = useManageConfirmation();
   const send = useSendReceipt(transaction.transactionId);
+  const {can, ready} = usePermissions();
+  const deletion = useDeleteGivingTransaction();
+  const [editOpen,setEditOpen] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
 
   const download = async () => {
@@ -166,21 +172,25 @@ function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
   return (
     <>
       {dialog}
+      {editOpen && <EditGivingDialog transaction={transaction} onClose={()=>setEditOpen(false)} />}
       <DropdownMenu>
         <ActionTooltip
-          label={`Receipt actions for gift of ${transaction.amount}`}
+          label={`Giving actions for gift of ${transaction.amount}`}
         >
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              aria-label={`Receipt actions for gift of ${transaction.amount}`}
+              aria-label={`Giving actions for gift of ${transaction.amount}`}
               className="grid size-7 place-items-center rounded-full text-ink-faint hover:bg-muted hover:text-ink"
             >
               <MoreHorizontal className="size-3.5" />
             </button>
           </DropdownMenuTrigger>
         </ActionTooltip>
-        <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuContent align="end" className="w-56">
+          {ready && can("giving:records","update") && <DropdownMenuItem onSelect={()=>setEditOpen(true)}><PencilLine />Edit giving record</DropdownMenuItem>}
+          {ready && can("giving:records","delete") && <DropdownMenuItem variant="destructive" onSelect={()=>confirm({title:"Delete giving record?",subject:transaction.memberName ?? transaction.categoryName,description:"This permanently deletes the giving record.",destructive:true,onConfirm:()=>deletion.mutateAsync(transaction.transactionId,{onSuccess:()=>toast.success("Giving record deleted."),onError:error=>toast.error(getToastErrorMessage(error,"Couldn't delete this giving record."))})})}><Trash2 />Delete giving record</DropdownMenuItem>}
+          {transaction.status === "success" && <>
           <DropdownMenuItem
             className="gap-2 text-sm"
             disabled={busy}
@@ -204,6 +214,7 @@ function ReceiptActions({ transaction }: { transaction: GivingTransaction }) {
           >
             <Mail className="size-3.5" /> Send via Email
           </DropdownMenuItem>
+          </>}
         </DropdownMenuContent>
       </DropdownMenu>
     </>
@@ -462,7 +473,7 @@ export default function GivingDonationsPage() {
               <span>Category</span>
               <span>Method</span>
               <span className="text-right">Amount</span>
-              <span className="text-right">Receipt</span>
+              <span className="text-right">Actions</span>
             </div>
             {rows.map((tx) => (
               <StaggerItem key={tx.transactionId}>
@@ -510,14 +521,8 @@ export default function GivingDonationsPage() {
                   <span className="num text-right text-sm font-semibold">
                     {formatNaira(tx.amount)}
                   </span>
-                  <span className="flex justify-end">
-                    {tx.status === "success" ? (
-                      <ReceiptActions transaction={tx} />
-                    ) : (
-                      <span className="num text-xs text-ink-faint">
-                        {tx.receiptNumber ?? "Not available"}
-                      </span>
-                    )}
+                  <span data-register-action-menu className="flex justify-end">
+                    <TransactionActions transaction={tx} />
                   </span>
                 </div>
               </StaggerItem>

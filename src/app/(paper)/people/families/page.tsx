@@ -15,13 +15,10 @@ import { FamilyFormDialog } from "@/components/families/family-form-dialog";
 import { StaggerGroup,StaggerItem } from "@/components/paper/motion/primitives";
 import {
 AvatarStack,
-DataList,
 EmptyState,
-FieldRow,
 FilterChip,
 ListPaginationFooter,
 ManageHeading,
-PersonAvatar,
 RowActions,
 SearchField,
 SortDirectionToggle,
@@ -29,7 +26,7 @@ ViewToggle,
 type RowAction,
 } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
-import { useInspector } from "@/components/paper/shell/inspector-provider";
+import Link from "next/link";
 import { StatCard,Tag } from "@/components/paper/stat";
 import { ExportDropdown } from "@/components/shared/export-dropdown";
 import { RegisterListAdapter } from "@/components/shared/register-list-adapter";
@@ -71,7 +68,7 @@ Trash2,
 UserRoundPlus,
 Users,
 } from "lucide-react";
-import Link from "next/link";
+
 import * as React from "react";
 
 const PAGE_SIZE = 15;
@@ -117,7 +114,6 @@ function toExportRows(families: Family[]): Record<string, unknown>[] {
 }
 
 export default function FamiliesPage() {
-  const { open, close, isOpen: inspectorOpen } = useInspector();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
   const canUpdate = ready && can("families", "update");
@@ -210,100 +206,6 @@ export default function FamiliesPage() {
     },
   ];
 
-  const peek = (family: Family) =>
-    open({
-      eyebrow: "Household",
-      title: family.name,
-      subtitle: `${family.members.length} ${family.members.length === 1 ? "person" : "people"}`,
-      content: (
-        <div className="space-y-5">
-          <div>
-            <p className="rule-label mb-2">Members</p>
-            <div className="space-y-1.5">
-              {family.members.map((member) => (
-                <Link
-                  key={member.id}
-                  href={`/people/members/${member.memberId}`}
-                  onClick={close}
-                  className="flex items-center gap-2.5 rounded-lg border border-line bg-card px-3 py-2 transition-colors hover:border-ink/20"
-                >
-                  <PersonAvatar name={`${member.firstName} ${member.lastName}`} size="xs" />
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                    {member.firstName} {member.lastName}
-                  </span>
-                  {member.isHead ? (
-                    <span className="flex items-center gap-1 text-xs text-gold">
-                      <Crown className="size-2.5" /> head
-                    </span>
-                  ) : (
-                    <span className="text-xs capitalize text-ink-faint">{member.relationship}</span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <DataList>
-            <FieldRow label="Created">{formatRecordDate(family.createdAt)}</FieldRow>
-            {family.archivedAt ? <FieldRow label="Archived">{formatRecordDate(family.archivedAt)}</FieldRow> : null}
-          </DataList>
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="sm" className="h-9 rounded-lg text-sm">
-              <Link href={`/people/families/${family.familyId}`}>Full household</Link>
-            </Button>
-            {canUpdate ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 gap-1.5 rounded-lg border-line text-sm"
-                onClick={() => {
-                  close();
-                  setAddMemberTarget(family);
-                }}
-              >
-                <UserRoundPlus className="size-3.5" /> Add member
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 gap-1.5 rounded-lg border-line text-sm"
-                onClick={() => {
-                  close();
-                  setEditTarget(family);
-                  setFormOpen(true);
-                }}
-              >
-                <PencilLine className="size-3.5" /> Edit
-              </Button>
-            ) : null}
-            {canUpdate ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 rounded-lg border-line text-sm"
-                onClick={() => toggleArchive(family)}
-              >
-                {family.archivedAt ? "Unarchive" : "Archive"}
-              </Button>
-            ) : null}
-          </div>
-          {canDelete && !family.archivedAt ? (
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full rounded-lg border-line text-sm text-destructive"
-              onClick={() => {
-                close();
-                setDeleteTarget([family]);
-              }}
-            >
-              Delete household
-            </Button>
-          ) : null}
-        </div>
-      ),
-    });
 
   const fetchAllExportRows = React.useCallback(async () => {
     const rows = await fetchAllPages<Family>((p) =>
@@ -327,7 +229,7 @@ export default function FamiliesPage() {
         description="View household members, addresses and family care information together."
         actions={
           <>
-            <PageTour page="Families" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !inspectorOpen && !formOpen && !deleteTarget && !addMemberTarget} steps={tourSteps} />
+            <PageTour page="Families" account={profile ? `${profile.churchId}:${profile.profileId}` : undefined} ready={ready && list.isSuccess && !formOpen && !deleteTarget && !addMemberTarget} steps={tourSteps} />
             <div className="families-tour-export inline-flex">
             <ExportDropdown
               tableId="families"
@@ -438,7 +340,7 @@ export default function FamiliesPage() {
                   const head = family.members.find((m) => m.isHead);
                   return (
                     <div key={family.familyId} className="group grid grid-cols-[minmax(0,2fr)_1.2fr_1fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-muted/40">
-                      <button type="button" onClick={() => peek(family)} className="families-tour-preview flex min-w-0 items-center gap-3 text-left">
+                      <Link href={`/people/families/${family.familyId}`}   className="families-tour-preview flex min-w-0 items-center gap-3 text-left">
                         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-ink-faint"><Home className="size-3.5" /></span>
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{family.name}</span>
@@ -446,7 +348,7 @@ export default function FamiliesPage() {
                             {head ? `${head.firstName} ${head.lastName}` : "No head assigned"}
                           </span>
                         </span>
-                      </button>
+                      </Link>
                       <span className="flex items-center gap-2">
                         <AvatarStack people={family.members.map((m) => ({ name: `${m.firstName} ${m.lastName}` }))} size="xs" max={4} />
                         <span className="num text-sm text-ink-soft">{family.members.length}</span>
@@ -479,7 +381,7 @@ export default function FamiliesPage() {
                 <StaggerItem key={family.familyId}>
                   <div className="paper-card lift flex h-full flex-col rounded-2xl p-4">
                     <div className="flex items-start justify-between gap-2">
-                      <button type="button" onClick={() => peek(family)} className="families-tour-preview flex min-w-0 items-center gap-2 text-left">
+                      <Link href={`/people/families/${family.familyId}`}   className="families-tour-preview flex min-w-0 items-center gap-2 text-left">
                         <div className="min-w-0">
                           <p className="truncate font-display text-sm font-semibold">{family.name}</p>
                           {head ? (
@@ -490,7 +392,7 @@ export default function FamiliesPage() {
                             <p className="mt-0.5 text-sm text-ink-faint">No head assigned</p>
                           )}
                         </div>
-                      </button>
+                      </Link>
                       <RowActions reveal={false} actions={manageActions(family)} />
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-3 text-sm">

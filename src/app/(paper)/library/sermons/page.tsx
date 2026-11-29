@@ -1,4 +1,5 @@
 "use client";
+import { useSermonManagement } from "@/components/sermons/use-sermon-management";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
@@ -89,6 +90,7 @@ function duration(seconds?: number) {
 
 function SermonsInner() {
   const router = useRouter();
+  const management = useSermonManagement();
   const searchParams = useSearchParams();
   const { can, ready } = usePermissions();
   const { data: profile } = useCurrentProfile();
@@ -145,6 +147,7 @@ function SermonsInner() {
       icon: <PencilLine />,
       href: `/library/sermons/${sermon.sermonId}/edit`,
     },
+    ...management.actions(sermon),
   ];
 
   const fetchAllExport = React.useCallback(async () => {
@@ -158,6 +161,7 @@ function SermonsInner() {
 
   return (
     <div className="space-y-6">
+      {management.dialog}
       <PageHeader
         eyebrow="Library · Sermons"
         title="Words worth returning to."

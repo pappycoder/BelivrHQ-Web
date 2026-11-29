@@ -362,3 +362,34 @@ export function useRecurringPaymentOptions() {
   const { can } = usePermissions();
   return useQuery({ queryKey: ["giving-payment-options"], queryFn: ({ signal }) => api.get<{ recurringAvailable: boolean }>("/giving/payment-options", { signal }), enabled: can("giving:recurring", "read"), staleTime: 60_000 });
 }
+
+export type UpdateGivingTransactionInput = {
+  amount?: number;
+  givingDate?: string;
+  categoryId?: string;
+  type?: "cash" | "bank_transfer";
+  notes?: string;
+};
+
+export function useUpdateGivingTransaction(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateGivingTransactionInput) =>
+      api.patch<GivingTransaction>(`/giving/transactions/${id}`, input),
+    onSuccess: () => {
+      invalidateGivingCaches(client);
+      client.invalidateQueries({ queryKey: ["giving-transaction"] });
+    },
+  });
+}
+
+export function useDeleteGivingTransaction() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.delete<void>(`/giving/transactions/${id}`),
+    onSuccess: () => {
+      invalidateGivingCaches(client);
+      client.invalidateQueries({ queryKey: ["giving-transaction"] });
+    },
+  });
+}
