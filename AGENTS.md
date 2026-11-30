@@ -1,3 +1,5 @@
+- **2026-11-30 — QA register and tour corrections.** Give explicit visitor check-in metadata precedence over member linkage in attendance names, type badges, counts and exports; distinguish unlinked attendees. Mask a backdrop blur around the live tour target and use a readable translucent theme-aware information card. Rename Home’s unread summary to Unread notifications and make form deletion retention wording accurate.
+
 - **2026-11-29 — Release browser regression alignment.** Update the read-only asset regression to follow the actual record link to its details page and assert the record heading. Maintenance, loan and write-grant checks remain enforced.
 
 - **2026-11-28 — Shared footer action correction.** Flatten sermon stage/navigation/save actions into the common wrapping footer, normalize margins across page forms, align Cancel before primary member/event actions, and keep section Back navigation inside the editor. Remove duplicate save-status paragraphs and generic preview-saving reminders; retain button loading and existing save handlers.

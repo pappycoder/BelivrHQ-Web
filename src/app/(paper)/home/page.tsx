@@ -101,7 +101,7 @@ export default function PaperHomePage() {
       />
 
       <div className="home-tour-metrics space-y-2">
-      <div className="flex items-center gap-1 text-sm font-medium">Your summary <SectionHelp title="Your summary">People counts members in your scope. Giving shows the total and gift count supplied by the giving dashboard for its reporting period. Gatherings is the calendar total. Unread signals counts your unread notifications. Only permitted metrics appear.</SectionHelp></div>
+      <div className="flex items-center gap-1 text-sm font-medium">Your summary <SectionHelp title="Your summary">People counts members in your scope. Giving shows the total and gift count supplied by the giving dashboard for its reporting period. Gatherings is the calendar total. Unread notifications counts your unread notifications. Only permitted metrics appear.</SectionHelp></div>
       <StaggerGroup className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <GatedMetric ready={ready} show={canAny("members:all:read")}>
           <StatCard label="People" value={memberTotal} unavailable={members.isError} tone="moss" icon={<Users className="size-4" />} deltaLabel={members.isError ? "Please try again" : "known by name"} />
@@ -122,7 +122,7 @@ export default function PaperHomePage() {
         </GatedMetric>
         <StaggerItem>
           <StatCard
-            label="Unread signals"
+            label="Unread notifications"
             value={notifications.data?.unreadCount ?? 0}
             unavailable={notifications.isError}
             tone="gold"
