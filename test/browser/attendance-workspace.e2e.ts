@@ -77,35 +77,27 @@ for (const cell of [false, true]) {
       const methods = page.getByRole("tablist", { name: "Attendance method", exact: true });
       await expect(methods.getByRole("tab", { name: /^Record headcount/ })).toHaveAttribute("data-state", "active");
       await expect(page.getByRole("tab", { name: "Reported totals", exact: true })).toHaveCount(0);
-      await page.getByRole("button", { name: "Record headcount", exact: true }).click();
-      const headcountDialog = page.getByRole("dialog");
-      await expect(headcountDialog.getByRole("form", { name: "Headcount entry", exact: true })).toBeVisible();
-      await expect(headcountDialog.getByRole("button", { name: "Save headcount", exact: true })).toBeVisible();
-      await page.screenshot({ path: `/tmp/headcount-${cell ? "cell" : "department"}-dialog-${width}.png`, fullPage: true });
-      await headcountDialog.getByRole("button", { name: "Close", exact: true }).click();
-      await methods.getByRole("tab", { name: /^Check in people/ }).click();
-      await page.locator('input[type="date"]:visible').fill("2026-11-08");
-      await page.screenshot({ path: `/tmp/attendance-${cell ? "cell" : "department"}-methods-${width}.png`, fullPage: true });
-      await page.getByRole("button", { name: /Record (meeting )?attendance/i }).click();
-      const dialog = page.getByRole("dialog");
-      await expect(dialog).toBeVisible();
-      await expect(dialog.locator('input[type="date"]')).toHaveValue("2026-11-08");
-      await expect(dialog.getByRole("checkbox", { name: "Select Ada Rice", exact: true })).toBeDisabled();
-      await dialog.getByRole("button", { name: "Edit attendance", exact: true }).click();
-      await dialog.getByRole("button", { name: "Select all shown", exact: true }).click();
-      await expect(dialog.getByRole("columnheader", { name: "Person", exact: true })).toBeVisible();
-      await expect(dialog.getByText("Selection has not been saved yet.", { exact: true })).toBeVisible();
+      const form = page.getByRole("form", {name:"Reported headcount",exact:true});
+      await expect(form.getByLabel("Total attendance",{exact:true})).toBeVisible();
+      await methods.getByRole("tab",{name:/^Check in people/}).click();
+      await page.getByLabel("Meeting date",{exact:true}).fill("2026-11-08");
+      await expect(page.getByRole("checkbox",{name:"Select Ada Rice",exact:true})).toBeDisabled();
+      await page.getByRole("button",{name:"Edit attendance",exact:true}).click();
+      await page.getByRole("button",{name:"Select all shown",exact:true}).click();
+      await expect(page.getByRole("columnheader",{name:"Person",exact:true})).toBeVisible();
+      await expect(page.getByText("Selection has not been saved yet.",{exact:true})).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await page.screenshot({ path: `/tmp/attendance-${cell ? "cell" : "department"}-${width}.png`, fullPage: true });
     });
   }
   test(`${cell ? "cell group" : "department"}: read-only access offers no attendance writes`, async ({ page, context }) => {
     const writes = await fixture(context, true);
-    await page.goto(`${cell ? "/gatherings/groups/cell/second" : "/gatherings/groups/second"}?tab=attendance`);
+    await page.goto(`${cell ? "/gatherings/groups/cell/second" : "/gatherings/groups/second"}?tab=check-in`);
     await expect(page.getByRole("tablist", { name: "Attendance method", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: /Record (meeting )?attendance/i })).toHaveCount(0);
     await page.getByRole("tab", { name: /^Record headcount/ }).click();
     await expect(page.getByRole("button", { name: "Record headcount", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button",{name:"Save headcount",exact:true})).toHaveCount(0);
     expect(writes).toHaveLength(0);
   });
 }
@@ -126,6 +118,7 @@ for (const kind of ["service", "event"] as const) {
       await form.getByRole("button", { name: "Edit attendance", exact: true }).click();
       await total.fill("100");
       await form.getByRole("button", { name: "Cancel editing", exact: true }).click();
+      await page.getByRole("alertdialog").getByRole("button", {name:"Discard changes", exact:true}).click();
       await expect(total).toHaveValue("88");
       expect(writes).toHaveLength(0);
       await form.getByRole("button", { name: "Edit attendance", exact: true }).click();
@@ -211,7 +204,7 @@ test("headcount validation preserves the draft and saving locks valid counts", a
 test("service roster searches from the first character across the full roster and scrolls independently", async ({ page, context }) => {
   const writes = await fixture(context, false, { memberCount: 210 });
   await page.goto("/gatherings/attendance/check-in?service=second");
-  const region = page.getByRole("region", { name: "Scrollable attendance roster", exact: true });
+  const region = page.getByRole("region", { name: "Scrollable Individual attendance roster table", exact: true });
   await expect(region.getByRole("checkbox", { name: "Select Ada Rice", exact: true })).toBeVisible();
   expect(await region.evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
   const header = region.getByRole("columnheader", { name: "Person", exact: true });

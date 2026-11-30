@@ -17,14 +17,14 @@ import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { UrlTabs } from "@/components/shared/url-tabs";
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { AttendanceWorkspace } from "@/components/attendance/attendance-workspace";
 import { GeneralAttendancePanel } from "@/components/attendance/general-attendance-panel";
 
 import * as React from "react";
 import { format, parseISO } from "date-fns";
 import { toast } from "@/lib/toast";
 
-import { DepartmentAttendancePanel } from "./department-attendance-panel";
+import { GroupCheckIn } from "./group-check-in";
+import { MeetingAttendanceTable } from "./meeting-attendance-table";
 import { ArrowLeft, UserPlus, PencilLine, Users } from "lucide-react";
 import Link from "next/link";
 import { DetailNavigation, SectionCard } from "@/components/paper/section";
@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/select";
 import { MemberCombobox } from "@/components/members/member-combobox";
 import {
+  useDepartmentAttendance,
   useDepartment,
   useDepartmentsList,
   useAddDepartmentMember,
@@ -116,6 +117,8 @@ export function DepartmentDetailContent({
     (!isDepartmentHead || !!isOwnDepartment) &&
     !department?.archivedAt;
   const canReported = useCanViewGeneralAttendance("department");
+  const [attendanceDate, setAttendanceDate] = React.useState("");
+  const attendance = useDepartmentAttendance(departmentId, attendanceDate);
   const [editing, setEditing] = React.useState(false);
   const departments = useDepartmentsList({ enabled: editing && canManage });
   if (isLoading)
@@ -148,6 +151,7 @@ export function DepartmentDetailContent({
     "overview",
     "members",
     "attendance",
+    "check-in",
 
   ];
   return (
@@ -177,7 +181,7 @@ export function DepartmentDetailContent({
           </p>
         </div>
       </div>
-      <UrlTabs defaultValue="overview" values={tabs} aliases={{ reported: "attendance" }}>
+      <UrlTabs defaultValue="overview" values={tabs} aliases={{ reported: "check-in" }}>
         <TabsList
           aria-label="Department workspace"
           className="h-auto group-data-[orientation=horizontal]/tabs:h-auto max-w-full flex-wrap overflow-visible justify-start rounded-2xl border border-line bg-card p-1"
@@ -193,6 +197,7 @@ export function DepartmentDetailContent({
                   overview: "Overview",
                   members: "Members",
                   attendance: "Attendance",
+                  "check-in": "Check-in",
                   reported: "Reported totals",
                 }[tab]
               }
@@ -304,27 +309,12 @@ export function DepartmentDetailContent({
             }
           />
         </TabsContent>
-        <TabsContent value="attendance" className="mt-5">
-          <AttendanceWorkspace name={department.name} scope="Department" canSeeHeadcount={canReported}>
-            <TabsContent value="individual" forceMount className="data-[state=inactive]:hidden">
-          <DepartmentAttendancePanel
-            department={department}
-            canManage={canManage}
-          />
-            </TabsContent>
-            {canReported && <TabsContent value="general" forceMount className="data-[state=inactive]:hidden">
-            <GeneralAttendancePanel
-              context={{
-                type: "department",
-                id: department.id,
-                name: department.name,
-                branchId: department.branchId,
-                active: !department.archivedAt,
-              }}
-              canManage={canManage}
-            />
-            </TabsContent>}
-          </AttendanceWorkspace>
+        <TabsContent value="attendance" className="mt-5 space-y-5">
+          <MeetingAttendanceTable title="Department meeting attendance" records={attendance.data ?? []} date={attendanceDate} onDateChange={setAttendanceDate} loading={attendance.isLoading} error={attendance.isError} onRetry={() => attendance.refetch()}/>
+          {canReported && <GeneralAttendancePanel context={{type:"department",id:department.id,name:department.name,branchId:department.branchId,active:!department.archivedAt}} canManage={canManage} entryMode="hidden" readOnly/>}
+        </TabsContent>
+        <TabsContent forceMount value="check-in" className="mt-5 data-[state=inactive]:hidden">
+          <GroupCheckIn type="department" id={department.id} name={department.name} branchId={department.branchId} active={!department.archivedAt} members={department.members} canManage={canManage} canSeeHeadcount={canReported}/>
         </TabsContent>
       </UrlTabs>
       <DepartmentFormDialog

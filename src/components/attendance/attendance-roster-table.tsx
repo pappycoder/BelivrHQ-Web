@@ -51,7 +51,9 @@ export function AttendanceRosterTable({
   busy,
   onEdit,
   onCancel,
+  compact = false,
 }: {
+  compact?: boolean;
   rows: AttendanceRosterRow[];
   selected: Set<string>;
   onToggle: (id: string) => void;
@@ -74,8 +76,8 @@ export function AttendanceRosterTable({
     <div data-register-section-card className="min-w-0">
       <div data-register-section-header className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
         <div>
-          <h2 className="font-display text-lg font-semibold">Attendance roster<span data-register-section-count /></h2>
-          <p className="text-sm font-semibold">
+          {!compact && <h2 className="font-display text-lg font-semibold">Attendance roster<span data-register-section-count /></h2>}
+          <p className={compact ? "sr-only" : "text-sm font-semibold"}>
             {editable ? "Edit mode" : "View mode"}
           </p>
           <p className="mt-1 text-sm text-ink-muted">
