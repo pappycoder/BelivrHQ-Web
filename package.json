@@ -67,7 +67,7 @@
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.92.0",
-    "recharts": "^3.8.0",
+    "recharts": "^3.11.1",
     "serwist": "^9.5.15",
     "sharp": "^0.35.5",
     "sonner": "^2.0.8",
