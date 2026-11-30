@@ -1,5 +1,7 @@
 "use client";
 
+import { attendanceIdentity } from "@/lib/attendance-identity";
+
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
@@ -74,8 +76,8 @@ const EXPORT_COLUMNS: ExportColumn[] = [
 
 function toExportRow(record: AttendanceRecord) {
   return {
-    name: record.memberName ?? record.visitorName ?? "Member",
-    type: record.memberId ? "member" : "visitor",
+    name: attendanceIdentity(record).name,
+    type: attendanceIdentity(record).type,
     service: record.serviceName ?? record.eventName ?? "",
     category: attendanceCategoryLabel(record.category) ?? "",
     source: record.source ?? "",
@@ -212,13 +214,13 @@ export default function AttendanceRecordsPage() {
         />
         <StatCard
           label="Members this page"
-          value={rows.filter((r) => r.memberId).length}
+          value={rows.filter((r) => attendanceIdentity(r).type === "member").length}
           tone="moss"
           icon={<Users className="size-4" />}
         />
         <StatCard
           label="Visitors this page"
-          value={rows.filter((r) => !r.memberId).length}
+          value={rows.filter((r) => attendanceIdentity(r).type === "visitor").length}
           tone="gold"
           icon={<UserRound className="size-4" />}
         />
@@ -464,17 +466,17 @@ export default function AttendanceRecordsPage() {
                     <span className="flex min-w-0 items-center gap-2.5">
                       <PersonAvatar
                         name={
-                          record.memberName ?? record.visitorName ?? "Guest"
+                          attendanceIdentity(record).name
                         }
                         size="xs"
                       />
                       <span className="min-w-0 truncate font-medium">
-                        {record.memberName ?? record.visitorName ?? "Member"}
+                        {attendanceIdentity(record).name}
                       </span>
                     </span>
                     <span>
-                      <Tag tone={record.memberId ? "moss" : "gold"}>
-                        {record.memberId ? "member" : "visitor"}
+                      <Tag tone={attendanceIdentity(record).type === "member" ? "moss" : "gold"}>
+                        {attendanceIdentity(record).type}
                       </Tag>
                     </span>
                     <span className="min-w-0 truncate text-sm text-ink-soft">
@@ -536,7 +538,7 @@ export default function AttendanceRecordsPage() {
         title="Undo this check-in?"
         description={
           deleteTarget
-            ? `${deleteTarget.memberName ?? deleteTarget.visitorName ?? "This record"} will be removed from the count.`
+            ? `${attendanceIdentity(deleteTarget).name} will be removed from the count.`
             : ""
         }
         confirmLabel="Undo check-in"

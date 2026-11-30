@@ -441,7 +441,7 @@ export default function FormsListPage() {
         open={!!deleteTarget}
         onOpenChange={(value) => !value && setDeleteTarget(null)}
         title="Delete this form?"
-        description={deleteTarget ? `${deleteTarget.title} and its settings will be removed. Existing answers stay archived for the audit trail.` : ""}
+        description={deleteTarget ? `${deleteTarget.title} will be removed from active and archived registers and stop accepting answers. Existing answers are retained for the audit trail.` : ""}
         confirmLabel="Delete"
         pending={del.isPending}
         pendingLabel="Deleting…"
