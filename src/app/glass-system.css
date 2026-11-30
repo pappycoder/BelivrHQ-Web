@@ -150,3 +150,9 @@
 /* Keep pinned identity/actions visibly selected without text showing through. */
 :root [data-unified-register] tbody tr[data-row-selected="true"] [data-register-pin] { background-color:color-mix(in srgb,var(--brand) 12%,var(--glass-sticky)); }
 :root [data-unified-register] tbody tr:not([data-row-selected="true"]):is(:hover,:focus-within) [data-register-pin] { background-color:var(--register-hover); }
+
+/* Tours blur only the area outside the real, live spotlight target. */
+:root dialog[data-page-tour-dialog] { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:root [data-page-tour-dialog]::backdrop { background: transparent; }
+:root [data-page-tour-shade] { position: absolute; inset: 0; background: rgb(8 12 18 / .46); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
+:root [data-page-tour-card] { background: color-mix(in srgb, var(--background) 94%, transparent); border-color: var(--glass-edge); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }

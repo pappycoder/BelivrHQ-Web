@@ -130,6 +130,9 @@ export function PageTour({ page, account, ready, steps }: {
     viewport.height - cardHeight - 12,
   ));
   const step = available[index];
+  const spotlightMask = rect ? `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${viewport.width}" height="${viewport.height}"><defs><mask id="cut"><rect width="100%" height="100%" fill="white"/><rect x="${rect.left - 6}" y="${rect.top - 6}" width="${rect.width + 12}" height="${rect.height + 12}" rx="18" fill="black"/></mask></defs><rect width="100%" height="100%" fill="white" mask="url(#cut)"/></svg>`,
+  )}")` : undefined;
 
   return (
     <>
@@ -138,15 +141,16 @@ export function PageTour({ page, account, ready, steps }: {
       </Button>
       {active && step ? createPortal(
         <dialog data-page-tour-dialog ref={dialog} aria-labelledby={`${maskId}-title`} aria-describedby={`${maskId}-description`} onCancel={(event) => { event.preventDefault(); finish(); }} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent">
+          <div data-page-tour-shade aria-hidden="true" style={{ maskImage: spotlightMask, WebkitMaskImage: spotlightMask }} />
           <svg className="absolute inset-0 size-full" aria-hidden="true">
             <defs><mask id={maskId}>
               <rect width="100%" height="100%" fill="white" />
               {rect ? <rect x={rect.left - 6} y={rect.top - 6} width={rect.width + 12} height={rect.height + 12} rx="18" fill="black" /> : null}
             </mask></defs>
-            <rect width="100%" height="100%" fill="rgb(12 20 18 / 65%)" mask={`url(#${maskId})`} />
+
             {rect ? <rect x={rect.left - 6} y={rect.top - 6} width={rect.width + 12} height={rect.height + 12} rx="18" fill="none" stroke="var(--brand)" strokeWidth="3" /> : null}
           </svg>
-          <div ref={card} className="absolute max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-2xl" style={{ width, left, top }}>
+          <div data-page-tour-card ref={card} className="absolute max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-2xl" style={{ width, left, top }}>
             <div aria-live="polite" aria-atomic="true">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand">{page} tour · {index + 1} of {available.length}</p>
               <h2 id={`${maskId}-title`} className="font-display text-xl font-semibold">{step.title}</h2>

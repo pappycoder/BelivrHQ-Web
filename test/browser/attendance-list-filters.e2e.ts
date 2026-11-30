@@ -1,8 +1,9 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { detailDesignFixture } from "../fixtures/detail-design";
 
 test.use({ timezoneId: "Africa/Lagos" });
 
-async function fixture(context: BrowserContext, hq = true) {
+async function fixture(context: BrowserContext, hq = true, identities = false, role = "branch_pastor") {
   const requests: URL[] = [];
   await context.addCookies([
     {
@@ -34,7 +35,7 @@ async function fixture(context: BrowserContext, hq = true) {
         branchId: "home",
         firstName: "Staff",
         lastName: "Test",
-        role: ["branch_pastor"],
+        role: [role],
         status: "active",
         isAdminHq: hq,
         church: { churchId: "church", name: "Grace Church" },
@@ -77,6 +78,12 @@ async function fixture(context: BrowserContext, hq = true) {
         ],
         meta: { total: 40, totalPages: 2 },
       };
+    if (path === "/attendance" && identities) data = { data: [
+      { attendanceId: "member", memberId: "m", memberName: "QA Member", checkInAt: "2026-11-30T09:00:00Z", createdAt: "2026-11-30T09:00:00Z", source: "manual" },
+      { attendanceId: "visitor", visitorId: "v", visitorName: "QA Visitor", checkInAt: "2026-11-30T09:00:00Z", createdAt: "2026-11-30T09:00:00Z", source: "manual" },
+      { attendanceId: "mixed", memberId: "linked", memberName: "Later Member", visitorId: "original", visitorName: "QA Original Visitor", checkInAt: "2026-11-30T09:00:00Z", createdAt: "2026-11-30T09:00:00Z", source: "manual" },
+      { attendanceId: "walkin", visitorName: "QA Walk-in", checkInAt: "2026-11-30T09:00:00Z", createdAt: "2026-11-30T09:00:00Z", source: "walk_in" },
+    ], meta: { total: 4, totalPages: 1 } };
     return route.fulfill({ json: { success: true, data } });
   });
   return requests;
@@ -269,4 +276,36 @@ test("branch staff do not receive HQ branch controls", async ({
       page.getByRole("combobox", { name: /^(Service|Attendance) branch$/ }),
     ).toHaveCount(0);
   }
+});
+
+for (const role of ["church_admin", "senior_pastor"]) test(`QA visitor check-in identity for ${role}`, async ({ page, context }) => {
+  await fixture(context, true, true, role);
+  await context.addInitScript(() => { const get = Storage.prototype.getItem; Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : get.call(this, key); }; });
+  await page.goto("/gatherings/attendance/records");
+  for (const name of ["QA Visitor", "QA Original Visitor", "QA Walk-in"]) {
+    const row = page.getByRole("row").filter({ hasText: name });
+    await expect(row.getByText("visitor", { exact: true })).toBeVisible();
+    await expect(row.getByText("member", { exact: true })).toHaveCount(0);
+  }
+  await expect(page.getByRole("row").filter({ hasText: "QA Member" }).getByText("member", { exact: true })).toBeVisible();
+});
+
+for (const width of [390, 1440]) for (const theme of ["light", "dark"]) test(`QA tour spotlight ${theme} ${width}`, async ({ page, context }, info) => {
+  await detailDesignFixture(context);
+  await context.addInitScript(theme => { localStorage.setItem("theme", theme); const get = Storage.prototype.getItem; Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : get.call(this, key); }; }, theme);
+  await page.setViewportSize({ width, height: 960 });
+  await page.goto("/gatherings/attendance/services/service-a");
+  await page.getByRole("button", { name: "Take a tour", exact: true }).click();
+  const shade = page.locator("[data-page-tour-shade]");
+  await expect(shade).toBeVisible();
+  const material = await shade.evaluate(el => ({ blur: getComputedStyle(el).backdropFilter, mask: getComputedStyle(el).maskImage }));
+  expect(material.blur).toContain("blur(7px)");
+  expect(material.mask).toContain("data:image/svg+xml");
+  const card = page.locator("[data-page-tour-card]");
+  await expect(card).toBeVisible();
+  const box = await card.boundingBox(); expect(box!.x).toBeGreaterThanOrEqual(0); expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+  await page.screenshot({ path: info.outputPath(`tour-${theme}-${width}.png`) });
+  await page.locator("[data-tour-next]").click();
+  await expect.poll(() => shade.evaluate(el => getComputedStyle(el).maskImage)).not.toBe(material.mask);
+  await page.keyboard.press("Escape"); await expect(shade).toHaveCount(0);
 });
