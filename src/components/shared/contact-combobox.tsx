@@ -14,7 +14,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAppointmentContacts, type AppointmentContact } from "@/hooks/use-appointments";
 
 const ROLE_LABEL: Record<string, string> = {
@@ -102,7 +102,6 @@ export function ContactCombobox({
         >
           {display && (
             <Avatar className="size-6 shrink-0">
-              <AvatarImage src={display.avatarUrl} alt={display.name} />
               <AvatarFallback className="text-xs">
                 {initials(display.name) || <UserRound className="size-3" />}
               </AvatarFallback>
@@ -144,7 +143,6 @@ export function ContactCombobox({
                     className="gap-3"
                   >
                     <Avatar className="size-8 shrink-0">
-                      <AvatarImage src={c.avatarUrl} alt={c.name} />
                       <AvatarFallback>{initials(c.name) || <UserRound className="size-4" />}</AvatarFallback>
                     </Avatar>
                     <span className="min-w-0 flex-1">

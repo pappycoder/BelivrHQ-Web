@@ -15,7 +15,7 @@ import {
   SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,7 +72,6 @@ const avatarTones = [
 export function PeopleAvatar({
   id,
   name,
-  photoUrl,
   className,
 }: {
   id: string;
@@ -88,7 +87,7 @@ export function PeopleAvatar({
     "?";
   return (
     <Avatar className={cn("size-9 shrink-0 ring-2 ring-background", className)}>
-      {photoUrl && <AvatarImage src={photoUrl} alt={name} />}
+
       <AvatarFallback className={avatarTones[hash % avatarTones.length]}>
         {initials}
       </AvatarFallback>

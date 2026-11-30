@@ -24,3 +24,12 @@ describe("grid schema migration adapter", () => {
     expect(result.empty).toBeDefined();
   });
 });
+
+it("keeps saved column IDs when the giving identity is moved ahead of Date", () => {
+  const result = (RegisterListAdapter({ tableId: "giving-test", primaryColumn: "Giving source", columnIds: ["column-1", "column-0", "column-2"], children: [
+    createElement("div", { className: "rule-label grid grid-cols-[1fr_1fr_auto]" }, "Giving source", "Date", "Actions"),
+    createElement("div", { key: "gift", className: "grid grid-cols-[1fr_1fr_auto]" }, "Ada", "30 Nov", "Open"),
+  ] }) as ReactElement<UnifiedRegisterTableProps<Row>>).props;
+  expect(result.columns.map(column => column.id)).toEqual(["column-1", "column-0", "column-2"]);
+  expect(result.columns.map(column => column.fixed)).toEqual(["left", undefined, "right"]);
+});

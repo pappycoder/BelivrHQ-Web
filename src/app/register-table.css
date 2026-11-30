@@ -228,9 +228,7 @@
 [data-unified-register] [data-register-pin="actions"] button[aria-label="Row actions"]:hover { background: var(--register-hover) !important; }
 @media (max-width:639px) { [data-register-tool-row] { flex: 1 1 100%; width: 100%; max-width: 100%; } [data-register-display-target] { flex-wrap: wrap; } }
 
-[data-register-initials] { display:none; }
 [data-unified-register] [data-register-avatar] { width:32px !important; height:32px !important; position:relative; }
-[data-unified-register] [data-register-initials] { display:flex; align-items:center; justify-content:center; position:absolute; inset:0; border-radius:50%; background:var(--register-head); color:var(--register-soft); font:600 14px/20px var(--font-fraunces), Georgia, serif; z-index:1; }
 [data-register-page] [role="tablist"] { margin:0 !important; padding:4px !important; border-radius:0 !important; background:var(--register-paper) !important; border-bottom:1px solid var(--register-line); width:100%; justify-content:flex-start; }
 [data-register-page] [role="tablist"] [role="tab"] { min-height:0 !important; height:36px; padding:6px 14px; font-size:14px !important; border-radius:6px; }
 [data-register-page] [role="tabpanel"] { margin:0 !important; padding-top:0 !important; }
@@ -255,12 +253,12 @@
 [data-register-section-card]:has([data-unified-register]) > * { margin-block:0 !important; }
 .register-pagination-summary label, .register-pagination-summary label span { font:400 14px/20px var(--font-inter-tight, var(--font-inter)), Inter, sans-serif !important; font-style:normal !important; }
 
-[data-register-action-menu] { padding:6px !important; width:max-content !important; min-width:160px; max-width:calc(100vw - 24px); border:1px solid var(--register-border) !important; border-radius:8px !important; background:var(--register-white) !important; box-shadow:0 8px 18px #1f1d1826 !important; color:var(--register-ink); }
-[data-register-action-menu] > div, [data-register-action-menu] [data-slot="table-cell-content"] { display:flex !important; flex-direction:column; align-items:stretch !important; gap:2px !important; }
-[data-register-action-menu] :is(button,a) { display:flex !important; align-items:center; justify-content:flex-start !important; gap:8px; width:100% !important; height:auto !important; min-height:36px !important; padding:6px 10px !important; border:0 !important; border-radius:5px !important; background:transparent; font:400 14px/20px var(--font-inter-tight, var(--font-inter)), Inter, sans-serif; }
-[data-register-action-menu] :is(button,a):hover { background:var(--register-head); }
-[data-register-action-menu] :is(button,a)[aria-label]::after { content:attr(aria-label); white-space:nowrap; }
-[data-register-action-menu] svg { width:14px; height:14px; flex-shrink:0; }
+[data-slot="popover-content"][data-register-action-menu] { padding:6px !important; width:max-content !important; min-width:160px; max-width:calc(100vw - 24px); border:1px solid var(--register-border) !important; border-radius:8px !important; background:var(--register-white) !important; box-shadow:0 8px 18px #1f1d1826 !important; color:var(--register-ink); }
+[data-slot="popover-content"][data-register-action-menu] > div, [data-slot="popover-content"][data-register-action-menu] [data-slot="table-cell-content"] { display:flex !important; flex-direction:column; align-items:stretch !important; gap:2px !important; }
+[data-slot="popover-content"][data-register-action-menu] :is(button,a) { display:flex !important; align-items:center; justify-content:flex-start !important; gap:8px; width:100% !important; height:auto !important; min-height:36px !important; padding:6px 10px !important; border:0 !important; border-radius:5px !important; background:transparent; font:400 14px/20px var(--font-inter-tight, var(--font-inter)), Inter, sans-serif; }
+[data-slot="popover-content"][data-register-action-menu] :is(button,a):hover { background:var(--register-head); }
+[data-slot="popover-content"][data-register-action-menu] :is(button,a)[aria-label]::after { content:attr(aria-label); white-space:nowrap; }
+[data-slot="popover-content"][data-register-action-menu] svg { width:14px; height:14px; flex-shrink:0; }
 /* Bordered status and attribute pills from the supplied register. */
 [data-unified-register] [data-slot="paper-tag"] { border:1px solid var(--register-border); background:var(--register-head); color:var(--register-soft); padding:3px 10px !important; font:500 14px/20px var(--font-inter-tight, var(--font-inter)), Inter, sans-serif !important; white-space:nowrap; }
 [data-unified-register] [data-slot="paper-tag"][data-tone="moss"] { background:var(--register-moss-wash); border-color:var(--register-moss-border); color:var(--register-moss-ink); }
