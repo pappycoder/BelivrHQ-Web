@@ -124,8 +124,9 @@ function invalidateVisitorCaches(
   if (visitorId) queryClient.removeQueries({ queryKey: ["visitor", visitorId] });
 }
 
-export function useVisitorsList(params: ListVisitorsParams = {}) {
+export function useVisitorsList(params: ListVisitorsParams = {}, options?: { enabled?: boolean }) {
   return useQuery({
+    enabled: options?.enabled ?? true,
     queryKey: ["visitors-list", params],
     queryFn: ({ signal }) => api.get<VisitorListResponse>(buildListPath(params), { signal }),
   });

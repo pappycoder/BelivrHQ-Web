@@ -20,7 +20,7 @@ for (const width of [1280, 320])
           ? "/gatherings/groups"
           : "/gatherings/groups/cell",
       );
-      const table = page.locator("[data-list-table]");
+      const table = page.locator("[data-list-table]:visible");
       await expect(table).toHaveCount(1);
       await expect(
         table.getByRole("checkbox", {
@@ -148,7 +148,7 @@ for (const width of [1280, 320])
       await expect(
         page.getByText("Total group giving", { exact: true }),
       ).toHaveCount(0);
-      await expect(page.locator("[data-list-table]")).toContainText("Ada Rice");
+      await expect(page.locator("[data-list-table]:visible")).toContainText("Ada Rice");
       await page
         .getByRole("button", { name: "Remove Ada Rice", exact: true })
         .click();
@@ -156,7 +156,7 @@ for (const width of [1280, 320])
       await page.getByRole("button", { name: "Cancel", exact: true }).click();
       expect(writes).toHaveLength(0);
       await page.getByRole("tab", { name: "Attendance", exact: true }).click();
-      await expect(page.locator("[data-list-table]")).toContainText("Ada Rice");
+      await expect(page.locator("[data-list-table]:visible")).toContainText("Ada Rice");
       await expect(page.locator('input[type="date"]:visible')).toHaveAttribute(
         "type",
         "date",
@@ -252,7 +252,7 @@ test("read-only members cannot manage rosters or read giving", async ({
 }) => {
   const { requests } = await fixture(context, "read");
   await page.goto("/gatherings/groups/cell/west-home?tab=members");
-  await expect(page.locator("[data-list-table]")).toContainText("Ada Rice");
+  await expect(page.locator("[data-list-table]:visible")).toContainText("Ada Rice");
   await expect(
     page.getByRole("button", { name: "Remove Ada Rice", exact: true }),
   ).toHaveCount(0);
@@ -343,28 +343,28 @@ for (const cell of [false, true])
       : "Department meeting attendance";
     const table = page.getByRole("table", { name: title, exact: true });
     await expect(table).toContainText("Zoe Guest");
-    await expect(page.locator("[data-list-table]")).not.toHaveCSS(
+    await expect(page.locator("[data-list-table]:visible")).not.toHaveCSS(
       "background-color",
       "rgba(0, 0, 0, 0)",
     );
     await option(page, `Sort ${title.toLowerCase()}`, "Attendee name");
     await page
-      .getByRole("button", { name: "Sort ascending", exact: true })
+      .getByRole("button", { name: "Sort direction: Descending", exact: true })
       .click();
     await expect(table.getByRole("row").nth(1)).toContainText("Ada Rice");
     await option(page, `${title} attendee type`, "Visitors");
     await expect(table).not.toContainText("Ada Rice");
     await expect(table).toContainText("Zoe Guest");
-    await option(page, `${title} status`, "late");
+    await option(page, `${title} status`, "Late");
     await page
       .getByRole("textbox", { name: "Search attendee or notes…", exact: true })
-      .fill("zoe bus");
+      .fill("bus");
     await expect(table).toContainText("Zoe Guest");
-    await page
-      .getByRole("button", { name: "Clear filters", exact: true })
+    await page.locator("[data-register-section-card]").filter({has:page.getByRole("heading",{name:title,exact:true})})
+      .locator("[data-register-reset]")
       .click();
     await expect(table).toContainText("Bob Rice");
-    await page.locator('input[type="date"]:visible').fill("2026-11-08");
+    await page.getByLabel(`${title} meeting date`, {exact:true}).fill("2026-11-08");
     await expect
       .poll(() =>
         requests.some((path) => path.includes("meetingDate=2026-11-08")),
@@ -479,7 +479,7 @@ test("native table rows handle keyboard, nested controls, disabled views and tex
 });
 
 for (const cell of [false, true])
-  test(`${cell ? "cell group" : "department"} attendance empty states use opaque list cards and recovery actions`, async ({
+  test(`${cell ? "cell group" : "department"} attendance empty states use themed list cards and recovery actions`, async ({
     page,
     context,
   }) => {
@@ -496,7 +496,7 @@ for (const cell of [false, true])
         { exact: true },
       ),
     ).toBeVisible();
-    await expect(page.locator("[data-list-table]")).toHaveCount(0);
+    await expect(page.locator("[data-list-table]:visible")).toHaveCount(0);
     if (cell) {
       await page
         .getByRole("button", { name: "Clear attendance filters", exact: true })
@@ -507,23 +507,15 @@ for (const cell of [false, true])
     }
     const empty = page
       .getByText("No meeting attendance yet", { exact: true })
-      .locator('xpath=ancestor::div[contains(@class,"border-dashed")][1]');
+      .locator('xpath=ancestor::section[@data-register-section-card][1]');
     await expect(empty).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await page.screenshot({
       path: `/tmp/belivrhq-${cell ? "cell" : "department"}-attendance-empty-320.png`,
       fullPage: true,
       animations: "disabled",
     });
-    await page
-      .getByRole("tab", { name: /^Record headcount/ })
-      .click();
-    await expect(
-      page.getByText("No reported attendance yet", { exact: true }),
-    ).toBeVisible();
-    await expect(page.locator('[data-slot="card"]')).not.toHaveCSS(
-      "background-color",
-      "rgba(0, 0, 0, 0)",
-    );
+    await expect(page.getByText("No reported attendance yet", {exact:true})).toBeVisible();
+
   });
 
 for (const kind of ["native", "grid"]) {

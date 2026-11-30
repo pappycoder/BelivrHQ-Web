@@ -492,18 +492,18 @@ export function GeneralAttendancePanel({
         aria-label={compact ? "Reported headcount" : "Headcount entry"}
         className="space-y-5"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-muted/20 p-4">
+        <div data-headcount-metadata className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-muted/20 p-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
               {savedRecord ? "Saved headcount" : "New headcount"}
             </p>
-            <p className="mt-1 text-sm font-semibold">
+            <p data-headcount-context-name className="mt-1 text-sm font-semibold">
               {target?.name ??
                 savedRecord?.contextName ??
                 savedRecord?.serviceName ??
                 "Meeting attendance"}
             </p>
-            <p className="mt-1 text-sm text-ink-muted">
+            <p data-headcount-edit-copy className="mt-1 text-sm text-ink-muted">
               {entryEditable
                 ? "Edit mode. Review the counts before saving."
                 : savedRecord
@@ -541,15 +541,15 @@ export function GeneralAttendancePanel({
             </Button>
           </div>
         )}
-        <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="rounded-xl border border-brand/20 bg-brand/5 p-4">
+        <div data-headcount-total-row className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div data-headcount-total className="rounded-xl border border-brand/20 bg-brand/5 p-4">
             {countInput("total", "Total attendance")}
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               The number of people present. Named check-ins are recorded
               separately.
             </p>
           </div>
-          <div className="space-y-4 rounded-xl border border-line p-4">
+          <div data-headcount-day className="space-y-4 rounded-xl border border-line p-4">
             <div className="space-y-2">
               <Label required htmlFor={id("date")} className="text-sm">
                 Attendance date

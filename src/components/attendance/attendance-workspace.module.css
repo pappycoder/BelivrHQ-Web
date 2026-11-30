@@ -1,0 +1,257 @@
+.desk.desk {
+  min-width: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.main {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge, var(--line));
+  border-radius: 20px;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.method {
+  max-width: 100%;
+  text-align: right;
+}
+.switch.switch {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--glass-control, var(--muted));
+}
+.switch .option.option {
+  flex: 0 1 auto;
+  min-height: 34px;
+  height: auto;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+.switch .option.option::after {
+  display: none;
+}
+.switch .option.option[data-state="active"] {
+  background: var(--brand);
+  color: var(--primary-foreground);
+  box-shadow: 0 3px 9px #0002;
+}
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  background: var(--glass-inner, transparent);
+}
+.main :global([data-slot="tabs-content"]) {
+  margin: 0;
+  min-width: 0;
+}
+.main :global([data-register-section-card]) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.main :global([data-attendance-headcount]) > :global([data-slot="card"]) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent !important;
+  backdrop-filter: none;
+}
+.main
+  :global([data-attendance-headcount])
+  > :global([data-slot="card"])
+  > :global([data-slot="card-header"]) {
+  display: none;
+}
+.details {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--glass-edge, var(--line));
+  border-radius: 20px;
+}
+.details dl {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.metric {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.metric dt {
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-faint);
+}
+.metric dd {
+  margin-top: 5px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.metric p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.arrivals {
+  margin-top: 22px;
+}
+.arrivals h3 {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+.note {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 245px;
+  }
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .details dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .metric dd {
+    font-size: 25px;
+  }
+}
+@media (max-width: 450px) {
+  .header {
+    padding: 18px;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .method {
+    text-align: left;
+  }
+  .hint {
+    padding: 12px 18px;
+  }
+  .details {
+    padding: 18px;
+  }
+  .metric dt {
+    font-size: 9px;
+  }
+  .metric p {
+    font-size: 11px;
+  }
+}
+
+/* The desk already shows gathering/date context in its persistent side panel. */
+.main :global([data-headcount-metadata]) {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.main :global([data-headcount-context-name]),
+.main :global([data-headcount-edit-copy]) {
+  display: none;
+}
+.main :global([data-headcount-total-row]) {
+  display: block;
+}
+.main :global([data-headcount-total]) {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.main :global([data-headcount-day]):not(:has(fieldset)) {
+  display: none;
+}
+.main :global([data-headcount-day]):has(fieldset) {
+  margin-top: 20px;
+}
+.main :global([data-headcount-day]) > div:first-child {
+  display: none;
+}
+@media (max-width: 800px) {
+  .switch .option.option {
+    min-height: 44px;
+  }
+}
+
+.count {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass-control);
+  white-space: nowrap;
+}
+
+/* Outline button glass must not wash out the selected people/category chips. */
+.main.main :global(button[data-tour-filter][aria-pressed="true"]) {
+  background:var(--brand-soft);
+  color:var(--brand);
+  border-color:color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.main :global([data-attendance-selection-bar]) {
+  width:100%; max-width:none; margin:0; border-radius:0;
+  border-width:1px 0 0; padding:14px 22px;
+  background:var(--glass-inner); box-shadow:none;
+}
+.metric dd { overflow-wrap:anywhere; }
+
+/* Large rosters scroll inside the desk while their column headings stay visible. */
+.main :global([data-list-scroll]) { max-height:min(64vh,520px); overflow-y:auto; overscroll-behavior:contain; }
+.main :global([data-list-scroll] thead) { position:sticky; top:0; z-index:6; }
+.main :global([data-list-scroll] th) { background:var(--glass-sticky, var(--card)); }
+
+.main :global([data-meeting-roster]) { border:0; border-radius:0; background:transparent !important; box-shadow:none; backdrop-filter:none; }
+.main :global([data-meeting-roster] > [data-slot="card-content"]) { padding:20px; }
+
+/* Detail-page register resets must not remove the inline form's gutters. */
+.main.main :global([data-group-headcount] > [data-slot="card"] > [data-slot="card-content"]) { padding:20px 22px; }
+@media(max-width:450px) {
+  .main.main :global([data-group-headcount] > [data-slot="card"] > [data-slot="card-content"]) { padding:18px; }
+}

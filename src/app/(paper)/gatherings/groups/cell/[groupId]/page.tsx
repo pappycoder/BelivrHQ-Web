@@ -9,7 +9,6 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  CalendarPlus,
   Navigation,
   PencilLine,
   UserPlus,
@@ -26,10 +25,9 @@ import { UrlTabs } from "@/components/shared/url-tabs";
 import { GroupMemberRoster } from "@/components/departments/group-member-roster";
 import { CellGroupFormDialog } from "@/components/departments/cell-group-form-dialog";
 import { CellGroupMemberDialog } from "@/components/departments/cell-group-member-dialog";
-import { CellGroupAttendanceDialog } from "@/components/departments/cell-group-attendance-dialog";
+import { GroupCheckIn } from "@/components/departments/group-check-in";
 import { MeetingAttendanceTable } from "@/components/departments/meeting-attendance-table";
 import { CellGroupGivingPanel } from "@/components/giving/cell-group-giving-panel";
-import { AttendanceWorkspace } from "@/components/attendance/attendance-workspace";
 import { GeneralAttendancePanel } from "@/components/attendance/general-attendance-panel";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useCurrentProfile } from "@/hooks/use-profile";
@@ -73,7 +71,6 @@ export default function CellGroupDetailPage({
   );
 
   const [memberDialogOpen, setMemberDialogOpen] = React.useState(false);
-  const [attendanceDialogOpen, setAttendanceDialogOpen] = React.useState(false);
   const [editOpen, setEditOpen] = React.useState(false);
 
   // Leadership semantics mirrored from the legacy detail: leaders manage
@@ -133,7 +130,7 @@ export default function CellGroupDetailPage({
   const tabs = [
     "overview",
     "members",
-    ...(canSeeDetails || canSeeReported ? ["attendance"] : []),
+    ...(canSeeDetails || canSeeReported ? ["attendance", "check-in"] : []),
     "giving",
   ];
   return (
@@ -182,7 +179,7 @@ export default function CellGroupDetailPage({
           )}
         </div>
       )}
-      <UrlTabs defaultValue="overview" values={tabs} aliases={{ reported: "attendance" }}>
+      <UrlTabs defaultValue="overview" values={tabs} aliases={{ reported: "check-in" }}>
         {(activeTab) => (
           <>
             <RecordTabsList aria-label="Cell group workspace">
@@ -196,6 +193,7 @@ export default function CellGroupDetailPage({
                       overview: "Overview",
                       members: "Members",
                       attendance: "Attendance",
+                      "check-in": "Check-in",
                       reported: "Reported totals",
                       giving: "Meeting giving",
                     }[tab]
@@ -311,45 +309,12 @@ export default function CellGroupDetailPage({
               </TabsContent>
             )}
             {(canSeeDetails || canSeeReported) && activeTab === "attendance" && (
-              <TabsContent value="attendance" className="mt-5">
-                <AttendanceWorkspace name={g.name} scope="Cell group" canSeePeople={canSeeDetails} canSeeHeadcount={canSeeReported}>
-                  {canSeeDetails && <TabsContent value="individual" forceMount className="data-[state=inactive]:hidden">
-                <MeetingAttendanceTable
-                  records={records}
-                  loading={attendance.isLoading}
-                  error={attendance.isError}
-                  onRetry={() => attendance.refetch()}
-                  date={meetingDate}
-                  onDateChange={setMeetingDate}
-                  title="Cell group attendance"
-                  action={
-                    canManageMembers && !g.archivedAt ? (
-                      <Button
-                        size="sm"
-                        className="h-8 gap-1.5 rounded-full text-sm"
-                        onClick={() => setAttendanceDialogOpen(true)}
-                      >
-                        <CalendarPlus className="size-3.5" /> Record Attendance
-                      </Button>
-                    ) : null
-                  }
-                />
-                  </TabsContent>}
-                  {canSeeReported && <TabsContent value="general" forceMount className="data-[state=inactive]:hidden">
-                <GeneralAttendancePanel
-                  context={{
-                    type: "cell_group",
-                    id: g.id,
-                    name: g.name,
-                    branchId: g.branchId,
-                    active: !g.archivedAt,
-                  }}
-                  canManage={!isCellLeader || isOwnGroup}
-                />
-                  </TabsContent>}
-                </AttendanceWorkspace>
+              <TabsContent value="attendance" className="mt-5 space-y-5">
+                {canSeeDetails && <MeetingAttendanceTable records={records} loading={attendance.isLoading} error={attendance.isError} onRetry={() => attendance.refetch()} date={meetingDate} onDateChange={setMeetingDate} title="Cell group attendance"/>}
+                {canSeeReported && <GeneralAttendancePanel context={{type:"cell_group",id:g.id,name:g.name,branchId:g.branchId,active:!g.archivedAt}} canManage={!isCellLeader || isOwnGroup} entryMode="hidden" readOnly/>}
               </TabsContent>
             )}
+            {(canSeeDetails || canSeeReported) && <TabsContent forceMount value="check-in" className="mt-5 data-[state=inactive]:hidden"><GroupCheckIn type="cell_group" id={g.id} name={g.name} branchId={g.branchId} active={!g.archivedAt} members={memberRows} canManage={canManageMembers} canManageHeadcount={!isCellLeader || isOwnGroup} canSeePeople={canSeeDetails} canSeeHeadcount={canSeeReported} loading={members.isLoading} error={members.isError} onRetry={() => members.refetch()}/></TabsContent>}
             {activeTab === "giving" && (
               <TabsContent value="giving" className="mt-5">
                 <SectionCard
@@ -389,17 +354,7 @@ export default function CellGroupDetailPage({
         groupName={g.name}
         existingMembers={memberRows}
       />
-      <CellGroupAttendanceDialog
-        open={attendanceDialogOpen}
-        onOpenChange={setAttendanceDialogOpen}
-        groupId={g.id}
-        groupName={g.name}
-        attendanceDate={meetingDate}
-        members={memberRows}
-        loadingMembers={members.isLoading}
-        membersError={members.isError}
-        onRetryMembers={() => members.refetch()}
-      />
+
     </div>
   );
 }
