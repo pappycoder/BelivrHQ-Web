@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { AppointmentStatusBadge } from "./appointment-status-badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   type Appointment,
 } from "@/hooks/use-appointments";
@@ -48,7 +48,6 @@ function PersonRow({
   role,
   isPastor,
   isVisitor,
-  avatarUrl,
 }: {
   name?: string;
   role?: string;
@@ -59,7 +58,6 @@ function PersonRow({
   return (
     <div className="flex items-center gap-3">
       <Avatar className="size-9">
-        <AvatarImage src={avatarUrl} alt={name ?? ""} />
         <AvatarFallback>
           {initials(name ?? "?") || <UserRound className="size-4" />}
         </AvatarFallback>

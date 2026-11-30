@@ -1,7 +1,7 @@
 import { test, expect, type BrowserContext } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-async function fixture(context: BrowserContext) {
+async function fixture(context: BrowserContext, manage = false) {
   await context.addCookies([
     {
       name: "belivrhq_token",
@@ -81,7 +81,9 @@ async function fixture(context: BrowserContext) {
         lastName: "Test",
         church: { churchId: "church", name: "Grace Church" },
         planFeatures: ["giving"],
+        avatarUrl: "/qa-profile-photo.png",
         permissions: [
+          ...(manage ? ["giving:records:update", "giving:records:delete"] : []),
           "giving:read",
           "giving:records:read",
           "giving:reports:read",
@@ -216,4 +218,46 @@ test("giving categories uses the renamed navigation and page heading", async ({
     "Giving categories.",
   );
   await expect(page.getByText("Offering", { exact: true })).toBeVisible();
+});
+
+for (const width of [320, 390, 1440]) for (const theme of ["light", "dark"]) test(`giving layout regression ${theme} ${width}`, async ({ page, context }, info) => {
+  await fixture(context, true);
+  await context.addInitScript(theme => { localStorage.setItem("theme", theme); const get = Storage.prototype.getItem; Storage.prototype.getItem = function(key) { return key.startsWith("belivrhq:tour:") ? "seen" : get.call(this, key); }; }, theme);
+  await page.setViewportSize({ width, height: 1000 });
+  await page.goto("/giving/donations");
+  const table = page.getByRole("table", { name: "Records", exact: true });
+  await expect(table.locator("tbody tr")).toHaveCount(5);
+  expect(await table.locator("thead th[aria-label]").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label")))).toEqual(["Giving source", "Category", "Method", "Amount", "Date", "Actions"]);
+  await expect(table.locator("[data-register-initials], [data-register-avatar] img")).toHaveCount(0);
+  await expect(page.getByRole("banner").locator("[data-register-avatar] img")).toHaveCount(0);
+  await expect(page.getByRole("banner").locator("[data-person-icon]")).toHaveCount(1);
+  const row = table.locator("tbody tr").first();
+  const trigger = row.getByRole("button", { name: /Giving actions for gift/ });
+  const geometry = await trigger.evaluate(button => { const cell = button.closest("td")!, source = button.closest("tr")!.querySelector('[data-register-pin="identity"]')!; return { button: button.getBoundingClientRect().width, cell: cell.getBoundingClientRect().width, source: source.getBoundingClientRect().width, label: getComputedStyle(button, "::after").content }; });
+  expect(geometry.button).toBeLessThanOrEqual(geometry.cell);
+  expect(geometry.source).toBeLessThanOrEqual(260);
+  expect(["none", "normal", '""']).toContain(geometry.label);
+  await expect(table).not.toContainText("Giving actions for gift");
+  await trigger.click();
+  await expect(page.getByRole("menuitem", { name: "Edit giving record" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Delete giving record" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /^Columns/ }).click();
+  for (const name of ["Category", "Method", "Amount"]) await page.getByRole("checkbox", { name, exact: true }).uncheck();
+  await page.keyboard.press("Escape");
+  await expect(table.locator("thead th[aria-label]")).toHaveCount(3);
+  const narrow = await row.locator('[data-register-pin="identity"]').boundingBox();
+  expect(narrow!.width).toBeLessThanOrEqual(260);
+  const action = await row.locator('[data-register-pin="actions"]').boundingBox();
+
+  await table.locator('xpath=..').evaluate(el => { el.scrollLeft = 0; });
+  await page.screenshot({ path: info.outputPath(`giving-${theme}-${width}.png`), fullPage: true });
+  if (width < 640) {
+    await table.locator('xpath=..').evaluate(el => { el.scrollLeft = el.scrollWidth; });
+    const date = await row.locator('[data-register-column="column-0"]').boundingBox();
+    const selection = await row.locator('[data-register-pin="selection"]').boundingBox();
+    expect(date!.x).toBeGreaterThanOrEqual(selection!.x + selection!.width - 1);
+    expect(date!.x + date!.width).toBeLessThanOrEqual(action!.x + 1);
+    await page.screenshot({ path: info.outputPath(`giving-trailing-date-${theme}-${width}.png`), fullPage: true });
+  }
 });

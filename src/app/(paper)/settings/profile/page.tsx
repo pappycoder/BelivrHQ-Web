@@ -156,7 +156,7 @@ export default function SettingsProfilePage() {
       {heading}
       <div className="paper-card flex flex-wrap items-center gap-4 rounded-2xl p-5">
         <div className="relative">
-          <PersonAvatar
+          <PersonAvatar photo
             name={`${p.firstName} ${p.lastName}`}
             src={shownName ?? undefined}
             size="lg"

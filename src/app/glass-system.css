@@ -5,7 +5,7 @@
   --glass-floating: rgb(255 255 255 / .72);
   --glass-inner: rgb(255 255 255 / .12);
   --glass-control: rgb(255 255 255 / .28);
-  --glass-sticky: rgb(247 250 251 / .92);
+  --glass-sticky: rgb(247 250 251);
   --glass-edge: rgb(255 255 255 / .85);
   --glass-rule: rgb(73 98 115 / .18);
   --glass-control-edge: rgb(73 98 115 / .3);
@@ -20,7 +20,7 @@
   --glass-floating: rgb(29 33 39 / .72);
   --glass-inner: rgb(255 255 255 / .035);
   --glass-control: rgb(12 16 22 / .42);
-  --glass-sticky: rgb(26 30 36 / .94);
+  --glass-sticky: rgb(26 30 36);
   --glass-edge: rgb(255 255 255 / .14);
   --glass-rule: rgb(211 225 239 / .14);
   --glass-control-edge: rgb(211 225 239 / .26);

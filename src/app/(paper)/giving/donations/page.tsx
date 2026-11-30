@@ -459,28 +459,27 @@ export default function GivingDonationsPage() {
         />)
       ) : (
         <RegisterListAdapter
-          className="paper-card min-w-[900px] divide-y divide-line/70 rounded-2xl"
+          className="paper-card divide-y divide-line/70 rounded-2xl"
           tableId="giving-donations-1"
           primaryColumn="Giving source"
+          pinIdentityOnMobile={false}
+          columnIds={["column-1", "column-2", "column-3", "column-4", "column-0", "column-5"]}
           recordType="givingTransaction"
           records={rows ?? []}
           recordKey="transactionId"
         >
           <StaggerGroup className="divide-y divide-line/70">
-            <div className="rule-label grid grid-cols-[0.9fr_minmax(0,1.6fr)_1fr_0.9fr_1fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
-              <span>Date</span>
+            <div className="rule-label grid grid-cols-[minmax(0,1.6fr)_1fr_0.9fr_1fr_0.9fr_auto] items-center gap-3 border-b border-line px-5 py-2.5">
               <span>Giving source</span>
               <span>Category</span>
               <span>Method</span>
               <span className="text-right">Amount</span>
+              <span>Date</span>
               <span className="text-right">Actions</span>
             </div>
             {rows.map((tx) => (
               <StaggerItem key={tx.transactionId}>
-                <div className="group grid grid-cols-[0.9fr_minmax(0,1.6fr)_1fr_0.9fr_1fr_auto] items-center gap-3 px-5 py-3">
-                  <span className="num text-sm text-ink-soft">
-                    {formatDate(tx.givingDate ?? tx.createdAt)}
-                  </span>
+                <div className="group grid grid-cols-[minmax(0,1.6fr)_1fr_0.9fr_1fr_0.9fr_auto] items-center gap-3 px-5 py-3">
                   <GivingSourceIdentity transaction={tx}>
                     <span className="flex items-center gap-1.5 truncate text-xs text-ink-faint">
                       {givingSource(tx).kind !== "member" ? (
@@ -520,6 +519,9 @@ export default function GivingDonationsPage() {
                   </span>
                   <span className="num text-right text-sm font-semibold">
                     {formatNaira(tx.amount)}
+                  </span>
+                  <span className="num text-sm text-ink-soft">
+                    {formatDate(tx.givingDate ?? tx.createdAt)}
                   </span>
                   <span data-register-action-menu className="flex justify-end">
                     <TransactionActions transaction={tx} />

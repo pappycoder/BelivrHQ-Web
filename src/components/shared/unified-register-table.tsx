@@ -75,6 +75,7 @@ export interface UnifiedRegisterTableProps<T> {
   className?: string;
   tableClassName?: string;
   minWidth?: number;
+  pinIdentityOnMobile?: boolean;
   embedded?: boolean;
   exportable?: boolean;
   /** Permission-gated, complete filtered export supplied by the module. */
@@ -91,7 +92,7 @@ export function UnifiedRegisterTable<T>({
   selectable: allowSelection = true, mode = "client", query = { search: "", filters: {} },
   onSearchChange, searchDebounceMs, onFilterChange, onSortChange, filters = [], pagination,
   loading, error, hasActiveFilters, onReset, onRetry, empty, footer, caption,
-  className, tableClassName, minWidth, embedded, exportable, fullExport, bulkActions,
+  className, tableClassName, minWidth, pinIdentityOnMobile = true, embedded, exportable, fullExport, bulkActions,
   renderCard, view = "table", onViewChange,
 }: UnifiedRegisterTableProps<T>) {
   const root = React.useRef<HTMLDivElement>(null);
@@ -202,7 +203,7 @@ export function UnifiedRegisterTable<T>({
     if (column.fixed === "right") return Math.max(72, column.width ?? 72);
     const scale = widthPreset === "narrow" ? .84 : widthPreset === "wide" ? 1.24 : 1;
     const requested = widths[column.id] ?? Math.round((column.width ?? 165) * scale);
-    return column.id === identity?.id && viewportWidth > 0 && viewportWidth < 640 ? Math.min(requested, Math.max(110, Math.floor(viewportWidth * .42))) : requested;
+    return pinIdentityOnMobile && column.id === identity?.id && viewportWidth > 0 && viewportWidth < 640 ? Math.min(requested, Math.max(110, Math.floor(viewportWidth * .42))) : requested;
   }
   const resizeCleanup = React.useRef<(() => void) | undefined>(undefined);
   React.useEffect(() => () => resizeCleanup.current?.(), []);
@@ -213,10 +214,10 @@ export function UnifiedRegisterTable<T>({
     const done = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", done); resizeCleanup.current = undefined; };
     resizeCleanup.current = done; window.addEventListener("pointermove", move); window.addEventListener("pointerup", done);
   }
-  const fixedColumnWidth = (selectable ? 44 : 0) + activeColumns.filter(column => column.fixed === "right" || widths[column.id] !== undefined).reduce((total, column) => total + width(column), 0);
-  const flexibleColumnWidth = activeColumns.filter(column => column.fixed !== "right" && widths[column.id] === undefined).reduce((total, column) => total + width(column), 0);
+  const fixedColumnWidth = (selectable ? 44 : 0) + activeColumns.filter(column => Boolean(column.fixed) || widths[column.id] !== undefined).reduce((total, column) => total + width(column), 0);
+  const flexibleColumnWidth = activeColumns.filter(column => !column.fixed && widths[column.id] === undefined).reduce((total, column) => total + width(column), 0);
   function columnStyle(column: RegisterColumn<T>): React.CSSProperties {
-    if (column.fixed === "right" || widths[column.id] !== undefined || !flexibleColumnWidth) return { width: width(column) };
+    if (Boolean(column.fixed) || widths[column.id] !== undefined || !flexibleColumnWidth) return { width: width(column) };
     const fraction = width(column) / flexibleColumnWidth;
     return { width: `calc(${fraction * 100}% - ${fixedColumnWidth * fraction}px)` };
   }
@@ -229,6 +230,7 @@ export function UnifiedRegisterTable<T>({
   }
   function pin(column: RegisterColumn<T>, header = false): React.CSSProperties {
     if (!column.label && !selectable) return { position: "sticky", left: 0, zIndex: header ? 4 : 2 };
+    if (column.id === identity?.id && !pinIdentityOnMobile && viewportWidth > 0 && viewportWidth < 640) return {};
     if (column.id === identity?.id) return { position: "sticky", left: selectable ? 44 : (activeColumns[0]?.label === "" ? width(activeColumns[0]) : 0), zIndex: header ? 4 : 2 };
     if (column.fixed === "right") return { position: "sticky", right: activeColumns.filter(item => item.fixed === "right").slice(activeColumns.filter(item => item.fixed === "right").findIndex(item => item.id === column.id) + 1).reduce((total, item) => total + width(item), 0), zIndex: header ? 4 : 2 };
     return {};
