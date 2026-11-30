@@ -12,7 +12,7 @@ import {
 import * as React from "react";
 import { isRecordOpenLabel } from "@/lib/record-row-navigation";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, MoreHorizontal, Search, X } from "lucide-react";
+import { ArrowDown, ArrowUp, MoreHorizontal, Search, UserRound, X } from "lucide-react";
 import { IdentityImage } from "@/components/shared/identity-image";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ export function PersonAvatar({
   className,
   ring = false,
   src,
+  photo = false,
 }: {
   name: string;
   hue?: number;
@@ -44,11 +45,11 @@ export function PersonAvatar({
   className?: string;
   ring?: boolean;
   src?: string;
+  photo?: boolean;
 }) {
   return (
-    <span data-register-avatar className={cn("inline-block shrink-0 overflow-hidden rounded-full", sizes[size], ring && "ring-2 ring-card", className)}>
-      {!src && <span data-register-initials aria-hidden="true">{name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()}</span>}
-      <IdentityImage src={src} alt={name} />
+    <span data-register-avatar className={cn("inline-flex items-center justify-center shrink-0 overflow-hidden rounded-full bg-brand-soft text-brand", sizes[size], ring && "ring-2 ring-card", className)}>
+      {photo ? <IdentityImage src={src} alt={name} /> : <UserRound data-person-icon aria-hidden="true" className="size-[55%]" />}
     </span>
   );
 }

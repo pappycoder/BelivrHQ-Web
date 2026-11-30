@@ -13,7 +13,7 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import { useCurrentProfile } from "@/hooks/use-profile";
 import { usePermissions } from "@/hooks/use-permissions";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -49,7 +49,6 @@ export function AccountMenu({
     "U";
   const avatar = (
     <Avatar className="size-8 rounded-lg">
-      <AvatarImage src={profile?.avatarUrl ?? ""} alt={name} />
       <AvatarFallback className="rounded-lg text-xs text-muted-foreground">
         {initials}
       </AvatarFallback>

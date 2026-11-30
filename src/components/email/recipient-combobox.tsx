@@ -13,7 +13,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useEmailContacts, type EmailContact } from "@/hooks/use-email";
 
 const ROLE_LABEL: Record<string, string> = {
@@ -119,7 +119,6 @@ export function RecipientCombobox({
                   >
                     <Check className="mr-0 h-4 w-4 opacity-0" />
                     <Avatar className="size-8 shrink-0">
-                      <AvatarImage src={c.avatarUrl} alt={c.name} />
                       <AvatarFallback>{initials(c.name) || <UserRound className="size-4" />}</AvatarFallback>
                     </Avatar>
                     <span className="min-w-0 flex-1">
