@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDiscardChanges } from "@/hooks/use-unsaved-changes";
 import { collectionLabel } from "@/lib/collection-label";
 
 import { AttendanceSelectionBar } from "./attendance-selection-bar";
@@ -38,6 +39,9 @@ export function MemberAttendanceRoster({
   onLoadMore,
   loadingMore,
   onBusyChange,
+  compact = false,
+  statuses,
+  onDirtyChange,
 }: {
   members: RosterMember[];
   onSubmit: (ids: string[]) => Promise<{ recorded: number; skipped?: number }>;
@@ -51,6 +55,9 @@ export function MemberAttendanceRoster({
   onLoadMore?: () => void;
   loadingMore?: boolean;
   onBusyChange?: (busy: boolean) => void;
+  compact?: boolean;
+  statuses?: Record<string, string>;
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const [search, setSearch] = React.useState("");
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
@@ -67,6 +74,7 @@ export function MemberAttendanceRoster({
           ),
     [members, search, onSearch],
   );
+  React.useEffect(() => { onDirtyChange?.(selected.size > 0); }, [selected, onDirtyChange]);
   const locked = busy || disabled || !editable;
   async function save() {
     if (locked || !selected.size) return;
@@ -103,8 +111,8 @@ export function MemberAttendanceRoster({
     }
   }
   return (
-    <Card aria-label="Attendance roster">
-      <CardHeader>
+    <Card aria-label="Attendance roster" data-meeting-roster={compact || undefined}>
+      {!compact && <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle>Roster</CardTitle>
@@ -113,7 +121,7 @@ export function MemberAttendanceRoster({
             </CardDescription>
           </div>
         </div>
-      </CardHeader>
+      </CardHeader>}
       <CardContent className="space-y-4">
         {controls}
         <Input
@@ -137,16 +145,19 @@ export function MemberAttendanceRoster({
           <LoadingState label="Loading roster" variant="table" />
         ) : (
           <AttendanceRosterTable
+            compact={compact}
             rows={rows.map((member) => ({
               id: member.memberId,
               name: `${member.firstName} ${member.lastName}`,
               detail: member.phone,
+              status: statuses?.[member.memberId],
             }))}
             selected={selected}
             editable={editable}
             busy={busy || disabled}
             onEdit={() => setEditable(true)}
-            onCancel={() => {
+            onCancel={async () => {
+              if (compact && selected.size && !(await confirmDiscardChanges())) return;
               setSelected(new Set());
               setEditable(false);
             }}

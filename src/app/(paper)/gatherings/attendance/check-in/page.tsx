@@ -1,50 +1,47 @@
 "use client";
-import { confirmDiscardChanges, useUnsavedChanges } from "@/hooks/use-unsaved-changes";
-import { FormActions } from "@/components/shared/form-actions";
+import { AttendanceDeskDetails } from "@/components/attendance/attendance-desk-details";
+import { AttendanceArrivals } from "@/components/attendance/attendance-arrivals";
+import { AttendanceVisitorRoster } from "@/components/attendance/attendance-visitor-roster";
 
-import { ValidatedForm } from "@/components/ui/validated-form";
+import {
+  confirmDiscardChanges,
+  useUnsavedChanges,
+} from "@/hooks/use-unsaved-changes";
+
 import { LoadingState } from "@/components/shared/loading-state";
 
 import * as React from "react";
 import Link from "next/link";
-import { ScanLine, UserPlus, Users } from "lucide-react";
+import { ScanLine } from "lucide-react";
 import { getToastErrorMessage, toast } from "@/lib/toast";
-import { PageHeader, SectionCard } from "@/components/paper/section";
-import { StatCard, Tag } from "@/components/paper/stat";
+import { PageHeader } from "@/components/paper/section";
+
 import { CheckInDatePicker } from "@/components/paper/check-in-date";
 import {
   EmptyState,
   FilterChip,
-  PersonAvatar,
   SearchField,
 } from "@/components/paper/primitives";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import { GeneralAttendancePanel } from "@/components/attendance/general-attendance-panel";
 import { TabsContent } from "@/components/ui/tabs";
 import { AttendanceWorkspace } from "@/components/attendance/attendance-workspace";
-import {
-  AttendanceRosterTable,
-  AttendanceEditToggle,
-} from "@/components/attendance/attendance-roster-table";
+import { AttendanceRosterTable } from "@/components/attendance/attendance-roster-table";
 import { AttendanceSelectionBar } from "@/components/attendance/attendance-selection-bar";
 import { usePermissions } from "@/hooks/use-permissions";
 import {
   useAttendanceServices,
   useAttendanceRecords,
   useRecordBulkAttendance,
-  useRecordAttendance,
   useCanViewGeneralAttendance,
   ATTENDANCE_CATEGORIES,
-  SERVICE_CATEGORIES,
-  attendanceCategoryLabel,
   type AttendanceCategory,
 } from "@/hooks/use-attendance";
 import { type MemberListResponse } from "@/hooks/use-members";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { useCreateVisitor } from "@/hooks/use-visitors";
+
 import {
   defaultServiceDate,
   serviceOccursOn,
@@ -118,12 +115,9 @@ export default function AttendanceCheckInPage() {
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [editable, setEditable] = React.useState(false);
   const [savingRoster, setSavingRoster] = React.useState(false);
-  const [walkIn, setWalkIn] = React.useState({
-    firstName: "",
-    lastName: "",
-    phone: "",
-    email: "",
-  });
+  const [visitorCount, setVisitorCount] = React.useState<number>();
+  const [visitorDirty, setVisitorDirty] = React.useState(false);
+  const [visitorBusy, setVisitorBusy] = React.useState(false);
 
   const rosterQuery = query.trim().toLowerCase();
   const roster = useInfiniteQuery({
@@ -177,8 +171,6 @@ export default function AttendanceCheckInPage() {
     ...dayBounds,
   });
   const recordBulk = useRecordBulkAttendance();
-  const recordOne = useRecordAttendance();
-  const createVisitor = useCreateVisitor();
 
   React.useEffect(() => {
     setSelected(new Set());
@@ -193,8 +185,15 @@ export default function AttendanceCheckInPage() {
 
   const checkedInIds = new Set(
     (recent.data?.data ?? [])
+      .filter((r) => !r.visitorId && !r.visitorName)
       .map((r) => r.memberId)
       .filter(Boolean) as string[],
+  );
+
+  const checkedInVisitorIds = new Set(
+    (recent.data?.data ?? [])
+      .map((record) => record.visitorId)
+      .filter((id): id is string => !!id),
   );
 
   const toggle = (memberId: string) =>
@@ -218,6 +217,7 @@ export default function AttendanceCheckInPage() {
     let recorded = 0,
       skipped = 0;
     try {
+      let failed = 0;
       const ids = [...selected];
       for (let start = 0; start < ids.length; start += 200) {
         const batch = ids.slice(start, start + 200);
@@ -230,10 +230,24 @@ export default function AttendanceCheckInPage() {
         });
         recorded += result.recorded;
         skipped += result.skipped ?? 0;
+        const failedIds = new Set(
+          (result.errors ?? []).map((error) => batch[error.index]),
+        );
+        failed += failedIds.size;
         setSelected(
           (previous) =>
-            new Set([...previous].filter((id) => !batch.includes(id))),
+            new Set(
+              [...previous].filter(
+                (id) => !batch.includes(id) || failedIds.has(id),
+              ),
+            ),
         );
+      }
+      if (failed) {
+        toast.error(
+          `${recorded} checked in. ${failed} remain selected for review and retry.`,
+        );
+        return;
       }
       setEditable(false);
       toast.success(
@@ -248,73 +262,16 @@ export default function AttendanceCheckInPage() {
     }
   };
 
-  const doWalkIn = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!editable) return;
-    if (
-      !activeService ||
-      !attendanceDate ||
-      createVisitor.isPending ||
-      recordOne.isPending
-    )
-      return;
-    const first = walkIn.firstName.trim();
-    const last = walkIn.lastName.trim();
-    if (!first || !last) {
-      toast.error("A first and last name, please.");
-      return;
-    }
-    try {
-      const visitor = await createVisitor.mutateAsync({
-        firstName: first,
-        lastName: last,
-        phone: walkIn.phone.trim() || undefined,
-        email: walkIn.email.trim() || undefined,
-      });
-      await recordOne.mutateAsync({
-        serviceId: activeId,
-        visitorId: visitor.id,
-        visitorName: `${visitor.firstName} ${visitor.lastName ?? ""}`.trim(),
-        category,
-        source: "walk_in",
-        attendanceDate,
-      });
-      setEditable(false);
-      toast.success(
-        `${first} is counted and now lives in the visitor register.`,
-      );
-      setWalkIn({ firstName: "", lastName: "", phone: "", email: "" });
-    } catch (e) {
-      toast.error(
-        getToastErrorMessage(
-          e,
-          "The visitor was created but the check-in failed. Add them from Records.",
-        ),
-      );
-    }
-  };
-
   const saving =
-    savingRoster ||
-    headcountBusy ||
-    recordBulk.isPending ||
-    recordOne.isPending ||
-    createVisitor.isPending;
-  const hasUnsavedEntry = selected.size > 0 || headcountDirty || Object.values(walkIn).some(value => value.trim());
+    savingRoster || headcountBusy || recordBulk.isPending || visitorBusy;
+  const hasUnsavedEntry = selected.size > 0 || headcountDirty || visitorDirty;
   useUnsavedChanges(hasUnsavedEntry && !saving);
   const changeContext = async (change: () => void) => {
     if (saving) return;
-    const hasDraft =
-      selected.size > 0 ||
-      headcountDirty ||
-      Object.values(walkIn).some((value) => value.trim());
-    if (
-      hasDraft &&
-      !(await confirmDiscardChanges(true))
-    )
-      return;
+    const hasDraft = selected.size > 0 || headcountDirty || visitorDirty;
+    if (hasDraft && !(await confirmDiscardChanges(true))) return;
     setSelected(new Set());
-    setWalkIn({ firstName: "", lastName: "", phone: "", email: "" });
+    setVisitorDirty(false);
     setHeadcountDirty(false);
     change();
   };
@@ -342,11 +299,11 @@ export default function AttendanceCheckInPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Gatherings · Attendance"
+        eyebrow="Gatherings · Services"
         title="Service attendance"
-        description="Choose a service and date, then check in people or record the room total."
+        description="Choose your gathering, then how you want to record attendance."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <CheckInDatePicker
               value={attendanceDate}
               onChange={(date) => changeContext(() => setAttendanceDate(date))}
@@ -356,8 +313,11 @@ export default function AttendanceCheckInPage() {
             <select
               value={activeId}
               disabled={saving}
-              onChange={event => { const value = event.target.value; void changeContext(() => setServiceId(value)); }}
-              className="h-9 min-w-[200px] rounded-full border border-line bg-card px-3 text-sm outline-none"
+              onChange={(event) => {
+                const value = event.target.value;
+                void changeContext(() => setServiceId(value));
+              }}
+              className="h-10 max-w-full min-w-0 rounded-xl border border-line bg-card px-3 text-sm outline-none sm:min-w-[210px]"
               aria-label="Choose service"
             >
               {serviceList.map((service) => (
@@ -365,374 +325,189 @@ export default function AttendanceCheckInPage() {
                   {service.name}
                 </option>
               ))}
-              {!serviceList.length ? <option>No active services</option> : null}
+              {!serviceList.length && <option>No active services</option>}
             </select>
           </div>
         }
       />
-
       <AttendanceWorkspace
+        desk
+        peopleCount={tab === "walkin" ? visitorCount : people.length}
         name={activeService?.name ?? "Choose a gathering"}
         scope="Service"
         canSeeHeadcount={canSeeReported}
         busy={saving}
+        sidebar={
+          <AttendanceDeskDetails
+            name={activeService?.name ?? "Choose a service"}
+            contextType="service"
+            contextId={activeId}
+            branchId={activeService?.branchId}
+            attendanceDate={attendanceDate}
+            canSeeHeadcount={canSeeReported}
+            namedCount={recent.data?.meta.total}
+            namedError={recent.isError}
+            expected={roster.data?.pages[0]?.meta.total}
+            expectedLabel={rosterQuery ? "Matching members" : "Active members"}
+          >
+            <AttendanceArrivals
+              records={recent.data?.data ?? []}
+              loading={recent.isLoading}
+              error={recent.isError}
+              refreshing={recent.isFetching}
+              onRefresh={() => void recent.refetch()}
+            />
+          </AttendanceDeskDetails>
+        }
       >
         <TabsContent
           value="individual"
           forceMount
           className="data-[state=inactive]:hidden"
         >
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <StatCard
-                label="Named check-ins"
-                value={recent.data?.meta?.total ?? 0}
-                tone="moss"
-                icon={<Users className="size-4" />}
-                deltaLabel={
-                  attendanceDate === todayKey() ? "today" : "selected day"
+          <div className="flex flex-wrap items-center gap-2 px-4 pt-4 sm:px-5">
+            <FilterChip
+              active={tab === "roster"}
+              onClick={() => setTab("roster")}
+            >
+              Members roster
+            </FilterChip>
+            <FilterChip
+              active={tab === "walkin"}
+              onClick={() => setTab("walkin")}
+            >
+              Visitors
+            </FilterChip>
+          </div>
+          <div
+            className="flex flex-wrap items-center gap-2 p-4 sm:px-5"
+            aria-label="Check-in category"
+          >
+            <span className="text-sm font-medium text-ink-muted">
+              Attendance category
+            </span>
+            {ATTENDANCE_CATEGORIES.map((item) => (
+              <FilterChip
+                key={item.value}
+                active={category === item.value}
+                onClick={() => setCategory(item.value)}
+              >
+                {item.label}
+              </FilterChip>
+            ))}
+          </div>
+          <div hidden={tab !== "roster"}>
+            <div className="px-4 pb-3 sm:px-5">
+              <SearchField
+                value={query}
+                onChange={setQuery}
+                placeholder="Search people…"
+                className="w-full sm:max-w-xs"
+              />
+            </div>
+            {roster.isError ? (
+              <div role="alert" className="p-4 text-sm">
+                The roster could not be loaded.{" "}
+                <Button variant="outline" onClick={() => roster.refetch()}>
+                  Retry roster
+                </Button>
+              </div>
+            ) : roster.isLoading ? (
+              <LoadingState label="Loading roster" variant="table" rows={4} />
+            ) : (
+              <AttendanceRosterTable
+                compact
+                rows={people.map((member) => ({
+                  id: member.memberId,
+                  name: `${member.firstName} ${member.lastName}`,
+                  detail: member.phone,
+                  recorded: checkedInIds.has(member.memberId),
+                }))}
+                selected={selected}
+                editable={editable}
+                busy={saving}
+                onEdit={() => setEditable(true)}
+                onCancel={async () => {
+                  if (selected.size && !(await confirmDiscardChanges(true)))
+                    return;
+                  setSelected(new Set());
+                  setEditable(false);
+                }}
+                onToggle={toggle}
+                onSelectAll={(ids, checked) =>
+                  setSelected((previous) => {
+                    const next = new Set(previous);
+                    ids.forEach((id) =>
+                      checked ? next.add(id) : next.delete(id),
+                    );
+                    return next;
+                  })
                 }
               />
-              <StatCard
-                label="Selected"
-                value={selected.size}
-                tone="gold"
-                deltaLabel={selected.size ? "ready" : "tap faces"}
-              />
-              <StatCard
-                label={rosterQuery ? "Matching people" : "Active members"}
-                value={roster.data?.pages[0]?.meta?.total ?? 0}
-                tone="brand"
-                deltaLabel="roster loaded"
-              />
-              <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5">
-                <span className="rule-label">Service</span>
-                <span className="font-display text-sm font-semibold leading-tight">
-                  {activeService?.name ?? "Not available"}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <FilterChip
-                active={tab === "roster"}
-                onClick={() => setTab("roster")}
+            )}
+            {roster.hasNextPage && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="m-3"
+                disabled={roster.isFetching || saving}
+                onClick={() => void roster.fetchNextPage()}
               >
-                Members roster
-              </FilterChip>
-              <FilterChip
-                active={tab === "walkin"}
-                onClick={() => setTab("walkin")}
-              >
-                Visitors
-              </FilterChip>
-            </div>
-            <div
-              className="flex flex-wrap items-center gap-2"
-              aria-label="Check-in category"
-            >
-              <span className="text-sm font-medium text-ink-muted">
-                Attendance category
-              </span>
-              {ATTENDANCE_CATEGORIES.map((item) => (
-                <FilterChip
-                  key={item.value}
-                  active={category === item.value}
-                  onClick={() => setCategory(item.value)}
-                >
-                  {item.label}
-                </FilterChip>
-              ))}
-              {tab === "roster" ? (
-                <SearchField
-                  value={query}
-                  onChange={setQuery}
-                  placeholder="Search people…"
-                  className="ml-auto w-full max-w-[220px]"
-                />
-              ) : null}
-            </div>
-
-            <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-              {tab === "roster" ? (
-                <div className="paper-card rounded-2xl">
-                  {roster.isError ? (
-                    <div role="alert" className="p-4 text-sm">
-                      The roster could not be loaded.{" "}
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => roster.refetch()}
-                      >
-                        Retry roster
-                      </Button>
-                    </div>
-                  ) : roster.isLoading ? (
-                    <LoadingState label="Loading roster" variant="table" rows={4} />
-                  ) : (
-                    <AttendanceRosterTable
-                      rows={people.map((member) => ({
-                        id: member.memberId,
-                        name: `${member.firstName} ${member.lastName}`,
-                        detail: member.phone,
-                        avatar: member.photoUrl,
-                        recorded: checkedInIds.has(member.memberId),
-                      }))}
-                      selected={selected}
-                      editable={editable}
-                      busy={savingRoster}
-                      onEdit={() => setEditable(true)}
-                      onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return;
-                        setSelected(new Set());
-                        setEditable(false);
-                      }}
-                      onToggle={toggle}
-                      onSelectAll={(ids, checked) =>
-                        setSelected((previous) => {
-                          const next = new Set(previous);
-                          ids.forEach((id) =>
-                            checked ? next.add(id) : next.delete(id),
-                          );
-                          return next;
-                        })
-                      }
-                    />
-                  )}
-                  {roster.hasNextPage && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="m-3"
-                      disabled={roster.isFetching || savingRoster}
-                      onClick={() => void roster.fetchNextPage()}
-                    >
-                      Load more members
-                    </Button>
-                  )}
-                  <AttendanceSelectionBar
-                    editable={editable}
-                    count={selected.size}
-                    busy={savingRoster}
-                    disabled={!activeService}
-                    onSave={doBulk}
-                    onClear={() => setSelected(new Set())}
-                  />
-                </div>
-              ) : (
-                <SectionCard
-                  eyebrow="Guests become records"
-                  title="Walk someone in"
-                  bodyClassName="p-5"
-                  actions={
-                    <AttendanceEditToggle
-                      editable={editable}
-                      busy={saving}
-                      onEdit={() => setEditable(true)}
-                      onCancel={async () => { if (hasUnsavedEntry && !(await confirmDiscardChanges(true))) return;
-                        setEditable(false);
-                        setSelected(new Set());
-                        setWalkIn({
-                          firstName: "",
-                          lastName: "",
-                          phone: "",
-                          email: "",
-                        });
-                      }}
-                    />
-                  }
-                >
-                  <ValidatedForm onSubmit={doWalkIn} className="space-y-4">
-                    <fieldset
-                      disabled={!editable || saving}
-                      className="space-y-4"
-                    >
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="space-y-1.5">
-                          <Label required className="text-sm">
-                            First name
-                          </Label>
-                          <Input
-                            required
-                            value={walkIn.firstName}
-                            onChange={(e) =>
-                              setWalkIn((w) => ({
-                                ...w,
-                                firstName: e.target.value,
-                              }))
-                            }
-                            className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label required className="text-sm">
-                            Last name
-                          </Label>
-                          <Input
-                            required
-                            value={walkIn.lastName}
-                            onChange={(e) =>
-                              setWalkIn((w) => ({
-                                ...w,
-                                lastName: e.target.value,
-                              }))
-                            }
-                            className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm">Phone</Label>
-                          <Input
-                            value={walkIn.phone}
-                            onChange={(e) =>
-                              setWalkIn((w) => ({
-                                ...w,
-                                phone: e.target.value,
-                              }))
-                            }
-                            placeholder="+1 415 555 0100"
-                            className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-sm">Email</Label>
-                          <Input
-                            value={walkIn.email}
-                            onChange={(e) =>
-                              setWalkIn((w) => ({
-                                ...w,
-                                email: e.target.value,
-                              }))
-                            }
-                            className="h-10 rounded-lg border-line bg-background text-sm shadow-none"
-                          />
-                        </div>
-                      </div>
-                      <FormActions placement="inline"><Button
-                        type="submit"
-                        disabled={
-                          !activeService ||
-                          createVisitor.isPending ||
-                          recordOne.isPending
-                        }
-                        className="h-10 w-full gap-2 rounded-lg text-sm"
-                      >
-                        <UserPlus className="size-4" />{" "}
-                        {createVisitor.isPending
-                          ? "Welcoming…"
-                          : "Check in as visitor"}
-                      </Button></FormActions>
-                      <p className="text-center text-xs text-ink-faint">
-                        Category is {attendanceCategoryLabel(category)}; change
-                        it with the chips above before submitting.
-                      </p>
-                    </fieldset>
-                  </ValidatedForm>
-                </SectionCard>
-              )}
-
-              <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-                <SectionCard
-                  eyebrow="Arrivals"
-                  title="Confirmed arrivals"
-                  bodyClassName="p-0"
-                  actions={
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      disabled={recent.isFetching}
-                      onClick={() => recent.refetch()}
-                    >
-                      Refresh
-                    </Button>
-                  }
-                >
-                  <div className="divide-y divide-line/70">
-                    {(recent.data?.data ?? []).slice(0, 8).map((record) => (
-                      <div
-                        key={record.attendanceId}
-                        className="flex items-center gap-2.5 px-4 py-2.5"
-                      >
-                        <PersonAvatar
-                          name={
-                            record.memberName ?? record.visitorName ?? "Guest"
-                          }
-                          size="xs"
-                        />
-                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                          {record.memberName ?? record.visitorName ?? "Guest"}
-                        </span>
-                        <span className="text-xs uppercase text-ink-faint">
-                          {attendanceCategoryLabel(record.category) ??
-                            "Not available"}
-                        </span>
-                      </div>
-                    ))}
-                    {recent.isError ? (
-                      <p role="alert" className="p-4 text-sm text-destructive">
-                        Arrivals could not be loaded. Refresh to try again.
-                      </p>
-                    ) : recent.isLoading ? (
-                      <LoadingState label="Loading arrivals" variant="table" rows={3} />
-                    ) : !recent.data?.data?.length ? (
-                      <p className="px-4 py-8 text-center text-sm text-ink-faint">
-                        The first one through the door starts the list.
-                      </p>
-                    ) : null}
-                  </div>
-                </SectionCard>
-                {activeService ? (
-                  <div className="paper-card rounded-2xl p-4">
-                    <p className="text-sm font-semibold">
-                      {activeService.name}
-                    </p>
-                    <p className="mt-1 flex flex-wrap gap-1.5 text-xs text-ink-faint">
-                      {SERVICE_CATEGORIES.map((c) => (
-                        <Tag
-                          key={c.value}
-                          tone={
-                            activeService.category === c.value
-                              ? "sky"
-                              : "neutral"
-                          }
-                        >
-                          {c.label}
-                        </Tag>
-                      ))}
-                    </p>
-                  </div>
-                ) : null}
-              </aside>
-            </div>
+                Load more members
+              </Button>
+            )}
+            <AttendanceSelectionBar
+              editable={editable}
+              count={selected.size}
+              busy={saving}
+              disabled={!activeService}
+              onSave={doBulk}
+              onClear={() => setSelected(new Set())}
+            />
+          </div>
+          <div hidden={tab !== "walkin"}>
+            <AttendanceVisitorRoster
+              contextType="service"
+              contextId={activeId}
+              branchId={activeService?.branchId}
+              attendanceDate={attendanceDate}
+              category={category}
+              recordedIds={checkedInVisitorIds}
+              busy={saving}
+              active={tab === "walkin"}
+              onCountChange={setVisitorCount}
+              onDirtyChange={setVisitorDirty}
+              onBusyChange={setVisitorBusy}
+            />
           </div>
         </TabsContent>
-
-        {canSeeReported ? (
+        {canSeeReported && (
           <TabsContent
             value="general"
             forceMount
             className="data-[state=inactive]:hidden"
           >
-            {activeService ? (
-              <GeneralAttendancePanel
-                key={`${activeId}:${attendanceDate}`}
-                onDirtyChange={setHeadcountDirty}
-                onBusyChange={setHeadcountBusy}
-                service={activeService}
-                requireService
-                entryMode="inline"
-                showRecords={false}
-                attendanceDate={attendanceDate}
-                occursOn={occursOn}
-              />
-            ) : (
-              <p className="px-4 py-8 text-center text-sm text-ink-faint">
-                Create a service first. Headcount is reported per service.
-              </p>
-            )}
+            <div data-attendance-headcount>
+              {activeService ? (
+                <GeneralAttendancePanel
+                  key={`${activeId}:${attendanceDate}`}
+                  onDirtyChange={setHeadcountDirty}
+                  onBusyChange={setHeadcountBusy}
+                  service={activeService}
+                  requireService
+                  entryMode="inline"
+                  showRecords={false}
+                  attendanceDate={attendanceDate}
+                  occursOn={occursOn}
+                />
+              ) : (
+                <p className="p-5 text-sm text-ink-muted">
+                  Create a service first. Headcount is reported per service.
+                </p>
+              )}
+            </div>
           </TabsContent>
-        ) : null}
+        )}
       </AttendanceWorkspace>
     </div>
   );

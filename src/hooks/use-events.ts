@@ -130,6 +130,7 @@ export interface CreateEventInput {
 export type UpdateEventInput = Partial<CreateEventInput>;
 
 export interface BulkCheckInInput {
+  visitorIds?: string[];
   attendanceDate?: string;
   memberIds: string[];
 }

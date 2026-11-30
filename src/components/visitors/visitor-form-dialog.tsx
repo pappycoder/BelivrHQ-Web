@@ -89,6 +89,7 @@ export function VisitorFormDialog({
   returnFocusRef,
   visitor,
   onSaved,
+  initialBranchId,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -97,6 +98,7 @@ export function VisitorFormDialog({
   /** When set, the dialog edits this visitor; otherwise it creates a new one. */
   visitor?: Visitor | null;
   onSaved?: (saved: Visitor) => void;
+  initialBranchId?: string;
 }) {
   const Section = presentationClassName ? VisitorFormSection : PlainSection;
   const isEdit = !!visitor;
@@ -131,10 +133,10 @@ export function VisitorFormDialog({
         ...toFormValues(visitor),
         branchId: visitor
           ? (visitor.branchId ?? profile?.branchId ?? "")
-          : (profile?.branchId ?? ""),
+          : (initialBranchId ?? profile?.branchId ?? ""),
       });
     }
-  }, [open, visitor, form, profile?.branchId]);
+  }, [open, visitor, form, profile?.branchId, initialBranchId]);
 
   React.useEffect(() => {
     if (
