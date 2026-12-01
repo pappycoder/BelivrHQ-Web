@@ -22,7 +22,16 @@ describe("SEO publication boundaries", () => {
     vi.stubEnv("VERCEL_URL", "preview.example");
     expect(getSiteUrl()).toBe("https://church.example");
     vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "");
-    expect(getSiteUrl()).toBe("https://church-os-web.vercel.app");
+    expect(getSiteUrl()).toBe("https://www.belivrhq.com");
+  });
+  it.each(["https://church-os-web.vercel.app", "https://belivrhq.com"])("consolidates the legacy/public alias %s into the canonical domain", (origin) => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin);
+    expect(absoluteUrl("/help")).toBe("https://www.belivrhq.com/help");
+  });
+  it("keeps current workspace routes outside crawl discovery", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    const rules = robots().rules as { disallow: string[] };
+    for (const route of ["/home", "/people", "/gatherings", "/library", "/operations", "/connect", "/insights", "/settings"]) expect(rules.disallow).toContain(route);
   });
   it("rejects non-web protocols and credentials", () => {
     for (const value of ["javascript:bad", "https://user:password@example.com"]) {

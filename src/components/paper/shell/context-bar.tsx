@@ -1,5 +1,6 @@
 "use client";
 
+import { openCookieSettings } from "@/lib/cookie-consent";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -188,6 +189,7 @@ function AccountMenu() {
           <DropdownMenuItem asChild>
             <Link href="/support" className="gap-2">Help &amp; support</Link>
           </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setTimeout(openCookieSettings, 0)}>Cookie settings</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem

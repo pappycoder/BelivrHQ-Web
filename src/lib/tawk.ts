@@ -1,3 +1,5 @@
+import { hasConsent } from "./cookie-consent";
+
 /** Public widget identifiers supplied by the BelivrHQ support team. No API secret. */
 export const TAWK_EMBED_URL = "https://embed.tawk.to/6ad5c1c809d49434c8f515a2/1k59fptu4";
 export const TAWK_CHAT_URL = "https://tawk.to/chat/6ad5c1c809d49434c8f515a2/1k59fptu4";
@@ -78,14 +80,14 @@ function loadTawk(): Promise<TawkApi> {
     };
     const timer = setTimeout(fail, 20000);
     api.onBeforeLoad = () => {
-      if (!wanted) {
+      if (!wanted || !hasConsent("support")) {
         api.autoStart = false;
         stopWidget(api);
       }
       if (suppressed || !bubble) api.hideWidget?.();
     };
     api.onStatusChange = () => {
-      if (!wanted) {
+      if (!wanted || !hasConsent("support")) {
         connected = false;
         api.hideWidget?.();
         return;
@@ -98,7 +100,7 @@ function loadTawk(): Promise<TawkApi> {
     api.onLoad = () => {
       clearTimeout(timer);
       const readyApi = window.Tawk_API ?? api;
-      if (!wanted) {
+      if (!wanted || !hasConsent("support")) {
         connected = false;
         stopWidget(readyApi);
       } else if (api.autoStart !== false || connected) {
@@ -120,10 +122,11 @@ function loadTawk(): Promise<TawkApi> {
 
 /** Anonymous native widget: BelivrHQ tokens, profile and church data are never sent. */
 async function showSupportWidget(expand: boolean): Promise<void> {
+  if (!hasConsent("support")) throw new Error("Allow support chat in Cookie settings to continue.");
   const request = ++generation;
   wanted = true;
   const api = await loadTawk();
-  if (request !== generation) return;
+  if (request !== generation || !hasConsent("support")) return;
   if (!api.showWidget || (expand && !api.maximize))
     throw new Error("Chat is unavailable. Please try the support link.");
   if (!connected) {
@@ -149,7 +152,7 @@ async function showSupportWidget(expand: boolean): Promise<void> {
       api.start!({ showWidget: bubble && !suppressed });
     });
   }
-  if (request !== generation) return;
+  if (request !== generation || !hasConsent("support")) return;
   if (suppressed) { api.hideWidget?.(); return; }
   if (bubble) api.showWidget();
   else api.hideWidget?.();
