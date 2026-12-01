@@ -200,6 +200,13 @@ test("install offer invokes the native prompt only after a click and hides after
   await offerInstallPrompt(page, "accepted");
   await expect(banner).toBeVisible();
   await expect(installIcon).toBeVisible();
+  const privacy = page.getByRole("region", { name: "Cookie choices" });
+  await expect(privacy).toBeVisible();
+  await expect.poll(async () => {
+    const offer = await banner.boundingBox();
+    const notice = await privacy.boundingBox();
+    return !!offer && !!notice && offer.y + offer.height <= notice.y - 8;
+  }).toBe(true);
   expect(await page.evaluate(() => (window as unknown as { installCalls: number }).installCalls)).toBe(0);
   await banner.getByRole("button", { name: "Install App", exact: true }).click();
   await expect(banner).toBeHidden();
