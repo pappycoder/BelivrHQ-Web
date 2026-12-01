@@ -15,6 +15,7 @@ import {
   setSupportWidgetSuppressed,
   TAWK_CHAT_URL,
 } from "@/lib/tawk";
+import { hasConsent, subscribeConsent, openCookieSettings } from "@/lib/cookie-consent";
 import { isPublicHelpPath } from "@/lib/help/paths";
 import { matchRoutePermission } from "@/lib/route-permissions";
 
@@ -44,6 +45,12 @@ export function SupportChatProvider({ children }: { children: React.ReactNode })
     profile?.status === "active" &&
     profile.role.some((role) => role === "church_admin" || role === "super_admin");
   const scope = available ? `${profile.churchId}:${profile.profileId}` : "";
+  const [chatAllowed, setChatAllowed] = useState(false);
+  useEffect(() => {
+    const sync = () => setChatAllowed(hasConsent("support"));
+    sync();
+    return subscribeConsent(sync);
+  }, []);
   const active = useRef("");
   const request = useRef(0);
   const [error, setError] = useState("");
@@ -61,7 +68,7 @@ export function SupportChatProvider({ children }: { children: React.ReactNode })
     setRequested(false);
     setError("");
     const current = ++request.current;
-    if (scope) {
+    if (scope && chatAllowed) {
       void initializeSupportWidget().catch((err: unknown) => {
         if (current === request.current && active.current === scope) {
           setError(err instanceof Error ? err.message : "Support chat is unavailable.");
@@ -80,7 +87,7 @@ export function SupportChatProvider({ children }: { children: React.ReactNode })
       window.removeEventListener("belivrhq-session-ended", stop);
       stop();
     };
-  }, [scope]);
+  }, [scope, chatAllowed]);
 
   // Inside the workspace chrome the floating bubble covers content on small
   // screens, so hide it and let the chip trigger the chat instead. Public
@@ -91,6 +98,7 @@ export function SupportChatProvider({ children }: { children: React.ReactNode })
 
   async function openChat() {
     if (!available || active.current !== scope) return;
+    if (!hasConsent("support")) { openCookieSettings(); return; }
     const current = ++request.current;
     setRequested(true);
     setError("");

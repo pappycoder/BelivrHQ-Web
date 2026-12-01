@@ -170,7 +170,7 @@
 [data-unified-register] tbody tr:hover, [data-unified-register] tbody tr:focus-within { background: var(--register-hover); }
 [data-unified-register] tbody tr[data-row-selected="true"] { background: var(--register-selected); }
 [data-unified-register] [data-register-pin] { background: inherit; }
-[data-unified-register] [data-register-pin="selection"] { width: 44px; padding-inline: 14px; }
+[data-unified-register] [data-register-pin="selection"] { width: 44px; padding-inline: 12px; text-align: center; }
 [data-unified-register] [data-register-pin="actions"] { padding-inline: 8px; text-align: right; }
 [data-unified-register] [data-register-pin="actions"] > [data-slot="table-cell-content"] { display: flex; justify-content: flex-end; }
 [data-unified-register] [data-scroll-left="true"] [data-register-pin="identity"] { box-shadow: 4px 0 8px -4px #1f1d181f; border-right: 1px solid var(--register-line); }
@@ -188,7 +188,7 @@
 [data-unified-register] th:is(:hover,:focus-within) .register-column-resizer { opacity: 1; }
 [data-unified-register] .register-column-resizer:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--brand) 40%, transparent); }
 [data-unified-register] :is(button,a,input,select,[role="separator"]):focus-visible, [data-register-popover] :is(button,input):focus-visible { outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); outline-offset: 2px; }
-[data-unified-register] [role="checkbox"] { width: 13px !important; height: 13px !important; min-width: 13px !important; border: 1px solid var(--register-control) !important; border-radius: 3px !important; box-shadow: none !important; }
+[data-unified-register] [role="checkbox"] { width: 18px !important; height: 18px !important; min-width: 18px !important; border: 1px solid var(--register-control) !important; border-radius: 5px !important; box-shadow: none !important; }
 [data-unified-register] [role="checkbox"][data-state="checked"], [data-unified-register] [role="checkbox"][data-state="indeterminate"] { background: var(--register-action) !important; color: var(--register-action-ink) !important; }
 /* Footer remains inside the same card and outside horizontal scrolling. */
 .register-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: var(--register-paper); border-top: 1px solid var(--register-line); border-radius: 0 0 12px 12px; color: var(--register-soft); }

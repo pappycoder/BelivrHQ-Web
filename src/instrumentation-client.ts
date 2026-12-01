@@ -1,9 +1,16 @@
+import { hasConsent, subscribeConsent } from "@/lib/cookie-consent";
 import { redactTelemetry } from "@/lib/telemetry-privacy";
 import * as Sentry from "@sentry/nextjs";
 
-export function register() {
+let client: ReturnType<typeof Sentry.init>;
 
-  Sentry.init({
+export function register() {
+  if (!hasConsent("diagnostics")) {
+    if (client) { void client.close(0); client = undefined; }
+    return;
+  }
+  if (client || !process.env.NEXT_PUBLIC_SENTRY_DSN) return;
+  client = Sentry.init({
     dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
     // Only capture in production (or when explicitly enabled) — dev stays quiet,
     // but a real DSN set for a prod build will light up as expected.
@@ -30,12 +37,23 @@ export function register() {
     integrations: process.env.NEXT_PUBLIC_SENTRY_REPLAY === "1" ? [Sentry.replayIntegration({ maskAllText: true, maskAllInputs: true, blockAllMedia: true })] : [],
 
     // Privacy: never send the raw text/inputs or media to Sentry.
-    beforeSend: redactTelemetry,
+    beforeSend: event => hasConsent("diagnostics") ? redactTelemetry(event) : null,
     // Transaction privacy hooks require static lifecycle in the installed SDK.
     traceLifecycle: "static",
-    beforeSendTransaction: redactTelemetry,
+    beforeSendTransaction: event => hasConsent("diagnostics") ? redactTelemetry(event) : null,
+    // Guard the actual request too: replay and queued envelopes must stop on withdrawal.
+    transport: (options: Parameters<typeof Sentry.makeFetchTransport>[0]) => Sentry.makeFetchTransport(options, (input, init) =>
+      hasConsent("diagnostics") ? fetch(input, init) : Promise.resolve(new Response(null, { status: 204 }))),
   });
 }
 
 // Instrument client-side route navigations as Sentry spans/transactions.
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+export const onRouterTransitionStart: typeof Sentry.captureRouterTransitionStart = (...args) => {
+  if (hasConsent("diagnostics")) Sentry.captureRouterTransitionStart(...args);
+};
+
+// Next.js executes this module directly; it does not invoke a client register export.
+if (typeof window !== "undefined") {
+  register();
+  subscribeConsent(register);
+}

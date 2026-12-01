@@ -136,7 +136,7 @@ export function AppInstallBanner() {
       for (const target of targets) {
         const box = target.getBoundingClientRect();
         if (box.height > 0 && getComputedStyle(target).position === "fixed")
-          base = Math.max(base, window.innerHeight - box.top);
+          base = Math.max(base, window.innerHeight - box.top + (target.matches("[data-cookie-notice]") ? 12 : 0));
       }
       const height = Math.ceil(node.getBoundingClientRect().height);
       const helpHeight = root.querySelector("[data-support-launcher]")?.getBoundingClientRect().height ?? 0;
@@ -150,7 +150,7 @@ export function AppInstallBanner() {
     const sync = () => {
       targets = [
         ...root.querySelectorAll("[data-mobile-nav], [data-create-sidebar] > [data-form-actions], [data-workspace-bottom-actions]"),
-        ...document.querySelectorAll("[data-support-error]"),
+        ...document.querySelectorAll("[data-support-error], [data-cookie-notice]"),
       ];
       const next = new Set<Element>([node, ...targets, ...root.querySelectorAll("[data-support-launcher]")]);
       for (const target of watched) if (!next.has(target)) { resize?.unobserve(target); watched.delete(target); }

@@ -1,15 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Mail, MessageCircle, BookOpen, Sparkles } from "lucide-react";
 import { PageHeader, SectionCard } from "@/components/paper/section";
 import { Button } from "@/components/ui/button";
 import { useCurrentProfile } from "@/hooks/use-profile";
+import { useSupportChat } from "@/components/support/support-chat-provider";
 import { number } from "@/lib/paper/format";
-
-const TAWK_PROPERTY = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID ?? "";
-const TAWK_WIDGET = process.env.NEXT_PUBLIC_TAWWIDGET_ID ?? TAWK_PROPERTY;
 
 /**
  * Support — the Paper desk. The Tawk widget (when configured) owns the
@@ -18,35 +15,7 @@ const TAWK_WIDGET = process.env.NEXT_PUBLIC_TAWWIDGET_ID ?? TAWK_PROPERTY;
  */
 export default function SupportPage() {
   const { data: profile } = useCurrentProfile();
-  const [chatReady, setChatReady] = useState(false);
-  const loaded = useRef(false);
-
-  useEffect(() => {
-    if (!TAWK_WIDGET || loaded.current) return;
-    loaded.current = true;
-    const w = window as unknown as { Tawk_API?: { onLoad?: () => void } & Record<string, unknown>; Tawk_LoadStart?: Date };
-    w.Tawk_LoadStart = new Date();
-    const onLoad = () => setChatReady(true);
-    if (w.Tawk_API) w.Tawk_API.onLoad = onLoad;
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://embed.tawk.to/${TAWK_WIDGET}/default`;
-    s.charset = "UTF-8";
-    s.crossOrigin = "anonymous";
-    document.head.appendChild(s);
-    // If the widget was already embedded on this page, reflect it immediately.
-    const poll = window.setTimeout(() => {
-      if ((window as unknown as { Tawk_API?: { maximize?: () => void } }).Tawk_API?.maximize) setChatReady(true);
-    }, 2500);
-    return () => window.clearTimeout(poll);
-  }, []);
-
-  const openChat = () => {
-    const t = window as unknown as { Tawk_API?: { maximize?: () => void; loadChat?: () => void } };
-    if (t.Tawk_API?.maximize) t.Tawk_API.maximize();
-    else if (t.Tawk_API?.loadChat) t.Tawk_API.loadChat();
-    else window.open("https://tawk.to/chat", "_blank", "noopener,noreferrer");
-  };
+  const { available, openChat } = useSupportChat();
 
   return (
     <div className="space-y-6">
@@ -59,13 +28,13 @@ export default function SupportPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <SectionCard eyebrow="Live chat" title="Talk to a human" className="lg:col-span-1">
           <p className="text-sm leading-relaxed text-ink-soft">
-            {chatReady
-              ? "The chat bubble is ready at the bottom-right of the page."
-              : "The chat bubble will appear at the bottom-right once it loads. This may take a moment."}
+            {available
+              ? "Open a conversation with our team. If support chat is off, you can allow it in Cookie preferences first."
+              : "Live chat is available to active church administrators. You can reach the same team by email."}
           </p>
-          <Button className="mt-4 h-10 w-full gap-2 rounded-lg text-sm" onClick={openChat}>
+          {available && <Button className="mt-4 h-10 w-full gap-2 rounded-lg text-sm" onClick={openChat}>
             <MessageCircle className="size-4" /> Open live chat
-          </Button>
+          </Button>}
         </SectionCard>
 
         <SectionCard eyebrow="Help centre" title="Answers before questions" className="lg:col-span-1">
