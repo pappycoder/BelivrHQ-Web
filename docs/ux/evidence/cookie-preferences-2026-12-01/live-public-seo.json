@@ -1,0 +1,128 @@
+[
+  {
+    "url": "https://www.belivrhq.com/",
+    "status": 200,
+    "final": "https://www.belivrhq.com/",
+    "title": [
+      "BelivrHQ: A little less admin. A lot more ministry."
+    ],
+    "canonical": [
+      "<link rel=\"canonical\" href=\"https://www.belivrhq.com\"/>"
+    ],
+    "robots": [
+      "<meta name=\"robots\" content=\"index, follow\"/>"
+    ],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 2,
+    "sitemapUrls": null,
+    "robotsBody": null
+  },
+  {
+    "url": "https://www.belivrhq.com/help",
+    "status": 200,
+    "final": "https://www.belivrhq.com/help",
+    "title": [
+      "Help Centre | BelivrHQ"
+    ],
+    "canonical": [
+      "<link rel=\"canonical\" href=\"https://www.belivrhq.com/help\"/>"
+    ],
+    "robots": [
+      "<meta name=\"robots\" content=\"index, follow\"/>"
+    ],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 2,
+    "sitemapUrls": null,
+    "robotsBody": null
+  },
+  {
+    "url": "https://www.belivrhq.com/login",
+    "status": 200,
+    "final": "https://www.belivrhq.com/login",
+    "title": [
+      "Sign in"
+    ],
+    "canonical": [],
+    "robots": [
+      "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+    ],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 0,
+    "sitemapUrls": null,
+    "robotsBody": null
+  },
+  {
+    "url": "https://www.belivrhq.com/robots.txt",
+    "status": 200,
+    "final": "https://www.belivrhq.com/robots.txt",
+    "title": [],
+    "canonical": [],
+    "robots": [],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 0,
+    "sitemapUrls": null,
+    "robotsBody": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /login\nDisallow: /register\nDisallow: /forgot-password\nDisallow: /reset-password\nDisallow: /accept-invitation\nDisallow: /subscription\nDisallow: /payment/\nDisallow: /offline\nDisallow: /docs\nDisallow: /support\nDisallow: /dashboard\nDisallow: /members\nDisallow: /visitors\nDisallow: /attendance\nDisallow: /giving\nDisallow: /events\nDisallow: /forms\nDisallow: /media\nDisallow: /pastoral\nDisallow: /admin\nDisallow: /profile\nDisallow: /communication\nDisallow: /appointments\nDisallow: /debug\nDisallow: /assets\nDisallow: /sermons\nDisallow: /reports\nDisallow: /analytics\nDisallow: /inbox\nDisallow: /notifications\nDisallow: /departments\n\nHost: https://www.belivrhq.com\nSitemap: https://www.belivrhq.com/sitemap.xml\n"
+  },
+  {
+    "url": "https://www.belivrhq.com/sitemap.xml",
+    "status": 200,
+    "final": "https://www.belivrhq.com/sitemap.xml",
+    "title": [],
+    "canonical": [],
+    "robots": [],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 0,
+    "sitemapUrls": [
+      "https://www.belivrhq.com/privacy-policy",
+      "https://www.belivrhq.com/terms-of-service",
+      "https://www.belivrhq.com/terms-and-conditions",
+      "https://www.belivrhq.com/help",
+      "https://www.belivrhq.com/help/set-up-your-church",
+      "https://www.belivrhq.com/help/sign-in-and-account-recovery",
+      "https://www.belivrhq.com/help/invite-staff-and-manage-access",
+      "https://www.belivrhq.com/help/add-and-update-members",
+      "https://www.belivrhq.com/help/import-members",
+      "https://www.belivrhq.com/help/organise-families",
+      "https://www.belivrhq.com/help/welcome-and-follow-up-visitors",
+      "https://www.belivrhq.com/help/check-in-attendees",
+      "https://www.belivrhq.com/help/record-attendance-totals",
+      "https://www.belivrhq.com/help/create-events-and-registrations",
+      "https://www.belivrhq.com/help/manage-event-tickets",
+      "https://www.belivrhq.com/help/departments-and-cell-groups",
+      "https://www.belivrhq.com/help/record-giving-and-receipts",
+      "https://www.belivrhq.com/help/reports-and-analytics",
+      "https://www.belivrhq.com/help/plans-and-allowances",
+      "https://www.belivrhq.com/help/subscription-currencies-and-payments",
+      "https://www.belivrhq.com/help/subscription-payment-problems",
+      "https://www.belivrhq.com/help/connect-provider-accounts",
+      "https://www.belivrhq.com/help/offline-work-and-reconnection",
+      "https://www.belivrhq.com/help/get-help-and-report-a-problem",
+      "https://www.belivrhq.com/"
+    ],
+    "robotsBody": null
+  },
+  {
+    "url": "https://church-os-web.vercel.app/",
+    "status": 200,
+    "final": "https://church-os-web.vercel.app/",
+    "title": [
+      "BelivrHQ: A little less admin. A lot more ministry."
+    ],
+    "canonical": [
+      "<link rel=\"canonical\" href=\"https://church-os-web.vercel.app\"/>"
+    ],
+    "robots": [
+      "<meta name=\"robots\" content=\"index, follow\"/>"
+    ],
+    "googleVerification": false,
+    "bingVerification": false,
+    "jsonld": 2,
+    "sitemapUrls": null,
+    "robotsBody": null
+  }
+]

@@ -1,3 +1,4 @@
+import { fixture } from "../fixtures/attendance-register";
 import { mockTawkWidget } from "../fixtures/tawk-widget";
 import { test, expect, type BrowserContext } from "@playwright/test";
 
@@ -24,6 +25,8 @@ async function staffSession(
   ]);
   await context.addInitScript(
     ({ role, extraPermissions }) => {
+      // Returning staff fixture; first-visit privacy choices have dedicated coverage.
+      if (!localStorage.getItem("belivrhq-cookie-preferences")) localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({ version: 1, savedAt: Date.now(), support: false, diagnostics: false }));
       const original = window.fetch.bind(window);
       window.fetch = async (input, options) => {
         const path = new URL(input instanceof Request ? input.url : String(input), location.origin)
@@ -169,24 +172,17 @@ test("an expired session does not redirect public articles to sign-in", async ({
   await expect(page).toHaveURL(/\/help\/plans-and-allowances$/);
 });
 
-test("dashboard help menu links to a separate Help Centre for staff", async ({ page, context }) => {
-  await staffSession(context);
-  await page.goto("/dashboard");
-  await page.getByRole("button", { name: "Help for this page" }).click();
-  await expect(page.getByRole("menuitem", { name: "Check people in for a service" })).toBeVisible();
-  await expect(page.getByRole("menuitem", { name: "Live chat", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("menuitem", { name: "Help Centre", exact: true })).toHaveAttribute(
-    "href",
-    "/help",
-  );
-  await page.getByRole("menuitem", { name: "Help Centre", exact: true }).click();
+test("workspace support links to the separate public Help Centre", async ({ page, context }) => {
+  await fixture(context);
+  await page.goto("/gatherings/attendance/check-in?service=second");
+  await page.getByRole("link", { name: "Help and support", exact: true }).click();
+  await expect(page).toHaveURL(/\/support$/);
+  await expect(page.getByRole("button", { name: "Open live chat", exact: true })).toHaveCount(0);
+  await page.getByRole("link", { name: "Browse the help centre", exact: true }).click();
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.getByRole("heading", { name: "How can we help?", exact: true })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Workspace", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Back to dashboard", exact: true })).toHaveAttribute(
-    "href",
-    "/dashboard",
-  );
+  await expect(page.getByRole("button", { name: "Account menu", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
 });
 
 test("administrator opens support from a standalone guide without navigation", async ({
@@ -194,6 +190,7 @@ test("administrator opens support from a standalone guide without navigation", a
   context,
 }) => {
   await staffSession(context, "church_admin");
+  await context.addInitScript(() => localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({ version: 1, savedAt: Date.now(), support: true, diagnostics: false })));
   let widgets = 0;
   await page.route("https://embed.tawk.to/**", async (route) => {
     widgets++;
@@ -235,9 +232,10 @@ test("unknown public articles return 404 and public guides appear in the sitemap
   const sitemap = await page.request.get("/sitemap.xml");
   expect(await sitemap.text()).toContain("/help/import-members");
   expect(await sitemap.text()).not.toContain("/docs</loc>");
-  const unauthenticated = await page.request.get("/docs", { maxRedirects: 0 });
-  expect(unauthenticated.status()).toBe(307);
-  expect(unauthenticated.headers().location).toContain("/login");
+  // The legacy page performs the existing client-side sign-in gate.
+  await page.goto("/docs");
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "Sign In", exact: true })).toBeVisible();
 });
 
 for (const width of [320, 390])
@@ -285,7 +283,7 @@ for (const role of ["usher", "church_admin"])
     await expect(
       page.getByRole("heading", { name: "How can we help?", exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: "Back to dashboard", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
     await expect(page.getByRole("button", { name: "Account menu", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Search navigation", exact: true })).toHaveCount(
       0,
@@ -297,14 +295,13 @@ for (const role of ["usher", "church_admin"])
       await page.screenshot({ path: "/tmp/belivrhq-standalone-help-mobile.png" });
   });
 
-test("signed-in help articles stay separate and return directly to dashboard", async ({
+test("signed-in help articles retain the public frame and cookie settings", async ({
   page,
   context,
 }) => {
   await staffSession(context);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Help Centre", exact: true }).click();
+  await page.goto("/help");
   await expect(page).toHaveURL(/\/help$/);
   await page
     .locator("#help-results")
@@ -314,14 +311,11 @@ test("signed-in help articles stay separate and return directly to dashboard", a
   await expect(page.getByRole("button", { name: "Account menu", exact: true })).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Workspace", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Back to home", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Back to dashboard", exact: true })).toHaveAttribute(
-    "href",
-    "/dashboard",
-  );
+  await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("button", { name: "Cookie settings", exact: true })).toBeVisible();
   await page.screenshot({ path: "/tmp/belivrhq-standalone-help-desktop.png" });
-  await page.getByRole("link", { name: "Back to dashboard", exact: true }).click();
-  await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Cookie settings", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Cookie preferences" })).toBeVisible();
 });
 
 test("topic navigation updates the public guide results without a reload", async ({
@@ -356,7 +350,7 @@ for (const width of [320, 390])
     await staffSession(context, "church_admin");
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/help/plans-and-allowances");
-    await expect(page.getByRole("link", { name: "Back to dashboard", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
     await page.locator("summary").filter({ hasText: "Browse help topics" }).click();
     await expect(
       page.getByRole("link", { name: "Giving & subscriptions", exact: true }).last(),
@@ -374,7 +368,7 @@ test("public help returns home and old docs bookmarks preserve search", async ({
 }) => {
   await publicSession(context);
   await page.goto("/help");
-  await expect(page.getByRole("link", { name: "Back to home", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute(
     "href",
     "/",
   );

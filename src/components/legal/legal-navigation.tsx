@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from "@/components/privacy/cookie-preferences";
 import Link from "next/link";
 import { LEGAL_LINKS } from "@/lib/legal/company";
 
@@ -22,6 +23,7 @@ export function LegalNavigation({
           {link.label}
         </Link>
       ))}
+      <CookieSettingsButton className="text-left underline-offset-4 hover:underline focus-visible:underline" />
     </nav>
   );
 }

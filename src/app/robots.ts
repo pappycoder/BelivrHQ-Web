@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: { userAgent: "*", allow: "/", disallow: [
       "/api/", "/login", "/register", "/forgot-password", "/reset-password", "/accept-invitation",
       "/subscription", "/payment/", "/offline", "/docs", "/support",
+      "/home", "/people", "/gatherings", "/library", "/operations", "/connect", "/insights", "/settings",
       "/dashboard", "/members", "/visitors", "/attendance", "/giving",
       "/events", "/forms", "/media", "/pastoral", "/admin", "/profile",
       "/communication", "/appointments", "/debug", "/assets", "/sermons",

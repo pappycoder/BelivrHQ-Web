@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from "@/components/privacy/cookie-preferences";
 import Link from "next/link";
 import { MarketingNavigation } from "@/components/marketing/landing-interactions";
 import { BrandLogo } from "@/components/shared/brand-logo";
@@ -28,6 +29,7 @@ export function PublicPaperShell({ children }: { children: React.ReactNode }) {
             <Link href="/help" className="text-ink-soft hover:text-ink">Help centre</Link>
             <Link href="/help/contact-support" className="text-ink-soft hover:text-ink">Contact support</Link>
             <Link href="/" className="text-ink-soft hover:text-ink">Home</Link>
+            <CookieSettingsButton className="text-ink-soft hover:text-ink" />
           </span>
         </div>
       </footer>
