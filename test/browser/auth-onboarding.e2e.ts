@@ -174,8 +174,8 @@ test("mismatched passwords block account progress", async ({
     .fill("DifferentPassword2!");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "Passwords do not match." }),
-  ).toHaveText("Passwords do not match.");
+    page.locator('[data-sonner-toast][data-type="error"]').filter({ hasText: "Passwords do not match." }),
+  ).toContainText("Passwords do not match.");
   await expect(page.getByLabel("Email Address", { exact: true })).toBeVisible();
   const confirmation = page.getByLabel("Confirm Password", { exact: true });
   await expect(confirmation).toHaveAttribute("aria-invalid", "true");
@@ -203,7 +203,7 @@ test("registration failure retains data for a safe retry", async ({
     .getByRole("button", { name: "Create account & continue", exact: true })
     .click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "unavailable" }),
+    page.locator('[data-sonner-toast][data-type="error"]').filter({ hasText: /unavailable/i }),
   ).toContainText("unavailable");
   await expect(
     page.getByText("Grace Community Church", { exact: true }),

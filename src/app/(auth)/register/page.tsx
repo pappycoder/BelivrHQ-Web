@@ -2,6 +2,8 @@
 
 import { RequiredIndicator } from "@/components/ui/required-fields";
 import { ValidatedForm } from "@/components/ui/validated-form";
+import { notifyFormError } from "@/lib/form-errors";
+import { getToastErrorMessage, toast } from "@/lib/toast";
 
 import { LoadingState } from "@/components/shared/loading-state";
 
@@ -72,7 +74,7 @@ export default function RegisterPage() {
     "essentials" | "community" | "network"
   >("essentials");
   const [cycle, setCycle] = React.useState<"monthly" | "annual">("monthly");
-  const [error, setError] = React.useState("");
+  const errorToastId = "registration-form-error";
   const [validationAttempted, setValidationAttempted] = React.useState(false);
   const [termsAccepted, setTermsAccepted] = React.useState(false);
   const [created, setCreated] = React.useState(false);
@@ -90,6 +92,11 @@ export default function RegisterPage() {
       setPlan(selected);
     if (params.get("cycle") === "annual") setCycle("annual");
   }, []);
+  React.useEffect(() => {
+    if (step >= 2 && pricing.currency !== "USD" && pricing.isError) {
+      notifyFormError(["Currency conversion is unavailable. Retry or select USD."], "registration-pricing-error");
+    }
+  }, [step, pricing.currency, pricing.isError, pricing.errorUpdatedAt]);
   const selected = plans.find((p) => p.id === plan)!;
   const field = (key: keyof typeof details) => ({
     value: details[key],
@@ -104,20 +111,19 @@ export default function RegisterPage() {
   function move(next: number) {
     setValidationAttempted(false);
     setDirection(next > step ? 1 : -1);
-    setError("");
+    toast.dismiss(errorToastId);
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setValidationAttempted(true);
-    setError("");
     if (step === 0 && !details.churchName.trim()) {
-      setError("Please enter your church name.");
+      notifyFormError(["Please enter your church name."], errorToastId);
       return;
     }
     if (step === 1 && (!details.firstName.trim() || !details.lastName.trim())) {
-      setError("Please enter your first and last name.");
+      notifyFormError(["Please enter your first and last name."], errorToastId);
       return;
     }
     if (
@@ -125,11 +131,11 @@ export default function RegisterPage() {
       (details.password.length < 8 ||
         details.password !== details.confirmPassword)
     ) {
-      setError(
+      notifyFormError([
         details.password.length < 8
           ? "Use at least 8 characters for your password."
           : "Passwords do not match.",
-      );
+      ], errorToastId);
       return;
     }
     if (step < 3) {
@@ -137,7 +143,7 @@ export default function RegisterPage() {
       return;
     }
     if (!termsAccepted) {
-      setError("Please read and accept the terms before creating your account.");
+      notifyFormError(["Please read and accept the terms before creating your account."], errorToastId);
       return;
     }
     try {
@@ -158,10 +164,7 @@ export default function RegisterPage() {
       setDetails((v) => ({ ...v, password: "", confirmPassword: "" }));
       setCreated(true);
     } catch (e) {
-      setError(
-        (e as { message?: string }).message ||
-          "We couldn’t create your account. Please try again.",
-      );
+      notifyFormError([getToastErrorMessage(e, "We couldn’t create your account. Please try again.")], errorToastId);
     }
   }
   if (created)
@@ -250,6 +253,7 @@ export default function RegisterPage() {
         </ol>
       </nav>
       <ValidatedForm presentation="default"
+        errorToastId={errorToastId}
         onSubmit={submit}
         className="space-y-5"
         aria-busy={register.isPending}
@@ -530,14 +534,6 @@ export default function RegisterPage() {
             )}
           </motion.div>
         </AnimatePresence>
-        {error && (
-          <p
-            role="alert"
-            className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-          >
-            {error}
-          </p>
-        )}
         {step === 3 && <BotProtection path="/auth/register" followUpPath="/auth/login" />}
         <div className="flex gap-3">
           {step > 0 && (

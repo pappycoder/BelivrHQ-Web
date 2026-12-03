@@ -80,3 +80,34 @@ assertion omitted the mobile topic disclosure; its corrected rerun passed. A
 cold local workspace compilation exceeded the first navigation timeout; the
 warmed rerun passed. Screenshots are in
 `docs/ux/evidence/public-introductions-2026-12-03/`.
+
+## Authentication validation and error feedback
+
+Registration custom/server errors and reset-password client validation previously
+rendered inline banners. They now use the existing app toast and its three-second
+duration/close button. The shared ValidatedForm accepts an optional errorToastId
+so native validation and custom/API failures replace the same form notification.
+Login, two-factor verification, registration, forgot-password and reset-password
+use stable per-form IDs. Existing default behavior for other forms is unchanged.
+
+Registration reports unavailable currency conversions on the plan/review steps.
+Reset-link and browser-verification failures also surface through the themed app
+toaster. Recovery instructions, retry actions, unknown-price states, field markers
+and focus remain available after the notification disappears. Authentication,
+CAPTCHA verification, terms acceptance and API payloads remain enforced. Failed
+submissions preserve entered data.
+
+Validation: 24 browser cases passed at 390/1440px in light/dark mode, exercising
+missing/invalid fields, short/mismatched passwords, all four registration steps,
+conversion failure/retry, missing review consent, mocked service/network failures,
+invalid reset-link recovery, two-factor errors and unavailable verification. The
+cases require the app toast class, exactly one form error, a visible working close
+button, viewport containment and timed dismissal. Two existing onboarding
+regressions passed with updated toast assertions; both form-error unit tests,
+scoped lint and TypeScript passed. Manual local-browser review confirmed mobile
+dark and desktop light styling plus automatic/manual dismissal.
+
+All API failures and signed verification challenges were local test fixtures.
+External requests were blocked in the browser suite; no real registrations,
+password changes, email sends, deployments, new dependencies or hosted services
+were used. These source changes are local and have not been deployed.

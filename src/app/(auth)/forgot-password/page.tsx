@@ -21,6 +21,7 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = React.useState("");
   const forgotPasswordMutation = useForgotPassword();
 
+  const errorToastId = "forgot-password-error";
   const captchaReady = useBotProtectionReady("/auth/forgot-password");
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,6 +30,7 @@ export default function ForgotPasswordPage() {
       {
         onError: (error) => {
           toast.error("Failed to send reset link", {
+            id: errorToastId,
             description: (error as { message: string })?.message || "Please try again.",
           });
         },
@@ -55,7 +57,7 @@ export default function ForgotPasswordPage() {
           </Button>
         </motion.div>
       ) : (
-        <ValidatedForm presentation="default" onSubmit={handleSubmit}>
+        <ValidatedForm presentation="default" errorToastId={errorToastId} onSubmit={handleSubmit}>
           <div className="space-y-4">
             <AuthField
               label="Email Address"
