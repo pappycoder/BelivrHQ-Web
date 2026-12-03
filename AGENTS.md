@@ -1,3 +1,5 @@
+- **2026-12-03 — Recovery action regression.** Offline-browser coverage targets the shared recovery action label, Back to home, and still requires its destination / plus the absence of offline activation/passphrase controls.
+
 - **2026-12-03 — Release audit patch.** Raise the existing minimatch >=7 override floor to 11.0.9 (locked 11.0.10) to address GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Preserve older unaffected major versions. npm audit reports zero vulnerabilities; no policy exceptions added.
 
 - **2026-12-03 — Compact public introductions and dark default.** Public navigation is sticky and remains in flow; do not add a second fixed-header top offset. Help and legal introductions share responsive glass cards, compact headings and actionable metadata. Legal contents collapse below lg; preserve document copy/version and print contrast. New visitors, reset settings and root error fallbacks default to dark; saved light/system preferences remain honored. Validate locally to avoid deployment allocations.
