@@ -1,0 +1,50 @@
+[
+  {
+    "face": "inter",
+    "sourceBytes": 876576,
+    "woff2Bytes": 350460,
+    "characters": 2849,
+    "glyphs": 2933,
+    "sha256": "13b4cddc57045d40b411008e61588c8f81aa0bd72fe884624831a0ff9c4d159a",
+    "parity": {
+      "characters": true,
+      "glyphOrder": true,
+      "horizontalMetrics": true,
+      "variableAxes": true,
+      "verticalMetrics": true,
+      "os2Metrics": true
+    }
+  },
+  {
+    "face": "inter-tight",
+    "sourceBytes": 581588,
+    "woff2Bytes": 234520,
+    "characters": 2504,
+    "glyphs": 2547,
+    "sha256": "1413178a7a2d34c761baaffe9eeece0e43b7caa8f0dd1bb7e0bc9ad254027af7",
+    "parity": {
+      "characters": true,
+      "glyphOrder": true,
+      "horizontalMetrics": true,
+      "variableAxes": true,
+      "verticalMetrics": true,
+      "os2Metrics": true
+    }
+  },
+  {
+    "face": "fraunces",
+    "sourceBytes": 360440,
+    "woff2Bytes": 195012,
+    "characters": 624,
+    "glyphs": 698,
+    "sha256": "7dc0dd18aeeae3204d5cc26679b5f41d8be1e622bd3bd39fef574346c99508e8",
+    "parity": {
+      "characters": true,
+      "glyphOrder": true,
+      "horizontalMetrics": true,
+      "variableAxes": true,
+      "verticalMetrics": true,
+      "os2Metrics": true
+    }
+  }
+]

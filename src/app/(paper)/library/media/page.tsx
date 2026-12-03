@@ -253,7 +253,7 @@ function MediaInner() {
                   >
                     {kindOf === "image" ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={asset.url} alt={asset.filename} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      <img src={asset.url} alt={`Media preview: ${asset.filename}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     ) : (
                       <span className="relative flex aspect-[4/3] items-end p-3" style={{ background: "var(--card)" }}>
                         <Icon className="absolute left-3 top-3 size-4 text-ink-faint" />
@@ -388,7 +388,7 @@ function MediaPreviewBody({ asset }: { asset: MediaAsset }) {
   const kind = classifyMime(asset.mimeType);
   if (kind === "image") {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={asset.url} alt={asset.filename} className="max-h-[50vh] w-full rounded-xl object-contain" />;
+    return <img src={asset.url} alt={`Media preview: ${asset.filename}`} className="max-h-[50vh] w-full rounded-xl object-contain" />;
   }
   if (kind === "audio") return <audio controls autoPlay preload="metadata" src={asset.url} className="w-full" />;
   if (kind === "video") return <video controls preload="metadata" src={asset.url} className="max-h-[50vh] w-full rounded-xl bg-ink" />;

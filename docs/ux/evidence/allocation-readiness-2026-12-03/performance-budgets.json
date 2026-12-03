@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "fonts": [
+    {
+      "file": "fraunces-variable.woff2",
+      "bytes": 195012
+    },
+    {
+      "file": "inter-tight-variable.woff2",
+      "bytes": 234520
+    },
+    {
+      "file": "inter-variable.woff2",
+      "bytes": 350460
+    }
+  ],
+  "fontBytes": 779992,
+  "fontBudget": 800000,
+  "bundles": [
+    {
+      "route": "/",
+      "chunks": 20,
+      "gzipBytes": 342751,
+      "budget": 360000,
+      "passed": true
+    },
+    {
+      "route": "/help",
+      "chunks": 26,
+      "gzipBytes": 415399,
+      "budget": 440000,
+      "passed": true
+    },
+    {
+      "route": "/login",
+      "chunks": 36,
+      "gzipBytes": 512856,
+      "budget": 540000,
+      "passed": true
+    }
+  ]
+}

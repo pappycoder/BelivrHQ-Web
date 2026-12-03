@@ -11,6 +11,20 @@ import {
 import type { LegalDocument as Document } from "@/lib/legal/types";
 
 export function LegalDocument({ document }: { document: Document }) {
+  const contents = (
+    <ol className="space-y-3 text-xs leading-5 text-muted-foreground">
+      {document.sections.map((section) => (
+        <li key={section.id}>
+          <a
+            href={`#${section.id}`}
+            className="hover:text-primary focus-visible:underline"
+          >
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
   return (
     <div className="legal-document text-foreground">
       <a
@@ -21,68 +35,41 @@ export function LegalDocument({ document }: { document: Document }) {
       </a>
       <div
         id="legal-content"
-        className="legal-body mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10"
+        className="legal-body public-page-container py-6 sm:py-8"
       >
-        <div className="mb-10 max-w-4xl space-y-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary print:hidden"
-          >
-            <ArrowLeft className="size-4" />
-            Back to BelivrHQ
-          </Link>
-          <p className="rule-label flex items-center gap-2">
-            <Scale className="size-4" />
-            Legal centre
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            {document.title}
-          </h1>
-          <p className="max-w-3xl text-base leading-7 text-muted-foreground">
-            {document.description}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-            <span>
-              Effective and last updated:{" "}
-              <time dateTime={LEGAL_VERSION}>{LEGAL_DATE}</time>
-            </span>
-            <span>Version {LEGAL_VERSION}</span>
+        <Link href="/" className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary print:hidden"><ArrowLeft className="size-4" aria-hidden="true" />Back to BelivrHQ</Link>
+        <header className="paper-card public-intro public-legal-intro mb-6">
+          <div className="min-w-0 space-y-3">
+            <p className="public-intro-label flex items-center gap-2"><Scale className="size-4" aria-hidden="true" />Legal centre</p>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{document.title}</h1>
+            <p className="max-w-3xl text-base leading-7 text-muted-foreground">{document.description}</p>
+            <p className="text-sm font-medium">{LEGAL_COMPANY.name} · {LEGAL_COMPANY.country}</p>
           </div>
-          <p className="text-sm font-medium">
-            {LEGAL_COMPANY.name} · {LEGAL_COMPANY.country}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 print:hidden">
-            <PrintDocument />
-            <a
-              href={LEGAL_CONTACT_HREF}
-              className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline"
-            >
-              <Mail className="size-4" />
-              Contact the company
-            </a>
+          <div className="public-legal-info">
+            <dl className="space-y-3 rounded-xl border bg-background/40 p-4 text-sm">
+              <div><dt className="mb-1 text-xs text-muted-foreground">Effective and last updated</dt><dd><time dateTime={LEGAL_VERSION}>{LEGAL_DATE}</time></dd></div>
+              <div className="flex items-center justify-between gap-4"><dt className="text-xs text-muted-foreground">Version</dt><dd>{LEGAL_VERSION}</dd></div>
+            </dl>
+            <div className="mt-3 flex flex-wrap items-center gap-3 print:hidden">
+              <PrintDocument />
+              <a href={LEGAL_CONTACT_HREF} className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline"><Mail className="size-4" aria-hidden="true" />Contact the company</a>
+            </div>
           </div>
-        </div>
-        <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">
-          <aside className="paper-card rounded-2xl p-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto print:hidden">
+        </header>
+        <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
+          <aside className="paper-card hidden rounded-2xl p-5 lg:block lg:sticky lg:top-28 lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto print:hidden">
             <nav aria-label="On this page">
               <h2 className="mb-4 text-sm font-semibold">On this page</h2>
-              <ol className="space-y-3 text-xs leading-5 text-muted-foreground">
-                {document.sections.map((section) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className="hover:text-primary focus-visible:underline"
-                    >
-                      {section.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
+              {contents}
             </nav>
           </aside>
+          <details className="paper-card rounded-2xl border p-4 lg:hidden print:hidden">
+            <summary className="cursor-pointer text-sm font-semibold">On this page</summary>
+            <nav aria-label="On this page" className="mt-4">{contents}</nav>
+          </details>
           <article
             aria-label={document.title}
-            className="min-w-0 max-w-[78ch] space-y-10 text-[15px] leading-7"
+            className="public-legal-article min-w-0 space-y-10 text-[15px] leading-7"
           >
             <div className="space-y-4">
               {document.introduction.map((text) => (
@@ -111,7 +98,7 @@ export function LegalDocument({ document }: { document: Document }) {
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
-                className="scroll-mt-8 space-y-4 border-t pt-8"
+                className="scroll-mt-28 space-y-4 border-t pt-8"
               >
                 <h2
                   id={`${section.id}-title`}
@@ -125,7 +112,7 @@ export function LegalDocument({ document }: { document: Document }) {
                   </p>
                 )}
                 {section.table && (
-                  <div className="overflow-x-auto rounded-xl border">
+                  <div role="region" aria-labelledby={`${section.id}-title`} tabIndex={0} className="overflow-x-auto rounded-xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <table className="w-full text-left text-sm leading-6">
                       <caption className="sr-only">{section.title}</caption>
                       <thead className="bg-muted/60">
@@ -207,7 +194,7 @@ export function LegalDocument({ document }: { document: Document }) {
           </article>
         </div>
       </div>
-      <div className="mx-auto mt-14 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-line px-4 pb-4 sm:px-6 print:hidden">
+      <div className="public-page-container mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pb-4 print:hidden">
         <LegalNavigation label="Related legal documents" />
         <Link
           href="/help"

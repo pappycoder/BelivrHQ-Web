@@ -54,7 +54,7 @@ function AvatarFallback({
       )}
       {...props}
     >
-      <IdentityImage />
+      <IdentityImage alt="" />
       <span className="sr-only">{children}</span>
     </AvatarPrimitive.Fallback>
   )

@@ -1,9 +1,10 @@
 "use client";
 
+import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { openCookieSettings } from "@/lib/cookie-consent";
 import * as React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Bell,
   ChevronRight,
@@ -17,7 +18,6 @@ import {
 import { AppInstallIcon, useAppInstall } from "@/components/install/app-install";
 import { useTheme } from "next-themes";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { toast } from "@/lib/toast";
 import { navTrail } from "@/lib/paper-nav";
 import { useAuth } from "@/hooks/use-auth";
 import { useCurrentProfile } from "@/hooks/use-profile";
@@ -45,7 +45,7 @@ export function ContextBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const themeLabel = dark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <header data-workspace-header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line/70 bg-background px-4 md:px-[5%]">
+    <header data-workspace-header className="sticky top-0 z-30 flex h-14 items-center gap-1.5 border-b border-line/70 bg-background px-3 md:gap-3 md:px-[5%]">
       <Link href="/home" aria-label="BelivrHQ home" className="grid size-11 shrink-0 place-items-center md:hidden">
         <span className="grid size-9 place-items-center rounded-[11px] bg-ink text-paper dark:bg-paper dark:ring-1 dark:ring-line">
           <BrandLogo variant="mark" emblemClassName="size-7 brightness-0 invert" />
@@ -119,6 +119,7 @@ export function ContextBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </Link>
         </ActionTooltip>
 
+        <AssistantLauncher compact />
         <AppInstallIcon />
 
         <ActionTooltip label={`Notifications${unread?.count ? ` (${unread.count} unread)` : ""}`}>
@@ -146,7 +147,6 @@ function AccountMenu() {
   const appInstall = useAppInstall();
   const { user, logout } = useAuth();
   const { data: profile } = useCurrentProfile();
-  const router = useRouter();
   const fullName =
     [profile?.firstName, profile?.lastName].filter(Boolean).join(" ") ||
     user?.email ||
@@ -194,11 +194,7 @@ function AccountMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="gap-2 text-destructive focus:text-destructive"
-          onClick={async () => {
-            await logout();
-            toast("Signed out. See you soon.");
-            router.replace("/login");
-          }}
+          onSelect={() => { void logout(); }}
         >
           <LogOut className="size-3.5" />
           Sign out

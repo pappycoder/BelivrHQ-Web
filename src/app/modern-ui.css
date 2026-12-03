@@ -30,18 +30,18 @@
   color: var(--popover-foreground);
   padding: 20px 24px;
   gap: 14px;
-  font-size: 1rem;
+  font-size: .875rem;
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.10), 0 2px 6px rgb(0 0 0 / 0.04);
 }
 
 :root [data-sonner-toast].app-toast [data-title] {
-  font-size: 1rem;
+  font-size: .875rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 :root [data-sonner-toast].app-toast [data-description] {
-  font-size: .9375rem;
+  font-size: .8125rem;
   color: var(--muted-foreground);
   line-height: 1.5;
 }

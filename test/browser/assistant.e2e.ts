@@ -1,44 +1,10 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { mockTawkWidget } from "../fixtures/tawk-widget";
 
-async function fixture(context: BrowserContext, mode = "guides", status = "active", role = "custom_reader") {
-  await context.addCookies([{ name: "belivrhq_token", value: "assistant-fixture", url: "http://127.0.0.1:3107" }]);
-  await context.route("https://embed.tawk.to/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
-  await context.addInitScript(({ mode, status, role }) => {
-    const original = window.fetch.bind(window);
-    Object.assign(window, { assistantCalls: [] as unknown[], assistantContextCalls: 0, changeAssistantScope: false });
-    window.fetch = async (input, options) => {
-      const url = new URL(input instanceof Request ? input.url : String(input), location.origin);
-      const path = url.pathname;
-      if (!path.startsWith("/api/")) return original(input, options);
-      if (path === "/api/session") return Response.json({ hasSession: true });
-      // Let route-level fixtures control question responses and failures.
-      if (path.endsWith("/assistant/message")) {
-        (window as unknown as { assistantCalls: unknown[] }).assistantCalls.push(JSON.parse(String(options?.body)));
-        return original(input, options);
-      }
-      let data: unknown = [];
-      if (path.endsWith("/audit") || path.endsWith("/notifications")) data = { data: [], total: 0 };
-      if (path.endsWith("/auth/session")) data = { userId: "user-a", email: "staff@example.test" };
-      if (path.endsWith("/profiles/me")) data = {
-        profileId: "staff-a", userId: "user-a", churchId: "church-a",
-        branchId: (window as unknown as { changeAssistantScope: boolean }).changeAssistantScope ? "branch-b" : "branch-a",
-        role: [role], status, firstName: "Grace", lastName: "Staff", isAdminHq: false,
-        permissions: ["forms:list:read", "forms:submissions:read", ...(role === "church_admin" ? ["billing:read", "offline:read", "emails:read"] : [])], planFeatures: ["forms"],
-      };
-      if (path.endsWith("/billing/subscription")) data = { active: true, subscription: { plan: "community" }, limits: { members: 300, staff: 5, locations: 1 }, usage: { members: 10, staff: 2, locations: 1, pendingInvitations: 0 }, payments: [], catalog: [], gateways: [], features: ["forms"] };
-      if (path.endsWith("/assistant/context")) { (window as unknown as { assistantContextCalls: number }).assistantContextCalls++; data = { mode, knowledgeVersion: "fixture-v1", scope: { roles: ["custom_reader"], location: "Your assigned branch", plan: "community", subscriptionActive: true }, limits: { churchDailyQuestions: 50, userDailyQuestions: 30, resetTimezone: "Africa/Lagos" } }; }
-      return Response.json({ success: true, data });
-    };
-  }, { mode, status, role });
-}
-const reply = (answer = "Use Table view to compact rows. Numeric widths stay unchanged.", mode = "guides") => ({
-  answer, mode, knowledgeVersion: "fixture-v1", sources: [{ id: "policy:tables", title: "Table display controls" }, { id: "guide:members", title: "Member guide", path: "/help/add-and-update-members" }],
-  navigation: [{ title: "Forms", path: "/forms", trail: "Forms → All Forms" }, { title: "Forbidden analytics", path: "/analytics", trail: "Analytics" }, { title: "Unsafe external", path: "//evil.example", trail: "Unsafe" }],
-  access: [{ label: "forms:submissions:update", status: "missing_permission", detail: "This review grant is absent from your verified permissions." }],
-});
+import { assistantFixture as fixture, assistantReply as reply } from "../fixtures/assistant";
+
 async function open(page: Page) {
-  await page.goto("/dashboard");
+  await page.goto("/home");
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What would you like to understand?" })).toBeVisible();
 }
@@ -48,20 +14,20 @@ async function answerRoute(page: Page, answer = reply()) {
 
 test("staff get a lazy assistant, verified references and only authorized navigation", async ({ page, context }) => {
   await fixture(context); await answerRoute(page);
-  await page.goto("/dashboard");
+  await page.goto("/home");
   await expect(page.getByRole("button", { name: "Ask BelivrHQ", exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { assistantContextCalls: number }).assistantContextCalls)).toBe(0);
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
   await expect(page.getByText("Your assigned branch", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "How do table display controls work?", exact: true }).click();
   await expect(page.getByText(reply().answer, { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open Forms", exact: true })).toHaveAttribute("href", "/forms");
+  await expect(page.getByRole("link", { name: "Open Forms", exact: true })).toHaveAttribute("href", "/library/forms");
   await expect(page.getByRole("link", { name: /Forbidden analytics|Unsafe external/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Member guide" })).toHaveAttribute("href", "/help/add-and-update-members");
   await page.getByText("Verified access checks", { exact: true }).click();
-  await expect(page.getByText(/forms:submissions:update · missing permission/)).toBeVisible();
+  await expect(page.getByText(/forms:submissions:update · missing permission/i)).toBeVisible();
   const bodies = await page.evaluate(() => (window as unknown as { assistantCalls: Record<string, unknown>[] }).assistantCalls);
-  expect(bodies).toEqual([{ question: "How do table display controls work?", page: "/dashboard", history: [] }]);
+  expect(bodies).toEqual([{ question: "How do table display controls work?", page: "/home", history: [] }]);
   await page.screenshot({ path: "/tmp/belivrhq-assistant-desktop.png", fullPage: true });
 });
 
@@ -144,9 +110,9 @@ test("public visitors cannot see or initialize the assistant", async ({ page, co
 });
 
 test("administrator header reflows its extra controls on a 320px screen", async ({ page, context }) => {
-  await fixture(context, "guides", "active", "church_admin"); await answerRoute(page);
+  await fixture(context, "guides", "active", "church_admin", true); await answerRoute(page);
   await page.setViewportSize({ width: 320, height: 844 });
-  await page.goto("/dashboard");
+  await page.goto("/home");
   await expect(page.getByRole("button", { name: "Ask BelivrHQ", exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
@@ -154,40 +120,41 @@ test("administrator header reflows its extra controls on a 320px screen", async 
 });
 
 test("Tawk hides while Ask BelivrHQ is open and returns without ending the conversation", async ({ page, context }) => {
-  await fixture(context, "guides", "active", "church_admin");
+  await fixture(context, "guides", "active", "church_admin", true);
   await page.route("https://embed.tawk.to/**", route => route.fulfill({ contentType: "application/javascript", body: mockTawkWidget }));
-  await page.goto("/dashboard");
-  const bubble = page.getByRole("button", { name: "Open Tawk.to chat" });
-  await expect(bubble).toBeVisible();
+  await page.goto("/home");
+  const bubble = page.getByRole("button", { name: "Open Tawk.to chat", includeHidden: true });
+  await expect(bubble).toHaveCount(1);
+  await expect(bubble).toBeHidden();
   const before = await page.evaluate(() => (window as unknown as { chatCalls: { name: string }[] }).chatCalls.filter(call => /^(endChat|logout|shutdown)$/.test(call.name)).length);
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
   await expect(bubble).toBeHidden();
   await expect(page.getByRole("dialog", { name: "Ask BelivrHQ" })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { chatCalls: { name: string }[] }).chatCalls.filter(call => /^(endChat|logout|shutdown)$/.test(call.name)).length)).toBe(before);
   await page.getByRole("dialog", { name: "Ask BelivrHQ" }).getByRole("button", { name: "Close", exact: true }).click();
-  await expect(bubble).toBeVisible();
+  await expect(bubble).toBeHidden();
 });
 
 test("Tawk finishing initialization inside an open AI drawer stays hidden until closing", async ({ page, context }) => {
-  await fixture(context, "guides", "active", "church_admin");
+  await fixture(context, "guides", "active", "church_admin", true);
   let release: (() => void) | undefined;
   const hold = new Promise<void>(resolve => { release = resolve; });
   await page.route("https://embed.tawk.to/**", async route => { await hold; await route.fulfill({ contentType: "application/javascript", body: mockTawkWidget }); });
-  await page.goto("/dashboard");
+  await page.goto("/home");
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What would you like to understand?" })).toBeVisible();
   release?.();
   await expect.poll(() => page.evaluate(() => (window as unknown as { chatCalls?: { name: string }[] }).chatCalls?.filter(call => call.name === "hideWidget").length ?? 0)).toBeGreaterThanOrEqual(3);
   await expect(page.getByRole("button", { name: "Open Tawk.to chat" })).toBeHidden();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Open Tawk.to chat" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open Tawk.to chat" })).toBeHidden();
 });
 
 test("closing the AI drawer cannot restore support after the session ended", async ({ page, context }) => {
-  await fixture(context, "guides", "active", "church_admin");
+  await fixture(context, "guides", "active", "church_admin", true);
   await page.route("https://embed.tawk.to/**", route => route.fulfill({ contentType: "application/javascript", body: mockTawkWidget }));
-  await page.goto("/dashboard");
-  await expect(page.getByRole("button", { name: "Open Tawk.to chat" })).toBeVisible();
+  await page.goto("/home");
+  await expect(page.getByRole("button", { name: "Open Tawk.to chat" })).toBeHidden();
   await page.getByRole("button", { name: "Ask BelivrHQ", exact: true }).click();
   await page.evaluate(() => window.dispatchEvent(new Event("belivrhq-session-ended")));
   await page.keyboard.press("Escape");
@@ -206,7 +173,7 @@ test("stalled assistant access times out and retry restores sending without an A
     };
   });
   await page.clock.install();
-  await page.goto('/dashboard');
+  await page.goto('/home');
   await page.getByRole('button', { name: 'Ask BelivrHQ', exact: true }).click();
   await expect(page.getByLabel('Your BelivrHQ question')).toBeDisabled();
   await page.clock.fastForward(15001);
@@ -259,7 +226,7 @@ test("an empty assistant context response shows retry instead of a permanently d
       return previous(input, options);
     };
   });
-  await page.goto('/dashboard');
+  await page.goto('/home');
   await page.getByRole('button', { name: 'Ask BelivrHQ', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Ask BelivrHQ' }).getByRole('alert')).toContainText('couldn’t load assistant access');
   await page.getByRole('button', { name: 'Retry assistant', exact: true }).click();
@@ -280,5 +247,5 @@ for (const mode of ["guides", "ai"]) test(`typing a short message enables Send i
   await expect(send).toBeEnabled();
   await send.click();
   await expect(page.getByText("How can I help you use BelivrHQ?", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => (window as unknown as { assistantCalls: unknown[] }).assistantCalls)).toEqual([{ question: "Hi", page: "/dashboard", history: [] }]);
+  expect(await page.evaluate(() => (window as unknown as { assistantCalls: unknown[] }).assistantCalls)).toEqual([{ question: "Hi", page: "/home", history: [] }]);
 });

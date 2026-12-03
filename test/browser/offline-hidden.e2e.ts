@@ -45,5 +45,5 @@ test('direct offline links show a reconnect notice without mounting the workspac
   await expect(page.getByRole('button', { name: 'Load available branches' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Enable on this device' })).toHaveCount(0);
   await expect(page.getByLabel('Offline passphrase')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Return to BelivrHQ' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Back to home', exact: true })).toHaveAttribute('href', '/');
 });

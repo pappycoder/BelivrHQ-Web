@@ -1,0 +1,26 @@
+
+> belivrhq-web@0.1.0 audit:public
+> playwright test --config playwright.readiness.config.ts
+
+
+Running 15 tests using 1 worker
+
+(node:2232027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: / 390px light (1.3s)
+  ✓   2 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /help 390px light (724ms)
+  ✓   3 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /privacy-policy 390px light (1.0s)
+  ✓   4 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: / 390px dark (1.3s)
+  ✓   5 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /help 390px dark (737ms)
+  ✓   6 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /privacy-policy 390px dark (946ms)
+  ✓   7 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: / 1440px light (1.9s)
+  ✓   8 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /help 1440px light (1.4s)
+  ✓   9 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /privacy-policy 1440px light (1.5s)
+  ✓  10 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: / 1440px dark (1.9s)
+  ✓  11 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /help 1440px dark (1.4s)
+  ✓  12 test/browser/public-readiness.audit.ts:7:126 › public accessibility and zero session calls: /privacy-policy 1440px dark (2.5s)
+  ✓  13 test/browser/public-readiness.audit.ts:37:5 › public-to-account navigation still restores the verified session (1.8s)
+  ✓  14 test/browser/public-readiness.audit.ts:59:39 › cookie preferences accessibility light (1.5s)
+  ✓  15 test/browser/public-readiness.audit.ts:59:39 › cookie preferences accessibility dark (1.4s)
+
+  15 passed (22.1s)

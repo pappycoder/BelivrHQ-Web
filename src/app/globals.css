@@ -5,6 +5,7 @@
 @import "./paper-tokens.css";
 @import "./register-table.css";
 @import "./detail-pages.css";
+@import "./public-layout.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -70,7 +71,7 @@
 
 
 @layer base {
-  html { font-size: 106.25%; }
+  html { font-size: 100%; }
   * { @apply border-border outline-ring/50; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
   body { @apply min-h-svh bg-background text-foreground; -webkit-font-smoothing: antialiased; }
   button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
@@ -107,6 +108,8 @@
 
 @media print {
   .legal-document { background: white !important; color: black !important; }
+  .legal-document :is(h1, h2, h3, p, li, dt, dd, time, a, th, td) { color: black !important; }
+  .legal-document .paper-card { background: white !important; box-shadow: none !important; backdrop-filter: none !important; }
   .legal-document .legal-body { max-width: none; padding: 0; }
   .legal-document article { max-width: none; font-size: 10.5pt; line-height: 1.6; }
   .legal-document .legal-body > div:last-child { display: block; }

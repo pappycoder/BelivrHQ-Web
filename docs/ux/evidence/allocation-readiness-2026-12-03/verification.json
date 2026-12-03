@@ -1,0 +1,20 @@
+{
+  "productionBuild": "passed",
+  "types": "passed",
+  "lint": "passed",
+  "lockfileOfflineDryRun": "passed",
+  "unitTests": {
+    "passed": 990,
+    "existingConditionalSkip": 1
+  },
+  "browserChecks": {
+    "uniquePassed": 102,
+    "broadRegressionPasses": 81,
+    "supportConsentRecheck": 1,
+    "accountFlowChecks": 5,
+    "publicReadiness": 15
+  },
+  "performanceBudgets": "passed",
+  "hostedServicesAdded": false,
+  "deployed": false
+}
