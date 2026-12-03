@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { AltchaWidgetElement } from "altcha";
 import { refreshSession } from "@/lib/api";
+import { toast } from "@/lib/toast";
 import { registerBotForm, setBotFormReady } from "@/lib/bot-protection";
 
 export function BotProtection({
@@ -26,6 +27,15 @@ export function BotProtection({
   const [failed, setFailed] = React.useState(false);
   const [verified, setVerified] = React.useState(false);
   const [attempt, setAttempt] = React.useState(0);
+
+  React.useEffect(() => {
+    if (failed) {
+      toast.error("Browser verification failed", {
+        id: `browser-verification-${id}`,
+        description: status,
+      });
+    }
+  }, [failed, id, status]);
 
   React.useEffect(() => {
     const container = host.current;

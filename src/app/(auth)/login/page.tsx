@@ -58,6 +58,8 @@ export default function LoginPage() {
     otpStep ? "/auth/login/2fa" : "/auth/login",
   );
 
+  const errorToastId = "login-form-error";
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setUseRecovery(false);
@@ -82,6 +84,7 @@ export default function LoginPage() {
         },
         onError: (error) => {
           toast.error("Sign in failed", {
+            id: errorToastId,
             description:
               (error as { message: string })?.message ||
               "Invalid email or password.",
@@ -99,6 +102,7 @@ export default function LoginPage() {
       ).test(otpCode)
     ) {
       toast.error("Invalid code", {
+        id: errorToastId,
         description: useRecovery
           ? "Enter a saved recovery code."
           : "Enter the current 6-digit verification code.",
@@ -125,6 +129,7 @@ export default function LoginPage() {
         },
         onError: (error) => {
           toast.error("Verification failed", {
+            id: errorToastId,
             description:
               (error as { message: string })?.message ||
               "Invalid or expired code.",
@@ -179,6 +184,7 @@ export default function LoginPage() {
         <AnimatePresence mode="wait" initial={false}>
           {otpStep ? (
             <MotionForm presentation="default"
+              errorToastId={errorToastId}
               key="otp"
               onSubmit={handleVerify}
               initial={{ opacity: 0, x: 24 }}
@@ -310,6 +316,7 @@ export default function LoginPage() {
             </MotionForm>
           ) : (
             <MotionForm presentation="default"
+              errorToastId={errorToastId}
               key="credentials"
               onSubmit={handleSubmit}
               initial={{ opacity: 0, x: -24 }}
