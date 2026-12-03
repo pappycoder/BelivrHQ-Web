@@ -77,8 +77,8 @@ export default async function HelpArticlePage({ params }: Props) {
           {topic.title}
         </Link>
       </nav>
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16">
-        <article className="min-w-0">
+      <div className="grid min-w-0 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_220px]">
+        <article className="public-help-article min-w-0">
           <header className="mb-9 space-y-4 border-b pb-8">
             <p className="text-sm font-medium text-primary">{topic.title}</p>
             <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
@@ -92,7 +92,7 @@ export default async function HelpArticlePage({ params }: Props) {
               reviewed <time dateTime={HELP_REVIEWED_AT}>19 October 2026</time>
             </p>
           </header>
-          <details className="mb-8 rounded-xl border bg-card p-4 lg:hidden">
+          <details className="mb-8 rounded-xl border bg-card p-4 xl:hidden">
             <summary className="cursor-pointer text-sm font-medium">
               On this page
             </summary>
@@ -113,7 +113,7 @@ export default async function HelpArticlePage({ params }: Props) {
               <section
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-8 space-y-4"
+                className="scroll-mt-28 space-y-4"
               >
                 <h2 className="text-xl font-semibold tracking-tight">
                   {section.title}
@@ -198,7 +198,7 @@ export default async function HelpArticlePage({ params }: Props) {
             All guides
           </Link>
         </article>
-        <aside className="sticky top-8 hidden space-y-4 border-l pl-5 lg:block">
+        <aside className="sticky top-28 hidden space-y-4 border-l pl-5 xl:block">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             On this page
           </h2>

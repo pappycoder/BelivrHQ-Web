@@ -5,6 +5,7 @@ import { helpArticles } from "@/lib/help/catalog";
 import Link from "next/link";
 import { HelpSearch } from "@/components/help/help-search";
 import { helpSearchIndex } from "@/lib/help/content";
+import { BookOpen, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export const metadata = publicPageMetadata({
   title: "Help Centre", path: "/help", image: "/og/help.png",
@@ -12,7 +13,7 @@ export const metadata = publicPageMetadata({
 });
 export default function HelpPage() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "CollectionPage",
         name: "BelivrHQ Help Centre", url: absoluteUrl("/help"), inLanguage: "en",
@@ -21,17 +22,19 @@ export default function HelpPage() {
           url: absoluteUrl(`/help/${article.slug}`),
         })) },
       }} />
-      <header className="max-w-3xl space-y-4">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary">
-          BELIVRHQ HELP CENTRE
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          How can we help?
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Find a clear next step, from welcoming your first visitor to managing
-          your church workspace. No sign-in needed.
-        </p>
+      <header className="paper-card public-intro public-help-intro">
+        <div className="flex min-w-0 items-start gap-4">
+          <span className="public-intro-icon"><BookOpen className="size-5" aria-hidden="true" /></span>
+          <div className="min-w-0 space-y-2">
+            <p className="public-intro-label">BelivrHQ Help Centre</p>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">How can we help?</h1>
+            <p className="max-w-2xl text-base leading-7 text-muted-foreground">Find a clear next step for your people, services and church workspace. No sign-in needed.</p>
+          </div>
+        </div>
+        <div className="public-help-intro-actions">
+          <span className="text-xs text-muted-foreground">{helpArticles.length} practical guides</span>
+          <Button asChild variant="outline"><Link href="/help/contact-support">Contact support<ArrowUpRight className="size-4" aria-hidden="true" /></Link></Button>
+        </div>
       </header>
       <HelpSearch index={helpSearchIndex()} />
       <aside className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-accent/40 p-6 sm:p-8">

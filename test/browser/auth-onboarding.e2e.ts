@@ -1,3 +1,4 @@
+import { LEGAL_VERSION } from "../../src/lib/legal/company";
 import { mockBotChallenges, verifyBotForm } from "../fixtures/bot-protection";
 import { mockTawkWidget } from "../fixtures/tawk-widget";
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
@@ -120,7 +121,8 @@ test("registration preserves edits and opens public billing without signing in w
     page.getByRole("button", { name: "Yearly · save 10%", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByText("USD 432", { exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
+  await expect(page.getByText("$432", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Edit church", exact: true }).click();
   await expect(page.getByLabel("Church Name", { exact: true })).toHaveValue(
     "Grace Community Church",
@@ -143,7 +145,7 @@ test("registration preserves edits and opens public billing without signing in w
   expect(loginCalls).toBe(0);
   expect(payload).toMatchObject({
     termsAccepted: true,
-    acceptedTermsVersion: "2026-10-24",
+    acceptedTermsVersion: LEGAL_VERSION,
     churchName: "Grace Church Updated",
     plan: "network",
     billingCycle: "annual",
@@ -796,7 +798,8 @@ test("checkout shows a recoverable error without losing the account", async ({
     .getByRole("button", { name: "Choose Network", exact: true })
     .click();
   await page.getByLabel("Billing period").selectOption("annual");
-  await expect(page.getByText("USD 432", { exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
+  await expect(page.getByText("$432", { exact: true })).toBeVisible();
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
     .click();

@@ -284,7 +284,7 @@ export default function NewMemberPage() {
                 <div className="flex items-center gap-3">
                   {photoPreview ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photoPreview} alt="" className="size-14 rounded-full object-cover" />
+                    <img src={photoPreview} alt="Selected member photo" className="size-14 rounded-full object-cover" />
                   ) : (
                     <PersonAvatar
                       name={`${form.watch("firstName")} ${form.watch("lastName")}`.trim() || "New"}

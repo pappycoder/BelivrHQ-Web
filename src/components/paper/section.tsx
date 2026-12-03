@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { FormHeadingPortal } from "@/components/shared/form-presentation";
 
 export function DetailHeading({ className, ...props }: React.ComponentProps<"h1">) {
-  return <h1 {...props} className={cn("min-w-0 max-w-full [overflow-wrap:anywhere] font-display text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.1] font-semibold tracking-tight text-balance", className)} />;
+  return <h1 {...props} className={cn("min-w-0 max-w-full [overflow-wrap:anywhere] font-display text-[clamp(1.5rem,2vw,1.75rem)] leading-[1.1] font-semibold tracking-tight text-balance", className)} />;
 }
 
 /** Keep back navigation, record actions and the tour together on detail pages. */
@@ -47,7 +47,7 @@ export function PageHeader({
           <div data-register-title-line={register ? "true" : undefined}><h1
             className={cn(
               "[overflow-wrap:anywhere] font-display font-semibold tracking-tight text-balance",
-              compact ? "text-2xl" : "text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.1]",
+              compact ? "text-2xl" : "text-[clamp(1.5rem,2vw,1.75rem)] leading-[1.1]",
             )}
           >
             {register?.title ?? title}

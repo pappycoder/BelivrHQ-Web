@@ -8,9 +8,9 @@ export const DEFAULT_PERSON_IMAGE = "/images/defaults/person.png";
 export const DEFAULT_CHURCH_IMAGE = "/images/defaults/church.png";
 
 /** Profile photos fall back to a person icon; church identities retain their artwork. */
-export function IdentityImage({ src, alt = "", kind = "person", className }: {
+export function IdentityImage({ src, alt, kind = "person", className }: {
   src?: string | null;
-  alt?: string;
+  alt: string;
   kind?: "person" | "church";
   className?: string;
 }) {

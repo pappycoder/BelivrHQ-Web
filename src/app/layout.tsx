@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { inter, interTight, fraunces } from "@/lib/fonts";
 import "sonner/dist/styles.css";
 import "./globals.css";
 import "./modern-ui.css";
@@ -21,31 +21,6 @@ import {
 } from "@/lib/site";
 
 import { PRIVATE_ROBOTS } from "@/lib/seo";
-
-const inter = localFont({
-  src: "../assets/fonts/inter-variable.ttf",
-  weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-// Abide "Paper" display + body faces (used only inside [data-paper-root])
-const fraunces = localFont({
-  src: "../assets/fonts/fraunces-variable.ttf",
-  weight: "100 900",
-  style: "normal",
-  adjustFontFallback: "Times New Roman",
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const interTight = localFont({
-  src: "../assets/fonts/inter-tight-variable.ttf",
-  weight: "100 900",
-  style: "normal",
-  variable: "--font-inter-tight",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(absoluteUrl("/")),
@@ -115,7 +90,7 @@ export default function RootLayout({
         inter.variable,
         fraunces.variable,
         interTight.variable,
-        "h-full antialiased",
+        "dark h-full antialiased",
       )}
       suppressHydrationWarning
     >
@@ -134,7 +109,7 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

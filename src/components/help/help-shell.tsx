@@ -62,7 +62,7 @@ function TopicNavigation() {
 
 export function HelpShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-12">
+    <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-8">
       <aside className="paper-card sticky top-28 hidden rounded-2xl p-5 lg:block">
         <TopicNavigation />
       </aside>
