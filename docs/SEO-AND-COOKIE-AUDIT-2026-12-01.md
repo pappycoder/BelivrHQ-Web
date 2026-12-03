@@ -55,3 +55,93 @@ Primary guidance: [Search Console setup](https://developers.google.com/search/do
 - [Live HTTP metadata evidence](ux/evidence/cookie-preferences-2026-12-01/live-public-seo.json) and four viewport/theme screenshots are saved under `docs/ux/evidence/cookie-preferences-2026-12-01/`.
 
 The browser audit also found a second, independent Tawk embed in the workspace Support page. It is now removed in favour of the shared permission/consent-gated support provider, avoiding duplicate SDKs and an opt-in bypass. Public information-shell footers now expose Cookie settings too, including standalone Help. Help regressions were updated to the current support-page navigation/public marketing frame and client-side `/docs` compatibility redirect for signed-in staff and its existing sign-in gate for unauthenticated visitors rather than the removed dashboard/context-menu layout.
+
+## Cost-conscious follow-up — 3 December 2026
+
+The user's constraint is to avoid unnecessary Vercel Hobby allocation use. This
+follow-up reduces existing requests/downloads and adds local checks; it does not
+provision monitoring, analytics, workers, cron jobs, paid plans or hosted load tests.
+No Search Console/Bing account or hosted configuration is changed.
+
+- Serve the same three font faces as committed WOFF2 files, preserving every
+  supported character, variable axis and metric. Total files: 779,992 bytes versus
+  1,009,347 bytes for the live Brotli-compressed TTF responses observed during the
+  audit (about 23% less font transfer). TTF masters/licenses remain intact. Python
+  conversion tools are local maintenance dependencies, not Vercel build/runtime
+  dependencies.
+- Invoke middleware only for its existing protected workspace roots and the
+  `/dashboard` bookmark redirect. Public pages, indexing files, public assets and
+  API routes no longer invoke a middleware function that simply passes through.
+  API handlers retain their independent authentication/origin checks. Unit tests
+  cover every protected root, nested paths, refresh-cookie routing and returnTo.
+- Defer session restoration on the landing page, ordinary public Help and legal documents.
+  Account/workspace navigation still verifies the backend session and holds
+  protected content while restoration is pending. Login, registration, invitation
+  acceptance, checkout, token-bearing form paths and the two account-aware support/contact guides retain session restoration so administrator live chat remains available.
+  Static public pages perform no session/profile API calls; the landing page's
+  single anonymous pricing request remains necessary for real currency quotes.
+- Keep private API/session responses `private, no-store`; no tenant data enters a
+  shared cache. Existing no-retry/no-background-polling query defaults remain.
+- Add `object-src 'none'` to the existing static CSP. No nonce-based dynamic
+  rendering, CSP collection endpoint or per-visitor reporting request is added.
+- Improve contrast of small accent labels in the public product illustration and
+  make horizontally scrolling legal tables labeled, keyboard-focusable regions.
+- Add local artifact budgets and axe-core WCAG A/AA browser checks, including both
+  themes, desktop/mobile, consent preferences and public-to-account navigation.
+  Axe is a dev-only direct declaration of a package already present in the lockfile;
+  it is never imported by application code. No new CI job or automatic schedule is
+  added. The font budget is included in the existing unit suite.
+
+### Local verification commands
+
+1. `npm run build` — one reusable local production build; no deployment.
+2. `npm run audit:performance` — inspect built public JavaScript (gzip) and committed
+   font byte budgets without network calls. An alternative local dist directory
+   can be supplied as the final argument, e.g. `npm run audit:performance -- .next-custom`.
+3. `npm run audit:public` — start the local build and run 15 accessibility/request
+   checks. To use an already running local server, set `READINESS_BASE_URL` to its
+   loopback origin. Non-loopback targets are rejected. Pricing/session fixtures
+   prevent provider/backend calls.
+
+JavaScript budgets are regression ceilings based on measured local build artifacts
+(home 360 KB, Help 440 KB, login 540 KB gzip, with shared chunks deduplicated per
+route). Font files have a combined 800 KB budget. These are not Lighthouse scores
+or real-user Core Web Vitals certification. Keep any future hosted monitoring or
+CI expansion an explicit usage decision; start with local runs.
+
+### Remaining operational/account checks
+
+The prior legacy canonical defect is fixed in the live public HTML. Sitemap and
+public metadata are live. Search Console/Bing ownership, sitemap processing and
+index coverage still need account evidence. Keep persistent workers on the
+explicit hosting hold; all eight live worker heartbeats were down while
+`workersRequired` was false. Hosted backup retention/PITR, object/Auth/key recovery,
+restore owners, alert delivery and provider acceptance remain unverified. Use the
+backend `RECOVERY-AND-CAPACITY.md` inventory and isolated drill procedure; do not run
+production load generation, enable paid recovery features or start consumers just
+to make an audit indicator green. Browser diagnostics remain optional and
+consent-gated. Full script CSP enforcement needs a separate compatibility review.
+
+### Final follow-up verification
+
+The optimized production build/types, scoped lint, offline lockfile dry run, UI
+contract audit and local artifact budgets pass. All 106 unit-test files pass
+(990 assertions; one existing isolated-tree conditional skip). The browser checks
+cover 102 distinct cases across the broad regression run and targeted rechecks:
+81 existing regressions, the corrected administrator-chat consent case, five
+account flows and 15 public-readiness cases. The initial broad run caught the
+support/contact-page deferral regression; those two pages now restore normally.
+The registration recheck also corrected outdated test expectations for the existing
+`$432` USD formatting and the published legal revision, retaining the exact amount,
+currency, consent, payload and password-storage assertions.
+
+Final public JavaScript gzip totals are 342,751 bytes (home), 415,399 bytes (Help)
+and 512,856 bytes (login), each within its explicit regression ceiling. Public
+pages remain statically generated. Font parity, artifact budgets, unit output and
+public browser output are saved under
+`docs/ux/evidence/allocation-readiness-2026-12-03/`. Manual browser review confirmed
+the retained fonts in light/dark Help. Optional Next.js local system fallback
+faces can be unavailable on Linux; the font-decoding check targets the actual
+bundled web faces. These results do not certify real-user Web Vitals, external
+provider delivery, hosted recovery or worker availability. No deployment or
+hosted service/account change was performed.

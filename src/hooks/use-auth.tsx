@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { isPublicContentPath } from "@/lib/public-content-path";
-import { useRouter } from "next/navigation";
+import { isPublicContentPath, isStaticPublicPage } from "@/lib/public-content-path";
+import { usePathname, useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
 import {
@@ -47,6 +47,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setTokenState] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const router = useRouter();
+  const pathname = usePathname();
+  const deferRestore = isStaticPublicPage(pathname);
+  const [restoredForAccount, setRestoredForAccount] = React.useState(false);
   const queryClient = useQueryClient();
 
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,6 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         toast.error("Unable to clear the session. Please reload.");
       }
       setIsLoading(false);
+      setRestoredForAccount(true);
       setTokenState(null);
       setUser(null);
       queryClient.clear();
@@ -99,8 +103,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, [handleSessionEnd]);
 
-  // Restore through the verified backend; an expired access cookie can refresh.
+  // Public static pages need no session function call. Account/workspace entry
+  // still restores through the verified backend, including cookie refresh.
   React.useEffect(() => {
+    if (deferRestore) { setRestoredForAccount(false); setIsLoading(false); return; }
     let active = true;
     const generation = sessionGeneration.current;
     async function restore() {
@@ -177,8 +183,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           );
         }
       } finally {
-        if (active && generation === sessionGeneration.current)
+        if (active && generation === sessionGeneration.current) {
+          setRestoredForAccount(true);
           setIsLoading(false);
+        }
       }
     }
     void restore();
@@ -186,7 +194,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       active = false;
       clearRefreshTimer();
     };
-  }, [clearRefreshTimer, router]);
+  }, [clearRefreshTimer, router, deferRestore]);
 
   const finalizeLogin = React.useCallback(
     async (res: LoginResponse) => {
@@ -197,6 +205,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await queryClient.cancelQueries();
       queryClient.clear();
       setIsLoading(false);
+      setRestoredForAccount(true);
       setTokenState("server-session");
       setUser({
         userId: res.userId,
@@ -304,7 +313,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         token,
         isAuthenticated: !!token && !!user,
-        isLoading,
+        isLoading: !deferRestore && (isLoading || !restoredForAccount),
         login,
         verifyTwoFactor,
         completeLogin: finalizeLogin,

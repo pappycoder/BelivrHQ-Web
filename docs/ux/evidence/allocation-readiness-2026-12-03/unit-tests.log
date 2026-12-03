@@ -1,0 +1,12 @@
+
+> belivrhq-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /tmp/belivr-giving-release-validation
+
+
+ Test Files  106 passed (106)
+      Tests  990 passed | 1 skipped (991)
+   Start at  12:09:08
+   Duration  29.23s (transform 11.33s, setup 0ms, import 119.26s, tests 29.57s, environment 34ms)

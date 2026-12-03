@@ -57,7 +57,12 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Only workspace routing hints need middleware. Static public content,
+  // images and API handlers enforce their own publication/auth boundaries.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|auth/.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/dashboard", "/home/:path*", "/people/:path*", "/gatherings/:path*",
+    "/connect/:path*", "/library/:path*", "/insights/:path*", "/operations/:path*",
+    "/settings/:path*", "/search/:path*", "/giving/:path*", "/admin/:path*",
+    "/support/:path*", "/notifications/:path*", "/departments/:path*", "/visitors/:path*",
   ],
 };

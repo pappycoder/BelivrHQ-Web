@@ -4,14 +4,15 @@ import { FormActions } from "@/components/shared/form-actions";
 import { formatStatusLabel } from "@/lib/status-label";
 
 
-import { collectionLabel } from "@/lib/collection-label";
 
 import { LoadingState } from "@/components/shared/loading-state";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, BookOpen, CheckCircle2, MessageCircleQuestion, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Bot, BookOpen, CheckCircle2, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
+import { AssistantGuides, AssistantSupport } from "./assistant-resources";
+import { navTrail } from "@/lib/paper-nav";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,15 +41,25 @@ interface Context {
 interface Turn { id: number; question: string; reply?: Reply; error?: string; }
 const SUGGESTIONS = ["Explain this page", "What can I access on this page?", "How do I approve form submissions?", "How do table display controls work?"];
 
-export function AskBelivrHQ() {
+type Launcher = "header" | "floating" | "card";
+
+export function AskBelivrHQ({ launcher = "header", hideLauncher = false }: { launcher?: Launcher; hideLauncher?: boolean }) {
   const { isAuthenticated } = useAuth();
   const { data: profile, isError } = useCurrentProfile();
   const { ready } = usePermissions();
   if (!isAuthenticated || !ready || isError || !profile || profile.status !== "active") return null;
-  return <AssistantPanel key={authorizationScopeKey(profile) + JSON.stringify(profile.role)} profile={profile} />;
+  return <AssistantPanel key={authorizationScopeKey(profile) + JSON.stringify(profile.role)} profile={profile} launcher={launcher} hideLauncher={hideLauncher} />;
 }
-function AssistantPanel({ profile }: { profile: CurrentProfile }) {
+function AssistantPanel({ profile, launcher, hideLauncher }: { profile: CurrentProfile; launcher: Launcher; hideLauncher: boolean }) {
   const [open, setOpen] = useState(false);
+  const externalTrigger = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (launcher !== "floating") return;
+    const show = () => { externalTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setOpen(true); };
+    window.addEventListener("belivrhq:open-assistant", show);
+    return () => window.removeEventListener("belivrhq:open-assistant", show);
+  }, [launcher]);
+  const [tab, setTab] = useState("assistant");
   const [context, setContext] = useState<Context | null>(null);
   const [contextError, setContextError] = useState("");
   const [contextAttempt, setContextAttempt] = useState(0);
@@ -61,10 +72,13 @@ function AssistantPanel({ profile }: { profile: CurrentProfile }) {
   const pathname = usePathname();
   const page = matchRoutePermission(pathname)?.prefix ?? "/home";
   const { canAny } = usePermissions();
-  const { setChatSuppressed } = useSupportChat();
+  const trail = navTrail(pathname);
+  const pageLabel = trail.leaf?.title ?? trail.module?.title ?? "Your workspace";
+  const { available, openChat, setChatSuppressed } = useSupportChat();
 
   useEffect(() => {
-    setChatSuppressed(open);
+    if (!open) return;
+    setChatSuppressed(true);
     return () => setChatSuppressed(false);
   }, [open, setChatSuppressed]);
 
@@ -87,7 +101,7 @@ function AssistantPanel({ profile }: { profile: CurrentProfile }) {
     }).finally(() => window.clearTimeout(timeout));
     return () => { window.clearTimeout(timeout); controller.abort(); };
   }, [open, contextAttempt]);
-  useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [turns, pending]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [turns, pending, tab]);
 
   function safeNavigation(path: string) {
     if (!path.startsWith("/") || path.startsWith("//") || /[?#[\]\\\u0000-\u001f]/.test(path)) return false;
@@ -129,23 +143,27 @@ function AssistantPanel({ profile }: { profile: CurrentProfile }) {
     setPending(false); setTurns([]); setQuestion("");
   }
   return <Sheet open={open} onOpenChange={setOpen}>
-    <SheetTrigger asChild><Button variant="outline" size="sm" aria-label="Ask BelivrHQ" className="gap-2 border-primary/25"><Sparkles className="size-4" /><span className="hidden lg:inline">Ask BelivrHQ</span></Button></SheetTrigger>
-    <SheetContent className="w-full gap-0 p-0 sm:max-w-lg" aria-describedby="ask-belivrhq-description">
-      <SheetHeader className="border-b bg-primary/5 p-5 pr-12">
-        <SheetTitle className="flex items-center gap-2"><Sparkles className="size-5 text-primary" />Ask BelivrHQ</SheetTitle>
-        <SheetDescription id="ask-belivrhq-description">A clear next step for your church workspace.</SheetDescription>
+    <SheetTrigger asChild><Button hidden={hideLauncher} variant={launcher === "card" ? "default" : "outline"} size={launcher === "header" ? "sm" : "default"} aria-label="Ask BelivrHQ" data-support-launcher={launcher === "floating" ? true : undefined} className={launcher === "floating" ? "fixed bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] right-4 z-30 h-12 gap-2.5 rounded-full border-primary/25 bg-card/95 p-1.5 pr-4 text-foreground shadow-xl backdrop-blur-xl transition-transform hover:-translate-y-0.5 md:bottom-6 md:right-5" : launcher === "card" ? "h-11 gap-2 rounded-xl px-5" : "gap-2 border-primary/25"}>
+      <span className={launcher === "floating" ? "grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground" : "contents"}><Bot className={launcher === "floating" ? "size-5" : "size-4"} aria-hidden="true" /></span><span className={launcher === "header" ? "hidden lg:inline" : "text-left"}>Ask BelivrHQ{launcher === "floating" && <span className="block text-xs font-normal text-muted-foreground">Assistant & help</span>}</span>
+    </Button></SheetTrigger>
+    <SheetContent onCloseAutoFocus={event => { if (externalTrigger.current?.isConnected) { event.preventDefault(); externalTrigger.current.focus(); externalTrigger.current = null; } }} data-assistant-panel data-paper-root className="inset-y-auto bottom-4 right-4 z-[2000] h-[min(780px,calc(100dvh-2rem))] w-[min(480px,calc(100vw-2rem))] gap-0 overflow-hidden rounded-3xl border p-0 max-sm:inset-0 max-sm:h-dvh max-sm:w-full max-sm:rounded-none sm:max-w-[480px]" aria-describedby="ask-belivrhq-description">
+      <SheetHeader className="shrink-0 gap-3 border-b p-5 pr-12">
+        <div className="flex items-center gap-3"><span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary"><Bot className="size-6" aria-hidden="true" /></span><div><SheetTitle>Ask BelivrHQ</SheetTitle><p className="mt-1 text-xs font-medium text-primary">Your workspace companion</p></div></div>
+        <SheetDescription id="ask-belivrhq-description">Answers, practical guides and a helping hand, all in one place.</SheetDescription>
       </SheetHeader>
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div className="shrink-0 border-b px-5 py-3 text-sm text-muted-foreground">
-          <p className="flex items-center gap-2 font-medium text-foreground"><ShieldCheck className="size-3.5" />Product guidance · {context?.mode === "ai" ? "AI assisted" : "BelivrHQ references"}</p>
-          <p className="mt-1 break-words">Page: {page.replace(/\[.*?\]/g, "record")} · {context?.scope.location ?? <LoadingState label="Checking your access" variant="inline" />}</p>
-          {context?.mode === "ai" && <p className="mt-1">Your question and selected product guidance are sent to OpenAI. Keep questions general; avoid personal records, passwords and secrets.</p>}
-          <p className="mt-1">This assistant explains the product. It cannot read church records or change anything.</p>
+      <div className="shrink-0 px-5 py-3"><div role="tablist" aria-label="Assistant and help" className="grid grid-cols-3 gap-1 rounded-xl border bg-muted/50 p-1">{[{id:"assistant",label:"Assistant",Icon:Bot},{id:"guides",label:"Guides",Icon:BookOpen},{id:"support",label:"Support",Icon:MessageCircle}].map(({id,label,Icon}) => <button key={id} type="button" role="tab" id={`assistant-tab-${id}`} aria-selected={tab===id} aria-controls={`assistant-panel-${id}`} tabIndex={tab===id?0:-1} onClick={() => setTab(id)} onKeyDown={event => { const ids=["assistant","guides","support"]; const next=event.key==="ArrowRight"?(ids.indexOf(tab)+1)%3:event.key==="ArrowLeft"?(ids.indexOf(tab)+2)%3:event.key==="Home"?0:event.key==="End"?2:-1;if(next>=0){event.preventDefault();setTab(ids[next]);document.getElementById(`assistant-tab-${ids[next]}`)?.focus();}}} className={`flex min-h-10 items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${tab===id?"bg-primary text-primary-foreground shadow-sm":"text-muted-foreground hover:bg-background hover:text-foreground"}`}><Icon className="size-4" aria-hidden="true" />{label}</button>)}</div></div>
+      {tab === "guides" && <div role="tabpanel" id="assistant-panel-guides" aria-labelledby="assistant-tab-guides" className="flex min-h-0 flex-1"><AssistantGuides close={() => setOpen(false)} /></div>}
+      {tab === "support" && <div role="tabpanel" id="assistant-panel-support" aria-labelledby="assistant-tab-support" className="flex min-h-0 flex-1"><AssistantSupport available={available} close={() => setOpen(false)} openChat={() => { setOpen(false); window.setTimeout(() => { setChatSuppressed(false); openChat(); },0); }} /></div>}
+      {tab === "assistant" && <div role="tabpanel" id="assistant-panel-assistant" aria-labelledby="assistant-tab-assistant" className="flex min-h-0 flex-1 flex-col">
+        <div className="shrink-0 border-b px-5 pb-3 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2 text-xs font-medium"><ShieldCheck className="size-3.5 text-primary" />{context?.mode === "ai" ? "AI assisted" : "Product guidance"}<span aria-hidden="true">·</span><span className="truncate">{pageLabel}</span></p>
+          <p className="mt-1 text-xs">{context?.scope.location ?? "Checking your access"} · Guidance only. Cannot read or change church records.</p>
+          {context?.mode === "ai" && <p className="mt-2 text-xs leading-relaxed">Your question and selected product guidance are sent to OpenAI. Keep questions general; avoid personal records, passwords and secrets.</p>}
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5" role="log" aria-label="BelivrHQ assistant conversation" aria-live="polite" aria-relevant="additions text">
           {contextError ? <div role="alert" className="space-y-3 rounded-xl border p-4 text-sm"><p>{contextError}</p><Button variant="outline" size="sm" onClick={() => setContextAttempt(value => value + 1)}>Retry assistant</Button><p><Link href="/help" onClick={() => setOpen(false)} className="underline">Open Help Centre</Link></p></div> : !context ? <LoadingState label="Checking your access" variant="detail" className="p-0 sm:p-0" /> : turns.length === 0 ? <div className="space-y-5">
-            <div className="rounded-2xl border bg-muted/30 p-5"><MessageCircleQuestion className="mb-3 size-7 text-primary" /><h3 className="font-semibold">What would you like to understand?</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Find a page, understand your access, or get steps for a BelivrHQ workflow. Answers include their references.</p></div>
-            <div className="grid gap-2">{SUGGESTIONS.map(suggestion => <Button key={suggestion} variant="outline" className="h-auto justify-start whitespace-normal px-3 py-3 text-left" onClick={() => void send(suggestion)}>{suggestion}</Button>)}</div>
+            <div className="rounded-2xl border border-primary/15 bg-primary/5 p-5"><span className="mb-4 grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary"><Bot className="size-7" /></span><h3 className="font-semibold">What would you like to understand?</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Find a page, understand your access, or get steps for a BelivrHQ workflow. Answers include their references.</p></div>
+            <div className="grid gap-2 sm:grid-cols-2">{SUGGESTIONS.map(suggestion => <Button key={suggestion} variant="outline" className="h-auto justify-start whitespace-normal rounded-xl px-3 py-3 text-left text-sm" onClick={() => void send(suggestion)}>{suggestion}<ArrowUpRight className="ml-auto size-4 shrink-0 text-primary" /></Button>)}</div>
           </div> : <div className="space-y-6">{turns.map(turn => <article key={turn.id} className="space-y-3">
             <p className="ml-8 break-words rounded-2xl rounded-tr-sm bg-primary px-4 py-3 text-sm text-primary-foreground">{turn.question}</p>
             {turn.error && <p role="alert" className="rounded-xl border border-destructive/30 p-3 text-sm">{turn.error}</p>}
@@ -161,14 +179,15 @@ function AssistantPanel({ profile }: { profile: CurrentProfile }) {
           {pending && <LoadingState label="Finding your next step" variant="detail" className="mt-4 rounded-2xl border bg-muted/20" />}
           <div ref={end} />
         </div>
-        <form data-paper-form-fields className="shrink-0 space-y-2 border-t bg-background p-4" onSubmit={event => { event.preventDefault(); void send(); }}>
+        <form data-paper-form-fields className="shrink-0 space-y-2 border-t bg-background/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onSubmit={event => { event.preventDefault(); void send(); }}>
           <label htmlFor="belivrhq-question" className="sr-only">Your BelivrHQ question</label>
-          <Textarea id="belivrhq-question" aria-describedby="belivrhq-question-hint" value={question} onChange={event => setQuestion(event.target.value)} maxLength={1200} placeholder="Ask about BelivrHQ…" disabled={!context || pending} className="max-h-32 min-h-20 resize-none" onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
+          <Textarea rows={2} id="belivrhq-question" aria-describedby="belivrhq-question-hint" value={question} onChange={event => setQuestion(event.target.value)} maxLength={1200} placeholder="Ask about BelivrHQ…" disabled={!context || pending} className="max-h-28 min-h-16 resize-none" onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
           <div id="belivrhq-question-hint" className="text-sm text-muted-foreground">{!context ? (contextError ? "Retry assistant access to send a question." : <LoadingState label="Checking access before you can send" variant="inline" />) : pending ? <LoadingState label="Waiting for an answer" variant="inline" /> : question.trim().length === 0 ? "Type a question to send." : "Press Enter to send, or Shift+Enter for a new line."}</div>
           <FormActions placement="inline"><Button type="button" variant="ghost" size="sm" onClick={reset} disabled={!turns.length}><RotateCcw className="size-3.5" />New conversation</Button><Button type="submit" size="sm" disabled={!context || pending || question.trim().length === 0} aria-label="Send BelivrHQ question"><ArrowUp className="size-4" />Send</Button></FormActions>
-          <p className="text-sm leading-4 text-muted-foreground">{context?.mode === "ai" ? `AI allowance: up to ${context.limits.userDailyQuestions} ${collectionLabel(context.limits.userDailyQuestions, "questions")} per person and ${context.limits.churchDailyQuestions} per church daily, subject to shared availability. ` : "Answers use BelivrHQ product references. "}Conversation stays in this tab and clears when your access changes.</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{context?.mode === "ai" ? `Daily AI allowance: up to ${context.limits.userDailyQuestions} per person, ${context.limits.churchDailyQuestions} per church. Subject to availability.` : "Answers include BelivrHQ product references."}</p>
+          <p className="sr-only">Conversation stays in this tab and clears when your access changes.</p>
         </form>
-      </div>
+      </div>}
     </SheetContent>
   </Sheet>;
 }

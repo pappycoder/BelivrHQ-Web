@@ -15,6 +15,11 @@ for (const width of [390, 1440]) for (const dark of [false, true]) {
     await page.goto("/login");
     const notice = page.getByRole("region", { name: "Cookie choices" });
     await expect(notice).toBeVisible();
+    const edge = await notice.boundingBox();
+    expect(edge!.x).toBe(0);
+    expect(edge!.width).toBe(width);
+    expect(edge!.y + edge!.height).toBe(844);
+    await expect(notice.getByRole("button",{name:"Accept optional",exact:true})).toHaveCSS("background-color",dark ? "rgb(190, 165, 255)" : "rgb(116, 68, 191)");
     await notice.getByRole("button", { name: "Customize" }).click();
     const dialog = page.getByRole("dialog", { name: "Cookie preferences" });
     await expect(dialog).toBeVisible();

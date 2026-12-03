@@ -10,6 +10,7 @@ test("serves browser security headers on pages and session responses", async ({ 
     expect(response.status()).toBe(200);
     expect(response.headers()["x-frame-options"]).toBe("SAMEORIGIN");
     expect(response.headers()["content-security-policy"]).toContain("frame-ancestors 'self'");
+    expect(response.headers()["content-security-policy"]).toContain("object-src 'none'");
     expect(response.headers()["x-content-type-options"]).toBe("nosniff");
     expect(response.headers()["referrer-policy"]).toBe("same-origin");
   }

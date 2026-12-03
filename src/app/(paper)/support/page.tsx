@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MessageCircle, BookOpen, Sparkles } from "lucide-react";
+import { Mail, MessageCircle, BookOpen, Bot, ArrowUpRight } from "lucide-react";
 import { PageHeader, SectionCard } from "@/components/paper/section";
 import { Button } from "@/components/ui/button";
 import { useCurrentProfile } from "@/hooks/use-profile";
 import { useSupportChat } from "@/components/support/support-chat-provider";
+import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { number } from "@/lib/paper/format";
 
 /**
@@ -21,10 +22,18 @@ export default function SupportPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Support"
-        title="We&apos;re a message away."
-        description="Real humans, in-app chat, and a help centre written by the people who built this."
+        title="A little clarity. A helping hand."
+        description="Find your next step with the BelivrHQ assistant, practical guides and the people behind the product."
       />
 
+      <section aria-labelledby="support-assistant-title" className="paper-card relative overflow-hidden rounded-3xl border border-primary/20 bg-primary/5 p-6 sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 size-64 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <span className="grid size-16 place-items-center rounded-3xl border border-primary/20 bg-primary/10 text-primary"><Bot className="size-9" aria-hidden="true" /></span>
+          <div><p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">MEET YOUR WORKSPACE COMPANION</p><h2 id="support-assistant-title" className="text-2xl font-semibold">Less searching. A clearer next step.</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Understand a workflow, find the right guide or check your access. Ask BelivrHQ uses our product references, with AI assistance when available.</p><div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-primary"><span>Answers with references</span><span>Guidance for your access</span><span>One place for help</span></div></div>
+          <AssistantLauncher />
+        </div>
+      </section>
       <div className="grid gap-4 lg:grid-cols-3">
         <SectionCard eyebrow="Live chat" title="Talk to a human" className="lg:col-span-1">
           <p className="text-sm leading-relaxed text-ink-soft">
@@ -67,7 +76,7 @@ export default function SupportPage() {
       <div className="paper-card rounded-2xl p-5">
         <div className="flex flex-wrap items-center gap-3">
           <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand">
-            <Sparkles className="size-4" />
+            <ArrowUpRight className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold">

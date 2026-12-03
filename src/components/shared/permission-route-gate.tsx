@@ -11,11 +11,10 @@ import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { authorizationScopeKey, resetAuthorizationQueries } from "@/lib/authorization-cache";
 import { usePathname } from "next/navigation";
-import { ShieldAlert } from "lucide-react";
+import { StatusPage } from "@/components/shared/status-page";
 import { ErrorState } from "@/components/shared/error-state";
 import { useCurrentProfile } from "@/hooks/use-profile";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState } from "@/components/shared/empty-state";
 import {
   usePermissions,
 } from "@/hooks/use-permissions";
@@ -64,13 +63,7 @@ export function PermissionRouteGate({ children }: { children: React.ReactNode })
   if (!allowed) {
     return (
       <PlanFeatureGate>
-      <div className="flex flex-col items-center justify-center py-24">
-        <EmptyState
-          icon={<ShieldAlert className="h-12 w-12" />}
-          title="Access denied"
-          description="You don't have permission to view this page. Contact your church admin if you believe this is a mistake."
-        />
-      </div>
+      <StatusPage kind="forbidden" compact />
       </PlanFeatureGate>
     );
   }

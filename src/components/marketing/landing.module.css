@@ -9,7 +9,7 @@
 
   overflow: clip;
   font-family: var(--font-inter), Inter, Arial, sans-serif;
-  font-size: 17px;
+  font-size: 1rem;
   line-height: 1.5;
 }
 .landing *,
@@ -35,10 +35,10 @@
   scroll-margin-top: 100px;
 }
 .landing h2 {
-  font-size: clamp(36px, 4.1vw, 57px);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 550;
   line-height: 1.12;
-  letter-spacing: -2.8px;
+  letter-spacing: -0.04em;
 }
 .landing :is(h1, h2) em {
   font-family: Georgia, "Times New Roman", serif;
@@ -241,15 +241,15 @@
   box-shadow: 0 0 0 4px #eaf0db;
 }
 .hero h1 {
-  font-size: clamp(48px, 7.25vw, 96px);
+  font-size: clamp(2.25rem, 5vw, 4rem);
   font-weight: 550;
   line-height: 1.04;
-  letter-spacing: -5.5px;
+  letter-spacing: -0.045em;
 }
 .hero h1 em {
   position: relative;
   color: var(--landing-muted);
-  letter-spacing: -5px;
+  letter-spacing: -0.045em;
 }
 .hero h1 em::after {
   position: absolute;
@@ -1992,7 +1992,7 @@
     padding: 16px 12px;
   }
   .mockHeading h3 {
-    font-size: 17px;
+    font-size: 1rem;
   }
   .mockEyebrow {
     font-size: 6px;
@@ -3036,3 +3036,44 @@
  .providerGrid article { padding:20px 18px; border-radius:16px; }
  .providerGrid article > div { column-gap:8px; }
 }
+
+/* Shared type roles follow all legacy responsive rules, keeping the public
+   site on the same compact scale while its product illustrations stay intact. */
+.landing :is(.integrationsSection, .faqSection, .finalCta) h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+.landing :is(.featureBento, .featureArc, .faqAnswerPanel) h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.025em;
+}
+.dialogTitle { font-size: 1.5rem !important; }
+.landing :is(.heroPromise, .heroLabel, .eyebrow, .darkEyebrow) { font-size: .75rem; }
+@media (max-width: 640px) {
+  .landing section h2 { font-size: 1.75rem; letter-spacing: -0.04em; }
+  .hero h1 { font-size: clamp(2.25rem, 7vw, 3rem); letter-spacing: -0.045em; }
+  .hero h1 em { letter-spacing: -0.045em; }
+}
+
+/* Small accent text needs stronger contrast against the matching soft surface. */
+.landing :is(.avatarStack span:first-child, .taskStatus, .personOne, .miniAvatar, .metricBadge, .billingToggle button > span) {
+  color: color-mix(in srgb, var(--brand) 85%, var(--ink));
+}
+.landing :is(.personFour, .avatarStack span:last-child) {
+  color: color-mix(in srgb, var(--rose) 85%, var(--ink));
+}
+
+/* Fluid public frame: remove stacked fixed-width limits and double side padding. */
+.navigation {
+  max-width: none;
+  padding-inline: var(--public-gutter);
+}
+.productSection, .integrationsSection, .pricingSection, .faqSection, .footer {
+  max-width: none;
+  margin-inline: var(--public-gutter);
+  padding-inline: 0;
+}
+.hero, .enterpriseSection, .finalCta { padding-inline: var(--public-gutter); }
+.productStage { max-width: none; padding-inline: 0; }
+.platformStrip { max-width: none; }
+.heroCopy { max-width: 68rem; }
