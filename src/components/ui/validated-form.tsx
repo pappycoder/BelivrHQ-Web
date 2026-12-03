@@ -6,7 +6,7 @@ import { RequiredFieldsNotice } from "./required-fields";
 import { missingRequiredControls } from "@/lib/required-fields";
 
 /** Complements schema validation for native inputs and custom select controls. */
-export function ValidatedForm({ children, onSubmit, onChange, schemaValidation = false, presentation = "paper", ...props }: React.ComponentProps<"form"> & { schemaValidation?: boolean; presentation?: "paper" | "default" }) {
+export function ValidatedForm({ children, onSubmit, onChange, schemaValidation = false, presentation = "paper", errorToastId, ...props }: React.ComponentProps<"form"> & { schemaValidation?: boolean; presentation?: "paper" | "default"; errorToastId?: string }) {
   const [error, setError] = React.useState("");
   const notificationId = React.useId();
   return (
@@ -39,7 +39,7 @@ export function ValidatedForm({ children, onSubmit, onChange, schemaValidation =
           event.preventDefault();
           const message = "Please fill in all fields marked with an asterisk (*).";
           setError(message);
-          notifyFormError([message], `form-validation-${notificationId}`);
+          notifyFormError([message], errorToastId ?? `form-validation-${notificationId}`);
           missing.forEach((control) => {
             control.setAttribute("aria-invalid", "true");
             control.dataset.requiredInvalid = "true";
@@ -52,7 +52,7 @@ export function ValidatedForm({ children, onSubmit, onChange, schemaValidation =
           const invalid = event.currentTarget.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
           const message = invalid?.validationMessage || "Please check the highlighted fields.";
           setError(message);
-          notifyFormError([message], `form-validation-${notificationId}`);
+          notifyFormError([message], errorToastId ?? `form-validation-${notificationId}`);
           invalid?.focus();
           return;
         }

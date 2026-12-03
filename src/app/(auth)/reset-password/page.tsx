@@ -11,7 +11,8 @@ import * as React from "react";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { toast } from "@/lib/toast";
+import { getToastErrorMessage, toast } from "@/lib/toast";
+import { notifyFormError } from "@/lib/form-errors";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle } from "lucide-react";
 
@@ -43,7 +44,15 @@ function ResetPasswordForm() {
   const [password, setPassword] = React.useState("");
   const [confirmPassword, setConfirmPassword] = React.useState("");
   const [validationAttempted, setValidationAttempted] = React.useState(false);
-  const [clientError, setClientError] = React.useState<string | null>(null);
+  const errorToastId = "reset-password-error";
+  React.useEffect(() => {
+    if (!token) {
+      toast.error("Reset link unavailable", {
+        id: "reset-link-error",
+        description: "The password reset link is invalid or has expired. Please request a new one.",
+      });
+    }
+  }, [token]);
 
   const strength = getPasswordStrength(password);
   const strengthColors = ["", "bg-destructive", "bg-amber-500", "bg-emerald-500", "bg-emerald-500"];
@@ -52,18 +61,17 @@ function ResetPasswordForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setValidationAttempted(true);
-    setClientError(null);
 
     if (password !== confirmPassword) {
-      setClientError("Passwords do not match.");
+      notifyFormError(["Passwords do not match."], errorToastId);
       return;
     }
     if (password.length < 8) {
-      setClientError("Password must be at least 8 characters.");
+      notifyFormError(["Password must be at least 8 characters."], errorToastId);
       return;
     }
     if (!token) {
-      setClientError("No reset token found. Please request a new reset link.");
+      notifyFormError(["No reset token found. Please request a new reset link."], errorToastId);
       return;
     }
 
@@ -77,7 +85,8 @@ function ResetPasswordForm() {
         },
         onError: (error) => {
           toast.error("Password reset failed", {
-            description: (error as { message: string })?.message || "The token may have expired. Please request a new link.",
+            id: errorToastId,
+            description: getToastErrorMessage(error, "The token may have expired. Please request a new link."),
           });
         },
       }
@@ -138,6 +147,7 @@ function ResetPasswordForm() {
         ) : (
           <MotionForm presentation="default"
             key="form"
+            errorToastId={errorToastId}
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -185,16 +195,6 @@ function ResetPasswordForm() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
               />
-
-              {clientError && (
-                <motion.p
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
-                >
-                  {clientError}
-                </motion.p>
-              )}
 
               <BotProtection path="/auth/reset-password" method="PATCH" />
               <Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
