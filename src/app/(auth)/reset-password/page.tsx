@@ -1,5 +1,6 @@
 "use client";
 
+import { readPasswordSetupLink } from "@/lib/auth/password-setup";
 import { ValidatedForm } from "@/components/ui/validated-form";
 
 import { LoadingState } from "@/components/shared/loading-state";
@@ -36,26 +37,45 @@ function getPasswordStrength(pw: string): { level: number; label: string } {
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
-  const [token] = React.useState(() => searchParams.get("token_hash") || searchParams.get("token") || "");
+  const [token, setToken] = React.useState("");
+  const [tokenReady, setTokenReady] = React.useState(false);
+  const [invitation] = React.useState(
+    () => searchParams.get("setup") === "invitation",
+  );
+  const extracted = React.useRef(false);
   React.useEffect(() => {
-    if (token) window.history.replaceState(null, "", window.location.pathname);
-  }, [token]);
+    if (extracted.current) return;
+    extracted.current = true;
+    setToken(
+      readPasswordSetupLink(searchParams.toString(), window.location.hash)
+        .token,
+    );
+    setTokenReady(true);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, [searchParams]);
   const resetPasswordMutation = useResetPassword();
   const [password, setPassword] = React.useState("");
   const [confirmPassword, setConfirmPassword] = React.useState("");
   const [validationAttempted, setValidationAttempted] = React.useState(false);
   const errorToastId = "reset-password-error";
   React.useEffect(() => {
-    if (!token) {
+    if (tokenReady && !token) {
       toast.error("Reset link unavailable", {
         id: "reset-link-error",
-        description: "The password reset link is invalid or has expired. Please request a new one.",
+        description:
+          "The password reset link is invalid or has expired. Please request a new one.",
       });
     }
-  }, [token]);
+  }, [token, tokenReady]);
 
   const strength = getPasswordStrength(password);
-  const strengthColors = ["", "bg-destructive", "bg-amber-500", "bg-emerald-500", "bg-emerald-500"];
+  const strengthColors = [
+    "",
+    "bg-destructive",
+    "bg-amber-500",
+    "bg-emerald-500",
+    "bg-emerald-500",
+  ];
 
   const captchaReady = useBotProtectionReady("/auth/reset-password", "PATCH");
   const handleSubmit = (e: React.FormEvent) => {
@@ -67,11 +87,17 @@ function ResetPasswordForm() {
       return;
     }
     if (password.length < 8) {
-      notifyFormError(["Password must be at least 8 characters."], errorToastId);
+      notifyFormError(
+        ["Password must be at least 8 characters."],
+        errorToastId,
+      );
       return;
     }
     if (!token) {
-      notifyFormError(["No reset token found. Please request a new reset link."], errorToastId);
+      notifyFormError(
+        ["No reset token found. Please request a new reset link."],
+        errorToastId,
+      );
       return;
     }
 
@@ -86,26 +112,37 @@ function ResetPasswordForm() {
         onError: (error) => {
           toast.error("Password reset failed", {
             id: errorToastId,
-            description: getToastErrorMessage(error, "The token may have expired. Please request a new link."),
+            description: getToastErrorMessage(
+              error,
+              "The token may have expired. Please request a new link.",
+            ),
           });
         },
-      }
+      },
     );
   };
 
   return (
     <AuthFormWrapper
-      heading="Reset Password"
+      heading={invitation ? "Set your password" : "Reset Password"}
       subtitle={
-        !token
-          ? "Invalid or missing reset token"
-          : resetPasswordMutation.isSuccess
-            ? "Your password has been reset successfully"
-            : "Choose a strong password to keep your church workspace secure."
+        !tokenReady
+          ? "Opening your secure password link…"
+          : !token
+            ? "Invalid or missing reset token"
+            : resetPasswordMutation.isSuccess
+              ? "Your password has been reset successfully"
+              : "Choose a strong password to keep your church workspace secure."
       }
     >
       <AnimatePresence mode="wait" initial={false}>
-        {!token ? (
+        {!tokenReady ? (
+          <LoadingState
+            label="Opening secure password link"
+            variant="form"
+            rows={2}
+          />
+        ) : !token ? (
           <motion.div
             key="invalid"
             variants={scaleIn}
@@ -114,13 +151,17 @@ function ResetPasswordForm() {
             className="text-center"
           >
             <p className="mb-4 text-sm text-muted-foreground">
-              The password reset link is invalid or has expired. Please request a new one.
+              The password reset link is invalid or has expired. Please request
+              a new one.
             </p>
             <Button asChild className="w-full" size="lg">
               <Link href="/forgot-password">Request New Reset Link</Link>
             </Button>
             <div className="mt-3 text-center">
-              <Link href="/login" className="text-sm font-medium text-primary hover:underline">
+              <Link
+                href="/login"
+                className="text-sm font-medium text-primary hover:underline"
+              >
                 Back to Sign In
               </Link>
             </div>
@@ -136,7 +177,11 @@ function ResetPasswordForm() {
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10">
               <CheckCircle className="h-8 w-8 text-emerald-500" />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-foreground">Password Reset Complete</h3>
+            <h3 className="mb-2 text-lg font-semibold text-foreground">
+              {invitation
+                ? "Password setup complete"
+                : "Password Reset Complete"}
+            </h3>
             <p className="mb-6 text-sm text-muted-foreground">
               You can now sign in with your new password.
             </p>
@@ -145,7 +190,8 @@ function ResetPasswordForm() {
             </Button>
           </motion.div>
         ) : (
-          <MotionForm presentation="default"
+          <MotionForm
+            presentation="default"
             key="form"
             errorToastId={errorToastId}
             onSubmit={handleSubmit}
@@ -161,7 +207,11 @@ function ResetPasswordForm() {
                   type="password"
                   placeholder="Enter a new password"
                   autoComplete="new-password"
-                  aria-invalid={validationAttempted && password.length < 8 ? true : undefined}
+                  aria-invalid={
+                    validationAttempted && password.length < 8
+                      ? true
+                      : undefined
+                  }
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -172,16 +222,21 @@ function ResetPasswordForm() {
                       key={i}
                       className={cn(
                         "h-1 flex-1 rounded-full transition-colors",
-                        strength.level >= i ? strengthColors[Math.min(strength.level, 4)] : "bg-border"
+                        strength.level >= i
+                          ? strengthColors[Math.min(strength.level, 4)]
+                          : "bg-border",
                       )}
                     />
                   ))}
                 </div>
                 {password.length > 0 && strength.label && (
-                  <p className="text-xs text-muted-foreground">{strength.label} password</p>
+                  <p className="text-xs text-muted-foreground">
+                    {strength.label} password
+                  </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Use 8 or more characters with a mix of letters, numbers &amp; symbols.
+                  Use 8 or more characters with a mix of letters, numbers &amp;
+                  symbols.
                 </p>
               </div>
 
@@ -190,15 +245,27 @@ function ResetPasswordForm() {
                 type="password"
                 placeholder="Confirm your new password"
                 autoComplete="new-password"
-                aria-invalid={validationAttempted && password !== confirmPassword ? true : undefined}
+                aria-invalid={
+                  validationAttempted && password !== confirmPassword
+                    ? true
+                    : undefined
+                }
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
               />
 
               <BotProtection path="/auth/reset-password" method="PATCH" />
-              <Button type="submit" size="lg" className="w-full" disabled={resetPasswordMutation.isPending || !captchaReady} loading={resetPasswordMutation.isPending}>
-                {resetPasswordMutation.isPending ? "Resetting..." : "Save new password"}
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full"
+                disabled={resetPasswordMutation.isPending || !captchaReady}
+                loading={resetPasswordMutation.isPending}
+              >
+                {resetPasswordMutation.isPending
+                  ? "Resetting..."
+                  : "Save new password"}
               </Button>
             </div>
           </MotionForm>
@@ -215,7 +282,12 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center">
-          <LoadingState label="Loading reset password page" variant="form" rows={2} className="max-w-md" />
+          <LoadingState
+            label="Loading reset password page"
+            variant="form"
+            rows={2}
+            className="max-w-md"
+          />
         </div>
       }
     >
