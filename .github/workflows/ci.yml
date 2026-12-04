@@ -138,7 +138,7 @@ jobs:
       contents: read
       actions: read
     environment:
-      name: ${{ matrix.profile == 'legacy' && (github.ref_name == 'main' && 'legacy-production' || 'legacy-staging') || (github.ref_name == 'main' && 'production' || 'staging') }}
+      name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     concurrency:
       group: web-release-${{ matrix.profile }}-${{ github.ref }}
       cancel-in-progress: false
@@ -188,7 +188,7 @@ jobs:
       contents: read
       actions: read
     environment:
-      name: ${{ matrix.profile == 'legacy' && (github.ref_name == 'main' && 'legacy-production' || 'legacy-staging') || (github.ref_name == 'main' && 'production' || 'staging') }}
+      name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     concurrency:
       group: web-promotion-${{ matrix.profile }}-${{ github.ref }}
       cancel-in-progress: false
