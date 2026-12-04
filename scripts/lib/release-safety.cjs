@@ -1,4 +1,4 @@
-// Dependency-free release safety; mirrored in both application repositories.
+// Dependency-free release safety with explicit staging protection policy.
 const { spawnSync } = require('node:child_process');
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function createReleaseSafety({
@@ -90,25 +90,26 @@ function createReleaseSafety({
       throw new ReleaseError('Cannot verify release deployment project, state or environment.');
     return info;
   }
-  function probe(env, runner, domain, path) {
-    // Public routing must work without deployment-protection bypass credentials.
-    const output = execute(
-      'curl',
-      [
-        '--silent',
-        '--show-error',
-        '--max-time',
-        '20',
-        '--max-filesize',
-        '1048576',
-        '--header',
-        'Cache-Control: no-cache',
-        '--write-out',
-        '\n__RELEASE_HTTP_STATUS__:%{http_code}',
-        `https://${domain}${path}`,
-      ],
-      runner,
-    );
+  function probe(env, runner, target, path, vc) {
+    const options = [
+      '--silent',
+      '--show-error',
+      '--max-time',
+      '20',
+      '--max-filesize',
+      '1048576',
+      '--header',
+      'Cache-Control: no-cache',
+      '--write-out',
+      '\n__RELEASE_HTTP_STATUS__:%{http_code}',
+    ];
+    // Only the explicitly reviewed protected Preview domain uses platform authentication.
+    // Production must always be reachable without a deployment-protection bypass.
+    const protectedPreview =
+      target.environment === 'preview' && target.smokeTransport === 'vercel-authenticated';
+    const output = protectedPreview
+      ? vc(['curl', path, '--deployment', `https://${target.domain}`, '--', ...options])
+      : execute('curl', [...options, `https://${target.domain}${path}`], runner);
     const status = /\n__RELEASE_HTTP_STATUS__:(\d{3})\s*$/.exec(output);
     if (!status) throw new ReleaseError('Smoke response has no HTTP status.');
     return { status: Number(status[1]), body: output.slice(0, status.index) };
@@ -122,16 +123,12 @@ function createReleaseSafety({
           const ready = probe(
             env,
             runner,
-            target.domain,
+            target,
             backend ? '/api/v1/health/ready' : '/api/health/ready',
+            vc,
           );
           if (ready.status !== 200 || !healthy(JSON.parse(ready.body), target)) throw new Error();
-          const page = probe(
-            env,
-            runner,
-            target.domain,
-            backend ? '/api/v1/profiles/me' : '/login',
-          );
+          const page = probe(env, runner, target, backend ? '/api/v1/profiles/me' : '/login', vc);
           if (
             backend
               ? page.status !== 401 ||
@@ -150,7 +147,7 @@ function createReleaseSafety({
       }
       if (!passed)
         throw new ReleaseError(
-          'Public release smoke checks failed (routing, readiness or application contract).',
+          'Release smoke checks failed (routing, readiness or application contract).',
         );
       if (round < rounds - 1) await wait(10000);
     }
