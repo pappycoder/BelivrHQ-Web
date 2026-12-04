@@ -1,0 +1,19 @@
+{
+  "status": "deployment-profile-removed; hosted deletion pending verified copy and operator approval",
+  "databaseRetained": true,
+  "legacyDatabaseProjectRef": "annljgpicybzjtdsrqrt",
+  "vercel": {
+    "projectId": "prj_hj3RJT8GwMsDNnnPxFiKYqg2ZHaq",
+    "orgId": "team_imhjLSoiFNBfDv6KzFECQ2kh",
+    "main": {
+      "environment": "production",
+      "domain": "church-os-web.vercel.app",
+      "backendOrigin": "https://church-os-backend-gamma.vercel.app"
+    },
+    "staging": {
+      "environment": "preview",
+      "domain": "church-os-web-git-staging-pappycoders-projects.vercel.app",
+      "backendOrigin": "https://church-os-backend-git-staging-pappycoders-projects.vercel.app"
+    }
+  }
+}

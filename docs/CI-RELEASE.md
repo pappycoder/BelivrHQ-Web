@@ -1,5 +1,7 @@
 # CI-controlled web releases
 
+Current staging acceptance, public post-release checks and Hobby-compatible recovery: [Release safety](HOBBY-RELEASE-SAFETY.md). This supersedes the earlier readiness-only promotion sequence below.
+
 Only the main BelivrHQ project is enabled. The primary Vercel project reports automatic Git deployment disabled; `vercel.json` also disables it in source. The operator selected one non-expiring deployment token shared by the two primary projects. Legacy deployment remains on hold; the primary workflow does not require or use legacy credentials.
 
 Lint, full unit tests, UI/permission contracts, TypeScript, production build, Chromium security/read-only/offline checks and the full dependency audit must pass. `Required web checks` rejects failed, skipped or cancelled validation. Main/staging protection enforces this check for administrators as well; secret scanning and push protection are enabled. GitHub action revisions are pinned to immutable official tag commits and Dependabot updates npm/actions weekly.
