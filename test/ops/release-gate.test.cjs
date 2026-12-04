@@ -68,8 +68,14 @@ function fake(options = {}) {
           : { sha: "b".repeat(40), tree: { sha } };
       return { status: 0, stdout: JSON.stringify(output) };
     }
-    if (command === "curl") {
-      const url = args[args.length - 1];
+    const stageCurl =
+      command === "vercel" &&
+      args[0] === "curl" &&
+      args[args.indexOf("--deployment") + 1]?.includes("staging.belivrhq.com");
+    if (command === "curl" || stageCurl) {
+      const url = stageCurl
+        ? args[args.indexOf("--deployment") + 1] + args[1]
+        : args[args.length - 1];
       const response = {
         success: true,
         data: {

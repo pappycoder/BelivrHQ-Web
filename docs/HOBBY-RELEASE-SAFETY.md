@@ -20,7 +20,11 @@ Existing required checks, CI-only deployment, release profiles and worker/legacy
 5. Capture the deployment currently serving the canonical domain. Require a READY deployment
    in the reviewed project and environment. Recheck ownership before moving traffic.
 6. Promote the candidate. Verify the alias points to it and test public HTTPS endpoints
-   without Vercel protection bypass credentials. Run three rounds, ten seconds apart.
+   without Vercel protection bypass credentials in Production. The reviewed protected web
+   Preview domain explicitly uses `vercel curl` with the existing CI credential in the child
+   environment; staging acceptance and recovery use this same transport. Hosted protection
+   remains enabled. Production always uses public curl, regardless of transport metadata.
+   Run three rounds, ten seconds apart.
    Each round retries at most three times, two seconds apart, with 20-second request limits.
    Redirects fail. Probe response bodies and provider output are never logged.
 7. Web checks require healthy `/api/health/ready` with the expected site/API origins and

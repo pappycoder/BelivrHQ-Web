@@ -10,7 +10,8 @@
     "staging": {
       "environment": "preview",
       "domain": "staging.belivrhq.com",
-      "backendOrigin": "https://staging-api.belivrhq.com"
+      "backendOrigin": "https://staging-api.belivrhq.com",
+      "smokeTransport": "vercel-authenticated"
     }
   },
   "legacy": {

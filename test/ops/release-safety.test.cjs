@@ -46,7 +46,9 @@ function fixture(options = {}) {
       id === 'dpl_staged'
         ? metadata
         : id === 'dpl_previous'
-          ? { readinessReleaseSha: options.missingPreviousSha ? undefined : 'e'.repeat(40) }
+          ? {
+              readinessReleaseSha: options.missingPreviousSha ? undefined : 'e'.repeat(40),
+            }
           : candidateMeta,
     ...(id === 'dpl_previous'
       ? options.previousInfo
@@ -112,15 +114,30 @@ function fixture(options = {}) {
           ...options.stageRun,
         });
       if (args[1].includes('/git/commits/'))
-        return result({ sha: stagedSha, tree: { sha: options.wrongGitTree ? sha : sourceTree } });
+        return result({
+          sha: stagedSha,
+          tree: { sha: options.wrongGitTree ? sha : sourceTree },
+        });
       return result({
         truncated: false,
-        tree: [{ path: 'prisma', type: 'tree', sha: options.schemaChanged ? sha : databaseTree }],
+        tree: [
+          {
+            path: 'prisma',
+            type: 'tree',
+            sha: options.schemaChanged ? sha : databaseTree,
+          },
+        ],
       });
     }
-    if (program === 'curl') {
-      const url = args.at(-1),
+    const stageCurl =
+      program === 'vercel' &&
+      args[0] === 'curl' &&
+      args[args.indexOf('--deployment') + 1]?.includes(profile.staging.domain);
+    if (program === 'curl' || stageCurl) {
+      const url = stageCurl ? args[args.indexOf('--deployment') + 1] + args[1] : args.at(-1),
         staging = url.includes(profile.staging.domain);
+      if (options.protectedStaging && staging && program === 'curl')
+        return result('platform-login\n__RELEASE_HTTP_STATUS__:302');
       if (routed === 'dpl_candidate' && (!staging || options.staging)) postProbes++;
       if (
         (options.stagingUnhealthy && staging) ||
@@ -158,7 +175,9 @@ function fixture(options = {}) {
       }
       if (args[1].startsWith('/v13/deployments/')) return result(info(args[1].split('/').at(-1)));
       if (args[1].includes('/domains?'))
-        return result({ domains: [{ name: profile.staging.domain, gitBranch: 'staging' }] });
+        return result({
+          domains: [{ name: profile.staging.domain, gitBranch: 'staging' }],
+        });
       if (args[1].endsWith('/env')) return result({ envs: [] });
       return result({
         id: profile.projectId,
@@ -184,7 +203,13 @@ function fixture(options = {}) {
     }
     return result('');
   };
-  return { calls, waits, run, wait: async (ms) => waits.push(ms), routed: () => routed };
+  return {
+    calls,
+    waits,
+    run,
+    wait: async (ms) => waits.push(ms),
+    routed: () => routed,
+  };
 }
 const mutations = (calls) =>
   calls.filter(({ args }) => ['deploy', 'promote', 'alias', 'rollback'].includes(args[0]));
@@ -201,15 +226,21 @@ test('accepts identical source contents across different main and staging commit
 });
 for (const [name, options] of Object.entries({
   'different source': { stageMeta: { releaseSourceTree: sha } },
-  'old deployment without acceptance metadata': { stageMeta: { releaseSafetyVersion: undefined } },
+  'old deployment without acceptance metadata': {
+    stageMeta: { releaseSafetyVersion: undefined },
+  },
   'different repository': { stageMeta: { releaseRepository: 'attacker/repo' } },
   'failed staging run': { stageRun: { conclusion: 'failure' } },
   'unfinished staging run': { stageRun: { status: 'in_progress' } },
   'wrong workflow': { stageRun: { path: '.github/workflows/other.yml' } },
   'PR run': { stageRun: { event: 'pull_request' } },
   'wrong branch': { stageRun: { head_branch: 'main' } },
-  'production deployment used as staging': { stageInfo: { target: 'production' } },
-  'custom environment used as staging': { stageInfo: { customEnvironment: { id: 'env_other' } } },
+  'production deployment used as staging': {
+    stageInfo: { target: 'production' },
+  },
+  'custom environment used as staging': {
+    stageInfo: { customEnvironment: { id: 'env_other' } },
+  },
   'invalid run identity': { stageMeta: { releaseRunId: '../../other' } },
   'different run attempt': { stageRun: { run_attempt: 2 } },
   'different commit': { stageRun: { head_sha: sha } },
@@ -245,7 +276,7 @@ test('successful releases verify public routing and smoke across three observati
   assert.equal(f.routed(), 'dpl_candidate');
   assert.equal(f.waits.filter((ms) => ms === 10000).length, 2);
   const publicProbes = f.calls.filter(({ program }) => program === 'curl');
-  assert.ok(publicProbes.length >= 10);
+  assert.ok(publicProbes.length >= 6);
   for (const { args } of publicProbes)
     assert.doesNotMatch(args.join(' '), /token|bypass|Authorization/);
 });
@@ -351,7 +382,9 @@ test('missing GitHub token fails closed before any upload', async () => {
 });
 
 test('accepts the GitHub API workflow path with its ref suffix', async () => {
-  const f = fixture({ stageRun: { path: '.github/workflows/ci.yml@refs/heads/staging' } });
+  const f = fixture({
+    stageRun: { path: '.github/workflows/ci.yml@refs/heads/staging' },
+  });
   await assertStagingAcceptance(env, f.run, f.wait);
 });
 
@@ -367,27 +400,31 @@ test('preflight acceptance supplies a real default runner when invoked by the CL
     command: (actualEnv, runner) => {
       sawDefaultRunner = typeof runner === 'function';
       return (args) =>
-        JSON.stringify(
-          args[1].startsWith('/v4/aliases/')
-            ? {
-                alias: profile.staging.domain,
-                projectId: env.VERCEL_PROJECT_ID,
-                deploymentId: 'dpl_stage',
-              }
-            : {
-                id: 'dpl_stage',
-                projectId: env.VERCEL_PROJECT_ID,
-                readyState: 'READY',
-                meta: {
-                  releaseSafetyVersion: '1',
-                  releaseRepository: env.GITHUB_REPOSITORY,
-                  releaseRunId: '456',
-                  releaseRunAttempt: '1',
-                  readinessReleaseSha: stagedSha,
-                  releaseSourceTree: sourceTree,
-                },
-              },
-        );
+        args[0] === 'curl'
+          ? args[1] === '/login'
+            ? '<html>Login</html>\n__RELEASE_HTTP_STATUS__:200'
+            : '{}\n__RELEASE_HTTP_STATUS__:200'
+          : JSON.stringify(
+              args[1].startsWith('/v4/aliases/')
+                ? {
+                    alias: profile.staging.domain,
+                    projectId: env.VERCEL_PROJECT_ID,
+                    deploymentId: 'dpl_stage',
+                  }
+                : {
+                    id: 'dpl_stage',
+                    projectId: env.VERCEL_PROJECT_ID,
+                    readyState: 'READY',
+                    meta: {
+                      releaseSafetyVersion: '1',
+                      releaseRepository: env.GITHUB_REPOSITORY,
+                      releaseRunId: '456',
+                      releaseRunAttempt: '1',
+                      readinessReleaseSha: stagedSha,
+                      releaseSourceTree: sourceTree,
+                    },
+                  },
+            );
     },
     execute: (program, args) => {
       if (program === 'git') return sourceTree;
@@ -417,4 +454,37 @@ test('preflight acceptance supplies a real default runner when invoked by the CL
   });
   await safety.assertStagingAcceptance(env);
   assert.equal(sawDefaultRunner, true);
+});
+
+test('protected staging uses Vercel authentication while production probes stay public', async () => {
+  const f = fixture({ protectedStaging: true });
+  const manifest = await prepare(env, f.run, f.wait);
+  await promote(env, manifest, f.run, f.wait);
+  const stageProbes = f.calls.filter(
+    ({ program, args }) =>
+      program === 'vercel' &&
+      args[0] === 'curl' &&
+      args.includes(`https://${profile.staging.domain}`),
+  );
+  assert.ok(stageProbes.length >= 4);
+  for (const { args, spawnOptions } of stageProbes) {
+    assert.equal(spawnOptions.env.VERCEL_TOKEN, env.VERCEL_TOKEN);
+    assert.ok(args.indexOf('--scope') < args.indexOf('--'));
+    assert.equal(args.includes('--token'), false);
+    assert.ok(!args.includes(env.VERCEL_TOKEN));
+  }
+  assert.ok(
+    f.calls.some(
+      ({ program, args }) =>
+        program === 'curl' && args.at(-1).startsWith(`https://${profile.main.domain}/`),
+    ),
+  );
+  assert.ok(
+    !f.calls.some(
+      ({ program, args }) =>
+        program === 'vercel' &&
+        args[0] === 'curl' &&
+        args.includes(`https://${profile.main.domain}`),
+    ),
+  );
 });
