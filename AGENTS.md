@@ -1,3 +1,5 @@
+- **2026-12-06 — Narrow public pages and clean intro exit.** Landing and legal pages use an 80% content frame with aligned navigation/footer from 1024px; retain existing mobile gutters and full-width print layout. Suppress only the intro's programmatically focused heading outline; keep focus restoration and visible keyboard outlines on interactive controls.
+
 - **2026-12-06 — Branding PR merge readiness.** Patch vulnerable glob/minimatch resolutions and the ExcelJS unzipper dependency without weakening the security gate. Keep the legacy archiver stream contract and verify buffered/streaming XLSX round trips plus absolute-ignore handling for brace-containing directories.
 
 - **2026-12-06 — Three-second home intro.** Public `/` renders the selected local brand reveal in a full-screen, theme-matched intro. Fit the complete clip into a maximum three-second client interval; preserve Skip/Escape, focus/scroll restoration, reduced-motion bypass and bounded media/no-JS fallbacks. Other routes retain their ordinary entry behaviour.

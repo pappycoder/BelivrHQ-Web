@@ -33,7 +33,7 @@ export default async function LegalPage({
   const document = legalDocuments.find((item) => item.slug === legalPage);
   if (!document) notFound();
   return (
-    <PublicPaperShell>
+    <PublicPaperShell narrow>
       <LegalDocument document={document} />
     </PublicPaperShell>
   );

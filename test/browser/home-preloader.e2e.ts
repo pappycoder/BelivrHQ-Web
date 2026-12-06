@@ -84,6 +84,9 @@ for (const width of [390, 1440])
       await expect(page.getByRole("heading", { level: 1 })).toContainText(
         "A little less admin.",
       );
+      await page.clock.runFor(20);
+      await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("outline-style", "none");
     });
   }
 
@@ -102,6 +105,10 @@ test("home intro can be skipped by button or Escape and restores focus", async (
     await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
     await page.clock.runFor(20);
     await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("outline-style", "none");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(":focus")).toHaveCSS("outline-style", "solid");
+    await expect(page.locator(":focus")).toHaveCSS("outline-width", "3px");
     await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   }
 });

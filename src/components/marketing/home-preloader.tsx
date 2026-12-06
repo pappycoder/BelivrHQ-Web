@@ -144,7 +144,7 @@ export function HomePreloader({ children }: { children: ReactNode }) {
           </button>
         </div>
       )}
-      <div ref={content} data-home-content>
+      <div ref={content} className={styles.content} data-home-content>
         {children}
       </div>
     </>
