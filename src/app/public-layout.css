@@ -1,5 +1,10 @@
 /* Shared public-page frame. Static CSS only: no viewport scripts or runtime calls. */
 :root { --public-gutter: clamp(1rem, 3vw, 4rem); }
+@media screen and (min-width: 1024px) {
+  :is([data-public-page="landing"], [data-public-width="narrow"]) {
+    --public-gutter: 10%;
+  }
+}
 .public-page-container {
   width: calc(100% - var(--public-gutter) * 2);
   max-width: none;

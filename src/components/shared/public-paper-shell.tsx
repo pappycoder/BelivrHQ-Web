@@ -9,9 +9,9 @@ import { BrandLogo } from "@/components/shared/brand-logo";
  * the Paper design tokens via [data-paper-root], and carries none of the
  * workspace chrome.
  */
-export function PublicPaperShell({ children }: { children: React.ReactNode }) {
+export function PublicPaperShell({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
   return (
-    <div data-paper-root data-public-page="information" className="flex min-h-svh flex-col bg-background text-foreground">
+    <div data-paper-root data-public-page="information" data-public-width={narrow ? "narrow" : undefined} className="flex min-h-svh flex-col bg-background text-foreground">
       <div className="sticky top-0 z-50 print:hidden">
         <MarketingNavigation paper />
       </div>
