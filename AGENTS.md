@@ -1,3 +1,5 @@
+- **2026-12-06 — Slightly brighter light theme.** Lighten workspace canvas washes and pinned surfaces while retaining readable panel boundaries, saved brand accents, light/dark logos and reduced-transparency/print handling.
+
 - **2026-12-06 — Deeper workspace dark mode.** Darken workspace-only neutral foundations and glass canvas/panels while retaining text contrast, saved brand accents, standalone logos, reduced-transparency/forced-colour fallbacks and white print surfaces.
 
 - **2026-12-06 — Theme-aware brand follow-up.** Remove surrounding workspace logo tiles. Use full-colour structural artwork in light theme and reversed artwork in dark theme; retain reversed art on the older fixed-dark rail.

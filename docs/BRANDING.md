@@ -44,3 +44,7 @@ Transparent-logo verification: web production build and scoped ESLint passed; al
 Workspace dark-mode refinement: deeper `#0B0B0B` foundation and `#151515` surfaces, darker glass panels and gentler background colour glows. Brand artwork and readable accent/text colours remain intact.
 
 Deeper workspace verification: scoped ESLint and all 12 final browser checks passed on the local development server, covering light/dark logos, mobile/desktop layouts, glass menus/forms, saved custom accents, reduced transparency and white print surfaces. New previews: `workspace-dark-deeper-390.png` and `workspace-dark-deeper-1440.png` under the branding evidence directory.
+
+Light-mode refinement: Lighten workspace canvas washes and pinned surfaces while retaining readable panel boundaries, saved brand accents, light/dark logos and reduced-transparency/print handling.
+
+Brighter web light-theme verification: all 5 final browser checks passed on the local preview server, including desktop/mobile light and dark logos, reduced transparency and print. Updated previews are saved as `workspace-light-brighter-390.png` and `workspace-light-brighter-1440.png`.
