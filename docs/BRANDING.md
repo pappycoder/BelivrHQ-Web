@@ -48,3 +48,13 @@ Deeper workspace verification: scoped ESLint and all 12 final browser checks pas
 Light-mode refinement: Lighten workspace canvas washes and pinned surfaces while retaining readable panel boundaries, saved brand accents, light/dark logos and reduced-transparency/print handling.
 
 Brighter web light-theme verification: all 5 final browser checks passed on the local preview server, including desktop/mobile light and dark logos, reduced transparency and print. Updated previews are saved as `workspace-light-brighter-390.png` and `workspace-light-brighter-1440.png`.
+
+### Home page intro
+
+The public home route (`/`) renders a full-screen brand reveal on each visit. The existing six-second light clip and the supplied ten-second reversed dark clip play faster to complete within a three-second intro budget, rather than being cut at their original speed. Source artwork is preserved. The dark clip is copied locally under `public/brand/motion/`.
+
+The page renders underneath immediately. Skip intro and Escape release it early, restore keyboard focus and remove the scroll lock. Reduced-motion users bypass the intro without fetching video. Media failures release the page; a three-second timeout bounds stalled playback. A CSS fallback hides the overlay when JavaScript is unavailable. The intro is not added to Help, sign-in or workspace routes.
+
+Ten browser checks passed for light/dark desktop/mobile timing, full-clip playback rate, actual playback, skip/focus restoration, reduced motion, failures/stalls and no-JavaScript entry. TypeScript and scoped ESLint passed. Run `npx playwright test test/browser/home-preloader.e2e.ts` against the standard production browser configuration.
+
+Production verification: the build passed, and 3 production-mode smoke checks passed for actual playback, reduced-motion entry and no-JavaScript access.

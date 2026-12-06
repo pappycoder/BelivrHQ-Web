@@ -1,3 +1,5 @@
+- **2026-12-06 — Three-second home intro.** Public `/` renders the selected local brand reveal in a full-screen, theme-matched intro. Fit the complete clip into a maximum three-second client interval; preserve Skip/Escape, focus/scroll restoration, reduced-motion bypass and bounded media/no-JS fallbacks. Other routes retain their ordinary entry behaviour.
+
 - **2026-12-06 — Slightly brighter light theme.** Lighten workspace canvas washes and pinned surfaces while retaining readable panel boundaries, saved brand accents, light/dark logos and reduced-transparency/print handling.
 
 - **2026-12-06 — Deeper workspace dark mode.** Darken workspace-only neutral foundations and glass canvas/panels while retaining text contrast, saved brand accents, standalone logos, reduced-transparency/forced-colour fallbacks and white print surfaces.
