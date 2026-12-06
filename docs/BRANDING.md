@@ -40,3 +40,7 @@ Local production builds, TypeScript, unit checks and browser checks cover the se
 The active workspace rail and mobile header show the standalone structural artwork directly on their navigation surface. The surrounding dark/light tile, border and ring have been removed. Full colour follows the light theme and reversed artwork follows the dark theme. The older fixed-dark sidebar retains reversed artwork against its dark rail, without a separate logo tile.
 
 Transparent-logo verification: web production build and scoped ESLint passed; all 4 mobile/desktop workspace theme checks passed with no background on the logo wrappers. Screenshots are saved in `docs/ux/evidence/branding-themes-2026-12-06/`.
+
+Workspace dark-mode refinement: deeper `#0B0B0B` foundation and `#151515` surfaces, darker glass panels and gentler background colour glows. Brand artwork and readable accent/text colours remain intact.
+
+Deeper workspace verification: scoped ESLint and all 12 final browser checks passed on the local development server, covering light/dark logos, mobile/desktop layouts, glass menus/forms, saved custom accents, reduced transparency and white print surfaces. New previews: `workspace-dark-deeper-390.png` and `workspace-dark-deeper-1440.png` under the branding evidence directory.

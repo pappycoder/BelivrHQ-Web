@@ -1,3 +1,5 @@
+- **2026-12-06 — Deeper workspace dark mode.** Darken workspace-only neutral foundations and glass canvas/panels while retaining text contrast, saved brand accents, standalone logos, reduced-transparency/forced-colour fallbacks and white print surfaces.
+
 - **2026-12-06 — Theme-aware brand follow-up.** Remove surrounding workspace logo tiles. Use full-colour structural artwork in light theme and reversed artwork in dark theme; retain reversed art on the older fixed-dark rail.
 
 - **2026-12-06 — Selected Prayer + Church branding.** Use the supplied kit masters and local `selection.json`; wordmark for full identity, structural B for compact navigation/icons, full colour on light surfaces and reversed white/mint on dark surfaces. Regenerate runtime derivatives locally with `npm run brand:generate`; preserve custom workspace accents and tenant-owned export branding. See docs/BRANDING.md.

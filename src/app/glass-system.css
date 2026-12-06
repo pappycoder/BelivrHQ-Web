@@ -29,6 +29,17 @@
   --glass-sheen: linear-gradient(125deg, rgb(255 255 255 / .095), rgb(255 255 255 / .01) 45%, transparent 75%);
   --glass-canvas: radial-gradient(ellipse 52rem 40rem at 0% 0%, rgb(29 99 121 / .5), transparent 75%), radial-gradient(ellipse 48rem 42rem at 100% 55%, rgb(72 71 130 / .45), transparent 75%), radial-gradient(ellipse 48rem 36rem at 20% 100%, rgb(32 84 105 / .4), transparent 75%), linear-gradient(135deg, #11151d, #141722);
 }
+/* Darken workspace glass as well as its underlying neutral tokens. */
+@media screen {
+  :root.dark:has([data-workspace-root], [data-workspace-shell]) {
+    --glass-panel: rgb(20 23 29 / .62);
+    --glass-floating: rgb(20 23 28 / .9);
+    --glass-control: rgb(8 11 16 / .65);
+    --glass-sticky: rgb(19 22 27);
+    --glass-sheen: linear-gradient(125deg, rgb(255 255 255 / .055), rgb(255 255 255 / .006) 45%, transparent 75%);
+    --glass-canvas: radial-gradient(ellipse 52rem 40rem at 0% 0%, rgb(29 99 121 / .22), transparent 75%), radial-gradient(ellipse 48rem 42rem at 100% 55%, rgb(72 71 130 / .18), transparent 75%), radial-gradient(ellipse 48rem 36rem at 20% 100%, rgb(32 84 105 / .16), transparent 75%), linear-gradient(135deg, #090b10, #0c0e14);
+  }
+}
 :root:has([data-paper-root]) {
   --card-paper: var(--glass-panel); --popover-paper: var(--glass-floating);
   --card: var(--glass-panel); --popover: var(--glass-floating);
@@ -137,13 +148,15 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-panel: #f8fafb; --glass-floating: #ffffff; --glass-control: #ffffff; }
   :root.dark { --glass-panel: #1e2228; --glass-floating: #1d2127; --glass-control: #14181e; }
+  :root.dark:has([data-workspace-root], [data-workspace-shell]) { --glass-panel: #14171d; --glass-floating: #14171c; --glass-control: #080b10; }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root { --glass-panel: #f8fafb; --glass-floating: #ffffff; --glass-control: #ffffff; --glass-inner: transparent; --glass-blur: none; --glass-canvas: none; --glass-sheen: none; }
   :root.dark { --glass-panel: #1e2228; --glass-floating: #1d2127; --glass-control: #14181e; }
+  :root.dark:has([data-workspace-root], [data-workspace-shell]) { --glass-panel: #14171d; --glass-floating: #14171c; --glass-control: #080b10; --glass-canvas: none; --glass-sheen: none; }
 }
 @media print {
-  :root, :root.dark { --glass-panel: #fff; --glass-floating: #fff; --glass-control: #fff; --glass-inner: transparent; --glass-blur: none; --glass-canvas: none; --glass-sheen: none; --glass-shadow: none; --glass-floating-shadow: none; --glass-edge: #d1d5db; --glass-rule: #d1d5db; }
+  :root, :root.dark, :root.dark:has([data-workspace-root], [data-workspace-shell]) { --glass-panel: #fff; --glass-floating: #fff; --glass-control: #fff; --glass-inner: transparent; --glass-blur: none; --glass-canvas: none; --glass-sheen: none; --glass-shadow: none; --glass-floating-shadow: none; --glass-edge: #d1d5db; --glass-rule: #d1d5db; }
   :root [data-paper-root] { background: white; }
 }
 

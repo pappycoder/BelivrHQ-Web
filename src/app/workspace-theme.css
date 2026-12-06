@@ -40,6 +40,17 @@
   --workspace-rail: #103e3d;
   --workspace-shadow: 0 2px 8px #183b4004, 0 12px 30px #183b4003;
 }
+:root.dark:has([data-workspace-root], [data-workspace-shell]) {
+  /* A deeper neutral foundation for the workspace and its portalled controls. */
+  --dark-canvas: #0b0b0b;
+  --dark-surface: #151515;
+  --dark-popover: #1c1c1c;
+  --dark-raised: #181818;
+  --dark-muted: #1e1e1e;
+  --dark-hover: #262626;
+  --dark-border: #2c2c2c;
+  --dark-input: #3b3b3b;
+}
 :root.dark:has([data-workspace-root]) {
   --background: var(--dark-canvas);
   --foreground: var(--dark-ink);
