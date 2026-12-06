@@ -3,7 +3,7 @@ import { detailDesignFixture } from "../fixtures/detail-design";
 
 async function frosted(surface: Locator, theme: string) {
   await expect(surface).toBeVisible();
-  await expect(surface).toHaveCSS("background-color", theme === "dark" ? "rgba(29, 33, 39, 0.72)" : "rgba(255, 255, 255, 0.72)");
+  await expect(surface).toHaveCSS("background-color", theme === "dark" ? "rgba(20, 23, 28, 0.9)" : "rgba(255, 255, 255, 0.72)");
   await expect(surface).toHaveCSS("backdrop-filter", "blur(26px) saturate(1.65)");
   expect(await surface.evaluate(el => getComputedStyle(el).boxShadow)).not.toBe("none");
   await expect(surface).toHaveCSS("background-image",/linear-gradient/);

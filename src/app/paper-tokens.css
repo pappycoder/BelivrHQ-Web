@@ -40,7 +40,7 @@
   --line: var(--light-border);
   --card-paper: var(--light-surface);
   --popover-paper: var(--light-surface);
-  --brand: #0f766e;          /* BelivrHQ teal — default workspace accent */
+  --brand: #06494a;          /* BelivrHQ teal — default workspace accent */
   --brand-soft: #d8eae7;
   --moss: #4c5f3d;
   --moss-soft: #dfe6d5;
@@ -61,7 +61,7 @@
   --line: var(--dark-border);
   --card-paper: var(--dark-surface);
   --popover-paper: var(--dark-popover);
-  --brand: #5ed5be;           /* readable teal in dark (matches workspace-theme) */
+  --brand: #53cbb2;           /* readable teal in dark (matches workspace-theme) */
   --brand-soft: #163a37;
   --moss: #8ba173;
   --moss-soft: #26301d;
@@ -95,7 +95,7 @@
   --destructive: var(--rose);
   --border: var(--line);
   --input: var(--light-input);
-  --ring: #0f766e66;
+  --ring: #06494a66;
   --chart-1: var(--brand);
   --chart-2: var(--moss);
   --chart-3: var(--gold);
@@ -108,7 +108,7 @@
   --muted: var(--dark-muted);
   --accent: var(--dark-hover);
   --input: var(--dark-input);
-  --ring: #5ed5be66;
+  --ring: #53cbb266;
 }
 
 /* Keep every register's search and filter controls within the member-list bounds. */

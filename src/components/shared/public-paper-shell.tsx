@@ -20,9 +20,9 @@ export function PublicPaperShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-line print:hidden">
         <div className="public-page-container flex flex-wrap items-center justify-between gap-4 py-7">
           <span className="flex items-center gap-2.5">
-            <BrandLogo variant="mark" emblemClassName="size-8 dark:brightness-0 dark:invert" />
+            <BrandLogo wordmarkClassName="h-9 w-auto" />
             <span className="text-xs uppercase tracking-wider text-ink-faint">
-              BelivrHQ church management
+              Church management
             </span>
           </span>
           <span className="flex items-center gap-4 text-sm">

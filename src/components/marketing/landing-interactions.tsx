@@ -2,11 +2,10 @@
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { BRAND_NAME } from "@/lib/brand/identity";
+import { BrandLogo } from "@/components/shared/brand-logo";
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
@@ -294,15 +293,7 @@ export function MarketingNavigation({ paper = false }: { paper?: boolean }) {
     <header data-public-header className={`${styles.header}${paper ? ` ${styles.paperHeader}` : ""}`}>
       <nav className={styles.navigation} aria-label="Main navigation">
         <Link href="/" className={styles.brand} aria-label="BelivrHQ home">
-          <Image
-            src="/brand/belivrhq-emblem.png"
-            alt=""
-            width={36}
-            height={36}
-            priority
-          />
-          {BRAND_NAME}
-          <span className={styles.brandDot} />
+          <BrandLogo priority wordmarkClassName="h-10 w-auto" />
         </Link>
         <div className={styles.desktopLinks}>
           <Link href="/#product">The platform</Link>
@@ -493,10 +484,7 @@ export function ProductPreview() {
         tabIndex={0}
       >
         <aside className={styles.mockSidebar} aria-hidden="true">
-          <div className={styles.mockLogo}>
-            b<span>hq</span>
-            <span className={styles.mockLogoDot} />
-          </div>
+          <div className={styles.mockLogo}><BrandLogo variant="mark" emblemClassName="size-9" /></div>
           <span className={styles.mockNavActive}>
             <LayoutDashboard size={18} />
           </span>
