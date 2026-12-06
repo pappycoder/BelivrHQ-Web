@@ -58,3 +58,9 @@ The page renders underneath immediately. Skip intro and Escape release it early,
 Ten browser checks passed for light/dark desktop/mobile timing, full-clip playback rate, actual playback, skip/focus restoration, reduced motion, failures/stalls and no-JavaScript entry. TypeScript and scoped ESLint passed. Run `npx playwright test test/browser/home-preloader.e2e.ts` against the standard production browser configuration.
 
 Production verification: the build passed, and 3 production-mode smoke checks passed for actual playback, reduced-motion entry and no-JavaScript access.
+
+### PR merge readiness
+
+The security gate exposed vulnerable archive dependencies. ExcelJS retains its existing archiver API; its unzipper dependency is updated, and archiver-utils resolves patched glob. Modern glob/minimatch ranges use patched versions. Security policy remains fail-closed without new exceptions. The security test command now includes buffered/streaming XLSX round trips and absolute-ignore regression coverage for brace-containing directories. Local unit tests, archive checks and the security gate passed.
+
+Upstream patch references: [glob absolute-ignore fix](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), [minimatch cache fix](https://github.com/advisories/GHSA-3924-r96c-gp9w).
