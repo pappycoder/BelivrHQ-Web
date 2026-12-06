@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { loadBrowserExcelJS } from "../browser-excel";
 import type { CellValue } from "exceljs";
 const MAX_ROWS = 10000;
 const MAX_COLUMNS = 100;
@@ -68,7 +69,7 @@ self.onmessage = async (event: MessageEvent<{ buffer: ArrayBuffer; csv: boolean 
     if (csv) rows = csvRows(new TextDecoder().decode(buffer).replace(/^\uFEFF/, ""));
     else {
       validateArchive(buffer);
-      const { default: ExcelJS } = await import("exceljs");
+      const ExcelJS = await loadBrowserExcelJS();
       const workbook = new ExcelJS.Workbook();
       await workbook.xlsx.load(buffer);
       const sheet = workbook.worksheets[0];
