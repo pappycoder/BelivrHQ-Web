@@ -21,13 +21,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       <div className={styles.shell} data-paper-root data-auth-shell data-public-page="account">
         <aside className={styles.story}>
           <Link href="/" aria-label="BelivrHQ home" className={styles.brand}>
-            <BrandLogo
-              variant="mark"
-              emblemClassName="size-9 dark:brightness-0 dark:invert"
-            />
-            <span>
-              BelivrHQ<span className={styles.brandDot}>.</span>
-            </span>
+            <BrandLogo priority wordmarkClassName="h-12 w-auto" />
           </Link>
           <div className={styles.storyContent}>
             <div className={styles.eyebrow}>

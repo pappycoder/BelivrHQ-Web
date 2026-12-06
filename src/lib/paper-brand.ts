@@ -19,7 +19,7 @@ export type PaperBrandPreset = {
 };
 
 export const PAPER_BRAND_PRESETS: PaperBrandPreset[] = [
-  { id: "teal", name: "Teal", light: "#0f766e", dark: "#5ed5be", softLight: "#d8eae7", softDark: "#163a37" },
+  { id: "teal", name: "Teal", light: "#06494a", dark: "#53cbb2", softLight: "#d8eae7", softDark: "#163a37" },
   { id: "terracotta", name: "Terracotta", light: "#c2542d", dark: "#e07a52", softLight: "#f0dcd2", softDark: "#3a241b" },
   { id: "moss", name: "Moss", light: "#4c5f3d", dark: "#8ba173", softLight: "#dfe6d5", softDark: "#26301d" },
   { id: "gold", name: "Gold", light: "#a97e26", dark: "#d8b26a", softLight: "#f2e6c8", softDark: "#342a17" },

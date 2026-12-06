@@ -1,9 +1,8 @@
-import { BRAND_NAME } from "@/lib/brand/identity";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { LEGAL_COMPANY } from "@/lib/legal/company";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
 import { SubscriptionStartingPrice } from "@/components/billing/subscription-currency";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -485,14 +484,7 @@ export function LandingPage() {
         <div className={styles.footerTop}>
           <div className={styles.footerIdentity}>
             <Link href="/" className={styles.brand} aria-label="BelivrHQ home">
-              <Image
-                src="/brand/belivrhq-emblem.png"
-                alt=""
-                width={32}
-                height={32}
-              />
-              {BRAND_NAME}
-              <span className={styles.brandDot} />
+              <BrandLogo wordmarkClassName="h-11 w-auto" />
             </Link>
             <p>
               A thoughtful home for the work

@@ -178,7 +178,7 @@ export function AppInstallBanner() {
   if (!visible) return null;
   return <div ref={dock} data-app-install-dock className="fixed inset-x-0 z-30 bg-background px-4 py-3 md:left-[84px] md:px-8" style={{ bottom: "max(var(--app-install-base, 0px), env(safe-area-inset-bottom, 0px))" }}>
     <section aria-label="Install BelivrHQ" className="mx-auto flex w-full max-w-lg items-center gap-2 rounded-2xl border border-line bg-card p-3 shadow-xl sm:gap-3 sm:px-4">
-      <span className="hidden size-9 shrink-0 place-items-center rounded-lg bg-ink dark:bg-paper dark:ring-1 dark:ring-line sm:grid"><BrandLogo variant="mark" emblemClassName="size-6 brightness-0 invert" /></span>
+      <span className="hidden size-9 shrink-0 place-items-center rounded-lg bg-ink dark:bg-paper dark:ring-1 dark:ring-line sm:grid"><BrandLogo variant="mark" tone="light" emblemClassName="size-6" /></span>
       <div className="min-w-0 flex-1">
         <h2 className="text-sm font-semibold text-ink">Install BelivrHQ</h2>
         <p className="mt-0.5 hidden text-xs text-ink-soft sm:block">Phone or desktop.</p>

@@ -4,11 +4,11 @@
   "widgetId": "1k59fptu4",
   "name": "BelivrHQ Support",
   "colors": {
-    "header": "#173D3E",
+    "header": "#06494A",
     "headerText": "#FFFFFF",
-    "agentMessage": "#F1F5E9",
-    "agentText": "#183B40",
-    "visitorMessage": "#173D3E",
+    "agentMessage": "#F7F3EB",
+    "agentText": "#06494A",
+    "visitorMessage": "#06494A",
     "visitorText": "#FFFFFF"
   },
   "onlineWelcome": "Welcome to BelivrHQ Support. How can we help you today?",

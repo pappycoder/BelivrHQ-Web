@@ -612,7 +612,7 @@ export function Sidebar() {
     <div className="flex min-h-0 flex-1">
       <nav aria-label="Workspace areas" className="workspace-area-rail hidden md:flex">
         <Link href="/home" aria-label="BelivrHQ home" className="workspace-brand-mark" onClick={close}>
-          <BrandLogo variant="mark" emblemClassName="!size-8 brightness-0 invert" />
+          <BrandLogo variant="mark" tone="light" emblemClassName="!size-8" />
         </Link>
         <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-3">{areas.map(entry => areaLink(entry, true))}</div>
         <div className="flex flex-col items-center gap-2 border-t border-white/10 py-3">

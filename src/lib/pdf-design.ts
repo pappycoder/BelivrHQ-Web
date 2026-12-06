@@ -4,9 +4,9 @@ import type { ExportBranding, ExportLogo } from "./export-branding";
 
 /** Print colors stay consistent regardless of the app's active theme. */
 export const PDF_COLORS = {
-  navy: "#173D3E",
+  navy: "#06494A",
   blue: "#526F4A",
-  ink: "#183B40",
+  ink: "#06494A",
   muted: "#586D61",
   line: "#D3DED2",
   soft: "#F1F5E9",
@@ -70,7 +70,7 @@ export function drawPdfHeader(doc: jsPDF, logo: string, label = "REPORT", brandi
   const width = doc.internal.pageSize.getWidth();
   doc.setFillColor(PDF_COLORS.navy);
   doc.rect(0, 0, width, 25, "F");
-  doc.setFillColor("#D6ED97");
+  doc.setFillColor("#53CBB2");
   doc.rect(0, 25, width, 1.2, "F");
   if (branding?.churchName) {
     let textX = 14;
@@ -93,10 +93,10 @@ export function drawPdfHeader(doc: jsPDF, logo: string, label = "REPORT", brandi
     doc.text(lines.slice(0, 2), textX, lines.length > 1 ? 10 : 13, { lineHeightFactor: 1.2 });
     doc.setFont(PDF_FONT, "normal");
     doc.setFontSize(6);
-    doc.setTextColor("#D6ED97");
+    doc.setTextColor("#53CBB2");
     doc.text("Powered by BelivrHQ", textX, 21);
   } else {
-    doc.addImage(logo, "PNG", 14, 1, 42, 23);
+    doc.addImage(logo, "PNG", 14, 7.7, 46, 10.45);
   }
   doc.setFont(PDF_FONT, "bold");
   doc.setFontSize(8);

@@ -1,72 +1,61 @@
 "use client";
 
 import { BRAND_NAME } from "@/lib/brand/identity";
-
-import * as React from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export const BELIVRHQ_NAME = BRAND_NAME;
-
-// Transparent, background-keyed derivatives of the official brand PNGs
-// (masters in public/brand/belivrhq-{logo,logoname-light,logoname-dark}.png).
-// Naming defaults matching the designer's palette:
-//   - EMBLEM_SRC      : navy emblem alone (variant="mark")
-//   - LOCKUP_NAVY     : navy emblem + wordmark, for light surfaces (tone="default")
-//   - LOCKUP_LIGHT    : light emblem + wordmark, for dark surfaces (tone="light")
-const EMBLEM_SRC = "/brand/belivrhq-emblem.png";
-const LOCKUP_NAVY = "/brand/belivrhq-lockup-navy.png";
-const LOCKUP_LIGHT = "/brand/belivrhq-lockup-light.png";
-
 interface BrandLogoProps {
   variant?: "full" | "mark";
-  /** "light" uses the light-on-dark lockup (light surfaces default / dark surfaces light). */
-  tone?: "default" | "light";
+  /** Auto follows the saved app theme; light is reversed artwork for fixed dark surfaces. */
+  tone?: "auto" | "default" | "light";
   className?: string;
-  /** Size hook. For "mark": square (`h-8 w-8`). For "full" lockup: a height class (`h-8`); width is auto. */
   emblemClassName?: string;
-  /**
-   * Retained for API compatibility. The lockup PNG bakes the wordmark in, so
-   * this has no visual effect on a full lockup; it only matters if you later
-   * switch to a wordmark-rendered variant.
-   */
   wordmarkClassName?: string;
+  priority?: boolean;
 }
 
-/**
- * Single source of truth for the BelivrHQ brand. Renders the official
- * transparent lockup / emblem PNGs so the brand sits cleanly on any surface.
- */
+/** Approved outlined wordmark and structural symbol. Never recolour with CSS filters. */
 export function BrandLogo({
   variant = "full",
-  tone = "default",
+  tone = "auto",
   className,
   emblemClassName,
+  wordmarkClassName,
+  priority = false,
 }: BrandLogoProps) {
-  if (variant === "mark") {
-    return (
-      <span className={cn("inline-flex items-center select-none", className)}>
-        <Image
-          src={EMBLEM_SRC}
-          alt={BELIVRHQ_NAME}
-          width={512}
-          height={512}
-          className={cn("h-14 w-14 shrink-0", emblemClassName)}
-        />
-      </span>
-    );
-  }
-
-  const src = tone === "light" ? LOCKUP_LIGHT : LOCKUP_NAVY;
+  const mark = variant === "mark";
+  const asset = mark ? "symbol" : "wordmark";
+  const sizing = cn(
+    mark ? "size-9" : "h-10 w-auto",
+    emblemClassName,
+    !mark && wordmarkClassName,
+  );
+  const render = (selected: "navy" | "light", visibility?: string) => (
+    <Image
+      src={`/brand/belivrhq-${asset}-${selected}.svg`}
+      alt={BRAND_NAME}
+      width={mark ? 460 : 916}
+      height={mark ? 542 : 245}
+      unoptimized
+      priority={priority}
+      className={cn("shrink-0 object-contain", sizing, visibility)}
+    />
+  );
   return (
-    <span className={cn("inline-flex items-center select-none", className)}>
-      <Image
-        src={src}
-        alt={BELIVRHQ_NAME}
-        width={932}
-        height={512}
-        className={cn("h-14 w-auto shrink-0", emblemClassName)}
-      />
+    <span
+      data-brand-logo={variant}
+      data-brand-tone={tone}
+      className={cn("inline-flex shrink-0 items-center select-none", className)}
+    >
+      {tone === "auto" ? (
+        <>
+          {render("navy", "block dark:hidden")}
+          {render("light", "hidden dark:block")}
+        </>
+      ) : (
+        render(tone === "light" ? "light" : "navy")
+      )}
     </span>
   );
 }
