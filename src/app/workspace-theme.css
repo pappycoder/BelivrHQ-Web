@@ -7,7 +7,7 @@
   --card-foreground: #182d30;
   --popover: #ffffff;
   --popover-foreground: #182d30;
-  --primary: #0f766e;
+  --primary: #06494a;
   --primary-foreground: #ffffff;
   --secondary: #edf2f2;
   --secondary-foreground: #29474a;
@@ -17,13 +17,13 @@
   --accent-foreground: #0b625b;
   --border: #dfe8e8;
   --input: #cbd9da;
-  --ring: #0f766e;
-  --workspace-accent: #0f766e;
+  --ring: #06494a;
+  --workspace-accent: #06494a;
   --workspace-accent-foreground: #ffffff;
-  --workspace-accent-readable: #0f766e;
-  --workspace-accent-border: #0f766e;
-  --workspace-focus: #0f766e;
-  --chart-1: #0f766e;
+  --workspace-accent-readable: #06494a;
+  --workspace-accent-border: #06494a;
+  --workspace-focus: #06494a;
+  --chart-1: #06494a;
   --chart-2: #5788ba;
   --chart-3: #9580bc;
   --chart-4: #b77d28;
@@ -31,14 +31,25 @@
   --chart-6: #c47767;
   --sidebar: var(--light-surface);
   --sidebar-foreground: #425d60;
-  --sidebar-primary: #0f766e;
+  --sidebar-primary: #06494a;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #e7f3f0;
   --sidebar-accent-foreground: #0b625b;
   --sidebar-border: #dfe8e8;
-  --sidebar-ring: #0f766e;
+  --sidebar-ring: #06494a;
   --workspace-rail: #103e3d;
   --workspace-shadow: 0 2px 8px #183b4004, 0 12px 30px #183b4003;
+}
+:root.dark:has([data-workspace-root], [data-workspace-shell]) {
+  /* A deeper neutral foundation for the workspace and its portalled controls. */
+  --dark-canvas: #0b0b0b;
+  --dark-surface: #151515;
+  --dark-popover: #1c1c1c;
+  --dark-raised: #181818;
+  --dark-muted: #1e1e1e;
+  --dark-hover: #262626;
+  --dark-border: #2c2c2c;
+  --dark-input: #3b3b3b;
 }
 :root.dark:has([data-workspace-root]) {
   --background: var(--dark-canvas);
@@ -47,7 +58,7 @@
   --card-foreground: var(--dark-ink);
   --popover: var(--dark-popover);
   --popover-foreground: var(--dark-ink);
-  --primary: #5ed5be;
+  --primary: #53cbb2;
   --primary-foreground: #092f2b;
   --secondary: var(--dark-raised);
   --secondary-foreground: var(--dark-ink);
@@ -57,13 +68,13 @@
   --accent-foreground: var(--dark-ink);
   --border: var(--dark-border);
   --input: var(--dark-input);
-  --ring: #5ed5be;
-  --workspace-accent: #5ed5be;
+  --ring: #53cbb2;
+  --workspace-accent: #53cbb2;
   --workspace-accent-foreground: #092f2b;
   --workspace-accent-readable: #86e6d2;
-  --workspace-accent-border: #5ed5be;
-  --workspace-focus: #5ed5be;
-  --chart-1: #5ed5be;
+  --workspace-accent-border: #53cbb2;
+  --workspace-focus: #53cbb2;
+  --chart-1: #53cbb2;
   --chart-2: #85add7;
   --chart-3: #b09ad3;
   --chart-4: #dbb470;
@@ -71,19 +82,19 @@
   --chart-6: #e2a190;
   --sidebar: var(--dark-surface);
   --sidebar-foreground: var(--dark-secondary);
-  --sidebar-primary: #5ed5be;
+  --sidebar-primary: #53cbb2;
   --sidebar-primary-foreground: #092f2b;
   --sidebar-accent: var(--dark-hover);
   --sidebar-accent-foreground: var(--dark-ink);
   --sidebar-border: var(--dark-border);
-  --sidebar-ring: #5ed5be;
+  --sidebar-ring: #53cbb2;
   --workspace-rail: var(--dark-canvas);
   --workspace-shadow: 0 2px 8px #00000008;
 }
 
 /* Shell: a quiet contextual panel beside a distinctive, permanent area rail. */
 .workspace-area-rail { width: 4.5rem; flex-shrink: 0; flex-direction: column; align-items: center; background: var(--workspace-rail); color: #d1e7e3; }
-.workspace-brand-mark { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 1rem auto .5rem; border: 1px solid #ffffff25; border-radius: .9rem; background: #ffffff08; }
+.workspace-brand-mark { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 1rem auto .5rem; background: transparent; }
 .workspace-area-link { outline-offset: 3px; transition: background-color 180ms, color 180ms; }
 .workspace-area-link-compact { width: 3.5rem; min-height: 3.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; margin-inline: .5rem; border-radius: .8rem; font-size: .625rem; line-height: 1.15; font-weight: 500; }
 .workspace-area-link-compact:hover { background: #ffffff0d; color: #ffffff; }
@@ -177,7 +188,7 @@
 .workspace-welcome-art span:nth-child(2) { inset: 2rem; background: color-mix(in srgb, var(--primary) 4%, transparent); }
 .workspace-welcome-art span:nth-child(3) { inset: 4rem; background: color-mix(in srgb, var(--primary) 6%, transparent); }
 .workspace-task { box-shadow: var(--workspace-shadow); transition: border-color 180ms, box-shadow 180ms; }
-.workspace-task:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: 0 4px 16px #0f766e0a; }
+.workspace-task:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: 0 4px 16px #06494a0a; }
 @media (max-width: 1023px) { .workspace-welcome-art { opacity: .2; right: -10rem; } }
 
 /* Long record editors have their own focused canvas without changing routes. */

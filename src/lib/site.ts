@@ -3,7 +3,7 @@ export const SITE_NAME = BRAND_NAME;
 export const SITE_DESCRIPTION =
   "Bring your church’s people, attendance, giving and branches together. BelivrHQ makes room for more ministry, with plans from $10 USD per month.";
 export const SITE_TITLE = "BelivrHQ: A little less admin. A lot more ministry.";
-export const BRAND_COLOR = "#183b40";
+export const BRAND_COLOR = "#06494a";
 
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();

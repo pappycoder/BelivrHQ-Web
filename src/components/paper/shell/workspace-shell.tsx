@@ -44,6 +44,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     <InspectorProvider>
       <div
         data-paper-root
+        data-workspace-shell
         className="grain-overlay min-h-dvh bg-background text-foreground"
       >
         <NavRail onOpenSearch={() => setSearchOpen(true)} areas={areas} />

@@ -1,3 +1,4 @@
+import { loadBrowserExcelJS } from "./browser-excel";
 import { addDesignedSheet, initializeWorkbook, type ExcelSheet } from "./excel-design";
 import { loadExportLogo, type ExportBranding } from "./export-branding";
 export interface ExportColumn {
@@ -169,7 +170,7 @@ export async function exportPDF(
 }
 
 export async function createExcelWorkbook(sheets: ExcelSheet[], options: { branding?: ExportBranding } = {}) {
-  const ExcelJS = await import("exceljs");
+  const ExcelJS = await loadBrowserExcelJS();
   const workbook = new ExcelJS.Workbook();
   initializeWorkbook(workbook);
   workbook.company = options.branding?.churchName || "BelivrHQ";

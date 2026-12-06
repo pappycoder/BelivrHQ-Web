@@ -1,3 +1,15 @@
+- **2026-12-06 — Branding PR merge readiness.** Patch vulnerable glob/minimatch resolutions and the ExcelJS unzipper dependency without weakening the security gate. Keep the legacy archiver stream contract and verify buffered/streaming XLSX round trips plus absolute-ignore handling for brace-containing directories.
+
+- **2026-12-06 — Three-second home intro.** Public `/` renders the selected local brand reveal in a full-screen, theme-matched intro. Fit the complete clip into a maximum three-second client interval; preserve Skip/Escape, focus/scroll restoration, reduced-motion bypass and bounded media/no-JS fallbacks. Other routes retain their ordinary entry behaviour.
+
+- **2026-12-06 — Slightly brighter light theme.** Lighten workspace canvas washes and pinned surfaces while retaining readable panel boundaries, saved brand accents, light/dark logos and reduced-transparency/print handling.
+
+- **2026-12-06 — Deeper workspace dark mode.** Darken workspace-only neutral foundations and glass canvas/panels while retaining text contrast, saved brand accents, standalone logos, reduced-transparency/forced-colour fallbacks and white print surfaces.
+
+- **2026-12-06 — Theme-aware brand follow-up.** Remove surrounding workspace logo tiles. Use full-colour structural artwork in light theme and reversed artwork in dark theme; retain reversed art on the older fixed-dark rail.
+
+- **2026-12-06 — Selected Prayer + Church branding.** Use the supplied kit masters and local `selection.json`; wordmark for full identity, structural B for compact navigation/icons, full colour on light surfaces and reversed white/mint on dark surfaces. Regenerate runtime derivatives locally with `npm run brand:generate`; preserve custom workspace accents and tenant-owned export branding. See docs/BRANDING.md.
+
 - **2026-12-04 — Publish verified retirement cleanup to staging.** Operator authorizes committing and pushing cleanup in both repositories, monitoring CI and correcting failures. Keep main unmerged. Preserve deployed live data/settings and encrypted legacy archives; staging release follows existing CI/promotion/smoke gates. No database refresh, paid resource or worker activation.
 
 - **2026-12-04 — Legacy retirement completed by operator.** Operator confirms deletion of legacy Supabase and both legacy Vercel projects. External verification finds both Supabase hostnames absent, all four legacy Vercel aliases return DEPLOYMENT_NOT_FOUND, and both primary project IDs plus read-only live/staging DB connections remain available. Legacy workspace API still returns 403, so provider inventory deletion is operator-confirmed rather than independently authenticated. Retain verified encrypted legacy backup and separate key. Normal data-copy CLI accepts live-to-staging only and no longer needs legacy credentials. Preserve live/staging data, deployed configuration and canonical environment files. No hosted writes, paid resources or CI triggered.
