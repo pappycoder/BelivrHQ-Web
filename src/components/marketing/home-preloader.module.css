@@ -8,12 +8,13 @@
   z-index: 10000;
   display: grid;
   place-items: center;
-  background: #f6f1ea;
+  /* Match the decoded video canvas so its edges disappear into the overlay. */
+  background: #f7f3eb;
   color: #06494a;
   animation: fallback-dismiss 0s 3s forwards;
 }
 :global(.dark) .overlay {
-  background: #162021;
+  background: #16221f;
   color: #ffffff;
 }
 .overlay[data-enhanced="true"] {
