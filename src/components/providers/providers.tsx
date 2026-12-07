@@ -1,5 +1,6 @@
 "use client";
 
+import { AcquisitionObserver } from "@/components/privacy/acquisition-observer";
 import { CookiePreferences } from "@/components/privacy/cookie-preferences";
 import { LEGACY_BRAND } from "@/lib/brand/identity";
 import * as React from "react";
@@ -24,7 +25,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AppInstallProvider>
         <AuthProvider>
           <TooltipProvider delayDuration={0}>
-            <SupportChatProvider>{children}<DiscardConfirmationHost /><CookiePreferences /></SupportChatProvider>
+            <SupportChatProvider>{children}<DiscardConfirmationHost /><CookiePreferences /><AcquisitionObserver /></SupportChatProvider>
           </TooltipProvider>
         </AuthProvider>
       </AppInstallProvider>

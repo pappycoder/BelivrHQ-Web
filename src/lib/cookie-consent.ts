@@ -3,7 +3,7 @@ export const COOKIE_CONSENT_KEY = "belivrhq-cookie-preferences";
 export const COOKIE_CONSENT_EVENT = "belivrhq-cookie-preferences-changed";
 export const COOKIE_SETTINGS_EVENT = "belivrhq-cookie-settings";
 export const CONSENT_LIFETIME = 180 * 24 * 60 * 60 * 1000;
-export type CookieChoices = { support: boolean; diagnostics: boolean };
+export type CookieChoices = { support: boolean; diagnostics: boolean; analytics?: boolean };
 export type CookieConsent = CookieChoices & { version: 1; savedAt: number };
 let persistenceFailed = false;
 let volatileConsent: CookieConsent | null = null;
@@ -12,7 +12,7 @@ export function parseConsent(raw: string | null, now = Date.now()): CookieConsen
   try {
     const value = JSON.parse(raw ?? "null");
     if (value?.version !== 1 || typeof value.support !== "boolean" || typeof value.diagnostics !== "boolean" || !Number.isFinite(value.savedAt) || value.savedAt > now || now - value.savedAt >= CONSENT_LIFETIME) return null;
-    return { version: 1, savedAt: value.savedAt, support: value.support, diagnostics: value.diagnostics };
+    return { version: 1, savedAt: value.savedAt, support: value.support, diagnostics: value.diagnostics, analytics: value.analytics === true };
   } catch { return null; }
 }
 export function readConsent(): CookieConsent | null {

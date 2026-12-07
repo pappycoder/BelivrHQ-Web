@@ -1,6 +1,10 @@
 import type { BillingCycle, SubscriptionPlan } from "./billing";
 
 export interface RegisterInput {
+  referralSource?: string;
+  referralOther?: string;
+  attribution?: Partial<Record<"source" | "medium" | "campaign" | "content" | "term", string>> & { consent: true };
+
   termsAccepted?: boolean;
   acceptedTermsVersion?: string;
   email: string;

@@ -97,6 +97,7 @@ test("home intro can be skipped by button or Escape and restores focus", async (
   await publicFixtures(context);
   await freezeIntro(page);
   for (const method of ["button", "escape"]) {
+    if (method === "escape") await page.evaluate(() => sessionStorage.removeItem("belivrhq:home-intro-seen"));
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const skip = page.getByRole("button", { name: "Skip intro" });
     await expect(skip).toBeFocused();
@@ -182,6 +183,7 @@ test("home stays usable when JavaScript is disabled", async ({ browser }) => {
     const page = await context.newPage();
     await publicFixtures(context);
     await page.goto("/");
+    await expect(page.locator("[data-home-preloader]")).toHaveCSS("display", "none");
     await expect(page.locator("[data-home-preloader]")).toBeHidden({
       timeout: 5000,
     });
@@ -221,4 +223,25 @@ test("approved animation actually plays before revealing home", async ({
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0, {
     timeout: 4000,
   });
+});
+
+
+test("repeat homepage visits bypass the intro and its video request", async ({ page, context }) => {
+  await publicFixtures(context);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await context.addInitScript(() => sessionStorage.setItem("belivrhq:home-intro-seen", "1"));
+  const videos: string[] = [];
+  page.on("request", r => { if (r.url().endsWith(".mp4")) videos.push(r.url()); });
+  await page.goto("/");
+  await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(videos).toEqual([]);
+});
+
+test("blocked session storage bypasses the intro", async ({ page, context }) => {
+  await publicFixtures(context);
+  await context.addInitScript(() => Object.defineProperty(window, "sessionStorage", { get() { throw new Error("blocked"); } }));
+  await page.goto("/");
+  await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
+  await expect(page.locator("[data-home-content]")).not.toHaveAttribute("inert", "");
 });

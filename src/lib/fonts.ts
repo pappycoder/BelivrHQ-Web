@@ -17,6 +17,7 @@ export const fraunces = localFont({
 });
 
 export const interTight = localFont({
+  preload: false,
   src: "../assets/fonts/inter-tight-variable.woff2",
   weight: "100 900",
   style: "normal",
