@@ -240,6 +240,8 @@ export function FieldFeedback() {
       if (!edit.inserted && !edit.removed) return;
       const styles = getComputedStyle(control),
         rect = control.getBoundingClientRect();
+      // Autofill can use a different painted colour from the browser's `color`.
+      const textColor = styles.webkitTextFillColor || styles.color;
       if (!rect.width || !rect.height) return;
       const password =
         control instanceof HTMLInputElement && control.type === "password";
@@ -264,7 +266,7 @@ export function FieldFeedback() {
         borderColor: "transparent",
         borderWidth: styles.borderWidth,
         padding: styles.padding,
-        color: styles.color,
+        color: textColor,
         font: styles.font,
         letterSpacing: styles.letterSpacing,
         textAlign: styles.textAlign,
@@ -330,7 +332,7 @@ export function FieldFeedback() {
         exit.textContent = display(edit.removed);
         Object.assign(exit.style, {
           position: "relative",
-          color: styles.color,
+          color: textColor,
         });
         ghost.append(exit, document.createTextNode(display(edit.suffix)));
         clip.append(ghost);
@@ -345,7 +347,7 @@ export function FieldFeedback() {
         );
       }
       document.body.append(layer);
-      control.style.setProperty("--field-caret-color", styles.color);
+      control.style.setProperty("--field-caret-color", textColor);
       control.dataset.fieldAnimating = "true";
       let active = true;
       const timeout = window.setTimeout(() => clear(), 180);
