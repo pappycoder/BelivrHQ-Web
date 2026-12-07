@@ -1,3 +1,5 @@
+- **2026-12-07 — No-JavaScript intro fallback.** Hide the home intro explicitly through a head noscript style rather than depending on WebKit running a delayed zero-duration CSS animation. Retain the bounded JavaScript animation, reduced-motion and repeat-session behaviour. Require immediate display:none in the disabled-JavaScript browser regression.
+
 - **2026-12-06 — Launch readiness items 2–8: optional referral plus independently consented first-party acquisition, public support@belivrhq.com contact paths, once-per-tab intro with a pre-hydration deadline, reduced font preloading, explicit Chromium/WebKit customer-journey gates and local mobile profiling. Preserve legal acceptance and verified billing semantics; no production deployment. Backend owns acquisition tables; admin only reads them.**
 
 - **2026-12-06 — Narrow public pages and clean intro exit.** Landing and legal pages use an 80% content frame with aligned navigation/footer from 1024px; retain existing mobile gutters and full-width print layout. Suppress only the intro's programmatically focused heading outline; keep focus restoration and visible keyboard outlines on interactive controls.

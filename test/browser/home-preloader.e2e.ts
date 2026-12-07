@@ -183,6 +183,7 @@ test("home stays usable when JavaScript is disabled", async ({ browser }) => {
     const page = await context.newPage();
     await publicFixtures(context);
     await page.goto("/");
+    await expect(page.locator("[data-home-preloader]")).toHaveCSS("display", "none");
     await expect(page.locator("[data-home-preloader]")).toBeHidden({
       timeout: 5000,
     });
