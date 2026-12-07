@@ -79,6 +79,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
     "@eslint/eslintrc": "^3.3.7",
     "@playwright/test": "^1.64.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -93,7 +94,7 @@
     "fake-indexeddb": "^6.2.8",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
-    "typescript": "^5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^4.1.12",
     "js-yaml": "^4.3.2",
     "axe-core": "4.13.0"
