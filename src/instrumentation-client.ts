@@ -1,8 +1,11 @@
 import { hasConsent, subscribeConsent } from "@/lib/cookie-consent";
 import { redactTelemetry } from "@/lib/telemetry-privacy";
-import * as Sentry from "@sentry/nextjs";
+import type * as SentryTypes from "@sentry/nextjs";
+type SentrySdk = typeof import("@sentry/nextjs");
+let sdk: SentrySdk | undefined;
+let loading: Promise<void> | undefined;
 
-let client: ReturnType<typeof Sentry.init>;
+let client: ReturnType<SentrySdk["init"]>;
 
 export function register() {
   if (!hasConsent("diagnostics")) {
@@ -10,6 +13,17 @@ export function register() {
     return;
   }
   if (client || !process.env.NEXT_PUBLIC_SENTRY_DSN) return;
+  // Optional diagnostics must not download their SDK on every public visit.
+  // Recheck consent after import to handle withdrawal while it is loading.
+  if (!sdk) {
+    loading ??= import("@sentry/nextjs").then(value => {
+      sdk = value;
+      loading = undefined;
+      register();
+    }).catch(() => { loading = undefined; });
+    return;
+  }
+  const Sentry = sdk;
   client = Sentry.init({
     dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
     // Only capture in production (or when explicitly enabled) — dev stays quiet,
@@ -48,8 +62,8 @@ export function register() {
 }
 
 // Instrument client-side route navigations as Sentry spans/transactions.
-export const onRouterTransitionStart: typeof Sentry.captureRouterTransitionStart = (...args) => {
-  if (hasConsent("diagnostics")) Sentry.captureRouterTransitionStart(...args);
+export const onRouterTransitionStart: typeof SentryTypes.captureRouterTransitionStart = (...args) => {
+  if (hasConsent("diagnostics") && sdk) sdk.captureRouterTransitionStart(...args);
 };
 
 // Next.js executes this module directly; it does not invoke a client register export.

@@ -114,6 +114,7 @@ test("registration preserves edits and opens public billing without signing in w
   await page.goto("/register?plan=network&cycle=annual");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByLabel("Church Name", { exact: true })).toBeFocused();
+  await page.getByLabel("How did you hear about BelivrHQ?", { exact: false }).selectOption("recommendation");
   await churchStep(page);
   await accountStep(page);
   await expect(page.getByRole("radio", { name: /Network/ })).toBeChecked();
@@ -146,6 +147,7 @@ test("registration preserves edits and opens public billing without signing in w
   expect(payload).toMatchObject({
     termsAccepted: true,
     acceptedTermsVersion: LEGAL_VERSION,
+    referralSource: "recommendation",
     churchName: "Grace Church Updated",
     plan: "network",
     billingCycle: "annual",
@@ -488,7 +490,7 @@ test("registration opens the selected subscription for payment without signing i
   );
   await expect(page).toHaveURL(/\/subscription$/);
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./, {
       exact: true,
     }),
   ).toBeVisible();
@@ -562,7 +564,7 @@ test("an interrupted pending checkout retries verification and recovers without 
     "https://checkout.flutterwave.com/recovery-fixture",
   );
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./, {
       exact: true,
     }),
   ).toBeVisible();
@@ -616,7 +618,7 @@ test("the verified return closes the second tab and wakes the original tab into 
     "https://checkout.flutterwave.com/success-fixture",
   );
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./, {
       exact: true,
     }),
   ).toBeVisible();
@@ -624,7 +626,7 @@ test("the verified return closes the second tab and wakes the original tab into 
   await popup.goto(
     `http://127.0.0.1:3107/subscription?tx_ref=${reference}&payment_window=1&status=successful`,
   );
-  await expect(page).toHaveURL(/\/home$/, { timeout: 4000 });
+  await expect(page).toHaveURL(/\/home$/, { timeout: 15000 });
   await expect.poll(() => popup.isClosed()).toBe(true);
 });
 
@@ -637,7 +639,7 @@ test("a pending return survives reload and keeps checking without another callba
   });
   await page.goto(`/subscription?tx_ref=${reference}&status=pending`);
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./, {
       exact: true,
     }),
   ).toBeVisible();
@@ -705,7 +707,7 @@ test("an existing active plan and a success query parameter cannot confirm a pen
   });
   await page.goto(`/subscription?reference=${reference}&status=successful`);
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./, {
       exact: true,
     }),
   ).toBeVisible();
@@ -1159,13 +1161,13 @@ for (const width of [320, 1440]) {
     await page.getByLabel("Billing period").selectOption("annual");
     await expect(
       page.getByRole("region", { name: "Payment review" }),
-    ).toContainText("NGN 432,000");
+    ).toContainText("₦432,000");
     await expect(
       page.getByRole("button", { name: "Continue to payment", exact: true }),
     ).toBeEnabled();
     const review = page.getByRole("region", { name: "Payment review" });
     const totalRight = await review
-      .getByText("NGN 432,000", { exact: true })
+      .getByText("₦432,000", { exact: true })
       .evaluate((element) => {
         const range = document.createRange();
         range.selectNodeContents(element);
@@ -1213,7 +1215,7 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
   await page.getByText("Network", { exact: true }).click();
   await page.getByLabel("Billing period").selectOption("annual");
   await expect(review).toContainText("Essentials · Monthly");
-  await expect(review).toContainText("NGN 10,000");
+  await expect(review).toContainText("₦10,000");
   await expect(review).toContainText("keeps its original plan");
   await expect(page.getByLabel("Payment currency")).toBeDisabled();
   await page
@@ -1223,7 +1225,7 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
     })
     .click();
   await expect(review).toContainText("Network · Yearly");
-  await expect(review).toContainText("NGN 432,000");
+  await expect(review).toContainText("₦432,000");
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();

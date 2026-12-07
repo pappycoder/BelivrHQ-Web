@@ -15,9 +15,9 @@ export function auditPerformance(root, dist = ".next") {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, dist, "app-build-manifest.json"), "utf8"));
   const pages = manifest.pages;
   const policies = [
-    { route: "/", entries: ["/layout", "/page"], budget: 360_000 },
-    { route: "/help", entries: ["/layout", "/help/layout", "/help/page"], budget: 440_000 },
-    { route: "/login", entries: ["/layout", "/(auth)/layout", "/(auth)/login/page"], budget: 540_000 },
+    { route: "/", entries: ["/layout", "/page"], budget: 260_000 },
+    { route: "/help", entries: ["/layout", "/help/layout", "/help/page"], budget: 340_000 },
+    { route: "/login", entries: ["/layout", "/(auth)/layout", "/(auth)/login/page"], budget: 450_000 },
   ];
   const bundles = policies.map(({ route, entries, budget }) => {
     if (entries.some(entry => !Array.isArray(pages?.[entry]) || !pages[entry].length)) throw new Error(`Missing built entries for ${route}; run a production build first.`);

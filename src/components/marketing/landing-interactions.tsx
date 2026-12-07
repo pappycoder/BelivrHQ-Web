@@ -1,4 +1,6 @@
 "use client";
+import { SUPPORT_EMAIL, supportEmailLink } from "@/lib/support";
+import { observeAcquisition } from "@/lib/acquisition";
 
 import { collectionLabel } from "@/lib/collection-label";
 
@@ -800,7 +802,7 @@ export function PricingSection() {
               {plan.id === "enterprise" ? (
                 <p className={styles.dialogFinePrint}>
                   Contact the BelivrHQ team to discuss your needs and agree on a
-                  tailored proposal.
+                  tailored proposal. <a className={styles.primaryButton} href={supportEmailLink("BelivrHQ Enterprise enquiry")} onClick={() => observeAcquisition("enterprise_email_clicked")}>Email {SUPPORT_EMAIL} <ArrowRight size={17} /></a>
                 </p>
               ) : (
                 <>

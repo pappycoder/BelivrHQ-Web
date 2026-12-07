@@ -1,4 +1,5 @@
 "use client";
+import { observeAcquisition } from "@/lib/acquisition";
 
 import { PaymentStateCard } from "@/components/billing/payment-state-card";
 
@@ -444,6 +445,7 @@ export default function SubscriptionPage() {
       preparingWindow.current = true;
     }
     checkoutWindow.current.focus();
+    observeAcquisition("checkout_started");
     checkout.mutate();
   }
   function checkPayment(ref: string) {

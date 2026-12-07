@@ -109,9 +109,9 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run build
-      - run: npx playwright test test/browser/security-headers.e2e.ts test/browser/read-only-access.e2e.ts test/browser/offline-hidden.e2e.ts
+      - run: npx playwright test --config playwright.launch.config.ts
 
   checks:
     name: Required web checks

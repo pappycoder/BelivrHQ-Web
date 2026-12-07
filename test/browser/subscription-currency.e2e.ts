@@ -155,12 +155,13 @@ test("marketing converts whole totals and registration retains the chosen curren
     .filter({
       has: page.getByRole("heading", { name: "Essentials", exact: true }),
     });
-  await expect(card.getByText("NGN 15,002", { exact: true })).toBeVisible();
+  await expect(card.getByText("₦15,002", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Rates by ExchangeRate-API" }),
   ).toBeVisible();
   await page.getByRole("button", { name: /Yearly Save 10%/ }).click();
-  await expect(card.getByText("NGN 162,012", { exact: true })).toBeVisible();
+  await expect(card.locator("strong").getByText("₦162,012", { exact: true })).toHaveCount(1);
+  await expect(card.locator("strong").getByText("₦162,012", { exact: true })).toBeVisible();
   await page
     .getByRole("button", { name: "Explore Essentials plan", exact: true })
     .click();
@@ -184,9 +185,9 @@ test("marketing converts whole totals and registration retains the chosen curren
   await expect(
     page.getByLabel("Subscription currency", { exact: true }),
   ).toHaveValue("NGN");
-  await expect(page.getByRole("radio", { name: /Essentials NGN 162,012/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /Essentials ₦162,012/ })).toBeChecked();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByText("NGN 162,012", { exact: true })).toBeVisible();
+  await expect(page.getByText("₦162,012", { exact: true })).toBeVisible();
   await expect(page.getByLabel("Subscription currency", { exact: true })).toHaveValue("NGN");
   await expect(page.getByRole("link", { name: "Rates by ExchangeRate-API" })).toBeVisible();
 });
@@ -200,16 +201,16 @@ test("checkout submits the reviewed currency and quote; historical NGN stays NGN
     route.fulfill({ body: "Mock checkout" }),
   );
   await page.goto("/subscription");
-  await expect(page.getByText("USD 10 due", { exact: true })).toBeVisible();
-  await expect(page.getByText("NGN 10,000", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^\$10\s+due$/)).toBeVisible();
+  await expect(page.getByText("₦10,000", { exact: true })).toBeVisible();
   await page
     .getByLabel("Subscription currency", { exact: true })
     .selectOption("NGN");
   await expect(
     page.getByLabel("Payment currency", { exact: true }),
   ).toHaveValue("NGN");
-  await expect(page.getByText("NGN 15,002 due", { exact: true })).toBeVisible();
-  await expect(page.getByText("NGN 10,000", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^₦15,002\s+due$/)).toBeVisible();
+  await expect(page.getByText("₦10,000", { exact: true })).toBeVisible();
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
   const popup = await popupPromise;
@@ -236,7 +237,7 @@ test("an NGN-only merchant clearly quotes NGN while displaying USD", async ({
   await expect(
     page.getByLabel("Payment currency", { exact: true }),
   ).toHaveValue("NGN");
-  await expect(page.getByText("NGN 15,002 due", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^₦15,002\s+due$/)).toBeVisible();
   await expect(page.getByText(/This provider will charge NGN/)).toBeVisible();
   await context.route("https://checkout.flutterwave.com/**", (route) =>
     route.fulfill({ body: "Mock checkout" }),
@@ -275,7 +276,7 @@ test("failed conversions show no invented local price and can return to USD", as
     .filter({
       has: page.getByRole("heading", { name: "Essentials", exact: true }),
     });
-  await expect(card.getByText("USD 10", { exact: true })).toBeVisible();
+  await expect(card.getByText("$10", { exact: true })).toBeVisible();
 });
 
 
@@ -284,7 +285,7 @@ test("converted subscription prices and payment controls fit a phone", async ({ 
   await fixture(context, true);
   await page.goto('/subscription');
   await page.getByLabel('Subscription currency', { exact: true }).selectOption('NGN');
-  await expect(page.getByText('NGN 15,002 due', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^₦15,002\s+due$/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByLabel('Payment currency', { exact: true }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/belivrhq-usd-billing-mobile.png' });
