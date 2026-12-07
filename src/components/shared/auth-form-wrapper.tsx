@@ -1,6 +1,7 @@
 "use client";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
 import Link from "next/link";
+import { SUPPORT_EMAIL, supportEmailLink } from "@/lib/support";
 import { motion } from "motion/react";
 import { BrandLogo } from "@/components/shared/brand-logo";
 
@@ -44,6 +45,7 @@ export function AuthFormWrapper({
       </div>
       {children}
       {footer && <div className="pt-2 text-center text-sm text-muted-foreground">{footer}</div>}
+      <p className="text-center text-sm text-muted-foreground">Need a hand? <a className="underline underline-offset-4" href={supportEmailLink("BelivrHQ account help")}>{SUPPORT_EMAIL}</a></p>
       <LegalNavigation className="justify-center pt-3 text-muted-foreground" />
     </motion.div>
   );

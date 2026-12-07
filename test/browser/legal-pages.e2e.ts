@@ -23,7 +23,8 @@ for (const width of [390, 1440]) for (const [path, title] of documents) {
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     await expect(page.getByRole("article", { name: title })).toContainText("PappyCoder Technologies Limited");
     await expect(page.getByRole("link", { name: "lucasdeekay98@gmail.com", exact: true })).toHaveAttribute("href", "mailto:lucasdeekay98@gmail.com");
-    const anchors = await page.getByRole("navigation", { name: "On this page" }).locator("a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).hash.slice(1)));
+    if (width < 768) await page.locator("summary").filter({ hasText: "On this page" }).click();
+    const anchors = await page.getByRole("navigation", { name: "On this page" }).filter({ visible: true }).locator("a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).hash.slice(1)));
     expect(anchors.length).toBeGreaterThan(10);
     for (const id of anchors) expect(await page.locator(`[id="${id}"]`).count()).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

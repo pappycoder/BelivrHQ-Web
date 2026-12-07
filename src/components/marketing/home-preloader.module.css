@@ -78,3 +78,5 @@
     display: none;
   }
 }
+
+:global(html[data-intro-seen="true"]) .overlay { display:none; }

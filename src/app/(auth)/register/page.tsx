@@ -1,4 +1,5 @@
 "use client";
+import { attribution, REFERRAL_OPTIONS } from "@/lib/acquisition";
 
 import { RequiredIndicator } from "@/components/ui/required-fields";
 import { ValidatedForm } from "@/components/ui/validated-form";
@@ -76,6 +77,8 @@ export default function RegisterPage() {
   const [cycle, setCycle] = React.useState<"monthly" | "annual">("monthly");
   const errorToastId = "registration-form-error";
   const [validationAttempted, setValidationAttempted] = React.useState(false);
+  const [referralSource, setReferralSource] = React.useState("");
+  const [referralOther, setReferralOther] = React.useState("");
   const [termsAccepted, setTermsAccepted] = React.useState(false);
   const [created, setCreated] = React.useState(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
@@ -148,6 +151,9 @@ export default function RegisterPage() {
     }
     try {
       await register.mutateAsync({
+        referralSource: referralSource || undefined,
+        referralOther: referralSource === "other" ? referralOther.trim() || undefined : undefined,
+        attribution: attribution(),
         termsAccepted: true,
         acceptedTermsVersion: LEGAL_VERSION,
         churchName: details.churchName.trim(),
@@ -290,6 +296,14 @@ export default function RegisterPage() {
           >
             {step === 0 && (
               <>
+                <div className="space-y-2">
+                  <label htmlFor="registration-source" className="text-sm font-medium">How did you hear about BelivrHQ? <span className="text-muted-foreground">(optional)</span></label>
+                  <select id="registration-source" className="app-field w-full" value={referralSource} onChange={e => setReferralSource(e.target.value)}>
+                    <option value="">Choose or skip</option>
+                    {REFERRAL_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                  {referralSource === "other" && <><label className="text-sm" htmlFor="registration-source-other">Tell us more (optional)</label><input id="registration-source-other" className="app-field w-full" maxLength={160} value={referralOther} onChange={e => setReferralOther(e.target.value)} /></>}
+                </div>
                 <AuthField
                   label="Church Name"
                   placeholder="e.g. Grace Community Church"

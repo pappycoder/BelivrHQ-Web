@@ -86,6 +86,10 @@ export default function RootLayout({
       )}
       suppressHydrationWarning
     >
+      <head>
+        <noscript><style>{"[data-home-preloader]{display:none!important}"}</style></noscript>
+        <script dangerouslySetInnerHTML={{ __html: "if(location.pathname==='/')document.documentElement.dataset.introStarted=String(performance.now());try{if(sessionStorage.getItem('belivrhq:home-intro-seen'))document.documentElement.dataset.introSeen='true'}catch(e){document.documentElement.dataset.introSeen='true'}" }} />
+      </head>
       <body
         className="min-h-full flex flex-col bg-background text-foreground"
         style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}

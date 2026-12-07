@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useSupportChat } from "./support-chat-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
-import { SUPPORT_NAME } from "@/lib/support";
+import { SUPPORT_EMAIL, supportEmailLink, SUPPORT_NAME } from "@/lib/support";
 
 export function SupportContact({
   presentation = "public",
@@ -42,6 +42,11 @@ export function SupportContact({
           BelivrHQ or report a problem.
         </p>
       </header>
+      <section className="rounded-xl border bg-card p-5 space-y-3">
+        <h2 className="text-xl font-semibold">Email support and enquiries</h2>
+        <p className="text-sm text-muted-foreground">Questions before signing up, Enterprise enquiries, or trouble accessing your account? You can email us without signing in.</p>
+        <a className="font-medium underline underline-offset-4" href={supportEmailLink()}>{SUPPORT_EMAIL}</a>
+      </section>
       <section
         aria-labelledby="chat-title"
         className={

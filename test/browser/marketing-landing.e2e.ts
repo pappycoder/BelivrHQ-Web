@@ -26,11 +26,10 @@ test("landing page remains public after the unauthenticated session check", asyn
   page.on("request", (request) => {
     if (request.url().includes("/api/backend/")) requests.push(request.url());
   });
-  const presence = page.waitForResponse((response) =>
-    response.url().endsWith("/api/session"),
-  );
+  const sessions: string[] = [];
+  page.on("request", request => { if (new URL(request.url()).pathname === "/api/session") sessions.push(request.url()); });
   await page.goto("/");
-  await presence;
+  expect(sessions).toEqual([]);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "A little less admin.",
   );

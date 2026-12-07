@@ -12,6 +12,7 @@ it.each(["server", "edge", "browser"])("enables the transaction privacy hook in 
   if (runtime === "server") await import("../sentry.server.config");
   else if (runtime === "edge") await import("../sentry.edge.config");
   else (await import("../instrumentation-client")).register();
+  await vi.waitFor(() => expect(Sentry.init).toHaveBeenCalled());
   const options = vi.mocked(Sentry.init).mock.calls[0][0]!;
   expect(options.traceLifecycle).toBe("static");
   expect(options.beforeSendTransaction).toBeTypeOf("function");

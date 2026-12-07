@@ -19,7 +19,7 @@ it("starts diagnostics only after opt-in and blocks errors, navigation, replay e
   expect(Sentry.captureRouterTransitionStart).not.toHaveBeenCalled();
   state.allowed = true;
   register(); register();
-  expect(Sentry.init).toHaveBeenCalledTimes(1);
+  await vi.waitFor(() => expect(Sentry.init).toHaveBeenCalledTimes(1));
   expect(Sentry.replayIntegration).toHaveBeenCalledWith({ maskAllText: true, maskAllInputs: true, blockAllMedia: true });
   const options = state.options as { beforeSend: (event: unknown) => unknown; beforeSendTransaction: (event: unknown) => unknown; transport: (options: unknown) => unknown };
   options.transport({});
@@ -38,4 +38,15 @@ it("starts diagnostics only after opt-in and blocks errors, navigation, replay e
   state.allowed = true;
   register();
   expect(Sentry.init).toHaveBeenCalledTimes(2);
+});
+
+it("does not initialize a diagnostics SDK if consent is withdrawn during its lazy load", async () => {
+  vi.resetModules(); state.allowed = false;
+  vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "https://public@ingest.example/1");
+  const Sentry = await import("@sentry/nextjs");
+  const { register } = await import("../instrumentation-client");
+  state.allowed = true; register();
+  state.allowed = false; register();
+  await new Promise(resolve => setTimeout(resolve, 20));
+  expect(Sentry.init).not.toHaveBeenCalled();
 });
