@@ -117,7 +117,7 @@
 }
 .metric dd {
   margin-top: 5px;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
   font-size: 28px;
   font-weight: 600;
   line-height: 1.2;

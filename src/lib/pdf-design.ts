@@ -34,8 +34,8 @@ async function base64Asset(path: string): Promise<string> {
 
 export async function preparePdf(doc: jsPDF): Promise<PdfAssets> {
   assetsPromise ??= Promise.all([
-    base64Asset("/fonts/pdf/DejaVuSans.ttf"),
-    base64Asset("/fonts/pdf/DejaVuSans-Bold.ttf"),
+    base64Asset("/fonts/pdf/BelivrHQPrint-Regular.ttf"),
+    base64Asset("/fonts/pdf/BelivrHQPrint-Bold.ttf"),
     base64Asset("/brand/belivrhq-lockup-light.png"),
   ]).then(([regular, bold, logo]) => ({ regular, bold, logo })).catch((error) => {
     assetsPromise = undefined;

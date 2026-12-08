@@ -106,7 +106,7 @@
 @media(min-width:1024px) { .detail-page [data-detail-layout="overview"]:has(> :nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .detail-page [data-settings-section] { padding:24px; border:1px solid var(--detail-rule); border-radius:12px; background:var(--detail-surface); }
 .detail-page [data-settings-section] + [data-settings-section] { margin-top:20px; }
-.detail-page [data-settings-section] > :is(h2,h3) { padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--detail-rule); font-family:var(--font-fraunces),Georgia,serif; }
+.detail-page [data-settings-section] > :is(h2,h3) { padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--detail-rule); font-family:var(--font-inter-tight),var(--font-inter),sans-serif; }
 /* Embedded editors retain their independent save flows and the record card hierarchy. */
 :root .detail-page [data-detail-embedded-form] [data-paper-page-content] [data-register-section-card]:not([data-create-preview] *) {
  padding:24px; border:1px solid var(--detail-rule); border-radius:12px; background:var(--detail-surface);

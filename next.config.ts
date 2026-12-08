@@ -25,6 +25,9 @@ const withSerwist = withSerwistInit({
 const nextConfig: NextConfig = withSerwist({
   async headers() {
     return [{
+      source: "/fonts/brand/:path*",
+      headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+    }, {
       source: "/:path*",
       headers: [
         { key: "X-Frame-Options", value: "SAMEORIGIN" },

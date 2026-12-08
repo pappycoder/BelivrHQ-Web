@@ -124,7 +124,7 @@
 @layer utilities {
   [data-paper-root],
   [data-slot="paper-tag"] {
-    font-family: var(--font-inter-tight, Inter), var(--font-inter, Inter), Inter, sans-serif;
+    font-family: var(--font-inter), Inter, sans-serif;
   }
 
   /* These accent colors need a darker foreground on their pale badge fills. */
@@ -139,7 +139,7 @@
   [data-paper-root] h2,
   [data-paper-root] h3,
   [data-paper-root] h4 {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
   }
@@ -229,7 +229,7 @@
   }
 
   .font-display {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
     font-optical-sizing: auto;
   }
 }
@@ -260,7 +260,7 @@
 
 :root:has([data-paper-root]) [data-slot="dialog-title"],
 :root:has([data-paper-root]) [data-slot="sheet-title"] {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
   letter-spacing: -0.01em;
 }
 
