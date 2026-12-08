@@ -242,8 +242,16 @@ test("every homepage visit replays the intro, including reload and client naviga
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
   await page.clock.fastForward(6000); // Previous visit's deadline is now expired.
+  // Re-establish a paused clock in the current document before client navigation.
+  // Reloads can resume the browser clock while navigation/React work completes.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
   await page.locator('a[href="/"]').first().dispatchEvent("click");
   await expect(page.locator("[data-home-preloader]")).toHaveAttribute("data-enhanced", "true");
+  // Native media events are not driven by the fake clock. Let metadata settle
+  // before seeking the timer, so a late event cannot trigger the media fallback.
+  await expect.poll(() => page.locator("[data-home-preloader] video").evaluate(
+    el => (el as HTMLVideoElement).readyState,
+  )).toBeGreaterThan(0);
   await page.clock.fastForward(4999);
   await expect(page.locator("[data-home-preloader]")).toBeVisible();
   await page.clock.fastForward(1);
