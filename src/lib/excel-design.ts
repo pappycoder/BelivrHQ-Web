@@ -78,7 +78,7 @@ export function addDesignedSheet(workbook: Workbook, spec: ExcelSheet, index: nu
     sheet.getCell("A1").value = `${branding?.churchName || "BelivrHQ"}  /  ${spec.name}`;
     sheet.getRow(1).height = branding ? 64 : 42;
     sheet.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: colors.navy } };
-    sheet.getCell("A1").font = { name: "Aptos Display", size: 20, bold: true, color: { argb: colors.white } };
+    sheet.getCell("A1").font = { name: "Inter Tight", size: 20, bold: true, color: { argb: colors.white } };
     sheet.getCell("A1").alignment = { vertical: "middle", indent: churchLogo ? 7 : 1, wrapText: true };
     if (churchLogo) {
       const scale = 44 / Math.max(churchLogo.width, churchLogo.height);
@@ -88,16 +88,16 @@ export function addDesignedSheet(workbook: Workbook, spec: ExcelSheet, index: nu
     sheet.mergeCells(2, 1, 2, titleWidth);
     sheet.getCell("A2").value = [...(spec.metadata ?? []).map((item) => `${item.label}: ${item.value}`), `Generated: ${formatRecordDate(new Date())}`].join("  |  ");
     sheet.getRow(2).height = 28;
-    sheet.getCell("A2").font = { name: "Aptos", size: 10, color: { argb: colors.muted } };
+    sheet.getCell("A2").font = { name: "Inter", size: 10, color: { argb: colors.muted } };
     sheet.getCell("A2").alignment = { vertical: "middle", wrapText: true, indent: 1 };
     sheet.mergeCells(3, 1, 3, titleWidth);
     sheet.getCell("A3").value = "Powered by BelivrHQ · Use the column arrows to sort and filter. Dropdown cells offer choices. Edits stay in this workbook.";
-    sheet.getCell("A3").font = { name: "Aptos", size: 10, color: { argb: colors.muted } };
+    sheet.getCell("A3").font = { name: "Inter", size: 10, color: { argb: colors.muted } };
     sheet.getCell("A3").alignment = { wrapText: true, vertical: "middle", indent: 1 };
     sheet.getRow(3).height = 32;
     sheet.getCell("A4").value = "Visible rows";
-    sheet.getCell("A4").font = { name: "Aptos", size: 11, bold: true, color: { argb: colors.blue } };
-    sheet.getCell("B4").font = { name: "Aptos", size: 12, bold: true, color: { argb: colors.ink } };
+    sheet.getCell("A4").font = { name: "Inter", size: 11, bold: true, color: { argb: colors.blue } };
+    sheet.getCell("B4").font = { name: "Inter", size: 12, bold: true, color: { argb: colors.ink } };
   }
 
   const rows = spec.data.map((row) => columns.map((column) => valueOf(row[column.key])));
@@ -123,7 +123,7 @@ export function addDesignedSheet(workbook: Workbook, spec: ExcelSheet, index: nu
   header.height = 32;
   header.eachCell((cell) => {
     cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: colors.navy } };
-    cell.font = { name: "Aptos", size: 11, bold: true, color: { argb: colors.white } };
+    cell.font = { name: "Inter", size: 11, bold: true, color: { argb: colors.white } };
     cell.alignment = { vertical: "middle", wrapText: true };
   });
   const lastRow = spec.template ? Math.max(startRow + rows.length - 1, spec.inputRows ?? 500) : startRow + Math.max(rows.length, 1) - 1;
@@ -142,7 +142,7 @@ export function addDesignedSheet(workbook: Workbook, spec: ExcelSheet, index: nu
     const choiceName = choices.length > 0 && choices.length <= 200 ? addChoices(workbook, choices) : undefined;
     for (let row = startRow; row <= lastRow; row++) {
       const cell = sheet.getCell(row, col);
-      cell.font = { name: "Aptos", size: 11, color: { argb: colors.ink } };
+      cell.font = { name: "Inter", size: 11, color: { argb: colors.ink } };
       cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: (row - startRow) % 2 ? colors.soft : colors.white } };
       cell.border = { bottom: { style: "hair", color: { argb: colors.line } } };
       cell.alignment = { vertical: "middle", wrapText: true };

@@ -18,7 +18,7 @@
 }
 
 :root [data-sonner-toaster] {
-  font-family: var(--font-inter-tight, Inter), var(--font-inter, Inter), sans-serif;
+  font-family: var(--font-inter), Inter, sans-serif;
   --app-toast-top: var(--offset-top, 24px);
   --app-toast-right: var(--offset-right, 24px);
 }

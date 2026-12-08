@@ -51,11 +51,11 @@ Brighter web light-theme verification: all 5 final browser checks passed on the 
 
 ### Home page intro
 
-The public home route (`/`) renders a full-screen brand reveal on each visit. The existing six-second light clip and the supplied ten-second reversed dark clip play faster to complete within a three-second intro budget, rather than being cut at their original speed. Source artwork is preserved. The dark clip is copied locally under `public/brand/motion/`.
+The public home route (`/`) renders a full-screen brand reveal on each visit. The existing six-second light clip and the supplied ten-second reversed dark clip play faster to complete within a five-second intro budget, rather than being cut at their original speed. Source artwork is preserved. The dark clip is copied locally under `public/brand/motion/`.
 
-The page renders underneath immediately. Skip intro and Escape release it early, restore keyboard focus and remove the scroll lock. Reduced-motion users bypass the intro without fetching video. Media failures release the page; a three-second timeout bounds stalled playback. A CSS fallback hides the overlay when JavaScript is unavailable. The intro is not added to Help, sign-in or workspace routes.
+The page renders underneath immediately. Skip intro and Escape release it early, restore keyboard focus and remove the scroll lock. Reduced-motion users bypass the intro without fetching video. Media failures release the page; a five-second timeout bounds stalled playback. A CSS fallback hides the overlay when JavaScript is unavailable. The intro is not added to Help, sign-in or workspace routes.
 
-Ten browser checks passed for light/dark desktop/mobile timing, full-clip playback rate, actual playback, skip/focus restoration, reduced motion, failures/stalls and no-JavaScript entry. TypeScript and scoped ESLint passed. Run `npx playwright test test/browser/home-preloader.e2e.ts` against the standard production browser configuration.
+Browser coverage checks light/dark desktop/mobile timing, full-clip playback rate, actual playback, repeat visits, skip/focus restoration, reduced motion, failures/stalls and no-JavaScript entry. Run `npx playwright test test/browser/home-preloader.e2e.ts` against the standard production browser configuration.
 
 Production verification: the build passed, and 3 production-mode smoke checks passed for actual playback, reduced-motion entry and no-JavaScript access.
 
@@ -66,3 +66,13 @@ The security gate exposed vulnerable archive dependencies. ExcelJS retains its e
 Upstream patch references: [glob absolute-ignore fix](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), [minimatch cache fix](https://github.com/advisories/GHSA-3924-r96c-gp9w).
 
 Browser spreadsheet exports now explicitly load the published ExcelJS browser bundle. This keeps optional Node cloud adapters out of the Next.js client/worker/SSR graph; no AWS SDK was added. A browser-bundle write/read and worker-style ArrayBuffer regression test is included.
+
+### Brand typography roles
+
+The supplied brand guide assigns **Inter** to body copy, tables and controls, **Inter Tight** to product headings and compact interface labels, and **Fraunces** to editorial/public storytelling headings. Use bundled, SIL OFL licensed fonts; keep logo lettering as supplied vector outlines. Code remains monospace for readability. Email clients that block web fonts use the declared system fallbacks; the generated Supabase HTML must be pasted manually after the public font assets are deployed.
+
+Print exports embed a static Inter derivative with supplemental DejaVu glyphs for existing multilingual coverage (both licenses are retained beside the fonts). The source kit’s `09-source/generate-print-fonts.py` reproduces the regular/bold assets using FontTools; Inter glyphs take precedence. Spreadsheet files request Inter / Inter Tight and use the viewer’s fallback when those fonts are not installed.
+
+The homepage intro now plays for up to **five seconds on every homepage visit**, including reloads and client-side returns. Reduced motion, Skip/Escape, media failure and no-JavaScript access remain supported.
+
+Regenerate the static print faces with FontTools 4.69.1: `python scripts/generate-print-fonts.py /path/to/belivrhq-project /tmp/brand-print-fonts`. Retain the bundled Inter and DejaVu licenses when copying the output.

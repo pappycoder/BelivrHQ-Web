@@ -31,3 +31,6 @@
   .public-legal-intro { grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem); }
 }
 @media print { .public-intro { padding: 0; border: 0; background: transparent; } }
+
+/* Public editorial pages follow the brand guide’s storytelling face. */
+[data-public-page="information"] :is(h1, h2, h3, .font-display) { font-family: var(--font-fraunces), Georgia, serif; }

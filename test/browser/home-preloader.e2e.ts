@@ -22,7 +22,7 @@ async function freezeIntro(page: Page) {
 
 for (const width of [390, 1440])
   for (const theme of ["light", "dark"] as const) {
-    test(`home intro lasts three seconds in ${theme} at ${width}px`, async ({
+    test(`home intro lasts five seconds in ${theme} at ${width}px`, async ({
       page,
       context,
     }) => {
@@ -70,9 +70,9 @@ for (const width of [390, 1440])
           inline: video.playsInline,
         };
       });
-      expect(media.duration / media.rate).toBeCloseTo(3, 1);
+      expect(media.duration / media.rate).toBeCloseTo(5, 1);
       expect(media.muted && media.inline).toBe(true);
-      await page.clock.fastForward(2999);
+      await page.clock.fastForward(4999);
       await expect(intro).toBeVisible();
       await page.clock.fastForward(1);
       await expect(intro).toHaveCount(0);
@@ -97,11 +97,11 @@ test("home intro can be skipped by button or Escape and restores focus", async (
   await publicFixtures(context);
   await freezeIntro(page);
   for (const method of ["button", "escape"]) {
-    if (method === "escape") await page.evaluate(() => sessionStorage.removeItem("belivrhq:home-intro-seen"));
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const skip = page.getByRole("button", { name: "Skip intro" });
     await expect(skip).toBeFocused();
-    if (method === "button") await skip.click();
+    // Activate the focused button without waiting for frames paused by the fake clock.
+    if (method === "button") await skip.press("Enter");
     else await page.keyboard.press("Escape");
     await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
     await page.clock.runFor(20);
@@ -149,7 +149,7 @@ test("a failed animation immediately releases the home page", async ({
   );
 });
 
-test("a stalled animation cannot extend the three-second intro", async ({
+test("a stalled animation cannot extend the five-second intro", async ({
   page,
   context,
 }) => {
@@ -169,7 +169,7 @@ test("a stalled animation cannot extend the three-second intro", async ({
       "data-enhanced",
       "true",
     );
-    await page.clock.fastForward(3000);
+    await page.clock.fastForward(5000);
     await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
     await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   } finally {
@@ -221,27 +221,51 @@ test("approved animation actually plays before revealing home", async ({
     .toBe(true);
   await page.screenshot({ path: info.outputPath("home-intro-mobile.png") });
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0, {
-    timeout: 4000,
+    timeout: 6000,
   });
 });
 
 
-test("repeat homepage visits bypass the intro and its video request", async ({ page, context }) => {
+test("every homepage visit replays the intro, including reload and client navigation", async ({ page, context }) => {
   await publicFixtures(context);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await freezeIntro(page);
+  // Old sessions must not retain the superseded once-per-tab behavior.
   await context.addInitScript(() => sessionStorage.setItem("belivrhq:home-intro-seen", "1"));
-  const videos: string[] = [];
-  page.on("request", r => { if (r.url().endsWith(".mp4")) videos.push(r.url()); });
-  await page.goto("/");
+  for (let visit = 0; visit < 2; visit++) {
+    if (visit === 0) await page.goto("/"); else await page.reload();
+    await expect(page.locator("[data-home-preloader]")).toHaveAttribute("data-enhanced", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
+  }
+  await page.getByRole("link", { name: "Help Centre", exact: true }).first().dispatchEvent("click");
+  await expect(page).toHaveURL(/\/help$/);
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expect(videos).toEqual([]);
+  await page.clock.fastForward(6000); // Previous visit's deadline is now expired.
+  // Re-establish a paused clock in the current document before client navigation.
+  // Reloads can resume the browser clock while navigation/React work completes.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
+  await page.locator('a[href="/"]').first().dispatchEvent("click");
+  await expect(page.locator("[data-home-preloader]")).toHaveAttribute("data-enhanced", "true");
+  // Native media events are not driven by the fake clock. Let metadata settle
+  // before seeking the timer, so a late event cannot trigger the media fallback.
+  await expect.poll(() => page.locator("[data-home-preloader] video").evaluate(
+    el => (el as HTMLVideoElement).readyState,
+  )).toBeGreaterThan(0);
+  await page.clock.fastForward(4999);
+  await expect(page.locator("[data-home-preloader]")).toBeVisible();
+  await page.clock.fastForward(1);
+  await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
 });
 
-test("blocked session storage bypasses the intro", async ({ page, context }) => {
+test("the intro works when session storage is blocked", async ({ page, context }) => {
   await publicFixtures(context);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await freezeIntro(page);
   await context.addInitScript(() => Object.defineProperty(window, "sessionStorage", { get() { throw new Error("blocked"); } }));
   await page.goto("/");
+  await expect(page.locator("[data-home-preloader]")).toHaveAttribute("data-enhanced", "true");
+  await page.clock.fastForward(5000);
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
   await expect(page.locator("[data-home-content]")).not.toHaveAttribute("inert", "");
 });
