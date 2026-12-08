@@ -54,8 +54,8 @@ for (const entry of ["/login", "/register"]) {
         },
       }),
     );
-    // Isolate entry routing from workspace data and permission loading.
-    await context.route("**/home", (route) =>
+    // Isolate entry routing, including Next's RSC cache query, from workspace loading.
+    await context.route((url) => url.pathname === "/home", (route) =>
       route.fulfill({
         contentType: "text/html",
         body: "<html><body>Workspace home</body></html>",
@@ -525,7 +525,7 @@ test("an expired administrator signs in to the workspace without being forced to
     readOnly: true,
     gateways: ["flutterwave"],
   });
-  await context.route("**/home", (route) =>
+  await context.route((url) => url.pathname === "/home", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: "<h1>Read-only workspace</h1>",
@@ -1028,8 +1028,10 @@ test("old dashboard bookmarks redirect to home with their query", async ({
     maxRedirects: 0,
   });
   expect(response.status()).toBe(307);
-  expect(new URL(response.headers().location).pathname).toBe("/home");
-  expect(new URL(response.headers().location).search).toBe("?from=bookmark");
+  const destination = new URL(response.headers().location, response.url());
+  expect(destination.origin).toBe(new URL(response.url()).origin);
+  expect(destination.pathname).toBe("/home");
+  expect(destination.search).toBe("?from=bookmark");
 });
 
 test("registration payment closes its tab and returns the initial tab to sign-in", async ({
