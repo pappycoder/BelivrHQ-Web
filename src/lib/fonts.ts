@@ -6,8 +6,9 @@ export const inter = localFont({
   display: "swap",
 });
 
-// Preserve the established local display and body faces.
+// Brand guide: Inter body, Inter Tight product headings, Fraunces editorial.
 export const fraunces = localFont({
+  preload: false,
   src: "../assets/fonts/fraunces-variable.woff2",
   weight: "100 900",
   style: "normal",
@@ -17,7 +18,6 @@ export const fraunces = localFont({
 });
 
 export const interTight = localFont({
-  preload: false,
   src: "../assets/fonts/inter-tight-variable.woff2",
   weight: "100 900",
   style: "normal",

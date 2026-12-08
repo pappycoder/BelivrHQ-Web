@@ -10,14 +10,13 @@ import {
 import { BrandLogo } from "@/components/shared/brand-logo";
 import styles from "./home-preloader.module.css";
 
-const INTRO_MS = 3000;
-const INTRO_KEY = "belivrhq:home-intro-seen";
+const INTRO_MS = 5000;
 
 /** A bounded home-page intro; page content is already rendered underneath. */
 export function HomePreloader({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const initialized = useRef(false);
+  const introStarted = useRef<number | null>(null);
   const content = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -25,6 +24,7 @@ export function HomePreloader({ children }: { children: ReactNode }) {
   const previousFocus = useRef<HTMLElement | null>(null);
 
   const finish = useCallback(() => {
+    delete document.documentElement.dataset.introStarted;
     const restoreFocus = overlay.current?.contains(document.activeElement);
     if (content.current) content.current.inert = false;
     setActive(false);
@@ -46,11 +46,6 @@ export function HomePreloader({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!active) return;
-    try {
-      if (!initialized.current && sessionStorage.getItem(INTRO_KEY)) { finish(); return; }
-      sessionStorage.setItem(INTRO_KEY, "1");
-      initialized.current = true;
-    } catch { finish(); return; }
     const player = video.current;
     const page = content.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,8 +56,14 @@ export function HomePreloader({ children }: { children: ReactNode }) {
 
     // The CSS fallback starts before hydration. Never restart a finished intro
     // when a slow connection finally delivers the application JavaScript.
-    const initial = document.documentElement.dataset.introStarted;
-    const elapsed = initial === undefined ? 0 : performance.now() - Number(initial);
+    if (introStarted.current === null) {
+      const initial = document.documentElement.dataset.introStarted;
+      introStarted.current = initial === undefined ? performance.now() : Number(initial);
+      // Consume only this document's initial deadline. Client-side returns to
+      // home get a fresh intro rather than reusing an expired timestamp.
+      delete document.documentElement.dataset.introStarted;
+    }
+    const elapsed = performance.now() - introStarted.current;
     const budget = Math.max(0, INTRO_MS - (Number.isFinite(elapsed) ? elapsed : INTRO_MS));
     if (!budget) { finish(); return; }
     const started = performance.now();

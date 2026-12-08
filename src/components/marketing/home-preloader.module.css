@@ -11,7 +11,7 @@
   /* Match the decoded video canvas so its edges disappear into the overlay. */
   background: #f7f3eb;
   color: #06494a;
-  animation: fallback-dismiss 0s 3s forwards;
+  animation: fallback-dismiss 0s 5s forwards;
 }
 :global(.dark) .overlay {
   background: #16221f;
@@ -79,5 +79,3 @@
     display: none;
   }
 }
-
-:global(html[data-intro-seen="true"]) .overlay { display:none; }
