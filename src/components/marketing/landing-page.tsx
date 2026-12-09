@@ -1,6 +1,4 @@
-import { BrandLogo } from "@/components/shared/brand-logo";
-import { LEGAL_COMPANY } from "@/lib/legal/company";
-import { LegalNavigation } from "@/components/legal/legal-navigation";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { SubscriptionStartingPrice } from "@/components/billing/subscription-currency";
 import Link from "next/link";
 import {
@@ -480,45 +478,7 @@ export function LandingPage() {
           </span>
         </section>
       </main>
-      <footer className={styles.footer}>
-        <div className={styles.footerTop}>
-          <div className={styles.footerIdentity}>
-            <Link href="/" className={styles.brand} aria-label="BelivrHQ home">
-              <BrandLogo wordmarkClassName="h-11 w-auto" />
-            </Link>
-            <p>
-              A thoughtful home for the work
-              <br />
-              behind your church.
-            </p>
-          </div>
-          <div className={styles.footerGroup}>
-            <h2>Explore</h2>
-            <nav aria-label="Footer navigation">
-              <a href="#product">The platform</a>
-              <a href="#pricing">Pricing</a>
-              <a href="#questions">FAQs</a>
-              <Link href="/help">Help Centre</Link>
-              <Link href="/login">
-                Sign in <ArrowUpRight size={13} />
-              </Link>
-            </nav>
-          </div>
-          <div id="legal" className={styles.footerGroup}>
-            <h2>Legal &amp; Privacy</h2>
-            <LegalNavigation />
-          </div>
-        </div>
-        <div className={styles.footerBottom}>
-          <span>
-            © {new Date().getFullYear()} {LEGAL_COMPANY.name}. BelivrHQ, built for the people behind
-            the ministry.
-          </span>
-          <a href="#hero-title">
-            Back to top <ArrowUpRight size={13} />
-          </a>
-        </div>
-      </footer>
+      <SiteFooter variant="landing" />
     </LandingMotion>
   );
 }

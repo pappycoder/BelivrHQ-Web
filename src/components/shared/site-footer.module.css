@@ -1,0 +1,151 @@
+/*
+ * Shared public footer. Extracted from the landing page's marketing footer so
+ * every PublicPaperShell surface (legal, help, offline, not found, payment
+ * return) gets the same glass footer while keeping the branding typography.
+ *
+ * Width comes from `.public-page-container` (the inner wrapper), so the
+ * <footer> itself stays a direct child of the `[data-paper-root]` shell and the
+ * glass-system footer rule keeps applying. Only vertical padding lives here.
+ */
+.footer {
+  --landing-muted: var(--muted-foreground);
+  padding-block: 47px 22px;
+  color: var(--ink);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.footer,
+.footer * {
+  box-sizing: border-box;
+}
+.footer :is(h1, h2, h3, h4, p, ul) {
+  margin: 0;
+}
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 5px;
+}
+.footerInner {
+  min-width: 0;
+}
+
+/* Brand lockup. Mirrors the landing brand grammar; the shared outlined
+   BrandLogo supplies the artwork. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-weight: 750;
+  letter-spacing: -1.4px;
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand img {
+  object-fit: contain;
+  margin-right: 0;
+}
+.brand > span:not(.brandDot) {
+  font-weight: 400;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.footerIdentity .brand {
+  font-size: 29px;
+  width: fit-content;
+}
+.footerIdentity p {
+  margin-top: 14px;
+  color: var(--landing-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+/* Public information pages force the editorial face onto headings; the footer
+   group labels stay in the product UI face, like the landing page. */
+.footer .footerGroup h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.footerGroup nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  color: var(--landing-muted);
+  font-size: 14px;
+}
+.footerGroup nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  line-height: 1.4;
+}
+.footerGroup nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--landing-muted);
+}
+.footerBottom > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .footerTop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .footerIdentity {
+    grid-column: 1 / -1;
+  }
+  .footerIdentity p {
+    margin-top: 12px;
+  }
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding-block: 34px 20px;
+  }
+  .footer .footerGroup h2 {
+    font-size: 14px;
+  }
+  .footerGroup nav {
+    font-size: 13px;
+  }
+}
