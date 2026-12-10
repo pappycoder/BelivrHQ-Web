@@ -3,7 +3,7 @@ export const LEGAL_COMPANY = {
   name: "PappyCoder Technologies Limited",
   product: "BelivrHQ",
   country: "Nigeria",
-  email: "lucasdeekay98@gmail.com",
+  email: "support@belivrhq.com",
 } as const;
 
 export const LEGAL_VERSION = "2026-12-01";

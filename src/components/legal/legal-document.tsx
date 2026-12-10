@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Mail, Scale } from "lucide-react";
-import { LegalNavigation } from "./legal-navigation";
+import { ArrowLeft, Mail, Scale } from "lucide-react";
 import { PrintDocument } from "./print-document";
 import {
   LEGAL_COMPANY,
@@ -193,16 +192,6 @@ export function LegalDocument({ document }: { document: Document }) {
             </section>
           </article>
         </div>
-      </div>
-      <div className="public-page-container mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pb-4 print:hidden">
-        <LegalNavigation label="Related legal documents" />
-        <Link
-          href="/help"
-          className="inline-flex items-center gap-1 text-xs text-ink-faint transition-colors hover:text-brand"
-        >
-          Help Centre
-          <ArrowUpRight className="size-3" />
-        </Link>
       </div>
     </div>
   );
