@@ -14,7 +14,7 @@ test("analytics permission is independent; withdrawal stops events and clears at
   await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await expect.poll(() => events.length).toBe(1);
   expect(events[0]).toMatchObject({ event: "landing_visit", campaign: { source: "google", campaign: "launch" } });
-  await page.getByRole("link", { name: "Bring your church together", exact: true }).click();
+  await page.locator("main").getByRole("link", { name: "Get started", exact: true }).click();
   await expect(page.getByLabel("How did you hear about BelivrHQ?", { exact: false })).toBeVisible();
   await expect.poll(() => events.length).toBe(2);
   await page.getByRole("button", { name: "Cookie settings", exact: true }).click();
