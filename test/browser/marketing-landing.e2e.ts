@@ -31,13 +31,13 @@ test("landing page remains public after the unauthenticated session check", asyn
   await page.goto("/");
   expect(sessions).toEqual([]);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "A little less admin.",
+    "Make church management easier,",
   );
-  await expect(page).toHaveURL("http://127.0.0.1:3107/");
+  await expect(page).toHaveURL(/\/$/);
   await expect(
-    page.getByRole("link", { name: "Bring your church together", exact: true }),
+    page.locator("main").getByRole("link", { name: "Get started", exact: true }),
   ).toHaveAttribute("href", "/register");
-  await expect(page).toHaveTitle(/BelivrHQ.*ministry/);
+  await expect(page).toHaveTitle(/BelivrHQ.*church management/);
   expect(requests.every(url => new URL(url).pathname === "/api/backend/pricing/subscriptions")).toBe(true);
 });
 
@@ -131,18 +131,18 @@ test("feature carousel rotates along an arc and preserves manual selection", asy
     await page.clock.runFor(150);
   }
   await carousel.getByRole("button", { name: "Show Attendance", exact: true }).click();
-  await expect(carousel.getByRole("heading", { name: /A calmer Sunday/ })).toBeVisible();
+  await expect(carousel.getByRole("heading", { name: /^Attendance$/ })).toBeVisible();
   await page.clock.runFor(150);
   await page.clock.fastForward(7000);
   await expect(carousel.getByRole("button", { name: "Show Attendance", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("ArrowRight");
-  await expect(carousel.getByRole("heading", { name: /Good stewardship/ })).toBeVisible();
+  await expect(carousel.getByRole("heading", { name: /^Giving & reports$/ })).toBeVisible();
   await carousel.getByRole("button", { name: "Show Communication", exact: true }).click();
-  await expect(carousel.getByRole("heading", { name: /A thoughtful word/ })).toBeVisible();
+  await expect(carousel.getByRole("heading", { name: /^Communication$/ })).toBeVisible();
   await carousel.getByRole("button", { name: "Show Giving & records", exact: true }).click();
-  await expect(carousel.getByRole("heading", { name: /Good stewardship/ })).toBeVisible();
+  await expect(carousel.getByRole("heading", { name: /^Giving & reports$/ })).toBeVisible();
   await carousel.getByRole("button", { name: "View Communication", exact: true }).click();
-  await expect(carousel.getByRole("heading", { name: /A thoughtful word/ })).toBeVisible();
+  await expect(carousel.getByRole("heading", { name: /^Communication$/ })).toBeVisible();
 });
 
 for (const width of [320, 390, 1440]) {
@@ -200,7 +200,7 @@ test("feature cards remain readable without JavaScript", async ({ browser }) => 
     const carousel = page.getByRole("region", { name: "Explore church features" });
     await expect(carousel.getByRole("heading", { level: 3 })).toHaveCount(5);
     await expect(carousel.getByRole("group", { name: "Choose a feature" })).toBeHidden();
-    const last = carousel.getByRole("heading", { name: /Many helping hands/ });
+    const last = carousel.getByRole("heading", { name: /^Teams & groups$/ });
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -391,6 +391,16 @@ for (const width of [320, 768, 1440]) {
       await expect(tab).toHaveAttribute("aria-selected", "true");
       expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
       expect(await panel.locator('p').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+      const overlappingNumbers = await panel.evaluate(el => {
+        const textRects = Array.from(el.querySelectorAll('h3, p')).map(node => node.getBoundingClientRect());
+        return Array.from(el.querySelectorAll('span'))
+          .filter(node => /^\d{2}$/.test(node.textContent?.trim() ?? ''))
+          .filter(node => {
+            const rect = node.getBoundingClientRect();
+            return textRects.some(text => rect.left < text.right && rect.right > text.left && rect.top < text.bottom && rect.bottom > text.top);
+          }).length;
+      });
+      expect(overlappingNumbers).toBe(0);
     }
     await tabs.first().click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -517,7 +527,7 @@ test("mobile account actions are distinct buttons and policies stay in the foote
   const footer = page.locator("footer");
   await footer.screenshot({ path: "/tmp/belivrhq-landing-mobile-footer.png" });
   const brand = await footer.getByRole("link", { name: "BelivrHQ home", exact: true }).boundingBox();
-  const description = await footer.getByText(/A thoughtful home for the work/).boundingBox();
+  const description = await footer.getByText("Keep your church organised and your people connected.", { exact: true }).boundingBox();
   expect(description!.y).toBeGreaterThan(brand!.y + brand!.height);
   expect(Math.abs(description!.x - brand!.x)).toBeLessThan(2);
   await expect(footer.getByRole("navigation", { name: "Legal information" }).getByRole("link")).toHaveCount(3);
@@ -541,36 +551,28 @@ test("recurring landing motion follows the visible section and reduced-motion pr
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const scribble = page.getByText(/More human\./).locator("..");
-  await expect(scribble).toHaveCSS("animation-play-state", "running");
-  for (const target of [scribble, scribble.locator("svg").first(), scribble.locator("path").last()]) {
-    expect(await target.evaluate(el => el.getAnimations().some(animation => animation.effect?.getTiming().iterations === Infinity))).toBe(true);
-  }
-  const card = page.getByText("Reach your people", { exact: true }).locator("..");
+  const card = page.locator('[class*="providerGrid"] > article').first();
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS("animation-play-state", "running");
-  await expect(scribble).toHaveCSS("animation-play-state", "paused");
   await page.locator("footer").scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS("animation-play-state", "paused");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveCSS("animation-name", "none");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(scribble).toHaveCSS("animation-name", "none");
 });
 
 for (const width of [320, 390, 1440]) {
-  test(`preview tabs and workspace labels remain readable at ${width}px`, async ({ page }) => {
+  test(`preview tabs and workspace panel remain readable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    const tabs = page.getByRole("tab");
+    const tabs = page.getByRole("tablist", { name: "Explore the platform", exact: true }).getByRole("tab");
     for (const tab of await tabs.all()) {
       expect(await tab.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(13);
       expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
-    const strip = page.getByText("ONE CONNECTED WORKSPACE", { exact: true }).locator("..");
-    await strip.scrollIntoViewIfNeeded();
-    expect(await strip.getByText("People", { exact: true }).evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+    const panel = page.locator('[id^="preview-panel-"]');
+    await panel.scrollIntoViewIfNeeded();
+    expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.getByRole("tab", { name: "Giving & reports", exact: true }).click();
     const glass = await page.locator('[class*="previewTabGlass"]').boundingBox();
@@ -578,6 +580,6 @@ for (const width of [320, 390, 1440]) {
     expect(Math.abs(glass!.x - active!.x)).toBeLessThan(1);
     expect(Math.abs(glass!.width - active!.width)).toBeLessThan(1);
     await page.getByRole("tablist", { name: "Explore the platform", exact: true }).screenshot({ path: `/tmp/belivrhq-larger-preview-tabs-${width}.png` });
-    await strip.screenshot({ path: `/tmp/belivrhq-larger-workspace-strip-${width}.png` });
+    await panel.screenshot({ path: `/tmp/belivrhq-workspace-panel-${width}.png` });
   });
 }

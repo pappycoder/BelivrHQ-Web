@@ -2917,7 +2917,6 @@
 .faqAnswerMeta { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 36px; }
 .faqAnswerMeta > span:first-child { font-size: 10px; font-family: var(--font-inter), Inter, sans-serif; letter-spacing: 1.5px; color: var(--landing-muted); }
 .faqAnswerMeta > span:last-child { font-size: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--landing-muted); }
-.faqAnswerNumber { position: absolute; top: 35px; right: -4px; z-index: -1; font-family: var(--font-fraunces), Georgia, serif; font-size: 130px; line-height: 1; font-style: italic; letter-spacing: -10px; color: var(--ink); user-select: none; }
 .faqAnswerPanel h3 { max-width: 440px; position: relative; font-size: 32px; font-weight: 550; line-height: 1.18; letter-spacing: -1px; color: var(--ink); }
 .faqAnswerPanel p { position: relative; margin-top: 24px; font-size: 16px; line-height: 1.75; color: var(--landing-muted); }
 .faqPanelFooter { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -2952,7 +2951,6 @@
   .faqAnswerPanel { padding: 28px 24px; }
   .faqAnswerPanel h3 { font-size: 28px; }
   .faqAnswerMeta { margin-bottom: 28px; }
-  .faqAnswerNumber { font-size: 100px; top: 40px; }
   .faqAnswerContent { padding-bottom: 28px; }
 }
 @media (max-width: 360px) {
@@ -3073,6 +3071,46 @@
 .productStage { max-width: none; padding-inline: 0; }
 .platformStrip { max-width: none; }
 .heroCopy { max-width: 68rem; }
+
+/* The closing invitation has a visual focus without adding more paragraphs. */
+.finalCta { padding-block: 60px; }
+.ctaIllustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-bottom: 24px;
+}
+.ctaIllustration > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  transform: translateY(12px) rotate(-10deg);
+}
+.ctaIllustration > span:last-child { transform: translateY(12px) rotate(10deg); }
+.ctaIllustration .ctaMark {
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  border-radius: 22px;
+  transform: none;
+  box-shadow: 0 10px 35px color-mix(in srgb, var(--brand) 15%, transparent);
+}
+.finalCta h2 { max-width: 24ch; margin-inline: auto; line-height: 1.2; }
+.finalCta > p { max-width: 45ch; margin-top: 16px; }
+.ctaActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ctaActions .primaryButton { margin-top: 0; }
+@media (max-width: 640px) {
+  .finalCta { padding-block: 40px; }
+  .ctaIllustration { gap: 20px; }
+  .ctaActions { flex-direction: column; align-items: center; }
+  .ctaActions > a { width: 100%; max-width: 22rem; justify-content: center; }
+}
 
 /* Editorial storytelling uses the brand display face; product previews use UI headings. */
 .landing :is(h1, h2), .landing .featureArc h3 { font-family: var(--font-fraunces), Georgia, serif; }

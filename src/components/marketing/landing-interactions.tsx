@@ -223,10 +223,8 @@ export function FaqSection({ questions }: { questions: readonly (readonly [strin
     <section id="questions" className={styles.faqSection} aria-labelledby="faq-title">
       <div className={styles.faqIntro}>
         <div>
-          <span className={styles.eyebrow}>A FEW THINGS YOU MIGHT BE WONDERING</span>
-          <h2 id="faq-title">Good questions.<br /><em>Straight answers.</em></h2>
+          <h2 id="faq-title">Common <em>questions.</em></h2>
         </div>
-        <p>Choosing a home for your church&apos;s work matters. Here&apos;s a little clarity before you begin.</p>
       </div>
       <div className={styles.faqDesk} hidden={!enhanced}>
         <div className={styles.faqDeskHeader}>
@@ -257,7 +255,6 @@ export function FaqSection({ questions }: { questions: readonly (readonly [strin
               <span>ANSWER {String(selected + 1).padStart(2, "0")}</span>
               <span>{faqTopics[selected]}</span>
             </div>
-            <span className={styles.faqAnswerNumber} aria-hidden="true">{String(selected + 1).padStart(2, "0")}</span>
             <h3>{questions[selected][0]}</h3>
             <p>{questions[selected][1]}</p>
           </div>
@@ -355,32 +352,35 @@ const views = [
   {
     id: "overview",
     label: "Sunday overview",
-    title: "A good Sunday starts here.",
+    title: "Your church at a glance.",
+    description: "Track attendance, welcome visitors and see your team's next tasks.",
     value: "612",
     metric: "People checked in",
     aside: "24",
     asideLabel: "First-time visitors",
-    note: "A warm welcome, followed by a thoughtful follow-up.",
+    note: "Assign a follow-up so your team knows who to contact next.",
   },
   {
     id: "people",
     label: "People & care",
-    title: "Every person has a place.",
+    title: "Know who needs a follow-up.",
+    description: "Find member records and plan your team's next care visits.",
     value: "1,284",
     metric: "People in your community",
     aside: "18",
     asideLabel: "Follow-ups to plan",
-    note: "Keep the next conversation connected to the last one.",
+    note: "Coordinate visits, calls and messages with your care team.",
   },
   {
     id: "giving",
     label: "Giving & reports",
-    title: "Clarity for every contribution.",
+    title: "See your giving clearly.",
+    description: "Track recorded donations and review your giving reports.",
     value: "₦845k",
     metric: "Giving recorded this month",
     aside: "128",
     asideLabel: "Recorded contributions",
-    note: "Bring your giving records and reports into one view.",
+    note: "Keep each donation linked to its giving category.",
   },
 ];
 export function ProductPreview() {
@@ -517,11 +517,8 @@ export function ProductPreview() {
           <div key={view.id} className={`${styles.mockBody} ${styles.previewSlide}`}>
             <div className={styles.mockHeading}>
               <div>
-                <span className={styles.mockEyebrow}>
-                  YOUR MINISTRY, CONNECTED
-                </span>
                 <h3>{view.title}</h3>
-                <p>A little clarity for the week ahead.</p>
+                <p>{view.description}</p>
               </div>
               <span className={styles.mockDate}>
                 Sunday service <ChevronDown size={12} />
@@ -541,7 +538,7 @@ export function ProductPreview() {
                 <div
                   className={styles.chartBars}
                   role="img"
-                  aria-label="Illustrative attendance trend across eight weeks"
+                  aria-label={`Illustrative ${view.label.toLowerCase()} trend across eight weeks`}
                 >
                   {[35, 48, 42, 61, 54, 74, 65, 91].map((height, i) => (
                     <div key={i}>
@@ -554,9 +551,6 @@ export function ProductPreview() {
                   ))}
                 </div>
                 <div className={styles.chartCaption}>
-                  <span>
-                    <i /> Together, week after week.
-                  </span>
                   <small>Example data</small>
                 </div>
               </div>
@@ -573,15 +567,12 @@ export function ProductPreview() {
                   <span>JT</span>
                   <span>+</span>
                 </div>
-                <span className={styles.mockTextLink}>
-                  See the people behind the numbers <ArrowRight size={13} />
-                </span>
               </div>
             </div>
             <div className={styles.mockList}>
               <div>
                 <span className={styles.mockListTitle}>
-                  The next right thing
+                  Team tasks
                 </span>
                 <span className={styles.mockSearch}>
                   <Search size={12} /> Your team&apos;s week
@@ -606,14 +597,6 @@ export function ProductPreview() {
           </div>
         </div>
       </div>
-      <div className={styles.floatingNote}>
-        <span>
-          <Check size={15} />
-        </span>
-        <div>
-          Less chasing updates.<strong>More showing up for people.</strong>
-        </div>
-      </div>
     </div>
   );
 }
@@ -630,16 +613,11 @@ export function PricingSection() {
       aria-labelledby="pricing-title"
     >
       <div className={styles.sectionHeading}>
-        <span className={styles.eyebrow}>ROOM TO BEGIN. ROOM TO GROW.</span>
         <h2 id="pricing-title">
-          Big possibilities.
-          <br />
-          <em>Small beginnings welcome.</em>
+          Choose your <em>plan.</em>
         </h2>
         <p>
-          Start with what your church needs today.
-          <br />
-          Make space for what comes next.
+          Compare by church size, locations and staff.
         </p>
       </div>
       <div
@@ -684,7 +662,7 @@ export function PricingSection() {
             >
               {"featured" in item && item.featured && (
                 <div className={styles.popularBadge}>
-                  A LITTLE MORE ROOM TO GROW <span>↗</span>
+                  MULTI-BRANCH <span>↗</span>
                 </div>
               )}
               <span className={styles.planIndex}>
@@ -724,7 +702,7 @@ export function PricingSection() {
                 }}
                 aria-label={`Explore ${item.name} plan`}
               >
-                Explore {item.name}
+                View plan details
                 <ArrowRight size={16} />
               </button>
               <ul>

@@ -23,9 +23,7 @@ export function SiteFooter({ variant = "public" }: { variant?: "landing" | "publ
               <BrandLogo wordmarkClassName="h-11 w-auto" />
             </Link>
             <p>
-              A thoughtful home for the work
-              <br />
-              behind your church.
+              Keep your church organised and your people connected.
             </p>
           </div>
           <div className={styles.footerGroup}>
@@ -47,7 +45,10 @@ export function SiteFooter({ variant = "public" }: { variant?: "landing" | "publ
         </div>
         <div className={styles.footerBottom}>
           <span>
-            © {new Date().getFullYear()} {LEGAL_COMPANY.name}. BelivrHQ, built for the people behind
+            © {new Date().getFullYear()}{" "}
+            <a href="https://pappycoder.com" target="_blank" rel="noopener noreferrer" className={styles.companyLink}>
+              {LEGAL_COMPANY.name}
+            </a>. BelivrHQ, built for the people behind
             the ministry.
           </span>
           <a href={onLanding ? "#hero-title" : "#top"}>

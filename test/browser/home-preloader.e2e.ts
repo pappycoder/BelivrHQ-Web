@@ -82,7 +82,7 @@ for (const width of [390, 1440])
       );
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
       await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "A little less admin.",
+        "Make church management easier,",
       );
       await page.clock.runFor(20);
       await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
