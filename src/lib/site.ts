@@ -2,7 +2,7 @@ import { BRAND_NAME } from "./brand/identity";
 export const SITE_NAME = BRAND_NAME;
 export const SITE_DESCRIPTION =
   "Bring your church’s people, attendance, giving and branches together. BelivrHQ makes room for more ministry, with plans from $10 USD per month.";
-export const SITE_TITLE = "BelivrHQ: A little less admin. A lot more ministry.";
+export const SITE_TITLE = "BelivrHQ: Make church management easier, one step at a time.";
 export const BRAND_COLOR = "#06494a";
 
 export function getSiteUrl(): string {

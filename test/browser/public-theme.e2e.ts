@@ -59,7 +59,7 @@ for(const width of [390,1440]) for(const kind of ["login","community"] as const)
 test("the selected theme and accent continue between public pages and the workspace",async({page,context})=>{
  await detailDesignFixture(context);await context.addInitScript(()=>localStorage.setItem('belivrhq:paper-brand',JSON.stringify({brand:'#a8495a',brandDark:'#d98a97',soft:'#f2dade',softDark:'#33202a'})));
  await page.setViewportSize({width:1440,height:1000});await page.goto('/');await mode(page,'dark');
- await expect(page.getByRole('link',{name:'Bring your church together',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
+ await expect(page.locator('main').getByRole('link',{name:'Get started',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
  await page.goto('/people/members/member-a');await expect(page.locator('[data-detail-header]')).toBeVisible();await expect(page.locator('html')).toHaveClass(/dark/);await expect(page.getByRole('button',{name:'Edit',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
  await page.getByRole('button',{name:'Toggle theme',exact:true}).click();await expect(page.locator('html')).not.toHaveClass(/dark/);await page.goto('/help');await mode(page,'light');
 });

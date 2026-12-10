@@ -149,3 +149,6 @@
     font-size: 13px;
   }
 }
+
+.footerBottom .companyLink { text-decoration: underline; text-underline-offset: 3px; }
+.companyLink:hover { color: var(--ink); }
