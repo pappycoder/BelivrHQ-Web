@@ -23,6 +23,8 @@ const withSerwist = withSerwistInit({
 // Development stance: legacy workspace routes were deleted outright (no
 // redirect map) — old URLs simply 404 until bookmarks are refreshed.
 const nextConfig: NextConfig = withSerwist({
+  // Keep a local review build separate from the active development server.
+  distDir: process.env.BELIVRHQ_PREVIEW_DIST_DIR || ".next",
   async headers() {
     return [{
       source: "/fonts/brand/:path*",

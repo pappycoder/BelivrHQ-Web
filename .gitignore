@@ -17,6 +17,7 @@
 
 # next.js
 /.next/
+/.next-review/
 /out/
 
 # generated service worker (from @serwist/next build)

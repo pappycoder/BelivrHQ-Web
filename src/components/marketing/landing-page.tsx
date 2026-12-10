@@ -1,5 +1,5 @@
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { SiteFooter } from "@/components/shared/site-footer";
-import { SubscriptionStartingPrice } from "@/components/billing/subscription-currency";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -8,13 +8,10 @@ import {
   CalendarCheck,
   Check,
   CircleCheck,
-  Fingerprint,
   Heart,
-  LockKeyhole,
   MessageCircle,
   Network,
   ShieldCheck,
-  Sparkles,
   Users,
   Wallet,
 } from "lucide-react";
@@ -67,70 +64,33 @@ export function LandingPage() {
           <div className={styles.heroAmbient} aria-hidden="true" />
           <div className={styles.heroCopy}>
             <span className={styles.heroLabel}>
-              <span /> THE CHURCH OPERATING SYSTEM
+              <span /> CHURCH MANAGEMENT SOFTWARE
             </span>
             <h1 id="hero-title">
-              A little less admin.
-              <br />A lot more <em>ministry.</em>
+              Make church management easier,
+              <br /><em>one step at a time.</em>
             </h1>
             <p>
-              People, services, giving and every branch.
-              <br className={styles.desktopBreak} /> One thoughtful platform for
-              the work behind your calling.
+              Manage members, attendance, giving and branches in one place.
             </p>
             <div className={styles.heroActions}>
               <Link href="/register" className={styles.primaryButton}>
-                Bring your church together <ArrowUpRight size={18} />
+                Get started <ArrowUpRight size={18} />
               </Link>
               <a href="#product" className={styles.secondaryButton}>
-                Take a look around <ArrowDownRight size={18} />
+                Explore features <ArrowDownRight size={18} />
               </a>
             </div>
             <div className={styles.heroPromise}>
               <span>
-                <Check size={14} /> <SubscriptionStartingPrice />
+                <Check size={14} /> Spend less time on admin and more time with people.
               </span>
               <span>
-                <Check size={14} /> Built with Nigerian churches in mind
+                <Check size={14} /> Keep your whole church connected.
               </span>
             </div>
           </div>
-          <div className={styles.heroScribble} aria-hidden="true">
-            <Sparkles size={24} />
-            <span>
-              More human.
-              <br />
-              More connected.
-            </span>
-            <svg viewBox="0 0 95 52" fill="none">
-              <path
-                pathLength="1"
-                d="M5 5c44-1 64 5 59 21-3 11-23 7-18-3 7-14 28-7 41 19m0 0-15-4m15 4-1-15"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
           <ProductPreview />
-          <div className={styles.platformStrip}>
-            <span>ONE CONNECTED WORKSPACE</span>
-            <div>
-              <Users size={17} /> People
-            </div>
-            <div>
-              <CalendarCheck size={17} /> Attendance
-            </div>
-            <div>
-              <Wallet size={17} /> Giving
-            </div>
-            <div>
-              <Heart size={17} /> Care
-            </div>
-            <div>
-              <Network size={17} /> Every branch
-            </div>
-          </div>
         </section>
 
         <section
@@ -140,19 +100,13 @@ export function LandingPage() {
         >
           <div className={styles.sectionIntro}>
             <div>
-              <span className={styles.eyebrow}>
-                LESS SCATTERED. MORE CONNECTED.
-              </span>
               <h2 id="product-title">
-                The whole picture.
-                <br />
-                <em>And every person in it.</em>
+                Manage your church&apos;s <em>daily work.</em>
               </h2>
             </div>
             <p>
-              Ministry happens between Sundays, too. Give your team a shared
-              place to remember, organise and care without the spreadsheet
-              shuffle.
+              Keep member records, track giving and coordinate your teams
+              from one workspace.
             </p>
           </div>
           <FeatureCarousel>
@@ -161,13 +115,11 @@ export function LandingPage() {
                 <Users size={23} />
               </span>
               <h3>
-                People, never
-                <br />
-                just records.
+                Members &amp; visitors
               </h3>
               <p>
-                Know who is here, welcome who is new, and stay close to those
-                who need a little extra care.
+                Store member details, keep families together and assign visitor
+                follow-ups to your team.
               </p>
               <div className={styles.featureTags}>
                 <span>Members & families</span>
@@ -184,14 +136,11 @@ export function LandingPage() {
                     <Heart size={15} />
                   </span>
                   <div>
-                    A familiar face.<strong>A meaningful connection.</strong>
+                    Visitor follow-up<strong>Assigned to your team</strong>
                   </div>
                   <CircleCheck size={16} />
                 </div>
                 <span className={styles.personFour}>KN</span>
-                <div className={styles.personNote}>
-                  Everyone belongs somewhere.
-                </div>
               </div>
             </article>
             <article className={styles.attendanceFeature}>
@@ -199,13 +148,11 @@ export function LandingPage() {
                 <CalendarCheck size={23} />
               </span>
               <h3>
-                A calmer Sunday
-                <br />
-                starts here.
+                Attendance
               </h3>
               <p>
-                Search your roster, select the people present and record
-                attendance together. General totals work, too.
+                Mark members present or enter a total headcount. Review attendance
+                for each service.
               </p>
               <div className={styles.smallRoster} aria-hidden="true">
                 <div>
@@ -236,13 +183,11 @@ export function LandingPage() {
                 <Wallet size={23} />
               </span>
               <h3>
-                Good stewardship.
-                <br />
-                Clearer records.
+                Giving &amp; reports
               </h3>
               <p>
-                Connect contributions, receipts and reports. Keep the people who
-                need the details in the picture.
+                Record cash, bank and online donations. Issue receipts and
+                review giving by category.
               </p>
               <div className={styles.givingIllustration} aria-hidden="true">
                 <div>
@@ -272,8 +217,8 @@ export function LandingPage() {
             </article>
             <article className={styles.communicationFeature}>
               <span className={styles.featureIcon}><MessageCircle size={23} /></span>
-              <h3>A thoughtful word.<br />At the right time.</h3>
-              <p>Bring your email, SMS and WhatsApp conversations into the work of welcoming, reminding and staying close.</p>
+              <h3>Communication</h3>
+              <p>Send announcements and reminders by email, SMS or WhatsApp using your connected providers.</p>
               <div className={styles.featureTags}>
                 <span>Email</span><span>SMS</span><span>WhatsApp</span>
               </div>
@@ -285,15 +230,14 @@ export function LandingPage() {
             </article>
             <article className={styles.teamFeature}>
               <span className={styles.featureIcon}><Network size={23} /></span>
-              <h3>Many helping hands.<br />One shared purpose.</h3>
-              <p>Connect departments, teams and cell groups. Give each person a clearer place in the work you do together.</p>
+              <h3>Teams &amp; groups</h3>
+              <p>Organise departments and cell groups, assign leaders and keep track of who belongs to each team.</p>
               <div className={styles.featureTags}>
                 <span>Departments</span><span>Teams</span><span>Cell groups</span>
               </div>
               <div className={styles.teamIllustration} aria-hidden="true">
                 <span><Heart size={18} /> A place to serve</span>
                 <div><span>Welcome</span><span>Worship</span><span>Care</span></div>
-                <small>Different gifts. Connected people.</small>
               </div>
             </article>
           </FeatureCarousel>
@@ -306,34 +250,28 @@ export function LandingPage() {
         >
           <div className={styles.enterpriseInner}>
             <div className={styles.enterpriseCopy}>
-              <span className={styles.darkEyebrow}>
-                LOCAL HEART. SHARED DIRECTION.
-              </span>
               <h2 id="enterprise-title">
-                One ministry.
+                Manage every branch
                 <br />
-                <em>Every location.</em>
+                <em>in one place.</em>
               </h2>
               <p>
-                Give local teams ownership of their work, and leadership a
-                clearer view across the church.
+                Each branch manages its members and activities. Authorised HQ
+                staff can view records across the church.
               </p>
               <ul>
                 <li>
-                  <Check size={16} /> Branch-aware records and workspaces
+                  <Check size={16} /> Separate branch records
                 </li>
                 <li>
-                  <Check size={16} /> Permissions that follow responsibility
+                  <Check size={16} /> HQ oversight across branches
                 </li>
                 <li>
-                  <Check size={16} /> Central oversight for authorised HQ users
-                </li>
-                <li>
-                  <Check size={16} /> Analytics reserved for administrators
+                  <Check size={16} /> Staff access by responsibility
                 </li>
               </ul>
               <a href="#pricing" className={styles.limeButton}>
-                Find room for your network <ArrowUpRight size={17} />
+                View plans <ArrowUpRight size={17} />
               </a>
             </div>
             <div
@@ -385,25 +323,7 @@ export function LandingPage() {
                 <strong>West</strong>
                 <small>Local ownership</small>
               </div>
-              <div className={styles.networkCaption}>
-                <LockKeyhole size={13} /> Connected doesn&apos;t mean open to
-                everyone.
-              </div>
             </div>
-          </div>
-          <div className={styles.securityStrip}>
-            <span>
-              <ShieldCheck size={18} /> Permission-based access
-            </span>
-            <span>
-              <Network size={18} /> Branch-aware records
-            </span>
-            <span>
-              <Fingerprint size={18} /> Account security controls
-            </span>
-            <span>
-              <LockKeyhole size={18} /> Encrypted provider credentials
-            </span>
           </div>
         </section>
 
@@ -412,21 +332,18 @@ export function LandingPage() {
           aria-labelledby="integrations-title"
         >
           <div>
-            <span className={styles.eyebrow}>CONNECTED, ON YOUR TERMS</span>
             <h2 id="integrations-title">
-              Your providers.
-              <br />
-              <em>Your choice.</em>
+              Connect your <em>providers.</em>
             </h2>
             <p>
-              Bring your email, messaging and payment accounts together. Pick
-              the providers that fit your church.
+              Connect your email, messaging and payment accounts to send updates
+              and receive online giving.
             </p>
           </div>
           <div className={styles.providerGrid}>
             <article>
               <span>
-                <MessageCircle size={17} /> Reach your people
+                <MessageCircle size={17} /> SMS &amp; WhatsApp
               </span>
               <div>
                 Twilio <i /> Termii <i /> Meta
@@ -435,7 +352,7 @@ export function LandingPage() {
             </article>
             <article>
               <span>
-                <ArrowUpRight size={17} /> Send with intention
+                <ArrowUpRight size={17} /> Email
               </span>
               <div>
                 Resend <i /> SendGrid <i /> Mailgun
@@ -444,7 +361,7 @@ export function LandingPage() {
             </article>
             <article>
               <span>
-                <Wallet size={17} /> Make giving simpler
+                <Wallet size={17} /> Payments
               </span>
               <div>
                 Paystack <i /> Flutterwave
@@ -457,25 +374,27 @@ export function LandingPage() {
         <PricingSection />
 
         <FaqSection questions={questions} />
-        <section className={styles.finalCta}>
-          <div className={styles.ctaMark} aria-hidden="true">
-            <Heart size={30} />
+        <section className={styles.finalCta} aria-labelledby="closing-title">
+          <div className={styles.ctaIllustration} aria-hidden="true">
+            <span><Users size={24} /></span>
+            <div className={styles.ctaMark}>
+              <BrandLogo variant="mark" emblemClassName="size-12" />
+            </div>
+            <span><CalendarCheck size={24} /></span>
           </div>
-          <span className={styles.eyebrow}>
-            A LITTLE MORE SPACE FOR WHAT MATTERS
-          </span>
-          <h2>
-            Make room for
-            <br />
-            <em>more ministry.</em>
+          <span className={styles.eyebrow}>YOUR NEXT STEP</span>
+          <h2 id="closing-title">
+            Bring your church&apos;s work <em>together.</em>
           </h2>
-          <p>The work behind the scenes deserves a better home.</p>
-          <Link href="/register" className={styles.primaryButton}>
-            Create your church workspace <ArrowUpRight size={18} />
-          </Link>
-          <span className={styles.ctaFootnote}>
-            Start with your people. Grow from there.
-          </span>
+          <p>Give your team one place to manage members, services and giving.</p>
+          <div className={styles.ctaActions}>
+            <Link href="/register" className={styles.primaryButton}>
+              Create your church workspace <ArrowUpRight size={18} />
+            </Link>
+            <a href="#pricing" className={styles.secondaryButton}>
+              View plans <ArrowUpRight size={18} />
+            </a>
+          </div>
         </section>
       </main>
       <SiteFooter variant="landing" />
