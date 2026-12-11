@@ -296,14 +296,6 @@ export default function RegisterPage() {
           >
             {step === 0 && (
               <>
-                <div className="space-y-2">
-                  <label htmlFor="registration-source" className="text-sm font-medium">How did you hear about BelivrHQ? <span className="text-muted-foreground">(optional)</span></label>
-                  <select id="registration-source" className="app-field w-full" value={referralSource} onChange={e => setReferralSource(e.target.value)}>
-                    <option value="">Choose or skip</option>
-                    {REFERRAL_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                  </select>
-                  {referralSource === "other" && <><label className="text-sm" htmlFor="registration-source-other">Tell us more (optional)</label><input id="registration-source-other" className="app-field w-full" maxLength={160} value={referralOther} onChange={e => setReferralOther(e.target.value)} /></>}
-                </div>
                 <AuthField
                   label="Church Name"
                   placeholder="e.g. Grace Community Church"
@@ -348,6 +340,14 @@ export default function RegisterPage() {
                   autoComplete="tel"
                   {...field("phone")}
                 />
+                <div className="space-y-2">
+                  <label htmlFor="registration-source" className="text-sm font-medium">How did you hear about BelivrHQ? <span className="text-muted-foreground">(optional)</span></label>
+                  <select id="registration-source" className="app-field w-full" value={referralSource} onChange={e => setReferralSource(e.target.value)}>
+                    <option value="">Choose or skip</option>
+                    {REFERRAL_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                  {referralSource === "other" && <><label className="text-sm" htmlFor="registration-source-other">Tell us more (optional)</label><input id="registration-source-other" className="app-field w-full" maxLength={160} value={referralOther} onChange={e => setReferralOther(e.target.value)} /></>}
+                </div>
               </>
             )}
             {step === 1 && (
