@@ -82,7 +82,7 @@ export default function RootLayout({
         inter.variable,
         fraunces.variable,
         interTight.variable,
-        "dark h-full antialiased",
+        "light h-full antialiased",
       )}
       suppressHydrationWarning
     >
@@ -96,7 +96,7 @@ export default function RootLayout({
       >
         {/* Pre-paint accent application: the stored Paper brand (if any) is
             resolved to <html> custom props before first paint; the pre-paint
-            next-themes script above has already applied .dark. Values mirror
+            next-themes script applies the selected theme. Values mirror
             src/lib/paper-brand.ts; PaperBrandSync re-applies after mount. */}
         <script
           dangerouslySetInnerHTML={{
@@ -105,7 +105,7 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >

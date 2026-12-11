@@ -440,13 +440,7 @@
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-- **2026-10-16 — Provider accounts and independent service routing.** Added Settings → Integrations for Resend/SendGrid/Mailgun email, Termii/Twilio/Meta WhatsApp, Termii/Twilio SMS, Twilio live phone bridges and Paystack/Flutterwave payment accounts. Provider credentials are encrypted, version-bound and write-only; compatible channels can share an account with separate sender settings. Reserved integrations permissions, honest credential-check states, signed provider callbacks/raw challenges, branch-scoped Call member confirmation, immutable payment account references and amount/currency verification protect tenant/merchant isolation. Apply migration `20261016190000_provider_accounts`, seed permissions (cache v22), configure encryption/public API origin on API/workers and deploy together. Automated checks use isolated infrastructure and fixtures; live provider acceptance remains required. See docs/PROVIDER-INTEGRATIONS.md.
-
-
-- **2026-10-16 — Church-owned messaging credentials.** Added permission-gated Settings → Messaging with platform/custom/disabled Resend/Termii accounts. Backend AES-256-GCM credentials are tenant/provider-bound and write-only; browser roles cannot access the new table. Dedicated reserved messaging integration permissions, no silent account fallback, church-scoped WhatsApp callbacks, documented Termii SHA512 verification, provider-origin allowlisting, request timeouts and safe error handling. Apply migration `20261016170000_messaging_credentials`, seed reference permissions, set `MESSAGING_ENCRYPTION_KEY` on API/workers and deploy both projects. Tests use isolated PostgreSQL and provider/browser fixtures; real delivery remains a deployment acceptance step. See docs/MESSAGING-INTEGRATIONS.md.
-
-
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -1402,3 +1396,11 @@ All notable changes to this project are documented below. Update this section wi
 - **2026-10-11 — Cell group meeting giving.** Added meeting-giving panel with combined amount, date, category and cash/bank method; no individual giver fields. Leaders record for their own group; treasurers see a financial view without members/attendance requests; ushers retain the full read-only group detail view. Group-giving mutations refresh shared giving and analytics caches. Financial records display group name and meeting date.
 
 - **2026-11-02 — Date-aware check-in.** Service and event check-in desks open on the most recent valid occurrence (today when it meets), offer a `‹ Sun 1 Nov ›` occurrence stepper and a calendar restricted to scheduled days. Service forms expose weekly / one-time / date-range recurrence plus optional start/end windows; event forms expose one-time vs weekly. Every check-in path sends an explicit `attendanceDate`, per-day attendance filters the arrivals list and "already in" state, and reported attendance defaults to a valid scheduled day with a friendly client-side guard. Shared date maths lives in `src/lib/schedule-occurrence.ts`, mirroring the backend helper, with 18 unit tests.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
