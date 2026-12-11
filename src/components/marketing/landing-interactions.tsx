@@ -223,7 +223,7 @@ export function FaqSection({ questions }: { questions: readonly (readonly [strin
     <section id="questions" className={styles.faqSection} aria-labelledby="faq-title">
       <div className={styles.faqIntro}>
         <div>
-          <h2 id="faq-title">Common <em>questions.</em></h2>
+          <h2 id="faq-title">Frequently asked <em>questions.</em></h2>
         </div>
       </div>
       <div className={styles.faqDesk} hidden={!enhanced}>

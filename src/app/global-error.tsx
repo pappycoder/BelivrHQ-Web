@@ -5,8 +5,8 @@ import { inter, interTight } from "@/lib/fonts";
 import { PageError } from "@/components/shared/page-error";
 export default function GlobalError({ error }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    let theme = "dark";
-    try { theme = localStorage.getItem("theme") ?? "dark"; } catch { /* Keep the default dark appearance when storage is unavailable. */ }
+    let theme = "light";
+    try { theme = localStorage.getItem("theme") ?? "light"; } catch { /* Keep the default light appearance when storage is unavailable. */ }
     const dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.classList.toggle("light", !dark);
@@ -14,5 +14,5 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
     document.documentElement.style.setProperty("--primary-foreground", dark ? "#11151d" : "#fff");
     applyPaperBrand();
   }, []);
-  return <html lang="en" className={`${inter.variable} ${interTight.variable} dark`}><head><title>Something went wrong | BelivrHQ</title><meta name="robots" content="noindex,nofollow" /></head><body style={{ margin: 0, minHeight: "100svh", background: "light-dark(#f5f7fb, #11151d)", colorScheme: "dark", display: "grid", alignItems: "center" }}><PageError error={error} /></body></html>;
+  return <html lang="en" className={`${inter.variable} ${interTight.variable} light`}><head><title>Something went wrong | BelivrHQ</title><meta name="robots" content="noindex,nofollow" /></head><body style={{ margin: 0, minHeight: "100svh", background: "light-dark(#f5f7fb, #11151d)", colorScheme: "light", display: "grid", alignItems: "center" }}><PageError error={error} /></body></html>;
 }
