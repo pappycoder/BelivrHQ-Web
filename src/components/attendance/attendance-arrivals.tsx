@@ -20,7 +20,7 @@ export function AttendanceArrivals({
     | "memberName"
     | "visitorId"
     | "visitorName"
-    | "checkInAt"
+    | "createdAt"
   >[];
   loading?: boolean;
   error?: boolean;
@@ -59,10 +59,16 @@ export function AttendanceArrivals({
                       ? "Member"
                       : "Attendee"}{" "}
                   ·{" "}
-                  {new Date(record.checkInAt).toLocaleTimeString("en-GB", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                  Recorded{" "}
+                  <time dateTime={record.createdAt}>
+                    {new Date(record.createdAt).toLocaleString("en-GB", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </time>
                 </p>
               </div>
             </div>
