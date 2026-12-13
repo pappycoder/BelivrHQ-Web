@@ -1051,9 +1051,10 @@ test("registration payment closes its tab and returns the initial tab to sign-in
     }),
   );
   await page.goto("/subscription");
+  await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "Continue to payment", exact: true })
+    .getByRole("button", { name: "Verify card & pay", exact: true })
     .click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL(
@@ -1094,8 +1095,9 @@ test("registration closes a delayed returning tab after the hidden original tab 
     contentType: "text/html", body: "<h1>Payment completed</h1>",
   }));
   await page.goto("/subscription");
+  await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
-  await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
   const popup = await opened;
   await expect(popup).toHaveURL("https://checkout.flutterwave.com/registration-fixture");
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
@@ -1114,7 +1116,7 @@ test("registration closes a delayed returning tab after the hidden original tab 
   const calls = await page.evaluate(() =>
     (window as unknown as { billingCalls: { path: string; body: { callbackOrigin?: string } }[] }).billingCalls);
   expect(calls.find(call => call.path.endsWith("/checkout"))?.body.callbackOrigin)
-    .toBe("http://127.0.0.1:3107");
+    .toBe(new URL(page.url()).origin);
 });
 
 test("closing a successful provider return does not confirm registration without server application", async ({ page, context }) => {
@@ -1124,8 +1126,9 @@ test("closing a successful provider return does not confirm registration without
     contentType: "text/html", body: "<h1>Provider checkout</h1>",
   }));
   await page.goto("/subscription");
+  await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
-  await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
   const popup = await opened;
   await expect(popup).toHaveURL("https://checkout.flutterwave.com/registration-fixture");
   await popup.goto(`/subscription?payment_window=1&tx_ref=${reference}&status=successful`)
@@ -1165,8 +1168,9 @@ for (const width of [320, 1440]) {
     await expect(
       page.getByRole("region", { name: "Payment review" }),
     ).toContainText("₦432,000");
+    await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
     await expect(
-      page.getByRole("button", { name: "Continue to payment", exact: true }),
+      page.getByRole("button", { name: "Verify card & pay", exact: true }),
     ).toBeEnabled();
     const review = page.getByRole("region", { name: "Payment review" });
     const totalRight = await review
@@ -1194,7 +1198,7 @@ for (const width of [320, 1440]) {
       document.documentElement.classList.add("dark");
     });
     await expect(
-      page.getByRole("button", { name: "Continue to payment", exact: true }),
+      page.getByRole("button", { name: "Verify card & pay", exact: true }),
     ).toBeEnabled();
     await page.screenshot({
       path: `/tmp/belivrhq-registration-billing-dark-${width}.png`,
@@ -1229,8 +1233,9 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
     .click();
   await expect(review).toContainText("Network · Yearly");
   await expect(review).toContainText("₦432,000");
+  await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   await expect(
-    page.getByRole("button", { name: "Continue to payment", exact: true }),
+    page.getByRole("button", { name: "Verify card & pay", exact: true }),
   ).toBeEnabled();
   const calls = await page.evaluate(
     () =>
@@ -1257,6 +1262,6 @@ test("registration checkout explains an unavailable gateway without offering pay
     page.getByText("Checkout is being configured. Contact BelivrHQ."),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Continue to payment", exact: true }),
+    page.getByRole("button", { name: "Verify card & pay", exact: true }),
   ).toBeDisabled();
 });
