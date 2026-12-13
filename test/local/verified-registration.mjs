@@ -1,5 +1,5 @@
 /** Run with the isolated Backend/scripts/preview-registration.cjs and web dev server. */
-const { chromium, expect } = require("@playwright/test");
+import { chromium, expect } from "@playwright/test";
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -10,9 +10,6 @@ const { chromium, expect } = require("@playwright/test");
   // No browser request reaches a real checkout or other external service.
   await context.route("https://checkout.flutterwave.com/**", async (route) => {
     const ref = new URL(route.request().url()).searchParams.get("reference");
-    const response = await context.request.get(
-      "http://127.0.0.1:3110/__demo/card?reference=" + ref,
-    );
     await route.fulfill({
       status: 302,
       headers: {
