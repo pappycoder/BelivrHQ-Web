@@ -1141,6 +1141,15 @@ export default function SubscriptionPage() {
                                 Authorize verified-card automatic renewal at the
                                 quoted amount and currency. Cancel from Settings
                                 → Billing at any time.
+                                {data.automaticChargingEnabled === false && (
+                                  <>
+                                    {" "}
+                                    Automatic payments are currently paused. If
+                                    they remain unavailable before your access
+                                    ends, cancel the saved authorization in
+                                    Billing and renew manually.
+                                  </>
+                                )}
                               </span>
                             </label>
                           )}
@@ -1168,7 +1177,7 @@ export default function SubscriptionPage() {
                             <p className="text-sm leading-relaxed text-ink-soft">
                               {quote.data.intent === "upgrade"
                                 ? "Prorated upgrade for the remaining paid period. Your renewal deadline stays the same."
-                                : "Full subscription period. Automatic renewal applies only if authorized below."}{" "}
+                                : "Full subscription period. Automatic renewal applies only when explicitly authorized."}{" "}
                               Renew by {date(quote.data.renewBy)}.
                             </p>
                             <p className="text-xs leading-relaxed text-ink-faint">
