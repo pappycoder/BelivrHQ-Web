@@ -1,5 +1,6 @@
 "use client";
 
+import { PlanLimitDialog } from "@/components/billing/plan-limit-dialog";
 import { BillingNotice } from "@/components/billing/billing-notice";
 import { AppInstallBanner } from "@/components/install/app-install";
 import { PermissionRouteGate } from "@/components/shared/permission-route-gate";
@@ -42,6 +43,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   return (
     <InspectorProvider>
+      <PlanLimitDialog />
       <div
         data-paper-root
         data-workspace-shell

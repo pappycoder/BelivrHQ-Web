@@ -472,6 +472,15 @@ export const NAVIGATION_TOURS: Record<string, NavigationTourDefinition> = {
       step('[data-tour-appearance] section:nth-of-type(2) h2', "Theme and colour", "Review the light, dark and accent options. Choose the appearance that is comfortable for your workspace.")
     ],
   },
+  "/settings/usage": {
+    page: "Total Usage",
+    introduction: "Review your church’s current usage, plan limits and available features.",
+    steps: [
+      step('[data-tour-usage-summary]', "Plan and allowances", "Review your current plan, monthly reset dates and uploaded storage. Recent upload links can temporarily reserve storage."),
+      step('[data-tour-usage-resources]', "Feature usage", "Compare each feature’s current usage with your plan allowance. Archived records still count. Features outside your plan show an upgrade option."),
+      actions("Refresh usage or upgrade your church plan when you need a higher allowance.")
+    ],
+  },
   "/settings/billing": {
     page: "Billing",
     introduction: "Review the church\u2019s current plan and billing information.",

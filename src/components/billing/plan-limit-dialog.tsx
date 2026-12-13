@@ -41,18 +41,19 @@ export function PlanLimitDialog() {
           </DialogTitle>
           <DialogDescription>
             {administrator
-              ? "Review your plan to continue. Your existing records and entered information are kept."
-              : error?.message || "Contact your church administrator."}
+              ? error?.message || "Upgrade your plan to continue. Your existing records and entered information are kept."
+              : "Contact your church administrator to upgrade your church plan."}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setError(null)}>
             Close
           </Button>
+          {administrator && <Button variant="outline" asChild><Link href="/settings/usage" onClick={() => setError(null)}>View usage</Link></Button>}
           {administrator && (
             <Button asChild>
               <Link href="/subscription" onClick={() => setError(null)}>
-                View plans
+                Upgrade plan
               </Link>
             </Button>
           )}

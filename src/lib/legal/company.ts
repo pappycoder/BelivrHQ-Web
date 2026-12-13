@@ -6,7 +6,7 @@ export const LEGAL_COMPANY = {
   email: "support@belivrhq.com",
 } as const;
 
-export const LEGAL_VERSION = "2026-12-01";
+export const LEGAL_VERSION = "2026-12-13";
 export const LEGAL_DATE = "1 December 2026";
 export const LEGAL_CONTACT_HREF = `mailto:${LEGAL_COMPANY.email}`;
 export const LEGAL_LINKS = [

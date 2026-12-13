@@ -84,7 +84,7 @@ export const termsAndConditions: LegalDocument = {
       paragraphs: [
         "Public starting prices, yearly savings and currency conversions describe the offers shown with them. They may depend on the plan, period, supported currency, quotation date and stated eligibility. The amount and currency you authorise at the applicable checkout or in an accepted Order control the purchase, subject to law and correction of an actual error.",
         "Third-party messaging, calling and payment processing can carry separate provider charges. A BelivrHQ software price does not automatically include a provider balance, donor transaction fee, message credit or custom implementation work. Enterprise scope must be separately agreed where the public offer says so.",
-        "Subscriptions, activation, manual renewals, prorated upgrades, downgrades, cancellation and refunds are addressed in the Terms of Service. Do not send money to an unverified destination merely because a person claims to represent BelivrHQ. Use the identified checkout or a verified written arrangement, and report suspected impersonation.",
+        "Subscriptions, activation, authorized automatic or manual renewals, prorated upgrades, downgrades, cancellation and refunds are addressed in the Terms of Service. Do not send money to an unverified destination merely because a person claims to represent BelivrHQ. Use the identified checkout or a verified written arrangement, and report suspected impersonation.",
       ],
     },
     {

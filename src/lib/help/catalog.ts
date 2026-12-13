@@ -276,7 +276,7 @@ export const helpArticles = [
     slug: "subscription-currencies-and-payments",
     title: "Pay for your subscription in an available currency",
     summary:
-      "Understand USD base prices, rounded conversions, payment quotes and manual renewals.",
+      "Understand USD base prices, rounded conversions, payment quotes, free Essentials month and automatic renewals.",
     topic: "billing",
     keywords: [
       "dollar",

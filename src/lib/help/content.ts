@@ -24,7 +24,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
         "Choose Create account from the BelivrHQ sign-in page and enter your church’s details.",
         "Enter the administrator’s name and email, then choose a strong password. Each staff member should have their own account.",
         "Compare the monthly or yearly plans. You can change the display currency before reviewing your selection.",
-        "Review your details and create the account. Continue to the public subscription page without signing in, then complete payment in the new tab. After server verification, that tab closes and the original tab opens the sign-in page.",
+        "Review your church, account and plan, then continue to verified-card checkout. Authorize automatic renewal and verify your card securely with Flutterwave. New Essentials accounts receive one calendar month free after a US$1-equivalent verification payment, fully refunded. After server verification, continue to sign in.",
       ],
     },
     {
@@ -35,7 +35,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
         "Prepare the member directory using the import template or add people individually.",
         "Invite staff into the right roles and locations. Confirm each person can see the pages needed for their work.",
       ],
-      note: "BelivrHQ subscriptions renew manually. Creating an account does not itself confirm payment or enable a paid subscription.",
+      note: "Registration requires a verified card and explicit automatic renewal authorization. Creating a pending account does not activate the workspace. You can cancel automatic renewal from Plan & Billing at any time.",
     },
   ],
   "sign-in-and-account-recovery": [
@@ -414,16 +414,16 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
       id: "understand-allowances",
       title: "What each allowance counts",
       bullets: [
-        "Members: non-archived member directory records. Directory members are not automatically authenticated staff users.",
-        "Staff: active staff accounts with assigned roles, plus pending invitation reservations.",
-        "Locations: non-archived locations, including the headquarters.",
+        "Members: all retained member directory records, including archived records. Directory members are not automatically authenticated staff users.",
+        "Staff: retained staff accounts with assigned roles, including archived and inactive accounts, plus pending invitation reservations.",
+        "Locations: all retained locations, including archived locations and the headquarters.",
       ],
     },
     {
       id: "compare-plans",
       title: "Compare the published plans",
       paragraphs: [
-        "Essentials includes 100 members, 2 staff accounts and 1 location. Community includes 300 members, 5 staff accounts and 1 location. Network includes 1,500 members, 15 staff accounts and 3 locations. Enterprise limits and pricing are agreed directly with BelivrHQ.",
+        "Essentials includes 100 members, 2 staff accounts and 1 location. Community includes 300 members, 5 staff accounts and 1 location. Network includes unlimited member records, staff accounts and locations. Uploaded storage is 100 MB on Essentials, 2 GB on Community and 5 GB on Network. Enterprise limits and pricing are agreed directly with BelivrHQ.",
         "The published USD base prices are $10, $20 and $40 monthly, or $108, $216 and $432 yearly, respectively. Annual base prices save 10% against twelve monthly payments. Use Plan & Billing for current prices and currency quotes.",
       ],
     },
@@ -431,7 +431,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
       id: "when-you-reach-a-limit",
       title: "When you approach an allowance",
       paragraphs: [
-        "Administrators can review usage in Plan & Billing and may receive allowance or renewal notifications. Reaching a limit blocks additions that would exceed it; upgrading is not automatic. Existing records are retained.",
+        "Administrators can review every allowance and unavailable feature in Settings → Total Usage and may receive allowance or renewal notifications. Reaching a limit blocks additions that would exceed it; upgrading is not automatic. Existing records are retained.",
       ],
       steps: [
         "A church administrator opens Plan & Billing and reviews current usage.",
@@ -464,7 +464,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
       id: "renewals",
       title: "Renewals and pending checkout",
       paragraphs: [
-        "Renewals are manual, with no automatic subscription charges. After the current paid period ends, existing records remain available for viewing and exports within your role and previous paid plan. Billing remains available for renewal; other changes are blocked. An existing pending checkout keeps its stored amount and currency even after the original quote expires; review that pending amount before resuming it.",
+        "Verified-card subscriptions renew automatically at the amount, currency and interval you authorized. Turn off automatic renewal in Plan & Billing at any time; your current paid or free period remains available until its end. An already processing payment may finish. Existing subscriptions remain manual unless you explicitly authorize automatic renewal. New Essentials users get one free calendar month, including on annual billing. A US$1-equivalent card-verification payment is fully refunded; banks may take time to post it. The first paid month or year begins after the free month. After the current paid period ends, existing records remain available for viewing and exports within your role and previous paid plan. Billing remains available for renewal; other changes are blocked. An existing pending checkout keeps its stored amount and currency even after the original quote expires; review that pending amount before resuming it.",
       ],
       note: "BelivrHQ subscription payments are separate from donations and event payments collected through your church’s own provider accounts.",
     },
