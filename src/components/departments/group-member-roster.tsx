@@ -117,6 +117,7 @@ export function GroupMemberRoster({
             records={paged}
             recordKey="id"
             label="Group members"
+            columnExportKeys={{ "column-0": ["firstName", "lastName"] }}
             className="min-w-[520px]"
           >
             <div className="rule-label grid grid-cols-[1.5fr_1fr_1fr_auto] items-center gap-3 border-y border-line px-5 py-3">

@@ -18,10 +18,10 @@ export function registerNodeText(node: React.ReactNode): string {
 }
 function template(className = "") { return className.match(/(?:^|\s)(?:\w+:)?grid-cols-\[([^\]]+)\]/)?.[1]; }
 /** Legacy markup is translated into a schema; all rendering and behavior belongs to the core. */
-export function RegisterListAdapter({ children, className, tableId, label = "Records", records = [], recordKey, recordType, fields, primaryColumn, columnIds, pinIdentityOnMobile, embedded }: {
+export function RegisterListAdapter({ children, className, tableId, label = "Records", records = [], recordKey, recordType, fields, primaryColumn, columnIds, columnExportKeys, pinIdentityOnMobile, embedded }: {
   children: React.ReactNode; className?: string; tableId: string; label?: string;
   records?: readonly object[]; recordKey?: string; recordType?: string;
-  fields?: readonly { key: string; label: string }[]; primaryColumn?: string; columnIds?: readonly string[]; pinIdentityOnMobile?: boolean; embedded?: boolean;
+  fields?: readonly { key: string; label: string }[]; primaryColumn?: string; columnIds?: readonly string[]; columnExportKeys?: Readonly<Record<string, string[]>>; pinIdentityOnMobile?: boolean; embedded?: boolean;
 }) {
   const content = splitRegisterPagination(children);
   let header: React.ReactElement<NodeProps> | undefined;
@@ -59,7 +59,7 @@ export function RegisterListAdapter({ children, className, tableId, label = "Rec
   const columns: RegisterColumn<Row>[] = headings.map((heading, index) => {
     const text = registerNodeText(heading) || `Column ${index + 1}`;
     const fixed = index === identityIndex ? "left" : /^(manage|actions?|options?)$/i.test(text) ? "right" : undefined;
-    return { id: columnIds?.[index] ?? `column-${index}`, label: text, header: heading, cell: row => row.cells[index], fixed, width: fixed === "left" ? 230 : fixed === "right" ? 56 : /status|stage/i.test(text) ? 145 : /branch|location/i.test(text) ? 155 : /phone/i.test(text) ? 145 : /joined|date|created|updated|submitted/i.test(text) ? 130 : 165,
+    return { id: columnIds?.[index] ?? `column-${index}`, label: text, exportKeys: columnExportKeys?.[columnIds?.[index] ?? `column-${index}`], header: heading, cell: row => row.cells[index], fixed, width: fixed === "left" ? 230 : fixed === "right" ? 56 : /status|stage/i.test(text) ? 145 : /branch|location/i.test(text) ? 155 : /phone/i.test(text) ? 145 : /joined|date|created|updated|submitted/i.test(text) ? 130 : 165,
       align: React.isValidElement<NodeProps>(heading) && ["left", "center", "right"].includes(String(heading.props.style?.textAlign)) ? heading.props.style?.textAlign as "left" | "center" | "right" : React.isValidElement<NodeProps>(heading) && heading.props.className?.includes("text-right") ? "right" : React.isValidElement<NodeProps>(heading) && heading.props.className?.includes("text-center") ? "center" : fixed === "right" ? "right" : "left",
       headerProps: React.isValidElement<NodeProps>(heading) ? { className: heading.props.className?.split(/\s+/).filter(token => /text-(right|center|left)/.test(token)).join(" "), style: heading.props.style } : undefined,
     };
