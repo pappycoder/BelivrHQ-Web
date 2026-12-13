@@ -721,7 +721,7 @@ export function PricingSection() {
         <ShieldCheck size={18} />
         <p>
           Permission-based access is included in every plan. Messaging, calls
-          and payment-provider charges are separate.
+          and payment-provider charges are separate. Archived records count toward record allowances.
           <br />
           <span>
             Proposed launch plans. Final limits, availability and Enterprise
