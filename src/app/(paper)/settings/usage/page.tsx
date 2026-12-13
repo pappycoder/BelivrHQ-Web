@@ -165,7 +165,7 @@ export default function TotalUsagePage() {
           </div>
         }
       />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3" data-tour-usage-summary>
         <div className="paper-card rounded-2xl p-5">
           <p className="rule-label">Current plan</p>
           <p className="mt-2 font-display text-2xl">{planLabel(data.plan)}</p>
@@ -209,7 +209,7 @@ export default function TotalUsagePage() {
           </p>
           <p className="mt-2 text-sm text-ink-soft">
             Includes {amount(data.storageReserved, "bytes")} reserved for
-            uploads. External media links use no uploaded storage.
+            uploads. Recent upload links can reserve storage for up to three hours. External media links use no uploaded storage.
           </p>
         </div>
       </div>
@@ -218,7 +218,7 @@ export default function TotalUsagePage() {
         count toward your record limits. Monthly usage is retained when records
         are removed. Message and call provider charges apply separately.
       </div>
-      <div className="grid items-start gap-5 xl:grid-cols-2">
+      <div className="grid items-start gap-5 xl:grid-cols-2" data-tour-usage-resources>
         {groups.map((group) => (
           <section
             className="paper-card overflow-hidden rounded-2xl"
