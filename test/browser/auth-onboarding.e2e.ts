@@ -140,7 +140,7 @@ test("registration preserves edits and opens public billing without signing in w
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Create account & continue", exact: true })
+    .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
   expect(loginCalls).toBe(0);
@@ -202,7 +202,7 @@ test("registration failure retains data for a safe retry", async ({
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Create account & continue", exact: true })
+    .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(
     page.locator('[data-sonner-toast][data-type="error"]').filter({ hasText: /unavailable/i }),
@@ -438,19 +438,20 @@ test("registration opens the selected subscription for payment without signing i
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Create account & continue", exact: true })
+    .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
   await expect(page.getByLabel("Billing period")).toHaveValue("annual");
   await expect(
-    page.getByText("Secure checkout with Flutterwave.", { exact: false }),
+    page.getByText("Card details are entered on Flutterwave", { exact: false }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Activate your workspace" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Continue to payment", exact: true }),
-  ).toBeEnabled();
+  const verifyCard = page.getByRole("button", { name: "Verify card & pay", exact: true });
+  await expect(verifyCard).toBeDisabled();
+  await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
+  await expect(verifyCard).toBeEnabled();
   const calls = await page.evaluate(
     () =>
       (
@@ -482,7 +483,7 @@ test("registration opens the selected subscription for payment without signing i
   ).not.toContain("LongUniquePassword");
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "Continue to payment", exact: true })
+    .getByRole("button", { name: "Verify card & pay", exact: true })
     .click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL(
