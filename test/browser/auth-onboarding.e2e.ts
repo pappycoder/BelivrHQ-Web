@@ -1240,12 +1240,15 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
   await openSubscriptionReview(page);
   const review = page.getByRole("region", { name: "Payment review" });
   await expect(review).toContainText("Essentials · Monthly");
+  await page.getByRole("button", { name: "Your plan", exact: true }).click();
   await page.getByText("Network", { exact: true }).click();
   await editSubscriptionBilling(page, "Billing period", "annual");
   await expect(review).toContainText("Essentials · Monthly");
   await expect(review).toContainText("₦10,000");
   await expect(review).toContainText("keeps its original plan");
+  await page.getByRole("button", { name: "Billing options", exact: true }).click();
   await expect(page.getByLabel("Payment currency")).toBeDisabled();
+  await page.getByRole("button", { name: "Review payment", exact: true }).click();
   await page
     .getByRole("button", {
       name: "Close checkout and change plan",
