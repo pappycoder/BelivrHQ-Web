@@ -1170,6 +1170,7 @@ for (const width of [320, 1440]) {
         exact: true,
       }),
     ).toBeVisible();
+    await page.getByRole("button", { name: "Your plan", exact: true }).click();
     await expect(page.getByRole("radio", { name: /Essentials/ })).toBeChecked();
     await expect(
       page.getByRole("heading", { name: "Plan & Billing", exact: true }),
@@ -1181,7 +1182,8 @@ for (const width of [320, 1440]) {
       page.getByRole("link", { name: "← Back to BelivrHQ" }),
     ).toBeVisible();
     await page.getByText("Network", { exact: true }).click();
-    await expect(page.getByRole("radio", { name: /Network/ })).toBeChecked();
+    await expect(page.getByRole("button", { name: "Your plan", exact: true })).toContainText("Network");
+    await expect(page.getByRole("button", { name: "Billing options", exact: true })).toHaveAttribute("aria-expanded", "true");
     await editSubscriptionBilling(page, "Billing period", "annual");
     await expect(
       page.getByRole("region", { name: "Payment review" }),
