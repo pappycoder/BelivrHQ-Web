@@ -306,7 +306,7 @@ export function MarketingNavigation({ paper = false }: { paper?: boolean }) {
             Sign in <ArrowRight size={14} />
           </Link>
           <Link href="/register" className={styles.smallButton}>
-            Get started <ArrowRight size={15} />
+            Start for free <ArrowRight size={15} />
           </Link>
         </div>
         <ColorModeToggle className={styles.themeToggle} />
@@ -340,7 +340,7 @@ export function MarketingNavigation({ paper = false }: { paper?: boolean }) {
               Sign in <ArrowRight size={16} />
             </Link>
             <Link href="/register" className={styles.primaryButton} onClick={() => setOpen(false)}>
-              Get started <ArrowRight size={16} />
+              Start for free <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -621,19 +621,6 @@ export function PricingSection() {
           Compare by church size, locations and staff.
         </p>
       </div>
-      <div className={styles.trialOffer} role="region" aria-labelledby="essentials-trial-title">
-        <div>
-          <p className={styles.trialEyebrow}><Gift size={20} aria-hidden="true" /> ESSENTIALS · NEW CHURCHES</p>
-          <h3 id="essentials-trial-title">Start with 1 month free.</h3>
-          <p className={styles.trialOfferNote}>Try Essentials with a verified card. The card verification payment is refunded in full.</p>
-        </div>
-        <Link
-          className={styles.trialCta}
-          href={`/register?plan=essentials&cycle=${annual ? "annual" : "monthly"}&currency=${pricing.currency}`}
-        >
-          Start free trial <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </div>
       <div
         className={styles.billingToggle}
         role="group"
@@ -662,7 +649,7 @@ export function PricingSection() {
           return (
             <article
               key={item.id}
-              className={`${styles.planCard} ${item.id === "essentials" ? styles.trialPlan : ""} ${"featured" in item && item.featured ? styles.featuredPlan : ""}`}
+              className={`${styles.planCard} ${"featured" in item && item.featured ? styles.featuredPlan : ""}`}
               onPointerMove={event => {
                 if (event.pointerType !== "mouse") return;
                 const rect = event.currentTarget.getBoundingClientRect();
@@ -675,7 +662,9 @@ export function PricingSection() {
               }}
             >
               {item.id === "essentials" && (
-                <div className={styles.trialBadge}><Gift size={20} aria-hidden="true" /> 1 month free trial</div>
+                <div className={styles.trialRibbon}>
+                  <span className={styles.trialRibbonFace}><Gift size={18} aria-hidden="true" /> 1 month free trial</span>
+                </div>
               )}
               {"featured" in item && item.featured && (
                 <div className={styles.popularBadge}>

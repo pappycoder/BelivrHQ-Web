@@ -75,7 +75,7 @@ export function LandingPage() {
             </p>
             <div className={styles.heroActions}>
               <Link href="/register" className={styles.primaryButton}>
-                Get started <ArrowUpRight size={18} />
+                Start for free <ArrowUpRight size={18} />
               </Link>
               <a href="#product" className={styles.secondaryButton}>
                 Explore features <ArrowDownRight size={18} />
