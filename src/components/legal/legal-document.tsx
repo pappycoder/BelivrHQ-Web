@@ -1,3 +1,4 @@
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
 import Link from "next/link";
 import { ArrowLeft, Mail, Scale } from "lucide-react";
 import { PrintDocument } from "./print-document";
@@ -62,10 +63,10 @@ export function LegalDocument({ document }: { document: Document }) {
               {contents}
             </nav>
           </aside>
-          <details className="paper-card rounded-2xl border p-4 lg:hidden print:hidden">
-            <summary className="cursor-pointer text-sm font-semibold">On this page</summary>
+          <GlassDisclosure  className="lg:hidden print:hidden" title="On this page">
+
             <nav aria-label="On this page" className="mt-4">{contents}</nav>
-          </details>
+          </GlassDisclosure>
           <article
             aria-label={document.title}
             className="public-legal-article min-w-0 space-y-10 text-[15px] leading-7"

@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import * as React from "react";
 function hasActions(children: React.ReactNode): boolean {
   return React.Children.toArray(children).some(
@@ -11,10 +13,8 @@ function hasActions(children: React.ReactNode): boolean {
 export function RecordActions({ children, label = "Manage record" }: { children: React.ReactNode; label?: string }) {
   if (!hasActions(children)) return null;
   return (
-    <details className="max-w-full rounded-lg border px-3 py-2">
-      <summary className="cursor-pointer text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring">
-        {label}
-      </summary>
+    <GlassDisclosure  className="max-w-full" title={label}>
+
       <div
         role="group"
         aria-label="Record administration"
@@ -22,6 +22,6 @@ export function RecordActions({ children, label = "Manage record" }: { children:
       >
         {children}
       </div>
-    </details>
+    </GlassDisclosure>
   );
 }
