@@ -11,7 +11,10 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { BotProtection } from "@/components/shared/bot-protection";
 import { useBotProtectionReady } from "@/hooks/use-bot-protection";
 import { LEGAL_VERSION } from "@/lib/legal/company";
-import { SubscriptionCurrencySwitcher, SubscriptionPrice } from "@/components/billing/subscription-currency";
+import {
+  SubscriptionCurrencySwitcher,
+  SubscriptionPrice,
+} from "@/components/billing/subscription-currency";
 import {
   selectSubscriptionCurrency,
   useSubscriptionPricing,
@@ -40,7 +43,13 @@ import { useRegister } from "@/hooks/use-auth";
 import { launchPlans } from "@/components/marketing/plans";
 import { cn } from "@/lib/utils";
 import { AUTH_EASE } from "@/lib/auth-motion";
-const steps = ["Your church", "Your account", "Your plan", "Review"];
+const steps = [
+  "Your church",
+  "Your account",
+  "Select plan",
+  "Review",
+  "Verify card",
+];
 const titles = [
   "A home for your ministry.",
   "Make it yours.",
@@ -97,17 +106,24 @@ export default function RegisterPage() {
   }, []);
   React.useEffect(() => {
     if (step >= 2 && pricing.currency !== "USD" && pricing.isError) {
-      notifyFormError(["Currency conversion is unavailable. Retry or select USD."], "registration-pricing-error");
+      notifyFormError(
+        ["Currency conversion is unavailable. Retry or select USD."],
+        "registration-pricing-error",
+      );
     }
   }, [step, pricing.currency, pricing.isError, pricing.errorUpdatedAt]);
   const selected = plans.find((p) => p.id === plan)!;
   const field = (key: keyof typeof details) => ({
     value: details[key],
-    "aria-invalid": validationAttempted && (
-      (["churchName", "firstName", "lastName"].includes(key) && !details[key].trim()) ||
-      (key === "password" && details.password.length < 8) ||
-      (key === "confirmPassword" && details.password !== details.confirmPassword)
-    ) ? true as const : undefined,
+    "aria-invalid":
+      validationAttempted &&
+      ((["churchName", "firstName", "lastName"].includes(key) &&
+        !details[key].trim()) ||
+        (key === "password" && details.password.length < 8) ||
+        (key === "confirmPassword" &&
+          details.password !== details.confirmPassword))
+        ? (true as const)
+        : undefined,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
       setDetails((v) => ({ ...v, [key]: e.target.value })),
   });
@@ -134,11 +150,14 @@ export default function RegisterPage() {
       (details.password.length < 8 ||
         details.password !== details.confirmPassword)
     ) {
-      notifyFormError([
-        details.password.length < 8
-          ? "Use at least 8 characters for your password."
-          : "Passwords do not match.",
-      ], errorToastId);
+      notifyFormError(
+        [
+          details.password.length < 8
+            ? "Use at least 8 characters for your password."
+            : "Passwords do not match.",
+        ],
+        errorToastId,
+      );
       return;
     }
     if (step < 3) {
@@ -146,13 +165,19 @@ export default function RegisterPage() {
       return;
     }
     if (!termsAccepted) {
-      notifyFormError(["Please read and accept the terms before creating your account."], errorToastId);
+      notifyFormError(
+        ["Please read and accept the terms before creating your account."],
+        errorToastId,
+      );
       return;
     }
     try {
       await register.mutateAsync({
         referralSource: referralSource || undefined,
-        referralOther: referralSource === "other" ? referralOther.trim() || undefined : undefined,
+        referralOther:
+          referralSource === "other"
+            ? referralOther.trim() || undefined
+            : undefined,
         attribution: attribution(),
         termsAccepted: true,
         acceptedTermsVersion: LEGAL_VERSION,
@@ -170,7 +195,15 @@ export default function RegisterPage() {
       setDetails((v) => ({ ...v, password: "", confirmPassword: "" }));
       setCreated(true);
     } catch (e) {
-      notifyFormError([getToastErrorMessage(e, "We couldn’t create your account. Please try again.")], errorToastId);
+      notifyFormError(
+        [
+          getToastErrorMessage(
+            e,
+            "We couldn’t create your account. Please try again.",
+          ),
+        ],
+        errorToastId,
+      );
     }
   }
   if (created)
@@ -180,15 +213,20 @@ export default function RegisterPage() {
         subtitle="Your account is ready. Continue to your subscription."
       >
         <div className="space-y-5 rounded-2xl border bg-card/70 p-6">
-          <LoadingState label="Opening your subscription checkout" variant="form" rows={2} className="p-0 sm:p-0" />
+          <LoadingState
+            label="Opening your subscription checkout"
+            variant="form"
+            rows={2}
+            className="p-0 sm:p-0"
+          />
           <CheckCircle2 className="size-10 text-primary" />
           <p className="text-sm leading-relaxed">
             Continuing to your {selected.name} subscription as{" "}
             <strong>{details.email}</strong>.
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            No payment has been taken. Your workspace activates after payment is
-            verified.
+            Your registration is pending. Your workspace activates after card
+            verification and confirmation of your selected offer.
           </p>
           <Button asChild size="lg" className="w-full rounded-xl">
             <Link href="/subscription">
@@ -258,7 +296,8 @@ export default function RegisterPage() {
           ))}
         </ol>
       </nav>
-      <ValidatedForm presentation="default"
+      <ValidatedForm
+        presentation="default"
         errorToastId={errorToastId}
         onSubmit={submit}
         className="space-y-5"
@@ -266,7 +305,7 @@ export default function RegisterPage() {
       >
         <div>
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">
-            Step {step + 1} of 4
+            Step {step + 1} of 5
           </p>
           <h2
             ref={heading}
@@ -341,12 +380,43 @@ export default function RegisterPage() {
                   {...field("phone")}
                 />
                 <div className="space-y-2">
-                  <label htmlFor="registration-source" className="text-sm font-medium">How did you hear about BelivrHQ? <span className="text-muted-foreground">(optional)</span></label>
-                  <select id="registration-source" className="app-field w-full" value={referralSource} onChange={e => setReferralSource(e.target.value)}>
+                  <label
+                    htmlFor="registration-source"
+                    className="text-sm font-medium"
+                  >
+                    How did you hear about BelivrHQ?{" "}
+                    <span className="text-muted-foreground">(optional)</span>
+                  </label>
+                  <select
+                    id="registration-source"
+                    className="app-field w-full"
+                    value={referralSource}
+                    onChange={(e) => setReferralSource(e.target.value)}
+                  >
                     <option value="">Choose or skip</option>
-                    {REFERRAL_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    {REFERRAL_OPTIONS.map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
                   </select>
-                  {referralSource === "other" && <><label className="text-sm" htmlFor="registration-source-other">Tell us more (optional)</label><input id="registration-source-other" className="app-field w-full" maxLength={160} value={referralOther} onChange={e => setReferralOther(e.target.value)} /></>}
+                  {referralSource === "other" && (
+                    <>
+                      <label
+                        className="text-sm"
+                        htmlFor="registration-source-other"
+                      >
+                        Tell us more (optional)
+                      </label>
+                      <input
+                        id="registration-source-other"
+                        className="app-field w-full"
+                        maxLength={160}
+                        value={referralOther}
+                        onChange={(e) => setReferralOther(e.target.value)}
+                      />
+                    </>
+                  )}
                 </div>
               </>
             )}
@@ -420,7 +490,7 @@ export default function RegisterPage() {
                           : "text-muted-foreground",
                       )}
                     >
-                      {c === "monthly" ? "Monthly" : "Yearly · save 10%"}
+                      {c === "monthly" ? "Monthly" : "Yearly · save 5%"}
                     </button>
                   ))}
                 </fieldset>
@@ -448,7 +518,11 @@ export default function RegisterPage() {
                         <span className="flex items-center justify-between gap-2 text-sm">
                           <strong className="font-semibold">{p.name}</strong>
                           <span className="whitespace-nowrap font-semibold">
-                            <SubscriptionPrice pricing={pricing} plan={p.id} cycle={cycle} />
+                            <SubscriptionPrice
+                              pricing={pricing}
+                              plan={p.id}
+                              cycle={cycle}
+                            />
                             <span className="font-normal text-muted-foreground">
                               /{cycle === "annual" ? "yr" : "mo"}
                             </span>
@@ -497,7 +571,7 @@ export default function RegisterPage() {
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {cycle === "annual"
-                          ? "10% yearly savings"
+                          ? "5% yearly savings"
                           : "Billed for one month"}
                       </p>
                     </div>
@@ -511,44 +585,105 @@ export default function RegisterPage() {
                   </div>
                   <div className="flex items-end justify-between bg-accent/40 p-4">
                     <span className="text-xs text-muted-foreground">
-                      Plan price · confirmed at checkout
+                      Plan price after any free month · confirmed at checkout
                     </span>
                     <strong className="text-2xl tracking-tight">
-                      <SubscriptionPrice pricing={pricing} plan={selected.id} cycle={cycle} />
+                      <SubscriptionPrice
+                        pricing={pricing}
+                        plan={selected.id}
+                        cycle={cycle}
+                      />
                     </strong>
                   </div>
                 </div>
+                {plan === "essentials" && (
+                  <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm">
+                    <strong>One month free for new churches</strong>
+                    <p className="mt-2">
+                      Verify your card with a US$1-equivalent payment, refunded
+                      in full. Your first subscription payment is due after one
+                      free calendar month. Bank refund processing may take time.
+                    </p>
+                  </div>
+                )}
                 <p className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-                  Sign in after creating your account, then pay through our
-                  secure gateway. No automatic renewal or charges.
+                  Next, verify your card securely with Flutterwave and authorize
+                  automatic renewal. Cancel automatic renewal from your church
+                  billing dashboard at any time.
                 </p>
                 <div className="space-y-4 rounded-xl border bg-card/70 p-4 text-xs leading-6">
                   <p id="registration-risk-notice" className="font-medium">
-                    Please read the terms before agreeing. They include payment and refund rules,
-                    your church’s data responsibilities, a customer indemnity and limits on our
-                    liability, subject to rights that cannot lawfully be excluded. See
-                    {" "}<Link className="underline underline-offset-4" href="/terms-of-service#liability" target="_blank" rel="noopener noreferrer">sections 24–25</Link>.
+                    Please read the terms before agreeing. They include payment
+                    and refund rules, your church’s data responsibilities, a
+                    customer indemnity and limits on our liability, subject to
+                    rights that cannot lawfully be excluded. See{" "}
+                    <Link
+                      className="underline underline-offset-4"
+                      href="/terms-of-service#liability"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      sections 24–25
+                    </Link>
+                    .
                   </p>
                   <div className="flex items-start gap-3">
-                    <input id="accept-legal-terms" type="checkbox" required checked={termsAccepted}
-                      onChange={(event) => setTermsAccepted(event.target.checked)}
-                      aria-describedby="registration-risk-notice" className="mt-1.5 size-4 shrink-0 accent-primary" />
+                    <input
+                      id="accept-legal-terms"
+                      type="checkbox"
+                      required
+                      checked={termsAccepted}
+                      onChange={(event) =>
+                        setTermsAccepted(event.target.checked)
+                      }
+                      aria-describedby="registration-risk-notice"
+                      className="mt-1.5 size-4 shrink-0 accent-primary"
+                    />
                     <label htmlFor="accept-legal-terms">
-                      <RequiredIndicator />{ " " }
-                      I am at least 18 and authorised to act for this church. I agree to the
-                      {" "}<Link className="underline underline-offset-4" href="/terms-of-service" target="_blank" rel="noopener noreferrer">Terms of Service</Link> and
-                      {" "}<Link className="underline underline-offset-4" href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Website Terms and Conditions</Link>, and acknowledge the
-                      {" "}<Link className="underline underline-offset-4" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.
+                      <RequiredIndicator /> I am at least 18 and authorised to
+                      act for this church. I agree to the{" "}
+                      <Link
+                        className="underline underline-offset-4"
+                        href="/terms-of-service"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Terms of Service
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        className="underline underline-offset-4"
+                        href="/terms-and-conditions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Website Terms and Conditions
+                      </Link>
+                      , and acknowledge the{" "}
+                      <Link
+                        className="underline underline-offset-4"
+                        href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
                     </label>
                   </div>
-                  <p className="text-muted-foreground">Acknowledging the Privacy Policy is not consent to optional marketing or every use of personal information.</p>
+                  <p className="text-muted-foreground">
+                    Acknowledging the Privacy Policy is not consent to optional
+                    marketing or every use of personal information.
+                  </p>
                 </div>
               </>
             )}
           </motion.div>
         </AnimatePresence>
-        {step === 3 && <BotProtection path="/auth/register" followUpPath="/auth/login" />}
+        {step === 3 && (
+          <BotProtection path="/auth/register" followUpPath="/auth/login" />
+        )}
         <div className="flex gap-3">
           {step > 0 && (
             <Button
@@ -570,7 +705,7 @@ export default function RegisterPage() {
             loading={register.isPending}
             disabled={register.isPending || (step === 3 && !captchaReady)}
           >
-            {step === 3 ? "Create account & continue" : "Continue"}
+            {step === 3 ? "Continue to card verification" : "Continue"}
             <ArrowRight className="size-4" />
           </Button>
         </div>

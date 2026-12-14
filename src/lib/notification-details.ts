@@ -26,7 +26,7 @@ export function notificationLink(data: Record<string, unknown> | undefined, can:
     if (typeof candidate !== "string" || !candidate.startsWith("/") || candidate.startsWith("//") || /[\\\u0000-\u001f]/.test(candidate)) continue;
     const url = new URL(candidate, "https://belivrhq.invalid");
     if (url.origin !== "https://belivrhq.invalid") continue;
-    if (["/subscription", "/settings/billing"].includes(url.pathname) && !billingAdmin) continue;
+    if (["/subscription", "/settings/billing", "/settings/usage"].includes(url.pathname) && !billingAdmin) continue;
     if (checkRule(matchRoutePermission(url.pathname), can)) return `${url.pathname}${url.search}${url.hash}`;
   }
   return null;

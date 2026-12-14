@@ -67,3 +67,10 @@ next-env.d.ts
 
 # Private deployment env config, temporary exports and snapshots.
 .env.vercel.json*
+
+# Isolated local subscription review build
+/.next-usage-review/
+
+/.next-registration-review/
+
+/.next-registration-build/
