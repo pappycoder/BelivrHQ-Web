@@ -1,3 +1,4 @@
+import { selectSubscriptionOption } from "./subscription-select";
 import { test, expect } from "@playwright/test";
 
 const reference = "BHQSUB_" + "a".repeat(32);
@@ -79,9 +80,7 @@ for (const width of [1440, 320]) {
     await expect(
       page.getByRole("button", { name: "Choose Network", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
-    await page
-      .getByLabel("Billing period", { exact: true })
-      .selectOption("annual");
+    await selectSubscriptionOption(page, "Billing period", "annual");
     await page
       .getByRole("region", { name: "Payment review" })
       .scrollIntoViewIfNeeded();
@@ -249,13 +248,13 @@ for (const width of [320, 1440]) {
       exact: true,
     });
     await expect(period).toBeEnabled();
-    await expect(period).toHaveValue("annual");
+    await expect(period).toHaveText("Yearly · save 5%");
     const network = page.getByRole("article").filter({
       has: page.getByRole("heading", { name: "Network", exact: true }),
     });
     const annualPrice = await network.locator("p.font-display").innerText();
-    await period.selectOption("monthly");
-    await expect(period).toHaveValue("monthly");
+    await selectSubscriptionOption(page, "Billing period", "monthly");
+    await expect(period).toHaveText("Monthly");
     await expect(network).toContainText("per month");
     expect(await network.locator("p.font-display").innerText()).not.toBe(
       annualPrice,
@@ -275,7 +274,7 @@ for (const width of [320, 1440]) {
     });
     await expect(review).toContainText(/network/i);
     await expect(review).toContainText("Annual billing");
-    await expect(review).toContainText("USD 432");
+    await expect(review).toContainText("$432");
     await expect(review).toContainText(
       "keeps its original plan, period and amount",
     );
@@ -315,9 +314,7 @@ test("resuming a pending checkout uses its saved terms after browsing a differen
     route.fulfill({ contentType: "text/html", body: "<p>Mock checkout</p>" }),
   );
   await page.goto("/subscription");
-  await page
-    .getByRole("combobox", { name: "Billing period", exact: true })
-    .selectOption("monthly");
+  await selectSubscriptionOption(page, "Billing period", "monthly");
   await page
     .getByRole("button", { name: "Choose Essentials", exact: true })
     .click();

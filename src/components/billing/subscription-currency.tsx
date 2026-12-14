@@ -1,5 +1,6 @@
 "use client";
 
+import { SubscriptionSelect } from "./subscription-select";
 import { formatRecordDate } from "@/lib/record-date";
 import { LoadingState } from "@/components/shared/loading-state";
 import {
@@ -11,18 +12,13 @@ export function SubscriptionCurrencySwitcher() {
     <div className="space-y-1.5 text-sm">
       <label className="inline-flex items-center gap-2">
         Currency
-        <select
-          aria-label="Subscription currency"
-          className="rounded-md border bg-background px-3 py-2 text-foreground"
+        <SubscriptionSelect
+          label="Subscription currency"
+          className="min-w-28"
           value={pricing.currency}
-          onChange={(event) => pricing.selectCurrency(event.target.value)}
-        >
-          {pricing.currencies.map((currency) => (
-            <option key={currency} value={currency}>
-              {currency}
-            </option>
-          ))}
-        </select>
+          onValueChange={pricing.selectCurrency}
+          options={pricing.currencies.map((currency) => ({ value: currency, label: currency }))}
+        />
       </label>
       <p className="text-sm text-muted-foreground">
         USD base prices. Converted totals are rounded up to a whole currency

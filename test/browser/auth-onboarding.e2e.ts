@@ -1,3 +1,4 @@
+import { selectSubscriptionOption } from "./subscription-select";
 import { LEGAL_VERSION } from "../../src/lib/legal/company";
 import { mockBotChallenges, verifyBotForm } from "../fixtures/bot-protection";
 import { mockTawkWidget } from "../fixtures/tawk-widget";
@@ -122,7 +123,7 @@ test("registration preserves edits and opens public billing without signing in w
     page.getByRole("button", { name: "Yearly · save 5%", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
+  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveText("USD");
   await expect(page.getByText("$228", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Edit church", exact: true }).click();
   await expect(page.getByLabel("Church Name", { exact: true })).toHaveValue(
@@ -441,7 +442,7 @@ test("registration opens the selected subscription for payment without signing i
     .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
-  await expect(page.getByLabel("Billing period")).toHaveValue("annual");
+  await expect(page.getByLabel("Billing period")).toHaveText("Yearly · save 5%");
   await expect(
     page.getByText("Card details are entered on Flutterwave", { exact: false }),
   ).toBeVisible();
@@ -511,7 +512,7 @@ test("an unpaid administrator can reopen subscription checkout after a reload", 
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();
   await page.reload();
-  await expect(page.getByLabel("Payment provider")).toHaveValue("flutterwave");
+  await expect(page.getByLabel("Payment provider")).toHaveText("Flutterwave");
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();
@@ -800,8 +801,8 @@ test("checkout shows a recoverable error without losing the account", async ({
   await page
     .getByRole("button", { name: "Choose Network", exact: true })
     .click();
-  await page.getByLabel("Billing period").selectOption("annual");
-  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
+  await selectSubscriptionOption(page, "Billing period", "annual");
+  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveText("USD");
   await expect(page.getByText("$228", { exact: true })).toBeVisible();
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
@@ -1164,7 +1165,7 @@ for (const width of [320, 1440]) {
     ).toBeVisible();
     await page.getByText("Network", { exact: true }).click();
     await expect(page.getByRole("radio", { name: /Network/ })).toBeChecked();
-    await page.getByLabel("Billing period").selectOption("annual");
+    await selectSubscriptionOption(page, "Billing period", "annual");
     await expect(
       page.getByRole("region", { name: "Payment review" }),
     ).toContainText("₦228,000");
@@ -1220,7 +1221,7 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
   const review = page.getByRole("region", { name: "Payment review" });
   await expect(review).toContainText("Essentials · Monthly");
   await page.getByText("Network", { exact: true }).click();
-  await page.getByLabel("Billing period").selectOption("annual");
+  await selectSubscriptionOption(page, "Billing period", "annual");
   await expect(review).toContainText("Essentials · Monthly");
   await expect(review).toContainText("₦10,000");
   await expect(review).toContainText("keeps its original plan");

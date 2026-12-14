@@ -1,6 +1,7 @@
 "use client";
 import { observeAcquisition } from "@/lib/acquisition";
 
+import { SubscriptionSelect } from "@/components/billing/subscription-select";
 import { PaymentStateCard } from "@/components/billing/payment-state-card";
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -861,17 +862,13 @@ export default function SubscriptionPage() {
                 )}
                 <label className="grid gap-1.5 text-xs text-ink-soft">
                   Billing period
-                  <select
-                    aria-label="Billing period"
-                    className="h-9 rounded-full border border-line bg-card px-3 text-xs"
+                  <SubscriptionSelect
+                    label="Billing period"
+                    className="h-10 w-full sm:min-w-44"
                     value={cycle}
-                    onChange={(event) =>
-                      setCycle(event.target.value as BillingCycle)
-                    }
-                  >
-                    <option value="monthly">Monthly</option>
-                    <option value="annual">Yearly · save 5%</option>
-                  </select>
+                    onValueChange={(value) => setCycle(value as BillingCycle)}
+                    options={[{ value: "monthly", label: "Monthly" }, { value: "annual", label: "Yearly · save 5%" }]}
+                  />
                 </label>
               </div>
               {pending && (
@@ -1044,38 +1041,24 @@ export default function SubscriptionPage() {
                       <>
                         <label className="grid gap-1.5 text-xs text-ink-soft">
                           Payment provider
-                          <select
-                            aria-label="Payment provider"
-                            className="h-10 rounded-lg border border-line bg-background px-3 text-sm"
+                          <SubscriptionSelect
+                            label="Payment provider"
+                            className="h-10 w-full"
                             value={gateway}
                             disabled
-                          >
-                            <option value="flutterwave">Flutterwave</option>
-                          </select>
+                            options={[{ value: "flutterwave", label: "Flutterwave" }]}
+                          />
                         </label>
                         <label className="grid gap-1.5 text-xs text-ink-soft">
                           Payment currency
-                          <select
-                            aria-label="Payment currency"
-                            className="h-10 rounded-lg border border-line bg-background px-3 text-sm"
+                          <SubscriptionSelect
+                            label="Payment currency"
+                            className="h-10 w-full"
                             value={paymentCurrency}
                             disabled={!!pending}
-                            onChange={(event) =>
-                              setPaymentChoice({
-                                key: choiceKey,
-                                currency: event.target.value,
-                              })
-                            }
-                          >
-                            {(pending
-                              ? [pending.currency || "NGN"]
-                              : availableCurrencies
-                            ).map((currency) => (
-                              <option key={currency} value={currency}>
-                                {currency}
-                              </option>
-                            ))}
-                          </select>
+                            onValueChange={(currency) => setPaymentChoice({ key: choiceKey, currency })}
+                            options={(pending ? [pending.currency || "NGN"] : availableCurrencies).map((currency) => ({ value: currency, label: currency }))}
+                          />
                           {paymentCurrency !== pricing.currency && (
                             <span className="text-xs leading-relaxed">
                               Prices are displayed in {pricing.currency}. This

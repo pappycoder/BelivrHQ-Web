@@ -1,5 +1,6 @@
 "use client";
 
+import { SubscriptionSelect } from "./subscription-select";
 import { PaymentStateCard } from "./payment-state-card";
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -63,8 +64,6 @@ export function RegistrationCheckout(props: Props) {
   const selected = launchPlans.find(
     (item) => item.id === (pending?.plan || plan),
   );
-  const field =
-    "h-12 w-full rounded-xl border border-input bg-card/60 px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
     <AuthFormWrapper
       heading="Activate your workspace"
@@ -193,36 +192,25 @@ export function RegistrationCheckout(props: Props) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="space-y-1.5 text-sm font-medium">
             Billing period
-            <select
-              aria-label="Billing period"
-              className={field}
+            <SubscriptionSelect
+              label="Billing period"
+              className="h-12 w-full"
               value={cycle}
               disabled={busy}
-              onChange={(event) =>
-                props.onCycle(event.target.value as BillingCycle)
-              }
-            >
-              <option value="monthly">Monthly</option>
-              <option value="annual">Yearly · save 5%</option>
-            </select>
+              onValueChange={(value) => props.onCycle(value as BillingCycle)}
+              options={[{ value: "monthly", label: "Monthly" }, { value: "annual", label: "Yearly · save 5%" }]}
+            />
           </label>
           <label className="space-y-1.5 text-sm font-medium">
             Payment currency
-            <select
-              aria-label="Payment currency"
-              className={field}
+            <SubscriptionSelect
+              label="Payment currency"
+              className="h-12 w-full"
               value={currency}
               disabled={!!pending || busy}
-              onChange={(event) => props.onCurrency(event.target.value)}
-            >
-              {(pending ? [pending.currency] : props.currencies).map(
-                (value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ),
-              )}
-            </select>
+              onValueChange={props.onCurrency}
+              options={(pending ? [pending.currency] : props.currencies).map((value) => ({ value, label: value }))}
+            />
           </label>
         </div>
 

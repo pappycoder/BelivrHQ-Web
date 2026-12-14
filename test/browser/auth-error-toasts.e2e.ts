@@ -1,3 +1,4 @@
+import { selectSubscriptionOption } from "./subscription-select";
 import {expect,test,type Page} from '@playwright/test';
 import {mockBotChallenges,verifyBotForm} from '../fixtures/bot-protection';
 
@@ -65,9 +66,9 @@ for(const width of [390,1440])for(const theme of ['light','dark'])test.describe(
   await expect(page.getByLabel('Confirm Password',{exact:true})).toHaveAttribute('aria-invalid','true');
   await expect(page.locator('form [role="alert"]')).toHaveCount(0);
   await page.getByLabel('Confirm Password',{exact:true}).fill(password);await page.getByRole('button',{name:'Continue',exact:true}).click();
-  await page.getByRole('combobox',{name:'Subscription currency',exact:true}).selectOption('NGN');await checkError(page,/Currency conversion is unavailable/,true);
+  await selectSubscriptionOption(page, "Subscription currency", "NGN");await checkError(page,/Currency conversion is unavailable/,true);
   await page.getByRole('button',{name:'Retry',exact:true}).click();await checkError(page,/Currency conversion is unavailable/);
-  await page.getByRole('combobox',{name:'Subscription currency',exact:true}).selectOption('USD');
+  await selectSubscriptionOption(page, "Subscription currency", "USD");
   await page.getByRole('button',{name:'Continue',exact:true}).click();await verifyBotForm(page);
   await page.getByRole('button',{name:'Create account & continue',exact:true}).click();await checkError(page,/fields marked/,true);
   // This local fixture has no legal acceptance or registration endpoint behind it.

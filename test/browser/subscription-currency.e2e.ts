@@ -1,3 +1,4 @@
+import { selectSubscriptionOption, expectSubscriptionOptions } from "./subscription-select";
 import { test, expect, type BrowserContext } from "@playwright/test";
 
 async function fixture(
@@ -116,7 +117,7 @@ async function fixture(
           data = {
             quoteId: "BHQQUOTE_" + "b".repeat(32),
             currency: body.currency,
-            amount: Math.ceil(5 * rate(body.currency)),
+            amount: Math.ceil((basePlans.find((item) => item.id === body.plan)?.[body.cycle === "annual" ? "annual" : "monthly"] ?? 5) * rate(body.currency)),
             intent: "renewal",
             expiresAt: new Date(Date.now() + 900000).toISOString(),
             renewBy: "2027-01-19T00:00:00Z",
@@ -148,9 +149,7 @@ test("Essentials trial registration preserves the chosen currency and billing pe
 }) => {
   await fixture(context);
   await page.goto("/#pricing");
-  await page
-    .getByLabel("Subscription currency", { exact: true })
-    .selectOption("NGN");
+  await selectSubscriptionOption(page, "Subscription currency", "NGN");
   const card = page
     .getByRole("article")
     .filter({
@@ -158,7 +157,7 @@ test("Essentials trial registration preserves the chosen currency and billing pe
     });
   await expect(card.getByText("₦7,501", { exact: true })).toBeVisible();
   await expect(card.getByText("1 month free trial", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("Subscription currency", { exact: true }).locator("option")).toHaveText(["USD", "NGN"]);
+  await expectSubscriptionOptions(page, "Subscription currency", ["USD", "NGN"]);
   await expect(
     page.getByRole("link", { name: "Rates by ExchangeRate-API" }),
   ).toBeVisible();
@@ -185,11 +184,11 @@ test("Essentials trial registration preserves the chosen currency and billing pe
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(
     page.getByLabel("Subscription currency", { exact: true }),
-  ).toHaveValue("NGN");
+  ).toHaveText("NGN");
   await expect(page.getByRole("radio", { name: /Essentials ₦85,507/ })).toBeChecked();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByText("₦85,507", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("Subscription currency", { exact: true })).toHaveValue("NGN");
+  await expect(page.getByLabel("Subscription currency", { exact: true })).toHaveText("NGN");
   await expect(page.getByRole("link", { name: "Rates by ExchangeRate-API" })).toBeVisible();
 });
 
@@ -204,12 +203,10 @@ test("checkout submits the reviewed currency and quote; historical NGN stays NGN
   await page.goto("/subscription");
   await expect(page.getByText(/^\$5\s+due$/)).toBeVisible();
   await expect(page.getByText("₦10,000", { exact: true })).toBeVisible();
-  await page
-    .getByLabel("Subscription currency", { exact: true })
-    .selectOption("NGN");
+  await selectSubscriptionOption(page, "Subscription currency", "NGN");
   await expect(
     page.getByLabel("Payment currency", { exact: true }),
-  ).toHaveValue("NGN");
+  ).toHaveText("NGN");
   await expect(page.getByText(/^₦7,501\s+due$/)).toBeVisible();
   await expect(page.getByText("₦10,000", { exact: true })).toBeVisible();
   const popupPromise = page.waitForEvent("popup");
@@ -226,6 +223,33 @@ test("checkout submits the reviewed currency and quote; historical NGN stays NGN
   ]);
 });
 
+test("glass checkout dropdowns offer USD and send the selected USD annual quote", async ({ page, context }) => {
+  const state = await fixture(context, true);
+  await context.route("https://checkout.flutterwave.com/**", route => route.fulfill({ body: "Mock checkout" }));
+  await page.goto("/subscription");
+  const currency = page.getByRole("combobox", { name: "Payment currency", exact: true });
+  const period = page.getByRole("combobox", { name: "Billing period", exact: true });
+  await expect(currency).toHaveAttribute("data-slot", "select-trigger");
+  await expect(period).toHaveAttribute("data-slot", "select-trigger");
+  await expectSubscriptionOptions(page, "Payment currency", ["NGN", "USD"]);
+  await selectSubscriptionOption(page, "Payment currency", "NGN");
+  await expect(page.getByText(/^₦7,501\s+due$/)).toBeVisible();
+  await selectSubscriptionOption(page, "Payment currency", "USD");
+  await selectSubscriptionOption(page, "Billing period", "annual");
+  await expect(currency).toHaveText("USD");
+  await expect(period).toHaveText("Yearly · save 5%");
+  await expect(page.getByText(/^\$57\s+due$/)).toBeVisible();
+  await currency.click();
+  await expect(page.getByRole("option", { name: "USD", exact: true })).toBeVisible();
+  await page.screenshot({ path: "/tmp/belivrhq-subscription-usd-dropdown.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("₦10,000", { exact: true })).toBeVisible();
+  const popup = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await expect(await popup).toHaveURL("https://checkout.flutterwave.com/currency-fixture");
+  expect(state.checkouts[0]).toMatchObject({ currency: "USD", cycle: "annual", quoteId: "BHQQUOTE_" + "b".repeat(32) });
+});
+
 test("an NGN-only merchant clearly quotes NGN while displaying USD", async ({
   page,
   context,
@@ -234,10 +258,10 @@ test("an NGN-only merchant clearly quotes NGN while displaying USD", async ({
   await page.goto("/subscription");
   await expect(
     page.getByLabel("Subscription currency", { exact: true }),
-  ).toHaveValue("USD");
+  ).toHaveText("USD");
   await expect(
     page.getByLabel("Payment currency", { exact: true }),
-  ).toHaveValue("NGN");
+  ).toHaveText("NGN");
   await expect(page.getByText(/^₦7,501\s+due$/)).toBeVisible();
   await expect(page.getByText(/This provider will charge NGN/)).toBeVisible();
   await context.route("https://checkout.flutterwave.com/**", (route) =>
@@ -260,18 +284,14 @@ test("failed conversions show no invented local price and can return to USD", as
 }) => {
   await fixture(context, false, true);
   await page.goto("/#pricing");
-  await page
-    .getByLabel("Subscription currency", { exact: true })
-    .selectOption("NGN");
+  await selectSubscriptionOption(page, "Subscription currency", "NGN");
   await expect(
     page.getByText("Rate unavailable", { exact: true }).first(),
   ).toBeVisible();
   await expect(
     page.getByText("Conversion unavailable. Try again or select USD."),
   ).toBeVisible();
-  await page
-    .getByLabel("Subscription currency", { exact: true })
-    .selectOption("USD");
+  await selectSubscriptionOption(page, "Subscription currency", "USD");
   const card = page
     .getByRole("article")
     .filter({
@@ -285,7 +305,7 @@ test("converted subscription prices and payment controls fit a phone", async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await fixture(context, true);
   await page.goto('/subscription');
-  await page.getByLabel('Subscription currency', { exact: true }).selectOption('NGN');
+  await selectSubscriptionOption(page, "Subscription currency", "NGN");
   await expect(page.getByText(/^₦7,501\s+due$/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByLabel('Payment currency', { exact: true }).scrollIntoViewIfNeeded();
@@ -297,8 +317,8 @@ test("a saved currency disabled for the merchant returns to USD base display", a
   await fixture(context);
   await page.goto("/#pricing");
   const selector = page.getByLabel("Subscription currency", { exact: true });
-  await expect(selector).toHaveValue("USD");
-  await expect(selector.locator("option")).toHaveText(["USD", "NGN"]);
+  await expect(selector).toHaveText("USD");
+  await expectSubscriptionOptions(page, "Subscription currency", ["USD", "NGN"]);
   const essentials = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Essentials", exact: true }) });
   await expect(essentials.getByText("$5", { exact: true })).toBeVisible();
   await expect(essentials.getByText("1 month free trial", { exact: true })).toBeVisible();
