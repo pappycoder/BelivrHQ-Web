@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { test, expect, type BrowserContext } from "@playwright/test";
 
 function recording() {
@@ -69,6 +71,48 @@ async function fixture(
   const uploadGate = new Promise<void>((resolve) => {
     releaseUpload = resolve;
   });
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "belivrhq-cookie-preferences",
+      JSON.stringify({
+        version: 1,
+        support: false,
+        diagnostics: false,
+        analytics: false,
+        savedAt: Date.now(),
+      }),
+    );
+    const stored = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      return key.startsWith("belivrhq:tour:") ? "seen" : stored.call(this, key);
+    };
+  });
+  await context.route("https://cdn.example.org/**", (route) =>
+    route.fulfill({
+      body: route.request().url().endsWith(".wav")
+        ? recording()
+        : fs.readFileSync(path.resolve("test/fixtures/sermon-playback.mp4")),
+      contentType: route.request().url().endsWith(".wav")
+        ? "audio/wav"
+        : "video/mp4",
+    }),
+  );
+  for (const host of [
+    "www.youtube-nocookie.com",
+    "player.vimeo.com",
+    "w.soundcloud.com",
+    "open.spotify.com",
+    "embed.podcasts.apple.com",
+    "www.mixcloud.com",
+    "www.loom.com",
+    "fast.wistia.net",
+  ])
+    await context.route(`https://${host}/**`, (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: "<!doctype html><title>Provider player fixture</title><button>Play</button>",
+      }),
+    );
   await context.addCookies([
     {
       name: "belivrhq_token",
@@ -113,6 +157,7 @@ async function fixture(
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
+    if (path.includes("/media/upload")) uploads.push({ request: path });
     if (path.includes("/media/files/")) {
       const bytes = path.endsWith("audio-a")
         ? recording()
@@ -212,402 +257,386 @@ async function fixture(
     else if (path.endsWith("/bookmark")) data = { bookmarked: false };
     return route.fulfill({ json: { success: true, data } });
   });
-  return { writes, uploads, releaseUpload, transferBytes };
+  return { writes, uploads, releaseUpload, transferBytes, sermon };
 }
 
-test("sermon readers can play uploaded audio and open both recordings with their current session", async ({
+for (const width of [320, 1440])
+  for (const theme of ["light", "dark"]) {
+    test(`single sermon form saves details and both links together at ${width}px ${theme}`, async ({
+      page,
+      context,
+    }, info) => {
+      await context.addInitScript(
+        (theme) => localStorage.setItem("theme", theme),
+        theme,
+      );
+      const state = await fixture(context, true);
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto("/library/sermons/sermon-a/edit");
+      await page.evaluate((theme) => {
+        document.documentElement.dataset.theme = theme;
+      }, theme);
+      await expect(
+        page.getByLabel("Audio link", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByLabel("Video link", { exact: true }),
+      ).toBeVisible();
+      expect(await page.locator('input[type="file"]').count()).toBe(0);
+      await expect(
+        page.getByRole("tablist", { name: "Sermon sections" }),
+      ).toHaveCount(0);
+      await page.getByLabel("Title", { exact: true }).fill("Sunday Together");
+      await page
+        .getByLabel("Audio link", { exact: true })
+        .fill("https://soundcloud.com/church/sunday-message");
+      await page
+        .getByLabel("Video link", { exact: true })
+        .fill("https://youtu.be/abcdefghijk");
+      await page
+        .getByRole("button", { name: "Save sermon", exact: true })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Save sermon", exact: true }),
+      ).toBeEnabled();
+      expect(state.writes).toHaveLength(1);
+      expect(state.uploads).toHaveLength(0);
+      expect(state.writes[0]).toMatchObject({
+        path: "/api/backend/sermons/sermon-a",
+        body: {
+          title: "Sunday Together",
+          audioUrl: "https://soundcloud.com/church/sunday-message",
+          videoUrl: "https://youtu.be/abcdefghijk",
+        },
+      });
+      await page.reload();
+      await expect(page.getByLabel("Audio link", { exact: true })).toHaveValue(
+        "https://soundcloud.com/church/sunday-message",
+      );
+      await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
+        "Sunday Together",
+      );
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: info.outputPath(`sermon-form-${width}-${theme}.png`),
+        fullPage: true,
+      });
+    });
+  }
+
+test("malicious URLs and embed code show field errors without saving or uploading", async ({
   page,
   context,
 }) => {
-  await fixture(context);
-  await page.goto("/sermons/sermon-a");
+  const state = await fixture(context, true);
+  await page.goto("/library/sermons/sermon-a/edit");
+  for (const bad of [
+    "javascript:alert(1)",
+    '<iframe src="https://evil.org"></iframe>',
+    "https://example.org/%253Cscript%253E",
+    "https://127.0.0.1/audio.mp3",
+    "https://user:pass@example.org/audio.mp3",
+    "https://youtube.com/channel/not-a-video",
+  ]) {
+    await page.getByLabel("Audio link", { exact: true }).fill(bad);
+    await page
+      .getByRole("button", { name: "Save sermon", exact: true })
+      .click();
+    await expect(
+      page.getByLabel("Audio link", { exact: true }),
+    ).toHaveAttribute("aria-invalid", "true");
+    await expect(
+      page.getByLabel("Audio link", { exact: true }),
+    ).toHaveAccessibleDescription(
+      "Paste a valid public HTTPS recording link, not embed code.",
+    );
+    await expect(
+      page
+        .getByRole("region", { name: "Notifications alt+T" })
+        .getByText(
+          "Paste a valid public HTTPS recording link, not embed code.",
+          { exact: true },
+        )
+        .last(),
+    ).toBeVisible();
+    expect(state.writes).toHaveLength(0);
+  }
+  expect(state.uploads).toHaveLength(0);
+  await expect(page.locator('iframe[src*="evil.org"]')).toHaveCount(0);
+});
+
+test("one failed save preserves all drafts and retries the same sermon without an upload", async ({
+  page,
+  context,
+}) => {
+  const state = await fixture(context, true, { failSaveOnce: true });
+  await page.goto("/library/sermons/sermon-a/edit");
+  await page.getByLabel("Title", { exact: true }).fill("Kept draft");
+  await page
+    .getByLabel("Audio link", { exact: true })
+    .fill("https://cdn.example.org/message.mp3");
+  await page
+    .getByLabel("Video link", { exact: true })
+    .fill("https://vimeo.com/123456");
+  await page.getByRole("button", { name: "Save sermon", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Audio Recording", exact: true }),
+    page.getByText("Sermon could not be saved", { exact: true }),
   ).toBeVisible();
+  await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
+    "Kept draft",
+  );
+  await expect(page.getByLabel("Audio link", { exact: true })).toHaveValue(
+    "https://cdn.example.org/message.mp3",
+  );
+  await page.getByRole("button", { name: "Save sermon", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Save sermon", exact: true }),
+  ).toBeEnabled();
+  expect(state.writes).toHaveLength(2);
+  expect(state.writes[1].body).toEqual(state.writes[0].body);
+  expect(state.uploads).toHaveLength(0);
+});
+
+test("clearing recording links explicitly sends null and retains other sermon details", async ({
+  page,
+  context,
+}) => {
+  const state = await fixture(context, true, { withRecordings: true });
+  await page.goto("/library/sermons/sermon-a/edit");
+  await page.getByLabel("Audio link", { exact: true }).fill("");
+  await page.getByLabel("Video link", { exact: true }).fill("");
+  await page.getByRole("button", { name: "Save sermon", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Save sermon", exact: true }),
+  ).toBeEnabled();
+  expect(state.writes[0].body).toMatchObject({
+    audioUrl: null,
+    videoUrl: null,
+    title: "Sunday Message",
+  });
+});
+
+test("new sermons create once with links and navigate directly to playback", async ({
+  page,
+  context,
+}) => {
+  const state = await fixture(context, true);
+  await page.goto("/library/sermons/new");
+  await page.getByLabel("Title", { exact: true }).fill("New message");
+  await page.getByLabel("Date", { exact: true }).click();
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  const apply = page.getByRole("button", { name: "Apply", exact: true });
+  if (await apply.count()) await apply.click();
+  await page
+    .getByLabel("Audio link", { exact: true })
+    .fill("https://cdn.example.org/message.mp3");
+  await page
+    .getByLabel("Video link", { exact: true })
+    .fill("https://youtu.be/abcdefghijk");
+  await page
+    .getByRole("button", { name: "Create sermon", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/library\/sermons\/sermon-a$/);
+  expect(state.writes).toHaveLength(1);
+  expect(state.writes[0].body).toMatchObject({
+    audioUrl: "https://cdn.example.org/message.mp3",
+    videoUrl: "https://youtu.be/abcdefghijk",
+    title: "New message",
+  });
+  expect(state.uploads).toHaveLength(0);
+});
+
+test("HQ saves the selected branch and both recording links in the same update", async ({
+  page,
+  context,
+}) => {
+  const state = await fixture(context, true, { isHq: true });
+  await page.goto("/library/sermons/sermon-a/edit");
+  await page.getByLabel("Branch", { exact: true }).click();
+  await page.getByRole("option", { name: "East Branch", exact: true }).click();
+  await page
+    .getByLabel("Audio link", { exact: true })
+    .fill("https://cdn.example.org/message.mp3");
+  await page.getByRole("button", { name: "Save sermon", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Save sermon", exact: true }),
+  ).toBeEnabled();
+  expect(state.writes[0].body).toMatchObject({
+    branchId: "branch-b",
+    audioUrl: "https://cdn.example.org/message.mp3",
+  });
+});
+
+test("readers retain protected legacy playback and receive no upload or edit controls", async ({
+  page,
+  context,
+}) => {
+  await fixture(context, false);
+  await page.goto("/library/sermons/sermon-a");
   const audio = page.locator("audio");
-  await expect(audio).toHaveAttribute("controls", "");
   await expect(audio).toHaveAttribute(
     "src",
     "/api/backend/media/files/audio-a",
   );
   await expect
-    .poll(() => audio.evaluate((element: HTMLAudioElement) => element.duration))
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.duration))
     .toBe(10);
   await expect(
-    page.getByRole("link", { name: "Open audio recording", exact: true }),
+    page.getByRole("link", { name: "Open original audio", exact: true }),
   ).toHaveAttribute("href", "/api/backend/media/files/audio-a");
-  await expect(page.locator("video")).toHaveAttribute(
-    "src",
-    "/api/backend/media/files/video-a",
-  );
   await expect(
-    page.getByRole("link", { name: "Open video recording", exact: true }),
-  ).toHaveAttribute("href", "/api/backend/media/files/video-a");
-  await expect(
-    page.getByRole("button", { name: "Edit", exact: true }),
+    page.getByRole("link", { name: "Edit", exact: true }),
   ).toHaveCount(0);
-});
-
-test("media library readers can preview audio and video and open the original without edit access", async ({
-  page,
-  context,
-}) => {
-  await fixture(context);
-  await page.goto("/media?folder=sermons");
-  await page.getByRole("button", { name: "Play Audio", exact: true }).click();
-  const dialog = page.getByRole("dialog");
-  await expect
-    .poll(() =>
-      dialog
-        .locator("audio")
-        .evaluate((element: HTMLAudioElement) => element.duration),
-    )
-    .toBe(10);
+  await expect(page.locator('input[type="file"]')).toHaveCount(0);
   await expect(
-    dialog.getByRole("link", { name: "Open Original", exact: true }),
-  ).toHaveAttribute("href", "/api/backend/media/files/audio-a");
-  await dialog
-    .getByRole("button", { name: "Close", exact: true })
-    .first()
-    .click();
-  await page.getByRole("button", { name: "Watch Video", exact: true }).click();
-  await expect(dialog.locator("video")).toHaveAttribute("controls", "");
-  await expect(
-    dialog.getByRole("link", { name: "Open Original", exact: true }),
-  ).toHaveAttribute("href", "/api/backend/media/files/video-a");
-  await expect(
-    dialog.getByText("This recording could not play here.", { exact: false }),
+    page.getByText(
+      "This recording could not play here. Open the original or update the link.",
+      { exact: true },
+    ),
   ).toBeVisible();
 });
 
-test("section saves isolate details and both files while preserving unsaved drafts", async ({
-  page,
-  context,
-}) => {
-  const state = await fixture(context, true);
-  await page.goto("/sermons/sermon-a/edit");
-  await page.getByLabel("Title", { exact: true }).fill("Updated Message");
-  await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-  await page.getByLabel("Audio file", { exact: true }).setInputFiles({
-    name: "Sunday Message.wav",
-    mimeType: "audio/wav",
-    buffer: recording(),
-  });
-  await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-  await page.getByLabel("Video file", { exact: true }).setInputFiles({
-    name: "Sunday Message.mp4",
-    mimeType: "video/mp4",
-    buffer: Buffer.alloc(5 * 1024 * 1024),
-  });
-  await page.getByRole("tab", { name: "1. Details", exact: true }).click();
-  await page.getByRole("button", { name: "Save Details", exact: true }).click();
-  await expect.poll(() => state.writes.length).toBe(1);
-  expect(state.uploads).toHaveLength(0);
-  expect(state.writes[0].body.title).toBe("Updated Message");
-  expect(state.writes[0].body).not.toHaveProperty("audioUrl");
-  expect(state.writes[0].body).not.toHaveProperty("videoUrl");
-  await expect(
-    page.getByRole("button", { name: "Save Details", exact: true }),
-  ).toBeEnabled();
-  // Invalid, unsaved details must not block a recording save.
-  await page.getByLabel("Title", { exact: true }).fill("");
-  await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-  await expect(
-    page.getByText("Sunday Message.wav", { exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
-  await expect(
-    page.getByRole("status").filter({ hasText: "Uploading audio" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Saving…", exact: true }),
-  ).toBeDisabled();
-  state.releaseUpload();
-  await expect(
-    page.getByRole("button", { name: "Save Audio", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[1].body).toEqual({
-    audioUrl: "http://localhost:3000/api/backend/media/files/audio-a",
-  });
-  expect(state.uploads).toHaveLength(1);
-  await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-  await expect(
-    page.getByText("Sunday Message.mp4", { exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Save Video", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Video", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[2].body).toEqual({
-    videoUrl: "https://old-api.example/api/v1/media/files/video-a",
-  });
-  expect(Math.max(...state.transferBytes)).toBe(5 * 1024 * 1024);
-  for (const body of state.uploads)
-    expect(body).toMatchObject({ branchId: "branch-a", folder: "sermons" });
-  await page.getByRole("tab", { name: "1. Details", exact: true }).click();
-  await expect(page.getByLabel("Title", { exact: true })).toHaveValue("");
-  await page.reload();
-  await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-    "Updated Message",
-  );
-  await page.goto("/sermons/sermon-a");
-  await expect(page.locator("audio")).toHaveAttribute(
-    "src",
-    "/api/backend/media/files/audio-a",
-  );
-  await expect(page.locator("video")).toHaveAttribute(
-    "src",
-    "/api/backend/media/files/video-a",
-  );
-});
-
-test("pasted links validate and save or remove only their own recording", async ({
-  page,
-  context,
-}) => {
-  const state = await fixture(context, true, { withRecordings: true });
-  await page.goto("/sermons/sermon-a/edit");
-  await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-  await page.getByRole("button", { name: "Paste Link", exact: true }).click();
-  await page
-    .getByLabel("Audio link", { exact: true })
-    .fill("javascript:alert(1)");
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
-  await expect(
-    page
-      .getByRole("alert")
-      .filter({ hasText: "Enter a valid http or https recording link." }),
-  ).toBeVisible();
-  expect(state.writes).toHaveLength(0);
-  await page
-    .getByLabel("Audio link", { exact: true })
-    .fill("https://podcasts.example/message.mp3");
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Audio", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[0].body).toEqual({
-    audioUrl: "https://podcasts.example/message.mp3",
-  });
-  await page.getByRole("button", { name: "Choose File", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Remove audio recording", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Audio", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[1].body).toEqual({ audioUrl: null });
-  await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Remove video recording", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Save Video", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Video", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[2].body).toEqual({ videoUrl: null });
-  expect(state.uploads).toHaveLength(0);
-});
-
-for (const failure of ["upload", "save"] as const) {
-  test(`video ${failure} failure preserves saved details and audio and supports retry`, async ({
+for (const [provider, kind, url, host] of [
+  [
+    "YouTube",
+    "video",
+    "https://youtu.be/abcdefghijk",
+    "www.youtube-nocookie.com",
+  ],
+  ["Vimeo", "video", "https://vimeo.com/123456/abcdef1234", "player.vimeo.com"],
+  [
+    "SoundCloud",
+    "audio",
+    "https://soundcloud.com/church/message",
+    "w.soundcloud.com",
+  ],
+  [
+    "Spotify",
+    "audio",
+    "https://open.spotify.com/episode/0123456789abcdefghijkl",
+    "open.spotify.com",
+  ],
+  [
+    "Apple Podcasts",
+    "audio",
+    "https://podcasts.apple.com/us/podcast/church/id12345?i=6789",
+    "embed.podcasts.apple.com",
+  ],
+  [
+    "Mixcloud",
+    "audio",
+    "https://mixcloud.com/church/message/",
+    "www.mixcloud.com",
+  ],
+  [
+    "Loom",
+    "video",
+    "https://loom.com/share/0123456789abcdef0123456789abcdef",
+    "www.loom.com",
+  ],
+  [
+    "Wistia",
+    "video",
+    "https://church.wistia.com/medias/abcdefghij",
+    "fast.wistia.net",
+  ],
+] as const)
+  test(`${provider} uses a fixed trusted embed and safe original link`, async ({
     page,
     context,
   }) => {
-    const state = await fixture(context, true, {
-      withRecordings: true,
-      failVideoOnce: failure === "upload",
-      failSaveOnce: failure === "save",
-    });
-    state.releaseUpload();
-    await page.goto("/sermons/sermon-a/edit");
-    await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-    await page.getByLabel("Video file", { exact: true }).setInputFiles({
-      name: "Sunday Message.mp4",
-      mimeType: "video/mp4",
-      buffer: Buffer.from("video"),
-    });
-    await page.getByRole("button", { name: "Save Video", exact: true }).click();
-    await expect(
-      page.getByRole("alert").filter({
-        hasText:
-          failure === "upload"
-            ? "Storage upload failed (503)"
-            : "Service temporarily unavailable. Please try again later.",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Save Video", exact: true }),
-    ).toBeEnabled();
-    await page.getByRole("tab", { name: "1. Details", exact: true }).click();
-    await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-      "Sunday Message",
+    const state = await fixture(context, false);
+    state.sermon.audioUrl = kind === "audio" ? url : undefined;
+    state.sermon.videoUrl = kind === "video" ? url : undefined;
+    await page.goto("/library/sermons/sermon-a");
+    const frame = page.locator(`[data-sermon-player="${kind}"] iframe`);
+    await expect(frame).toHaveAttribute(
+      "src",
+      new RegExp(`^https://${host.replaceAll(".", "\\.")}/`),
     );
-    await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-    await expect(
-      page.getByText("http://localhost:3000/api/backend/media/files/audio-a", {
-        exact: true,
-      }),
-    ).toBeVisible();
-    await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-    await page.getByRole("button", { name: "Save Video", exact: true }).click();
-    await expect(
-      page.getByRole("button", { name: "Save Video", exact: true }),
-    ).toBeEnabled();
-    expect(state.uploads).toHaveLength(failure === "upload" ? 2 : 1);
-    for (const write of state.writes)
-      expect(write.body).toEqual({
-        videoUrl: "https://old-api.example/api/v1/media/files/video-a",
-      });
-    await page.reload();
-    await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-      "Sunday Message",
+    await expect(frame).toHaveAttribute(
+      "sandbox",
+      "allow-scripts allow-same-origin allow-presentation",
     );
-    await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
+    await expect(frame).toHaveAttribute(
+      "referrerpolicy",
+      "strict-origin-when-cross-origin",
+    );
     await expect(
-      page.getByText("http://localhost:3000/api/backend/media/files/audio-a", {
-        exact: true,
-      }),
-    ).toBeVisible();
+      page.getByRole("link", { name: `Open original ${kind}`, exact: true }),
+    ).toHaveAttribute("rel", "noopener noreferrer");
   });
-}
 
-test("new sermons save details before independent recording updates to the same sermon", async ({
+test("direct audio and video decode and play without proxying or storing external files", async ({
   page,
   context,
-}) => {
-  const state = await fixture(context, true);
-  state.releaseUpload();
-  await page.goto("/sermons/new");
-  await expect(
-    page.getByRole("tab", { name: "2. Audio", exact: true }),
-  ).toBeDisabled();
-  await page.getByLabel("Title", { exact: true }).fill("New Message");
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-25");
-  await page.getByRole("button", { name: "Save Details", exact: true }).click();
-  await expect(page).toHaveURL(/\/sermons\/sermon-a\/edit$/);
+}, info) => {
+  const state = await fixture(context, false);
+  state.sermon.audioUrl = "https://cdn.example.org/message.wav";
+  state.sermon.videoUrl = "https://cdn.example.org/message.mp4";
+  await page.goto("/library/sermons/sermon-a");
+  const audio = page.locator("audio"),
+    video = page.locator("video");
+  await expect
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.duration))
+    .toBe(10);
+  await expect
+    .poll(() => video.evaluate((el: HTMLVideoElement) => el.duration))
+    .toBe(1);
+  await expect
+    .poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState))
+    .toBeGreaterThanOrEqual(2);
+  await expect
+    .poll(() => video.evaluate((el: HTMLVideoElement) => el.videoWidth))
+    .toBe(160);
+  await video.evaluate((el: HTMLVideoElement) => el.play());
+  await expect
+    .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeGreaterThan(0);
+  await video.evaluate((el: HTMLVideoElement) => el.pause());
+  await page.locator('[data-sermon-player="audio"]').click();
+  await audio.evaluate((el: HTMLAudioElement) => el.play());
+  await expect
+    .poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused))
+    .toBe(false);
   expect(state.uploads).toHaveLength(0);
-  expect(state.writes[0]).toMatchObject({
-    path: "/api/backend/sermons",
-    body: { title: "New Message", branchId: "branch-a" },
-  });
-  expect(state.writes[0].body).not.toHaveProperty("audioUrl");
-  await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-  await page.getByLabel("Audio file", { exact: true }).setInputFiles({
-    name: "Sunday Message.wav",
-    mimeType: "audio/wav",
-    buffer: recording(),
-  });
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Audio", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[1].path).toBe("/api/backend/sermons/sermon-a");
-  await page.reload();
-  await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-    "New Message",
-  );
-});
-
-test("details save failures retain drafts without changing either recording", async ({
-  page,
-  context,
-}) => {
-  const state = await fixture(context, true, {
-    withRecordings: true,
-    failSaveOnce: true,
-  });
-  await page.goto("/sermons/sermon-a/edit");
-  await page.getByLabel("Title", { exact: true }).fill("Details Updated");
-  await page.getByRole("button", { name: "Save Details", exact: true }).click();
-  await expect(
-    page.getByText("Details could not be saved", { exact: true }),
-  ).toBeVisible();
-  await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-    "Details Updated",
-  );
-  await page.getByRole("button", { name: "Save Details", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Details", exact: true }),
-  ).toBeEnabled();
-  expect(state.uploads).toHaveLength(0);
-  expect(state.writes).toHaveLength(2);
-  for (const write of state.writes) {
-    expect(write.body.title).toBe("Details Updated");
-    expect(write.body).not.toHaveProperty("audioUrl");
-    expect(write.body).not.toHaveProperty("videoUrl");
+  expect(state.writes).toHaveLength(0);
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: info.outputPath(`sermon-players-${width}.png`),
+      fullPage: true,
+    });
   }
 });
 
-test("media uses the saved branch and preserves an unsaved HQ branch selection", async ({
+test("unsafe historical URLs are never rendered as media sources or executable links", async ({
   page,
   context,
 }) => {
-  const state = await fixture(context, true, { isHq: true });
-  state.releaseUpload();
-  await page.goto("/sermons/sermon-a/edit");
-  await page.getByLabel("Branch", { exact: true }).click();
-  await page.getByRole("option", { name: "East Branch", exact: true }).click();
-  await page.getByRole("tab", { name: "2. Audio", exact: true }).click();
-  await page.getByLabel("Audio file", { exact: true }).setInputFiles({
-    name: "Sunday Message.wav",
-    mimeType: "audio/wav",
-    buffer: recording(),
-  });
-  await page.getByRole("button", { name: "Save Audio", exact: true }).click();
+  const state = await fixture(context, false);
+  state.sermon.audioUrl = "javascript:alert(1)";
+  state.sermon.videoUrl = '<iframe src="https://evil.org"></iframe>';
+  await page.goto("/library/sermons/sermon-a");
   await expect(
-    page.getByRole("button", { name: "Save Audio", exact: true }),
-  ).toBeEnabled();
-  expect(state.uploads[0]).toMatchObject({ branchId: "branch-a" });
-  await page.getByRole("tab", { name: "1. Details", exact: true }).click();
-  await expect(page.getByLabel("Branch", { exact: true })).toContainText(
-    "East Branch",
-  );
-  await page.getByRole("button", { name: "Save Details", exact: true }).click();
+    page.getByText(
+      "This recording link is invalid. Edit the sermon to replace it.",
+      { exact: true },
+    ),
+  ).toHaveCount(2);
   await expect(
-    page.getByRole("button", { name: "Save Details", exact: true }),
-  ).toBeEnabled();
-  expect(state.writes[1].body.branchId).toBe("branch-b");
-  await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-  await page.getByLabel("Video file", { exact: true }).setInputFiles({
-    name: "Sunday Message.mp4",
-    mimeType: "video/mp4",
-    buffer: Buffer.from("video"),
-  });
-  await page.getByRole("button", { name: "Save Video", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Video", exact: true }),
-  ).toBeEnabled();
-  expect(state.uploads[1]).toMatchObject({ branchId: "branch-b" });
-});
-
-test("a 1.9 MB video uploads directly to storage and saves its recording URL", async ({
-  page,
-  context,
-}) => {
-  const state = await fixture(context, true);
-  state.releaseUpload();
-  await page.goto("/sermons/sermon-a/edit");
-  await page.getByRole("tab", { name: "3. Video", exact: true }).click();
-  await page
-    .getByLabel("Video file", { exact: true })
-    .setInputFiles({
-      name: "Sunday Message.mp4",
-      mimeType: "video/mp4",
-      buffer: Buffer.alloc(1_900_000),
-    });
-  await page.getByRole("button", { name: "Save Video", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Save Video", exact: true }),
-  ).toBeEnabled();
-  expect(state.transferBytes).toEqual([1_900_000]);
-  expect(state.uploads[0]).toMatchObject({
-    size: 1_900_000,
-    folder: "sermons",
-    contentType: "video/mp4",
-  });
-  expect(state.writes[0].body).toEqual({
-    videoUrl: "https://old-api.example/api/v1/media/files/video-a",
-  });
+    page.locator(
+      "[data-detail-media] iframe,[data-detail-media] video,[data-detail-media] audio,[data-detail-media] a",
+    ),
+  ).toHaveCount(0);
 });
