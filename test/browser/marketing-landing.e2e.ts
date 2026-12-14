@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
       },
     }),
   );
-  await page.route("**/api/backend/pricing/subscriptions?currency=USD", route => route.fulfill({ json: { success: true, data: { currency: 'USD', rateUpdatedAt: null, plans: [{ id: 'essentials', monthly: 10, annual: 108 }, { id: 'community', monthly: 20, annual: 216 }, { id: 'network', monthly: 40, annual: 432 }] } } }));
+  await page.route("**/api/backend/pricing/subscriptions?currency=USD", route => route.fulfill({ json: { success: true, data: { currency: 'USD', rateUpdatedAt: null, plans: [{ id: 'essentials', monthly: 5, annual: 57 }, { id: 'community', monthly: 10, annual: 114 }, { id: 'network', monthly: 20, annual: 228 }] } } }));
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
@@ -214,21 +214,21 @@ test("pricing switches billing periods and reviews a plan without buying anythin
   const plans = [
     {
       name: "Essentials",
-      monthly: "$10",
-      effective: "$108",
-      yearly: "$108",
+      monthly: "$5",
+      effective: "$57",
+      yearly: "$57",
     },
     {
       name: "Community",
-      monthly: "$20",
-      effective: "$216",
-      yearly: "$216",
+      monthly: "$10",
+      effective: "$114",
+      yearly: "$114",
     },
     {
       name: "Network",
-      monthly: "$40",
-      effective: "$432",
-      yearly: "$432",
+      monthly: "$20",
+      effective: "$228",
+      yearly: "$228",
     },
   ];
   const card = (name: string) =>
@@ -240,7 +240,7 @@ test("pricing switches billing periods and reviews a plan without buying anythin
       card(plan.name).getByText(plan.monthly, { exact: true }),
     ).toBeVisible();
   }
-  await page.getByRole("button", { name: /Yearly Save 10%/ }).click();
+  await page.getByRole("button", { name: /Yearly Save 5%/ }).click();
   for (const plan of plans) {
     await expect(
       card(plan.name).locator("strong").getByText(plan.effective, { exact: true }),
@@ -259,7 +259,7 @@ test("pricing switches billing periods and reviews a plan without buying anythin
   await expect(
     dialog.getByRole("link", { name: "Continue to registration", exact: true }),
   ).toHaveAttribute("href", "/register?plan=network&cycle=annual&currency=USD");
-  await expect(dialog).toContainText("$432");
+  await expect(dialog).toContainText("$228");
   await expect(dialog).toContainText("/ year");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
@@ -314,9 +314,9 @@ test("pricing uses glass surfaces and price transitions respect motion preferenc
   expect(await card.evaluate(el => getComputedStyle(el, '::before').display)).toBe("none");
   expect(await card.evaluate(el => getComputedStyle(el, '::after').display)).toBe("none");
   await page.mouse.move(0, 0);
-  await page.getByRole("button", { name: /Yearly Save 10%/ }).click();
+  await page.getByRole("button", { name: /Yearly Save 5%/ }).click();
   const price = card.locator('[class*="priceTransition"]');
-  await expect(price).toContainText("$432");
+  await expect(price).toContainText("$228");
   await expect(price).toHaveCSS("animation-duration", "0.44s");
   await expect(price).toHaveCSS("animation-name", /pricingAmountIn/);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -335,7 +335,7 @@ test("Enterprise has negotiated pricing without an amount or checkout in either 
     .filter({
       has: page.getByRole("heading", { name: "Enterprise", exact: true }),
     });
-  for (const period of ["Monthly", "Yearly Save 10%"]) {
+  for (const period of ["Monthly", "Yearly Save 5%"]) {
     await page.getByRole("button", { name: period, exact: true }).click();
     await expect(card).toContainText("Let’s talk");
     await expect(card).toContainText(

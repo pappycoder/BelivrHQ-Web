@@ -37,7 +37,7 @@ for(const width of [390,1440])for(const theme of ['light','dark'])test.describe(
   await context.route('**/api/backend/auth/**',r=>r.fulfill({status:503,json:{success:false,error:{message:'Temporarily unavailable. Please retry.'}}}));
   await context.route('**/api/backend/pricing/subscriptions?*',r=>{
    if(new URL(r.request().url()).searchParams.get('currency')!=='USD')return r.fulfill({status:503,json:{success:false,error:{message:'Conversion unavailable'}}});
-   return r.fulfill({json:{success:true,data:{currency:'USD',rateUpdatedAt:null,plans:[{id:'essentials',monthly:10,annual:108},{id:'community',monthly:20,annual:216},{id:'network',monthly:40,annual:432}]}}});
+   return r.fulfill({json:{success:true,data:{currency:'USD',rateUpdatedAt:null,plans:[{id:'essentials',monthly:5,annual:57},{id:'community',monthly:10,annual:114},{id:'network',monthly:20,annual:228}]}}});
   });
   await mockBotChallenges(context);
  });
