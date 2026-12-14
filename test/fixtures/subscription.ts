@@ -25,6 +25,9 @@ export async function subscriptionFixture(
     ]);
   await context.addInitScript(
     ({ authenticated, failFx, usdEnabled, failQuote, failCatalog }) => {
+      localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({
+        version: 1, savedAt: Date.now(), support: false, diagnostics: false,
+      }));
       const original = window.fetch.bind(window);
       let quoteAttempts = 0;
       const calls: { path: string; body: Record<string, unknown> }[] = [];

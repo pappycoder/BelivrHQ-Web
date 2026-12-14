@@ -4,6 +4,14 @@ import { test, expect } from "@playwright/test";
 const reference = "BHQSUB_" + "a".repeat(32);
 import { fixture } from "../fixtures/billing-register";
 
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => {
+    localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({
+      version: 1, savedAt: Date.now(), support: false, diagnostics: false,
+    }));
+  });
+});
+
 for (const width of [1440, 320]) {
   test(`profile and security have workspace headings at ${width}px`, async ({
     page,
