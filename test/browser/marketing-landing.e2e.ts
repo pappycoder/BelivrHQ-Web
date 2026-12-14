@@ -35,7 +35,7 @@ test("landing page remains public after the unauthenticated session check", asyn
   );
   await expect(page).toHaveURL(/\/$/);
   await expect(
-    page.locator("main").getByRole("link", { name: "Get started", exact: true }),
+    page.locator("main").getByRole("link", { name: "Start for free", exact: true }),
   ).toHaveAttribute("href", "/register");
   await expect(page).toHaveTitle(/BelivrHQ.*church management/);
   expect(requests.every(url => new URL(url).pathname === "/api/backend/pricing/subscriptions")).toBe(true);
@@ -509,7 +509,7 @@ test("mobile account actions are distinct buttons and policies stay in the foote
   await page.getByRole("button", { name: "Open navigation", exact: true }).click();
   const menu = page.locator("#marketing-mobile-navigation");
   const signIn = menu.getByRole("link", { name: "Sign in", exact: true });
-  const register = menu.getByRole("link", { name: "Get started", exact: true });
+  const register = menu.getByRole("link", { name: "Start for free", exact: true });
   await expect(signIn).toHaveAttribute("href", "/login");
   await expect(register).toHaveAttribute("href", "/register");
   for (const action of [signIn, register]) {

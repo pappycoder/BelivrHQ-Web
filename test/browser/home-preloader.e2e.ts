@@ -128,7 +128,7 @@ test("reduced motion bypasses the intro without downloading video", async ({
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
   expect(videos).toEqual([]);
   await expect(
-    page.locator("main").getByRole("link", { name: "Get started", exact: true }),
+    page.locator("main").getByRole("link", { name: "Start for free", exact: true }),
   ).toBeVisible();
   await page.goto("/help");
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
@@ -193,7 +193,7 @@ test("home stays usable when JavaScript is disabled", async ({ browser }) => {
     );
     await expect(
       page.locator("main").getByRole("link", {
-        name: "Get started",
+        name: "Start for free",
         exact: true,
       }),
     ).toBeVisible();
