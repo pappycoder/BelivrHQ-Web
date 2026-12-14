@@ -1,4 +1,4 @@
-import { selectSubscriptionOption } from "./subscription-select";
+import { openSubscriptionReview, editSubscriptionBilling } from "./subscription-select";
 import { LEGAL_VERSION } from "../../src/lib/legal/company";
 import { mockBotChallenges, verifyBotForm } from "../fixtures/bot-protection";
 import { mockTawkWidget } from "../fixtures/tawk-widget";
@@ -442,9 +442,11 @@ test("registration opens the selected subscription for payment without signing i
     .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
+  await page.getByRole("button", { name: "Billing options", exact: true }).click();
   await expect(page.getByLabel("Billing period")).toHaveText("Yearly · save 5%");
+  await page.getByRole("button", { name: "Review payment", exact: true }).click();
   await expect(
-    page.getByText("Card details are entered on Flutterwave", { exact: false }),
+    page.getByText("We save a payment token, never your card number or CVV.", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Activate your workspace" }),
@@ -508,11 +510,13 @@ test("an unpaid administrator can reopen subscription checkout after a reload", 
 }) => {
   await billingSession(context, { gateways: ["flutterwave"] });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();
   await page.reload();
-  await expect(page.getByLabel("Payment provider")).toHaveText("Flutterwave");
+  await openSubscriptionReview(page);
+  await expect(page.getByText("Pay securely with Flutterwave.", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();
@@ -557,6 +561,7 @@ test("an interrupted pending checkout retries verification and recovers without 
     route.fulfill({ body: "Pending payment" }),
   );
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   const popupPromise = page.waitForEvent("popup");
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
@@ -611,6 +616,7 @@ test("the verified return closes the second tab and wakes the original tab into 
     route.fulfill({ body: "Pending payment" }),
   );
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   const popupPromise = page.waitForEvent("popup");
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
@@ -626,7 +632,7 @@ test("the verified return closes the second tab and wakes the original tab into 
   ).toBeVisible();
   state.completePayment();
   await popup.goto(
-    `http://127.0.0.1:3107/subscription?tx_ref=${reference}&payment_window=1&status=successful`,
+    `${new URL(page.url()).origin}/subscription?tx_ref=${reference}&payment_window=1&status=successful`,
   );
   await expect(page).toHaveURL(/\/home$/, { timeout: 15000 });
   await expect.poll(() => popup.isClosed()).toBe(true);
@@ -677,6 +683,7 @@ test("resuming an open pending checkout reuses its window without navigating it 
     route.fulfill({ body: "Pending payment" }),
   );
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   const popupPromise = page.waitForEvent("popup");
   await page
     .getByRole("button", { name: "Resume secure checkout", exact: true })
@@ -755,6 +762,7 @@ test("blocked pop-ups do not create a payment attempt", async ({
     window.open = () => null;
   });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
     .click();
@@ -798,16 +806,18 @@ test("checkout shows a recoverable error without losing the account", async ({
 }) => {
   await billingSession(context);
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
+  await page.getByRole("button", { name: "Choose a plan", exact: true }).click();
   await page
     .getByRole("button", { name: "Choose Network", exact: true })
     .click();
-  await selectSubscriptionOption(page, "Billing period", "annual");
-  await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveText("USD");
-  await expect(page.getByText("$228", { exact: true })).toBeVisible();
+  await editSubscriptionBilling(page, "Billing period", "annual");
+  await expect(page.getByRole("region", { name: "Payment review", exact: true })).toContainText("Annual billing · NGN");
+  await expect(page.getByText(/^₦228,000\s+due$/)).toBeVisible();
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
     .click();
-  await expect(page.getByRole("status")).toContainText("unavailable");
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toContainText("unavailable");
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
   ).toBeEnabled();
@@ -818,6 +828,7 @@ test("pending checkout is automatically checked after returning without a callba
 }) => {
   await billingSession(context, { pending: true });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await expect(page).toHaveURL(/\/home$/);
 });
 test("unconfigured platform gateway never offers payment", async ({
@@ -826,6 +837,7 @@ test("unconfigured platform gateway never offers payment", async ({
 }) => {
   await billingSession(context, { gateways: [] });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await expect(page.getByText(/Checkout is being configured/)).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Continue to payment", exact: true }),
@@ -885,7 +897,7 @@ test("auth desktop design preview", async ({ page, context }) => {
   await expect(page.getByLabel("Church Name", { exact: true })).toBeVisible();
   await expect(
     page.locator('[aria-label="Illustration of a connected church workspace"]'),
-  ).toHaveCSS("opacity", "1");
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", { level: 1 }).locator("../.."),
   ).toHaveCSS("opacity", "1");
@@ -1015,6 +1027,7 @@ test("cancelled checkout keeps the account available for another attempt", async
 }) => {
   await billingSession(context);
   await page.goto("/subscription?status=cancelled");
+  await openSubscriptionReview(page);
   await expect(
     page.getByRole("status").filter({ hasText: "Payment was cancelled" }),
   ).toBeVisible();
@@ -1052,6 +1065,7 @@ test("registration payment closes its tab and returns the initial tab to sign-in
     }),
   );
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const popupPromise = page.waitForEvent("popup");
   await page
@@ -1096,6 +1110,7 @@ test("registration closes a delayed returning tab after the hidden original tab 
     contentType: "text/html", body: "<h1>Payment completed</h1>",
   }));
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
   await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
@@ -1127,6 +1142,7 @@ test("closing a successful provider return does not confirm registration without
     contentType: "text/html", body: "<h1>Provider checkout</h1>",
   }));
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
   await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
@@ -1147,6 +1163,7 @@ for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await billingSession(context, { registration: true });
     await page.goto("/subscription");
+  await openSubscriptionReview(page);
     await expect(
       page.getByRole("heading", {
         name: "Activate your workspace",
@@ -1165,7 +1182,7 @@ for (const width of [320, 1440]) {
     ).toBeVisible();
     await page.getByText("Network", { exact: true }).click();
     await expect(page.getByRole("radio", { name: /Network/ })).toBeChecked();
-    await selectSubscriptionOption(page, "Billing period", "annual");
+    await editSubscriptionBilling(page, "Billing period", "annual");
     await expect(
       page.getByRole("region", { name: "Payment review" }),
     ).toContainText("₦228,000");
@@ -1218,10 +1235,11 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
     verificationSequence: ["pending"],
   });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   const review = page.getByRole("region", { name: "Payment review" });
   await expect(review).toContainText("Essentials · Monthly");
   await page.getByText("Network", { exact: true }).click();
-  await selectSubscriptionOption(page, "Billing period", "annual");
+  await editSubscriptionBilling(page, "Billing period", "annual");
   await expect(review).toContainText("Essentials · Monthly");
   await expect(review).toContainText("₦10,000");
   await expect(review).toContainText("keeps its original plan");
@@ -1256,6 +1274,7 @@ test("registration checkout explains an unavailable gateway without offering pay
 }) => {
   await billingSession(context, { registration: true, gateways: [] });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await expect(
     page.getByRole("heading", { name: "Activate your workspace" }),
   ).toBeVisible();

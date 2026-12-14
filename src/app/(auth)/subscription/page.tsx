@@ -1,4 +1,7 @@
 "use client";
+import { ProgressiveSection } from "@/components/shared/progressive-section";
+import { ErrorState } from "@/components/shared/error-state";
+import { getToastErrorMessage, toast } from "@/lib/toast";
 import { observeAcquisition } from "@/lib/acquisition";
 
 import { SubscriptionSelect } from "@/components/billing/subscription-select";
@@ -6,14 +9,9 @@ import { PaymentStateCard } from "@/components/billing/payment-state-card";
 
 import { collectionLabel } from "@/lib/collection-label";
 
-import { retryPage } from "@/lib/retry-page";
-
 import { AutomaticRenewalCard } from "@/components/billing/automatic-renewal-card";
 import { RegistrationCheckout } from "@/components/billing/registration-checkout";
-import {
-  SubscriptionCurrencySwitcher,
-  SubscriptionPrice,
-} from "@/components/billing/subscription-currency";
+import { SubscriptionPrice } from "@/components/billing/subscription-currency";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
 import { launchPlans } from "@/components/marketing/plans";
 import {
@@ -50,7 +48,6 @@ import type {
 } from "@/types/billing";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlertCircle,
   ArrowLeft,
   Building2,
   Check,
@@ -99,6 +96,8 @@ export default function SubscriptionPage() {
   const [plan, setPlan] =
     React.useState<Exclude<SubscriptionPlan, "enterprise">>("essentials");
   const [cycle, setCycle] = React.useState<BillingCycle>("monthly");
+  const [billingStep, setBillingStep] = React.useState(0);
+  const [billingProgress, setBillingProgress] = React.useState(0);
   const gateway: SubscriptionGateway = "flutterwave";
   const [message, setMessage] = React.useState("");
   const [reference, setReference] = React.useState("");
@@ -180,6 +179,10 @@ export default function SubscriptionPage() {
   React.useEffect(() => {
     if (!data || initialized.current) return;
     initialized.current = true;
+    if (data.latestPayment) {
+      setBillingStep(2);
+      setBillingProgress(2);
+    }
     const selection = data.latestPayment || data.subscription;
     if (selection?.plan && selection.plan !== "enterprise")
       setPlan(
@@ -349,7 +352,8 @@ export default function SubscriptionPage() {
       !downgrade &&
       !pending &&
       !(samePlan && data.active) &&
-      (manage || !data.active),
+      (manage || !data.active) &&
+      (registration || billingStep === 2),
     retry: false,
     staleTime: 30000,
   });
@@ -388,7 +392,9 @@ export default function SubscriptionPage() {
       if (!url) {
         if (preparingWindow.current) checkoutWindow.current?.close();
         preparingWindow.current = false;
-        setMessage("Unable to open a trusted payment page. Contact BelivrHQ.");
+        toast.error("Unable to open checkout", {
+          description: "Please try again or contact support.",
+        });
         return;
       }
       setReference(result.reference);
@@ -405,7 +411,9 @@ export default function SubscriptionPage() {
     onError: (e) => {
       if (preparingWindow.current) checkoutWindow.current?.close();
       preparingWindow.current = false;
-      setMessage(e.message);
+      toast.error("Payment could not be opened", {
+        description: getToastErrorMessage(e, "Please try again."),
+      });
     },
   });
   const closeCheckout = useMutation({
@@ -434,7 +442,10 @@ export default function SubscriptionPage() {
       );
       void client.invalidateQueries({ queryKey: ["platform-subscription"] });
     },
-    onError: (error) => setMessage(error.message),
+    onError: (error) =>
+      toast.error("Unable to close checkout", {
+        description: getToastErrorMessage(error, "Please try again."),
+      }),
   });
   function openCheckout() {
     if (!checkoutWindow.current || checkoutWindow.current.closed || !pending) {
@@ -481,13 +492,16 @@ export default function SubscriptionPage() {
       setManage(false);
       await refresh();
     },
-    onError: (e) => setMessage(e.message),
+    onError: (e) =>
+      toast.error("Unable to update your plan", {
+        description: getToastErrorMessage(e, "Please try again."),
+      }),
   });
   const heading = (
     <PageHeader
       eyebrow="Settings · Subscription"
       title="Plan & Billing"
-      description="A clear view of your church’s plan, allowances and payments."
+      description="Manage your plan and payments."
       actions={
         <div className="flex flex-wrap gap-2 [&_button]:h-9 [&_button]:rounded-full [&_button]:text-xs">
           <Button
@@ -538,24 +552,20 @@ export default function SubscriptionPage() {
     return (
       <AuthFormWrapper
         heading="Continue your setup"
-        subtitle="Sign in with your church administrator account to resume billing."
+        subtitle="Resume your subscription setup."
       >
         <Button asChild className="h-12 w-full rounded-xl">
           <Link href="/login?returnTo=%2Fsubscription">
             Sign in to manage your plan
           </Link>
         </Button>
-        <p className="text-sm text-muted-foreground">
-          If you just created your account,{" "}
-          <button
-            type="button"
-            className="text-primary underline"
-            onClick={() => void retryPage()}
-          >
-            try loading checkout again
-          </button>
-          .
-        </p>
+        <ErrorState
+          title="Unable to load checkout"
+          description="Try again if you just created your account."
+          onRetry={() => status.refetch()}
+          retrying={status.isFetching}
+          className="px-4 py-6 sm:py-8"
+        />
       </AuthFormWrapper>
     );
   if (!status.allowed && status.accessReady)
@@ -638,21 +648,17 @@ export default function SubscriptionPage() {
     launchPlans.find((item) => item.id === data?.subscription?.plan)?.name ??
     "Choose your plan";
   return (
-    <div className="min-w-0 space-y-6">
+    <div className="min-w-0 space-y-5">
       {heading}
       {status.isPending && (
         <LoadingState label="Loading subscription" variant="cards" rows={3} />
       )}
       {status.isError && (
-        <EmptyState
-          icon={<AlertCircle />}
-          title="Billing could not be loaded"
-          description={status.error.message}
-          action={
-            <Button variant="outline" onClick={() => void retryPage()}>
-              Try again
-            </Button>
-          }
+        <ErrorState
+          title="Unable to load billing"
+          description="Please try again to continue."
+          onRetry={() => status.refetch()}
+          retrying={status.isFetching}
         />
       )}
       {data?.accessReview && (
@@ -685,149 +691,159 @@ export default function SubscriptionPage() {
       )}
       {data && (
         <>
-          <section
-            aria-label="Current subscription"
-            className="paper-card overflow-hidden rounded-2xl"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-muted/20 p-5 sm:p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand">
-                  <CreditCard className="size-5" />
-                </span>
-                <div>
-                  <p className="rule-label">Current subscription</p>
-                  <h2 className="mt-1 font-display text-2xl font-semibold">
-                    {currentPlanName}
-                  </h2>
-                </div>
-              </div>
-              <Tag tone={data.active ? "moss" : "gold"} dot>
-                {data.active
-                  ? "Active"
-                  : data.subscription?.paid_until
-                    ? "Renewal required"
-                    : "Not activated"}
-              </Tag>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6">
-              <div>
-                <p className="text-sm text-ink-soft">
-                  {data.subscription?.paid_until ? (
-                    <>
-                      Renew by{" "}
-                      <strong className="text-ink">
-                        {date(data.subscription.paid_until)}
-                      </strong>
-                      .
-                    </>
-                  ) : (
-                    "Choose a plan to activate your church workspace."
-                  )}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-faint">
-                  Automatic renewals require your explicit card authorization.
-                  You can turn them off in Settings → Billing.
-                </p>
-              </div>
-              <Button
-                className="h-9 gap-2 rounded-full text-xs"
-                ref={manageTrigger}
-                aria-controls="plan-comparison"
-                aria-expanded={manage || !data.active || !!pending}
-                onClick={() => {
-                  setManage(true);
-                  setManageRequest((value) => value + 1);
-                }}
+          {(data.active || data.subscription?.paid_until) && (
+            <>
+              <section
+                aria-label="Current subscription"
+                className="paper-card overflow-hidden rounded-2xl"
               >
-                <SlidersHorizontal className="size-3.5" />
-                {data.active ? "Manage plan" : "Choose a plan and renew"}
-              </Button>
-            </div>
-            {data.subscription?.scheduled_plan && (
-              <div className="mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gold-soft/30 p-4 sm:mx-6">
-                <div>
-                  <p className="text-sm font-semibold capitalize">
-                    Next renewal: {data.subscription.scheduled_plan} ·{" "}
-                    {data.subscription.scheduled_cycle}
-                  </p>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-ink-soft">
-                    Current access continues until expiry. Existing records will
-                    be kept; lower allowances block new additions. Renew at the
-                    selected plan to complete the change.
-                  </p>
-                </div>
-                <Button
-                  variant="outline"
-                  className="h-8 rounded-full text-xs"
-                  disabled={!status.canPay || schedule.isPending}
-                  onClick={() => schedule.mutate(true)}
-                >
-                  Cancel scheduled change
-                </Button>
-              </div>
-            )}
-          </section>
-          <div className="grid gap-3 md:grid-cols-3">
-            {(["members", "staff", "locations"] as const).map((resource) => {
-              const used = data.usage?.[resource] ?? 0,
-                limit = data.limits?.[resource] ?? 0;
-              const percent =
-                limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
-              const Icon =
-                resource === "members"
-                  ? UsersRound
-                  : resource === "staff"
-                    ? UserRound
-                    : Building2;
-              return (
-                <section key={resource} className="paper-card rounded-2xl p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="rule-label">
-                      {resource === "staff" ? "Staff accounts" : resource}
-                    </h2>
-                    <Icon className="size-4 text-brand" />
-                  </div>
-                  <p className="num mt-4 font-display text-2xl font-semibold">
-                    {used.toLocaleString()}{" "}
-                    <span className="ml-1.5 font-sans text-xs font-normal text-ink-faint">
-                      / {limit > 0 ? limit.toLocaleString() : "Unlimited"}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-muted/20 p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand">
+                      <CreditCard className="size-5" />
                     </span>
-                  </p>
-                  <div
-                    role="progressbar"
-                    aria-label={`${resource} allowance`}
-                    aria-valuenow={used}
-                    aria-valuemin={0}
-                    aria-valuemax={Math.max(limit, used, 1)}
-                    aria-valuetext={`${used} used${limit > 0 ? ` of ${limit}` : ", no limit"}`}
-                    className="my-3 h-1.5 overflow-hidden rounded-full bg-muted"
-                  >
-                    <div
-                      className={cn(
-                        "h-full rounded-full",
-                        percent >= 90 ? "bg-gold" : "bg-brand",
-                      )}
-                      style={{ width: `${percent}%` }}
-                    />
+                    <div>
+                      <p className="rule-label">Current subscription</p>
+                      <h2 className="mt-1 font-display text-2xl font-semibold">
+                        {currentPlanName}
+                      </h2>
+                    </div>
                   </div>
-                  <p className="text-xs text-ink-soft">
-                    {resource === "members"
-                      ? "Non-archived directory records"
-                      : resource === "locations"
-                        ? "Includes your headquarters"
-                        : `${data.usage?.pendingInvitations ?? 0} pending ${collectionLabel(data.usage?.pendingInvitations ?? 0, "invitations")} included`}
-                  </p>
-                  {limit > 0 && (used >= limit || percent >= 80) && (
-                    <p className="mt-2 text-xs text-gold">
-                      {used >= limit
-                        ? "Allowance reached. Review your plan to add more."
-                        : "Approaching your allowance."}
+                  <Tag tone={data.active ? "moss" : "gold"} dot>
+                    {data.active
+                      ? "Active"
+                      : data.subscription?.paid_until
+                        ? "Renewal required"
+                        : "Not activated"}
+                  </Tag>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6">
+                  <div>
+                    <p className="text-sm text-ink-soft">
+                      {data.subscription?.paid_until ? (
+                        <>
+                          Renew by{" "}
+                          <strong className="text-ink">
+                            {date(data.subscription.paid_until)}
+                          </strong>
+                          .
+                        </>
+                      ) : (
+                        "Choose a plan to activate your church workspace."
+                      )}
                     </p>
-                  )}
-                </section>
-              );
-            })}
-          </div>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-faint">
+                      Automatic renewals require your explicit card
+                      authorization. You can turn them off in Settings →
+                      Billing.
+                    </p>
+                  </div>
+                  <Button
+                    className="h-9 gap-2 rounded-full text-xs"
+                    ref={manageTrigger}
+                    aria-controls="plan-comparison"
+                    aria-expanded={manage || !data.active || !!pending}
+                    onClick={() => {
+                      setManage(true);
+                      setManageRequest((value) => value + 1);
+                    }}
+                  >
+                    <SlidersHorizontal className="size-3.5" />
+                    {data.active ? "Manage plan" : "Choose a plan and renew"}
+                  </Button>
+                </div>
+                {data.subscription?.scheduled_plan && (
+                  <div className="mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gold-soft/30 p-4 sm:mx-6">
+                    <div>
+                      <p className="text-sm font-semibold capitalize">
+                        Next renewal: {data.subscription.scheduled_plan} ·{" "}
+                        {data.subscription.scheduled_cycle}
+                      </p>
+                      <p className="mt-1 max-w-2xl text-xs leading-relaxed text-ink-soft">
+                        Current access continues until expiry. Existing records
+                        will be kept; lower allowances block new additions.
+                        Renew at the selected plan to complete the change.
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      className="h-8 rounded-full text-xs"
+                      disabled={!status.canPay || schedule.isPending}
+                      onClick={() => schedule.mutate(true)}
+                    >
+                      Cancel scheduled change
+                    </Button>
+                  </div>
+                )}
+              </section>
+              <div className="grid gap-3 md:grid-cols-3">
+                {(["members", "staff", "locations"] as const).map(
+                  (resource) => {
+                    const used = data.usage?.[resource] ?? 0,
+                      limit = data.limits?.[resource] ?? 0;
+                    const percent =
+                      limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
+                    const Icon =
+                      resource === "members"
+                        ? UsersRound
+                        : resource === "staff"
+                          ? UserRound
+                          : Building2;
+                    return (
+                      <section
+                        key={resource}
+                        className="paper-card rounded-2xl p-5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="rule-label">
+                            {resource === "staff" ? "Staff accounts" : resource}
+                          </h2>
+                          <Icon className="size-4 text-brand" />
+                        </div>
+                        <p className="num mt-4 font-display text-2xl font-semibold">
+                          {used.toLocaleString()}{" "}
+                          <span className="ml-1.5 font-sans text-xs font-normal text-ink-faint">
+                            / {limit > 0 ? limit.toLocaleString() : "Unlimited"}
+                          </span>
+                        </p>
+                        <div
+                          role="progressbar"
+                          aria-label={`${resource} allowance`}
+                          aria-valuenow={used}
+                          aria-valuemin={0}
+                          aria-valuemax={Math.max(limit, used, 1)}
+                          aria-valuetext={`${used} used${limit > 0 ? ` of ${limit}` : ", no limit"}`}
+                          className="my-3 h-1.5 overflow-hidden rounded-full bg-muted"
+                        >
+                          <div
+                            className={cn(
+                              "h-full rounded-full",
+                              percent >= 90 ? "bg-gold" : "bg-brand",
+                            )}
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                        <p className="text-xs text-ink-soft">
+                          {resource === "members"
+                            ? "Non-archived directory records"
+                            : resource === "locations"
+                              ? "Includes your headquarters"
+                              : `${data.usage?.pendingInvitations ?? 0} pending ${collectionLabel(data.usage?.pendingInvitations ?? 0, "invitations")} included`}
+                        </p>
+                        {limit > 0 && (used >= limit || percent >= 80) && (
+                          <p className="mt-2 text-xs text-gold">
+                            {used >= limit
+                              ? "Allowance reached. Review your plan to add more."
+                              : "Approaching your allowance."}
+                          </p>
+                        )}
+                      </section>
+                    );
+                  },
+                )}
+              </div>
+            </>
+          )}
           {(manage || !data.active || pending) && (
             <section
               id="plan-comparison"
@@ -838,14 +854,9 @@ export default function SubscriptionPage() {
             >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="rule-label">Find your fit</p>
-                  <h2 className="mt-1 font-display text-xl font-semibold">
-                    Choose the space your church needs
+                  <h2 className="font-display text-xl font-semibold">
+                    Your subscription
                   </h2>
-                  <p className="mt-1 text-sm text-ink-soft">
-                    Compare plans and review the exact payment before
-                    continuing.
-                  </p>
                 </div>
                 {data.active && !pending && (
                   <Button
@@ -860,16 +871,6 @@ export default function SubscriptionPage() {
                     Close comparison
                   </Button>
                 )}
-                <label className="grid gap-1.5 text-xs text-ink-soft">
-                  Billing period
-                  <SubscriptionSelect
-                    label="Billing period"
-                    className="h-10 w-full sm:min-w-44"
-                    value={cycle}
-                    onValueChange={(value) => setCycle(value as BillingCycle)}
-                    options={[{ value: "monthly", label: "Monthly" }, { value: "annual", label: "Yearly · save 5%" }]}
-                  />
-                </label>
               </div>
               {pending && (
                 <p
@@ -891,429 +892,472 @@ export default function SubscriptionPage() {
                   . Check its status or resume that checkout below.
                 </p>
               )}
-              <div className="paper-card rounded-2xl p-4 sm:p-5">
-                <SubscriptionCurrencySwitcher />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {launchPlans.map((item) => {
-                  const selected = plan === item.id,
-                    current = data.subscription?.plan === item.id,
-                    catalog = data.catalog?.find(
-                      (entry) => entry.id === item.id,
-                    );
-                  return (
-                    <article
-                      key={item.id}
-                      className={cn(
-                        "paper-card flex min-w-0 flex-col rounded-2xl border p-5",
-                        selected
-                          ? "border-brand/40 bg-brand-soft/20"
-                          : "border-line",
-                      )}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-lg font-semibold">
-                          {item.name}
-                        </h3>
-                        {selected ? (
-                          <Tag tone="brand">Selected</Tag>
-                        ) : current ? (
-                          <Tag tone="neutral">Current</Tag>
-                        ) : null}
-                      </div>
-                      <p className="mt-2 min-h-10 text-xs leading-relaxed text-ink-soft">
-                        {item.description}
-                      </p>
-                      <p className="mt-4 font-display text-3xl font-semibold tracking-tight">
-                        {item.id === "enterprise" ? (
-                          "Let’s talk"
-                        ) : (
-                          <SubscriptionPrice
-                            pricing={pricing}
-                            plan={item.id}
-                            cycle={cycle}
-                          />
-                        )}
-                      </p>
-                      {item.id !== "enterprise" && (
-                        <p className="mt-1 text-xs text-ink-faint">
-                          per {cycle === "annual" ? "year" : "month"}
-                        </p>
-                      )}
-                      <p className="mt-4 border-y border-line py-3 text-xs leading-relaxed text-ink-soft">
-                        {catalog?.limits
-                          ? `${catalog.limits.members === -1 ? "Unlimited members" : `${catalog.limits.members.toLocaleString()} ${collectionLabel(catalog.limits.members, "members")}`} · ${catalog.limits.locations === -1 ? "Unlimited locations" : `${catalog.limits.locations} locations`} · ${catalog.limits.staff === -1 ? "Unlimited staff" : `${catalog.limits.staff} staff accounts`}`
-                          : item.capacity}
-                      </p>
-                      <ul className="mt-4 space-y-2 text-xs leading-relaxed text-ink-soft">
-                        {item.features.slice(0, 4).map((feature) => (
-                          <li key={feature} className="flex items-start gap-2">
-                            <Check className="mt-0.5 size-3.5 shrink-0 text-brand" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                      {item.features.length > 4 && (
-                        <details className="mt-3 text-xs text-ink-soft">
-                          <summary className="cursor-pointer text-brand">
-                            All plan features
-                          </summary>
-                          <ul className="mt-2 space-y-2">
-                            {item.features.slice(4).map((feature) => (
-                              <li
-                                key={feature}
-                                className="flex items-start gap-2"
-                              >
-                                <Check className="mt-0.5 size-3.5 shrink-0 text-brand" />
-                                {feature}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                      <div className="mt-auto pt-5">
-                        {item.id === "enterprise" ? (
-                          <>
-                            <p className="mb-3 text-xs text-ink-faint">
-                              Contact BelivrHQ sales for an agreed quote.
-                            </p>
-                            <Button
-                              asChild
-                              variant="outline"
-                              className="h-9 w-full rounded-full text-xs"
-                            >
-                              <Link href="/help/contact-support">
-                                Talk to sales
-                              </Link>
-                            </Button>
-                          </>
-                        ) : (
-                          <Button
-                            className="h-9 w-full rounded-full text-xs"
-                            aria-pressed={selected}
-                            variant={selected ? "default" : "outline"}
-                            onClick={() => setPlan(item.id as typeof plan)}
-                          >
-                            {current ? "Current plan" : `Choose ${item.name}`}
-                          </Button>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-              <section
-                aria-label="Payment review"
-                className="paper-card overflow-hidden rounded-2xl"
+              <ProgressiveSection
+                step={1}
+                title="Choose a plan"
+                summary={launchPlans.find((item) => item.id === plan)?.name}
+                open={billingStep === 0}
+                completed={billingProgress > 0}
+                onOpen={() => setBillingStep(0)}
               >
-                <div className="border-b border-line bg-muted/20 px-5 py-4 sm:px-6">
-                  <p className="rule-label">Before you continue</p>
-                  <h2 className="mt-1 font-display text-xl font-semibold">
-                    {pending ? "Your pending payment" : "Review your plan"}
-                  </h2>
-                </div>
-                <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:p-6">
-                  <div className="space-y-4">
-                    <div>
-                      <p className="rule-label">
-                        {pending ? "Pending checkout plan" : "Selected plan"}
-                      </p>
-                      <p className="mt-2 font-display text-xl font-semibold capitalize">
-                        {pending?.plan || plan}
-                      </p>
-                      <p className="mt-1 text-xs text-ink-soft">
-                        {(pending?.cycle || cycle) === "annual"
-                          ? "Annual billing"
-                          : "Monthly billing"}
-                      </p>
-                      {pending &&
-                        (plan !== pending.plan || cycle !== pending.cycle) && (
-                          <p className="mt-3 text-xs leading-relaxed text-ink-soft">
-                            The comparison above shows{" "}
-                            <span className="capitalize">{plan}</span>,{" "}
-                            {cycle === "annual" ? "yearly" : "monthly"}. This
-                            pending payment keeps its original plan, period and
-                            amount.
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {launchPlans.map((item) => {
+                    const selected = plan === item.id,
+                      current =
+                        data.active && data.subscription?.plan === item.id,
+                      catalog = data.catalog?.find(
+                        (entry) => entry.id === item.id,
+                      );
+                    return (
+                      <article
+                        key={item.id}
+                        className={cn(
+                          "paper-card flex min-w-0 flex-col rounded-2xl border p-5",
+                          selected
+                            ? "border-brand/40 bg-brand-soft/20"
+                            : "border-line",
+                        )}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="font-display text-lg font-semibold">
+                            {item.name}
+                          </h3>
+                          {selected ? (
+                            <Tag tone="brand">Selected</Tag>
+                          ) : current ? (
+                            <Tag tone="neutral">Current</Tag>
+                          ) : null}
+                        </div>
+                        <p className="mt-2 min-h-10 text-xs leading-relaxed text-ink-soft">
+                          {item.description}
+                        </p>
+                        <p className="mt-4 font-display text-3xl font-semibold tracking-tight">
+                          {item.id === "enterprise" ? (
+                            "Let’s talk"
+                          ) : (
+                            <SubscriptionPrice
+                              pricing={pricing}
+                              plan={item.id}
+                              cycle={cycle}
+                            />
+                          )}
+                        </p>
+                        {item.id !== "enterprise" && (
+                          <p className="mt-1 text-xs text-ink-faint">
+                            per {cycle === "annual" ? "year" : "month"}
                           </p>
                         )}
-                    </div>
-                    {!downgrade && (
-                      <>
-                        <label className="grid gap-1.5 text-xs text-ink-soft">
-                          Payment provider
-                          <SubscriptionSelect
-                            label="Payment provider"
-                            className="h-10 w-full"
-                            value={gateway}
-                            disabled
-                            options={[{ value: "flutterwave", label: "Flutterwave" }]}
-                          />
-                        </label>
-                        <label className="grid gap-1.5 text-xs text-ink-soft">
-                          Payment currency
-                          <SubscriptionSelect
-                            label="Payment currency"
-                            className="h-10 w-full"
-                            value={paymentCurrency}
-                            disabled={!!pending}
-                            onValueChange={(currency) => setPaymentChoice({ key: choiceKey, currency })}
-                            options={(pending ? [pending.currency || "NGN"] : availableCurrencies).map((currency) => ({ value: currency, label: currency }))}
-                          />
-                          {paymentCurrency !== pricing.currency && (
-                            <span className="text-xs leading-relaxed">
-                              Prices are displayed in {pricing.currency}. This
-                              provider will charge {paymentCurrency}; review the
-                              exact amount before continuing.
-                            </span>
-                          )}
-                        </label>
-                      </>
-                    )}
-                    <div className="flex gap-2 rounded-xl bg-brand-soft/25 p-3 text-xs leading-relaxed text-ink-soft">
-                      <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" />
-                      <p>
-                        Review the plan, currency and period here. Payment is
-                        completed securely in a separate Flutterwave window.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="min-w-0 space-y-4 rounded-xl bg-muted/25 p-4 sm:p-5">
-                    {downgrade ? (
-                      <>
-                        <h3 className="font-display text-lg font-semibold">
-                          Schedule for your next renewal
-                        </h3>
-                        <p className="text-sm leading-relaxed text-ink-soft">
-                          Your current plan continues until{" "}
-                          {date(data.subscription?.paid_until)}. Records will be
-                          retained, and additions beyond the new allowance will
-                          be blocked. No charge today.
+                        <p className="mt-4 border-y border-line py-3 text-xs leading-relaxed text-ink-soft">
+                          {catalog?.limits
+                            ? `${catalog.limits.members === -1 ? "Unlimited members" : `${catalog.limits.members.toLocaleString()} ${collectionLabel(catalog.limits.members, "members")}`} · ${catalog.limits.locations === -1 ? "Unlimited locations" : `${catalog.limits.locations} locations`} · ${catalog.limits.staff === -1 ? "Unlimited staff" : `${catalog.limits.staff} staff accounts`}`
+                            : item.capacity}
                         </p>
-                        <Button
-                          className="rounded-full"
-                          disabled={!status.canPay || schedule.isPending}
-                          onClick={() => schedule.mutate(false)}
-                        >
-                          Schedule downgrade
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <h3 className="flex items-center gap-2 text-sm font-semibold">
-                          <CreditCard className="size-4 text-brand" />
-                          {pending
-                            ? "Pending payment"
-                            : samePlan && data.active
-                              ? "Renew subscription"
-                              : data.active
-                                ? "Upgrade now"
-                                : "Activate subscription"}
-                        </h3>
-                        {!pending &&
-                          data.automaticRenewalAvailable &&
-                          !data.renewal?.enabled && (
-                            <label className="flex items-start gap-3 text-sm">
-                              <input
-                                type="checkbox"
-                                checked={autoRenewConsent}
-                                onChange={(event) =>
-                                  setAutoRenewConsent(event.target.checked)
-                                }
-                              />
-                              <span>
-                                Authorize verified-card automatic renewal at the
-                                quoted amount and currency. Cancel from Settings
-                                → Billing at any time.
-                                {data.automaticChargingEnabled === false && (
+                        {item.features.length > 0 && (
+                          <details className="mt-3 text-xs text-ink-soft">
+                            <summary className="cursor-pointer text-brand">
+                              Plan details
+                            </summary>
+                            <ul className="mt-2 space-y-2">
+                              {item.features.map((feature) => (
+                                <li
+                                  key={feature}
+                                  className="flex items-start gap-2"
+                                >
+                                  <Check className="mt-0.5 size-3.5 shrink-0 text-brand" />
+                                  {feature}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                        <div className="mt-auto pt-5">
+                          {item.id === "enterprise" ? (
+                            <>
+                              <p className="mb-3 text-xs text-ink-faint">
+                                Contact BelivrHQ sales for an agreed quote.
+                              </p>
+                              <Button
+                                asChild
+                                variant="outline"
+                                className="h-9 w-full rounded-full text-xs"
+                              >
+                                <Link href="/help/contact-support">
+                                  Talk to sales
+                                </Link>
+                              </Button>
+                            </>
+                          ) : (
+                            <Button
+                              className="h-9 w-full rounded-full text-xs"
+                              aria-pressed={selected}
+                              variant={selected ? "default" : "outline"}
+                              onClick={() => {
+                                setPlan(item.id as typeof plan);
+                                setBillingStep(1);
+                                setBillingProgress((value) =>
+                                  Math.max(value, 1),
+                                );
+                              }}
+                            >
+                              {current ? "Current plan" : `Choose ${item.name}`}
+                            </Button>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </ProgressiveSection>
+              <ProgressiveSection
+                step={2}
+                title="Billing options"
+                summary={`${cycle === "annual" ? "Yearly" : "Monthly"} · ${paymentCurrency}`}
+                open={billingStep === 1}
+                completed={billingProgress > 1}
+                disabled={billingProgress < 1}
+                onOpen={() => setBillingStep(1)}
+              >
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="grid gap-1.5 text-sm">
+                    Billing period
+                    <SubscriptionSelect
+                      label="Billing period"
+                      className="h-11 w-full"
+                      value={cycle}
+                      onValueChange={(value) => setCycle(value as BillingCycle)}
+                      options={[
+                        { value: "monthly", label: "Monthly" },
+                        { value: "annual", label: "Yearly · save 5%" },
+                      ]}
+                    />
+                  </label>
+                  {!downgrade && (
+                    <label className="grid gap-1.5 text-sm">
+                      Payment currency
+                      <SubscriptionSelect
+                        label="Payment currency"
+                        className="h-11 w-full"
+                        value={paymentCurrency}
+                        disabled={!!pending}
+                        onValueChange={(currency) => {
+                          pricing.selectCurrency(currency);
+                          setPaymentChoice({
+                            key: `${currency}:${gateway}`,
+                            currency,
+                          });
+                        }}
+                        options={(pending
+                          ? [pending.currency || "NGN"]
+                          : availableCurrencies
+                        ).map((currency) => ({
+                          value: currency,
+                          label: currency,
+                        }))}
+                      />
+                    </label>
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setBillingStep(2);
+                    setBillingProgress(2);
+                  }}
+                >
+                  Review payment
+                </Button>
+              </ProgressiveSection>
+              <ProgressiveSection
+                step={3}
+                title="Review and pay"
+                summary={`${launchPlans.find((item) => item.id === plan)?.name} · ${cycle === "annual" ? "Yearly" : "Monthly"}`}
+                open={billingStep === 2}
+                disabled={billingProgress < 2}
+                onOpen={() => setBillingStep(2)}
+              >
+                <section
+                  aria-label="Payment review"
+                  className="paper-card overflow-hidden rounded-2xl"
+                >
+                  <div className="border-b border-line bg-muted/20 px-5 py-4 sm:px-6">
+                    <h2 className="mt-1 font-display text-xl font-semibold">
+                      {pending ? "Your pending payment" : "Review your plan"}
+                    </h2>
+                  </div>
+                  <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:p-6">
+                    <div className="space-y-4">
+                      <div>
+                        <p className="rule-label">
+                          {pending ? "Pending checkout plan" : "Selected plan"}
+                        </p>
+                        <p className="mt-2 font-display text-xl font-semibold capitalize">
+                          {pending?.plan || plan}
+                        </p>
+                        <p className="mt-1 text-xs text-ink-soft">
+                          {(pending?.cycle || cycle) === "annual"
+                            ? "Annual billing"
+                            : "Monthly billing"}{" "}
+                          · {pending?.currency || paymentCurrency}
+                        </p>
+                        {pending &&
+                          (plan !== pending.plan ||
+                            cycle !== pending.cycle) && (
+                            <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                              The comparison above shows{" "}
+                              <span className="capitalize">{plan}</span>,{" "}
+                              {cycle === "annual" ? "yearly" : "monthly"}. This
+                              pending payment keeps its original plan, period
+                              and amount.
+                            </p>
+                          )}
+                      </div>
+                      <div className="flex gap-2 rounded-xl bg-brand-soft/25 p-3 text-xs leading-relaxed text-ink-soft">
+                        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" />
+                        <p>Pay securely with Flutterwave.</p>
+                        {paymentCurrency !== pricing.currency && (
+                          <p className="text-xs text-muted-foreground">
+                            Prices shown in {pricing.currency}. Your payment is
+                            in {paymentCurrency}.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="min-w-0 space-y-4 rounded-xl bg-muted/25 p-4 sm:p-5">
+                      {downgrade ? (
+                        <>
+                          <h3 className="font-display text-lg font-semibold">
+                            Schedule for your next renewal
+                          </h3>
+                          <p className="text-sm leading-relaxed text-ink-soft">
+                            Your current plan continues until{" "}
+                            {date(data.subscription?.paid_until)}. Records will
+                            be retained, and additions beyond the new allowance
+                            will be blocked. No charge today.
+                          </p>
+                          <Button
+                            className="rounded-full"
+                            disabled={!status.canPay || schedule.isPending}
+                            onClick={() => schedule.mutate(false)}
+                          >
+                            Schedule downgrade
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <h3 className="flex items-center gap-2 text-sm font-semibold">
+                            <CreditCard className="size-4 text-brand" />
+                            {pending
+                              ? "Pending payment"
+                              : samePlan && data.active
+                                ? "Renew subscription"
+                                : data.active
+                                  ? "Upgrade now"
+                                  : "Activate subscription"}
+                          </h3>
+                          {!pending &&
+                            data.automaticRenewalAvailable &&
+                            !data.renewal?.enabled && (
+                              <label className="flex items-start gap-3 text-sm">
+                                <input
+                                  type="checkbox"
+                                  checked={autoRenewConsent}
+                                  onChange={(event) =>
+                                    setAutoRenewConsent(event.target.checked)
+                                  }
+                                />
+                                <span>
+                                  Authorize verified-card automatic renewal at
+                                  the quoted amount and currency. Cancel from
+                                  Settings → Billing at any time.
+                                  {data.automaticChargingEnabled === false && (
+                                    <>
+                                      {" "}
+                                      Automatic payments are currently paused.
+                                      If they remain unavailable before your
+                                      access ends, cancel the saved
+                                      authorization in Billing and renew
+                                      manually.
+                                    </>
+                                  )}
+                                </span>
+                              </label>
+                            )}
+                          {pending ? (
+                            <p className="text-sm text-ink-soft">
+                              Amount due:{" "}
+                              <strong className="block pt-2 font-display text-3xl font-semibold text-ink">
+                                {subscriptionMoney(
+                                  pending.amount,
+                                  pending.currency || "NGN",
+                                )}
+                              </strong>
+                            </p>
+                          ) : quote.data && !quote.isError ? (
+                            <>
+                              <p className="font-display text-3xl font-semibold">
+                                {subscriptionMoney(
+                                  quote.data.amount,
+                                  quote.data.currency || paymentCurrency,
+                                )}{" "}
+                                <span className="font-sans text-xs font-normal text-ink-soft">
+                                  due
+                                </span>
+                              </p>
+                              <p className="text-sm leading-relaxed text-ink-soft">
+                                {quote.data.intent === "upgrade"
+                                  ? "Prorated upgrade for the remaining paid period. Your renewal deadline stays the same."
+                                  : "Full subscription period. Automatic renewal applies only when explicitly authorized."}{" "}
+                                Renew by {date(quote.data.renewBy)}.
+                              </p>
+                              <p className="text-xs leading-relaxed text-ink-faint">
+                                Price locked until{" "}
+                                {new Date(
+                                  quote.data.expiresAt,
+                                ).toLocaleTimeString("en-NG", {
+                                  timeZone: "Africa/Lagos",
+                                })}
+                                .{" "}
+                                {quote.data.currency !== "USD" && (
                                   <>
-                                    {" "}
-                                    Automatic payments are currently paused. If
-                                    they remain unavailable before your access
-                                    ends, cancel the saved authorization in
-                                    Billing and renew manually.
+                                    <a
+                                      href="https://www.exchangerate-api.com"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="underline"
+                                    >
+                                      Rates by ExchangeRate-API
+                                    </a>
+                                    . Converted total rounded up.
                                   </>
                                 )}
-                              </span>
-                            </label>
-                          )}
-                        {pending ? (
-                          <p className="text-sm text-ink-soft">
-                            Amount due:{" "}
-                            <strong className="block pt-2 font-display text-3xl font-semibold text-ink">
-                              {subscriptionMoney(
-                                pending.amount,
-                                pending.currency || "NGN",
-                              )}
-                            </strong>
-                          </p>
-                        ) : quote.data && !quote.isError ? (
-                          <>
-                            <p className="font-display text-3xl font-semibold">
-                              {subscriptionMoney(
-                                quote.data.amount,
-                                quote.data.currency || paymentCurrency,
-                              )}{" "}
-                              <span className="font-sans text-xs font-normal text-ink-soft">
-                                due
-                              </span>
-                            </p>
+                              </p>
+                            </>
+                          ) : samePlan && data.active ? (
                             <p className="text-sm leading-relaxed text-ink-soft">
-                              {quote.data.intent === "upgrade"
-                                ? "Prorated upgrade for the remaining paid period. Your renewal deadline stays the same."
-                                : "Full subscription period. Automatic renewal applies only when explicitly authorized."}{" "}
-                              Renew by {date(quote.data.renewBy)}.
+                              Your plan is active. Choose a larger plan to
+                              upgrade now, or renew after{" "}
+                              {date(data.subscription?.paid_until)}.
                             </p>
-                            <p className="text-xs leading-relaxed text-ink-faint">
-                              Price locked until{" "}
-                              {new Date(
-                                quote.data.expiresAt,
-                              ).toLocaleTimeString("en-NG", {
-                                timeZone: "Africa/Lagos",
-                              })}
-                              .{" "}
-                              {quote.data.currency !== "USD" && (
-                                <>
-                                  <a
-                                    href="https://www.exchangerate-api.com"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="underline"
-                                  >
-                                    Rates by ExchangeRate-API
-                                  </a>
-                                  . Converted total rounded up.
-                                </>
+                          ) : quote.isError ? (
+                            <ErrorState
+                              title="Unable to calculate your payment"
+                              description={getToastErrorMessage(
+                                quote.error,
+                                "Please try again.",
                               )}
+                              onRetry={() => quote.refetch()}
+                              retrying={quote.isFetching}
+                              className="px-4 py-5 sm:py-6"
+                            />
+                          ) : !data.gateways.length ||
+                            !availableCurrencies.length ? (
+                            <p role="status" className="text-sm text-ink-soft">
+                              Checkout is being configured. Contact BelivrHQ.
                             </p>
-                          </>
-                        ) : samePlan && data.active ? (
-                          <p className="text-sm leading-relaxed text-ink-soft">
-                            Your plan is active. Choose a larger plan to upgrade
-                            now, or renew after{" "}
-                            {date(data.subscription?.paid_until)}.
+                          ) : (
+                            <LoadingState
+                              label="Calculating your payment"
+                              variant="inline"
+                              className="h-9"
+                            />
+                          )}
+                          <div className="space-y-2 rounded-xl border border-line bg-card/60 p-3 text-xs leading-relaxed text-ink-soft">
+                            <p>
+                              Review the amount and billing period before
+                              continuing. Automatic renewal is optional.
+                            </p>
+                            <LegalNavigation label="Checkout legal information" />
+                          </div>
+                          <Button
+                            className="h-10 w-full gap-2 rounded-full text-sm"
+                            disabled={
+                              !status.canPay ||
+                              checkout.isPending ||
+                              (!pending &&
+                                (quote.isError ||
+                                  (samePlan && data.active) ||
+                                  !quote.data?.quoteId ||
+                                  quote.isFetching ||
+                                  Date.parse(quote.data.expiresAt) <=
+                                    Date.now())) ||
+                              !data.gateways.length
+                            }
+                            onClick={openCheckout}
+                          >
+                            <CreditCard className="size-4" />
+                            {pending
+                              ? "Resume secure checkout"
+                              : "Continue to payment"}
+                          </Button>
+                          <p className="text-xs leading-relaxed text-ink-faint">
+                            Payment opens securely in a separate window.
                           </p>
-                        ) : quote.isError ? (
-                          <p role="alert" className="text-sm text-destructive">
-                            {quote.error.message}
-                            <button
-                              type="button"
-                              className="ml-2 underline"
-                              onClick={() => void quote.refetch()}
-                            >
-                              Refresh quote
-                            </button>
-                          </p>
-                        ) : !data.gateways.length ||
-                          !availableCurrencies.length ? (
-                          <p role="status" className="text-sm text-ink-soft">
-                            Checkout is being configured. Contact BelivrHQ.
-                          </p>
-                        ) : (
-                          <LoadingState
-                            label="Calculating your payment"
-                            variant="inline"
-                            className="h-9"
-                          />
-                        )}
-                        <div className="space-y-2 rounded-xl border border-line bg-card/60 p-3 text-xs leading-relaxed text-ink-soft">
-                          <p>
-                            Before paying, review the exact amount, currency and
-                            period. The Terms of Service include cancellation
-                            and refund rules, a customer indemnity and liability
-                            limits, subject to mandatory legal rights. Standard
-                            automatic renewal is optional for existing accounts.
-                          </p>
-                          <LegalNavigation label="Checkout legal information" />
-                        </div>
-                        <Button
-                          className="h-10 w-full gap-2 rounded-full text-sm"
-                          disabled={
-                            !status.canPay ||
-                            checkout.isPending ||
-                            (!pending &&
-                              (!quote.data?.quoteId ||
-                                quote.isFetching ||
-                                Date.parse(quote.data.expiresAt) <=
-                                  Date.now())) ||
-                            !data.gateways.length
-                          }
-                          onClick={openCheckout}
-                        >
-                          <CreditCard className="size-4" />
-                          {pending
-                            ? "Resume secure checkout"
-                            : "Continue to payment"}
-                        </Button>
-                        <p className="text-xs leading-relaxed text-ink-faint">
-                          Flutterwave opens in a separate window. BelivrHQ waits
-                          here for verified payment.
+                        </>
+                      )}
+                      {!status.canPay && (
+                        <p className="text-xs text-ink-soft">
+                          Your account can view billing. A billing administrator
+                          can make payments or change renewal preferences.
                         </p>
-                      </>
-                    )}
-                    {!status.canPay && (
-                      <p className="text-xs text-ink-soft">
-                        Your account can view billing. A billing administrator
-                        can make payments or change renewal preferences.
-                      </p>
-                    )}
-                    {pending && status.canPay && (
-                      <div className="space-y-2">
+                      )}
+                      {pending && status.canPay && (
+                        <div className="space-y-2">
+                          <Button
+                            variant="outline"
+                            className="w-full rounded-full text-xs"
+                            disabled={
+                              closeCheckout.isPending || checkout.isPending
+                            }
+                            onClick={() =>
+                              closeCheckout.mutate(pending.reference)
+                            }
+                          >
+                            Close checkout and change plan
+                          </Button>
+                          <p className="text-xs text-ink-faint">
+                            Closing checkout does not refund a payment already
+                            sent. A late payment will go to BelivrHQ for review.
+                          </p>
+                        </div>
+                      )}
+                      {(reference || pending) && (
                         <Button
                           variant="outline"
                           className="w-full rounded-full text-xs"
-                          disabled={
-                            closeCheckout.isPending || checkout.isPending
-                          }
+                          disabled={!status.canPay || verification.isFetching}
                           onClick={() =>
-                            closeCheckout.mutate(pending.reference)
+                            checkPayment(reference || pending!.reference)
                           }
                         >
-                          Close checkout and change plan
+                          Check my payment
                         </Button>
-                        <p className="text-xs text-ink-faint">
-                          Closing checkout does not refund a payment already
-                          sent. A late payment will go to BelivrHQ for review.
-                        </p>
-                      </div>
-                    )}
-                    {(reference || pending) && (
-                      <Button
-                        variant="outline"
-                        className="w-full rounded-full text-xs"
-                        disabled={!status.canPay || verification.isFetching}
-                        onClick={() =>
-                          checkPayment(reference || pending!.reference)
-                        }
-                      >
-                        Check my payment
-                      </Button>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              </section>
+                </section>
+              </ProgressiveSection>
             </section>
           )}
-          <section
+          <details
             aria-label="Subscription payment history"
             className="paper-card overflow-hidden rounded-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center gap-3 border-b border-line px-5 py-4">
               <ReceiptText className="size-5 text-brand" />
               <div>
                 <h2 className="font-display text-lg font-semibold">
                   Payment history
                 </h2>
                 <p className="mt-1 text-xs text-ink-soft">
-                  Your church’s subscription payments, with their exact amounts
-                  and references.
+                  Previous subscription payments.
                 </p>
               </div>
-            </div>
+            </summary>
             {!payments.length ? (
               <EmptyState
                 icon={<ReceiptText />}
                 title="No subscription payments yet"
-                description="Payments will appear here after checkout. Each record keeps its original currency and reference."
+                description="Payments will appear here after checkout."
               />
             ) : (
               <>
@@ -1399,7 +1443,7 @@ export default function SubscriptionPage() {
                 />
               </>
             )}
-          </section>
+          </details>
           {data.active && (!trackedReference || outcome === "applied") && (
             <Link
               href="/home"

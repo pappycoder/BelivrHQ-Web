@@ -79,10 +79,18 @@ export function useSubscriptionPricing() {
     staleTime: 300000,
     retry: false,
   });
-  const advertised = query.data?.currencies ??
-    queryClient.getQueryData<PricingCatalog>(["subscription-pricing", "USD"])?.currencies;
+  const advertised =
+    query.data?.currencies ??
+    queryClient.getQueryData<PricingCatalog>(["subscription-pricing", "USD"])
+      ?.currencies;
   const currencies = subscriptionCurrencies.filter(
-    (code) => code === "USD" || advertised?.includes(code) || (!advertised && code === currency),
+    // Keep the confirmed display currencies available while the catalog loads or retries.
+    // Checkout still uses the server's merchant allowlist and an exact payment quote.
+    (code) =>
+      code === "USD" ||
+      (advertised
+        ? advertised.includes(code)
+        : ["USD", "NGN", currency].includes(code)),
   );
   useEffect(() => {
     if (advertised && !advertised.includes(currency) && currency !== "USD")

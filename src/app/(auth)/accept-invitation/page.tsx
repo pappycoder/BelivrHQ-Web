@@ -1,5 +1,8 @@
 "use client";
 
+import { ErrorState } from "@/components/shared/error-state";
+import { notifyFormError } from "@/lib/form-errors";
+import { getToastErrorMessage, toast } from "@/lib/toast";
 import { ValidatedForm } from "@/components/ui/validated-form";
 
 import { LoadingState } from "@/components/shared/loading-state";
@@ -20,7 +23,8 @@ export default function AcceptInvitationPage() {
   const [ready, setReady] = React.useState(false);
   const [password, setPassword] = React.useState("");
   const [confirmation, setConfirmation] = React.useState("");
-  const [error, setError] = React.useState("");
+  const [invalidConfirmation, setInvalidConfirmation] = React.useState(false);
+  const errorToastId = "invitation-form-error";
   const accept = useAcceptInvitation();
   const extracted = React.useRef(false);
   React.useEffect(() => {
@@ -36,22 +40,27 @@ export default function AcceptInvitationPage() {
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (password.length < 8) {
-      setError("Use a password with at least 8 characters.");
+      notifyFormError(["Use at least 8 characters."], errorToastId);
       return;
     }
     if (password !== confirmation) {
-      setError("Passwords do not match.");
+      setInvalidConfirmation(true);
+      notifyFormError(["Passwords do not match."], errorToastId);
       return;
     }
-    setError("");
+    setInvalidConfirmation(false);
+    toast.dismiss(errorToastId);
     accept.mutate(
       { token, newPassword: password },
       {
         onError: (failure) =>
-          setError(
-            (failure as { message?: string }).message ||
-              "Unable to accept this invitation. Please request a new password link.",
-          ),
+          toast.error("Unable to accept invitation", {
+            id: errorToastId,
+            description: getToastErrorMessage(
+              failure,
+              "Try again or request a new password link.",
+            ),
+          }),
       },
     );
   };
@@ -62,10 +71,17 @@ export default function AcceptInvitationPage() {
           ? "You’re ready to join your team"
           : "Accept your invitation"
       }
-      subtitle="Create your password, then sign in with the email address that received this invitation."
+      subtitle={
+        accept.isSuccess ? undefined : "Set a password for your account."
+      }
     >
       {!ready ? (
-        <LoadingState label="Loading invitation" variant="form" rows={3} className="p-0 sm:p-0" />
+        <LoadingState
+          label="Loading invitation"
+          variant="form"
+          rows={3}
+          className="p-0 sm:p-0"
+        />
       ) : accept.isSuccess ? (
         <div className="space-y-5 text-center">
           <CheckCircle className="mx-auto h-12 w-12 text-primary" />
@@ -76,20 +92,28 @@ export default function AcceptInvitationPage() {
         </div>
       ) : !token ? (
         <div className="space-y-4">
-          <p role="alert">
-            This invitation link is missing or no longer available. Open the
-            link from your invitation email, or request a new password link.
-          </p>
-          <Button asChild className="w-full">
-            <Link href="/forgot-password">Request a password link</Link>
-          </Button>
+          <ErrorState
+            title="Invitation unavailable"
+            description="Open the link in your email or request a new one."
+            action={
+              <Button asChild>
+                <Link href="/forgot-password">Request a password link</Link>
+              </Button>
+            }
+          />
         </div>
       ) : (
-        <ValidatedForm presentation="default" onSubmit={submit} className="space-y-5">
+        <ValidatedForm
+          presentation="default"
+          errorToastId={errorToastId}
+          onSubmit={submit}
+          className="space-y-5"
+        >
           <AuthField
             label="Your Password"
             type="password"
             autoComplete="new-password"
+            minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -100,21 +124,23 @@ export default function AcceptInvitationPage() {
             type="password"
             autoComplete="new-password"
             value={confirmation}
-            onChange={(e) => setConfirmation(e.target.value)}
+            onChange={(e) => {
+              setConfirmation(e.target.value);
+              setInvalidConfirmation(false);
+            }}
+            aria-invalid={invalidConfirmation || undefined}
             required
             disabled={accept.isPending}
           />
           <p className="text-xs text-muted-foreground">
-            Use at least 8 characters. A mix of letters, numbers and symbols
-            helps keep your account secure.
+            Use at least 8 characters.
           </p>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
           <BotProtection path="/auth/accept-invitation" />
-          <Button type="submit" className="w-full" disabled={accept.isPending || !captchaReady}>
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={accept.isPending || !captchaReady}
+          >
             {accept.isPending
               ? "Setting up your account..."
               : "Accept invitation & set password"}

@@ -70,12 +70,12 @@ for(const width of [390,1440])for(const theme of ['light','dark'])test.describe(
   await page.getByRole('button',{name:'Retry',exact:true}).click();await checkError(page,/Currency conversion is unavailable/);
   await selectSubscriptionOption(page, "Subscription currency", "USD");
   await page.getByRole('button',{name:'Continue',exact:true}).click();await verifyBotForm(page);
-  await page.getByRole('button',{name:'Create account & continue',exact:true}).click();await checkError(page,/fields marked/,true);
+  await page.getByRole('button',{name:'Continue to card verification',exact:true}).click();await checkError(page,/fields marked/,true);
   // This local fixture has no legal acceptance or registration endpoint behind it.
   await page.getByRole('checkbox',{name:/I am at least 18/}).check();
-  await page.getByRole('button',{name:'Create account & continue',exact:true}).click();await checkError(page,/unavailable/i,true);
+  await page.getByRole('button',{name:'Continue to card verification',exact:true}).click();await checkError(page,/unavailable/i,true);
   await expect(page.getByText('Layout Preview Church',{exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Your next chapter awaits.',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Review your details',exact:true})).toBeVisible();
  });
  test('forgot-password validation and service failures use the same toast',async({page})=>{
   await page.goto('/forgot-password');await verifyBotForm(page);
@@ -84,8 +84,8 @@ for(const width of [390,1440])for(const theme of ['light','dark'])test.describe(
   await page.getByLabel('Email Address',{exact:true}).fill('layout@example.test');await page.getByRole('button',{name:'Send reset link',exact:true}).click();await checkError(page,/Failed to send reset link/,true);
   await expect(page.getByLabel('Email Address',{exact:true})).toHaveValue('layout@example.test');
  });
- test('reset-link, required, short, mismatched and rejected passwords use toasts',async({page})=>{
-  await page.goto('/reset-password');await checkError(page,/Reset link unavailable/,true);
+ test('reset-link uses the workspace error card and password failures use toasts',async({page})=>{
+  await page.goto('/reset-password');await expect(page.getByRole('alert').filter({has:page.getByRole('heading',{name:'Reset link unavailable',exact:true})})).toBeVisible();await expect(errorToast(page)).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Request New Reset Link',exact:true})).toBeVisible();
   await page.goto('/reset-password?token=local-test-token');await verifyBotForm(page);
   const save=page.getByRole('button',{name:'Save new password',exact:true});
