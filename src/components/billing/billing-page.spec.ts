@@ -149,14 +149,14 @@ describe("billing payment history presentation", () => {
       {
         id: "essentials",
         name: "Essentials",
-        monthly: 10,
-        annual: 108,
+        monthly: 5,
+        annual: 57,
         limits: { members: 100, staff: 2, locations: 1 },
       },
     ];
     const html = render();
     expect(html).toContain("Access until");
-    expect(html).toContain("108");
+    expect(html).toContain("57");
     expect(html).not.toContain("Renewals are manual by design");
   });
   it("distinguishes saved authorization from active automatic charging", () => {

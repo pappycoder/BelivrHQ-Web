@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route("**/api/backend/**", route => route.fulfill({ status: 404, json: { success: false } }));
-  await page.route("**/api/backend/pricing/subscriptions?*", route => route.fulfill({ json: { success: true, data: { currency: "USD", plans: [{ id: "essentials", monthly: 10, annual: 108 }, { id: "community", monthly: 20, annual: 216 }, { id: "network", monthly: 40, annual: 432 }] } } }));
+  await page.route("**/api/backend/pricing/subscriptions?*", route => route.fulfill({ json: { success: true, data: { currency: "USD", plans: [{ id: "essentials", monthly: 5, annual: 57 }, { id: "community", monthly: 10, annual: 114 }, { id: "network", monthly: 20, annual: 228 }] } } }));
 });
 test("analytics permission is independent; withdrawal stops events and clears attribution", async ({ page }) => {
   const events: Record<string, unknown>[] = [];

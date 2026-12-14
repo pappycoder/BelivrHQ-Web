@@ -119,11 +119,11 @@ test("registration preserves edits and opens public billing without signing in w
   await accountStep(page);
   await expect(page.getByRole("radio", { name: /Network/ })).toBeChecked();
   await expect(
-    page.getByRole("button", { name: "Yearly · save 10%", exact: true }),
+    page.getByRole("button", { name: "Yearly · save 5%", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
-  await expect(page.getByText("$432", { exact: true })).toBeVisible();
+  await expect(page.getByText("$228", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Edit church", exact: true }).click();
   await expect(page.getByLabel("Church Name", { exact: true })).toHaveValue(
     "Grace Community Church",
@@ -332,10 +332,10 @@ async function billingSession(
             quoteId: "BHQQUOTE_" + "b".repeat(32),
             currency: body.currency,
             amount:
-              ({ essentials: 10, community: 20, network: 40 }[
+              ({ essentials: 5, community: 10, network: 20 }[
                 body.plan as "essentials" | "community" | "network"
-              ] || 10) *
-              (body.cycle === "annual" ? 10.8 : 1) *
+              ] || 5) *
+              (body.cycle === "annual" ? 11.4 : 1) *
               1000,
             expiresAt: new Date(Date.now() + 900000).toISOString(),
             intent: "renewal",
@@ -802,7 +802,7 @@ test("checkout shows a recoverable error without losing the account", async ({
     .click();
   await page.getByLabel("Billing period").selectOption("annual");
   await expect(page.getByRole("combobox", { name: "Subscription currency", exact: true })).toHaveValue("USD");
-  await expect(page.getByText("$432", { exact: true })).toBeVisible();
+  await expect(page.getByText("$228", { exact: true })).toBeVisible();
   await page
     .getByRole("button", { name: "Continue to payment", exact: true })
     .click();
@@ -1167,14 +1167,14 @@ for (const width of [320, 1440]) {
     await page.getByLabel("Billing period").selectOption("annual");
     await expect(
       page.getByRole("region", { name: "Payment review" }),
-    ).toContainText("₦432,000");
+    ).toContainText("₦228,000");
     await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
     await expect(
       page.getByRole("button", { name: "Verify card & pay", exact: true }),
     ).toBeEnabled();
     const review = page.getByRole("region", { name: "Payment review" });
     const totalRight = await review
-      .getByText("₦432,000", { exact: true })
+      .getByText("₦228,000", { exact: true })
       .evaluate((element) => {
         const range = document.createRange();
         range.selectNodeContents(element);
@@ -1232,7 +1232,7 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
     })
     .click();
   await expect(review).toContainText("Network · Yearly");
-  await expect(review).toContainText("₦432,000");
+  await expect(review).toContainText("₦228,000");
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   await expect(
     page.getByRole("button", { name: "Verify card & pay", exact: true }),

@@ -82,7 +82,7 @@ import { chromium, expect } from "@playwright/test";
     .selectOption("annual");
   await expect(
     page.getByRole("region", { name: "Automatic renewal authorization" }),
-  ).toContainText("$108");
+  ).toContainText("$57");
   await page
     .getByLabel("Payment currency", { exact: true })
     .selectOption("NGN");

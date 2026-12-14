@@ -490,7 +490,7 @@ export default function RegisterPage() {
                           : "text-muted-foreground",
                       )}
                     >
-                      {c === "monthly" ? "Monthly" : "Yearly · save 10%"}
+                      {c === "monthly" ? "Monthly" : "Yearly · save 5%"}
                     </button>
                   ))}
                 </fieldset>
@@ -571,7 +571,7 @@ export default function RegisterPage() {
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {cycle === "annual"
-                          ? "10% yearly savings"
+                          ? "5% yearly savings"
                           : "Billed for one month"}
                       </p>
                     </div>

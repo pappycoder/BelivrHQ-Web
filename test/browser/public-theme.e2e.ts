@@ -11,7 +11,7 @@ async function publicFixture(context: BrowserContext) {
   await context.route("**/api/backend/**", route => {
     if (route.request().method() !== "GET") { writes.push(route.request().method()+" "+new URL(route.request().url()).pathname); return route.abort(); }
     const path = new URL(route.request().url()).pathname;
-    const data = path.endsWith("/billing/registration/subscription") ? {active:false,subscription:null,gateways:[],gatewayCurrencies:{},catalog:[],features:[],usage:{},limits:{},payments:[]} : path.endsWith("/meta") ? form : path.includes("/pricing/subscriptions") ? {currency:"USD",rateUpdatedAt:null,plans:[{id:"essentials",monthly:10,annual:108},{id:"community",monthly:20,annual:216},{id:"network",monthly:40,annual:432}]} : {};
+    const data = path.endsWith("/billing/registration/subscription") ? {active:false,subscription:null,gateways:[],gatewayCurrencies:{},catalog:[],features:[],usage:{},limits:{},payments:[]} : path.endsWith("/meta") ? form : path.includes("/pricing/subscriptions") ? {currency:"USD",rateUpdatedAt:null,plans:[{id:"essentials",monthly:5,annual:57},{id:"community",monthly:10,annual:114},{id:"network",monthly:20,annual:228}]} : {};
     return route.fulfill({json:{success:true,data}});
   });
   return writes;
