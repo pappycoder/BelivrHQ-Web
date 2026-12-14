@@ -51,16 +51,16 @@ const steps = [
   "Verify card",
 ];
 const titles = [
-  "A home for your ministry.",
-  "Make it yours.",
-  "Room to grow.",
-  "Your next chapter awaits.",
+  "Your church",
+  "Your account",
+  "Select your plan",
+  "Review your details",
 ];
 const subtitles = [
-  "Let’s start with the community you’re bringing together.",
-  "Create the administrator account for your church workspace.",
-  "A simple monthly plan or a little more value with yearly billing.",
-  "Check your details, then continue to secure subscription payment.",
+  "Enter your church details.",
+  "Create your administrator account.",
+  "Essentials includes one month free.",
+  "Confirm your details before card verification.",
 ];
 const plans = launchPlans.filter((p) => p.id !== "enterprise");
 export default function RegisterPage() {
@@ -225,8 +225,7 @@ export default function RegisterPage() {
             <strong>{details.email}</strong>.
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Your registration is pending. Your workspace activates after card
-            verification and confirmation of your selected offer.
+            Your workspace activates after card verification.
           </p>
           <Button asChild size="lg" className="w-full rounded-xl">
             <Link href="/subscription">
@@ -239,10 +238,9 @@ export default function RegisterPage() {
   return (
     <AuthFormWrapper
       heading="Create your workspace"
-      subtitle="One connected home for your people, teams and ministry."
       footer={
         <p>
-          Already part of BelivrHQ?{" "}
+          Already have an account?{" "}
           <Link
             href="/login"
             className="font-semibold text-primary hover:underline"
@@ -474,7 +472,7 @@ export default function RegisterPage() {
             )}
             {step === 2 && (
               <>
-                <SubscriptionCurrencySwitcher />
+                <SubscriptionCurrencySwitcher compact />
                 <fieldset className="flex rounded-xl border bg-card p-1">
                   <legend className="sr-only">Billing period</legend>
                   {(["monthly", "annual"] as const).map((c) => (
@@ -543,7 +541,7 @@ export default function RegisterPage() {
             )}
             {step === 3 && (
               <>
-                <SubscriptionCurrencySwitcher />
+                <SubscriptionCurrencySwitcher compact />
                 <div className="overflow-hidden rounded-2xl border bg-card/60">
                   <div className="flex items-center justify-between border-b p-4">
                     <span className="text-xs text-muted-foreground">
@@ -585,7 +583,9 @@ export default function RegisterPage() {
                   </div>
                   <div className="flex items-end justify-between bg-accent/40 p-4">
                     <span className="text-xs text-muted-foreground">
-                      Plan price after any free month · confirmed at checkout
+                      {plan === "essentials"
+                        ? "After your free month"
+                        : "Plan price"}
                     </span>
                     <strong className="text-2xl tracking-tight">
                       <SubscriptionPrice
@@ -600,17 +600,14 @@ export default function RegisterPage() {
                   <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm">
                     <strong>One month free for new churches</strong>
                     <p className="mt-2">
-                      Verify your card with a US$1-equivalent payment, refunded
-                      in full. Your first subscription payment is due after one
-                      free calendar month. Bank refund processing may take time.
+                      A US$1-equivalent card verification payment is fully
+                      refunded. Your subscription begins after one free month.
                     </p>
                   </div>
                 )}
                 <p className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-                  Next, verify your card securely with Flutterwave and authorize
-                  automatic renewal. Cancel automatic renewal from your church
-                  billing dashboard at any time.
+                  Next: verify your card securely with Flutterwave.
                 </p>
                 <div className="space-y-4 rounded-xl border bg-card/70 p-4 text-xs leading-6">
                   <p id="registration-risk-notice" className="font-medium">
@@ -703,7 +700,13 @@ export default function RegisterPage() {
             size="lg"
             className="flex-1 rounded-xl"
             loading={register.isPending}
-            disabled={register.isPending || (step === 3 && !captchaReady)}
+            disabled={
+              register.isPending ||
+              (step >= 2 &&
+                pricing.currency !== "USD" &&
+                (!pricing.data || pricing.isError)) ||
+              (step === 3 && !captchaReady)
+            }
           >
             {step === 3 ? "Continue to card verification" : "Continue"}
             <ArrowRight className="size-4" />

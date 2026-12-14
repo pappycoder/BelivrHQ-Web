@@ -157,7 +157,7 @@ export default function LoginPage() {
               : useRecovery
                 ? "Enter a saved recovery code."
                 : "Enter the current code from your authenticator app."
-            : "Your people. Your ministry. Pick up where you left off."
+            : "Sign in to your workspace."
       }
     >
       {registered && !otpStep && !recoverySession && (
@@ -167,8 +167,8 @@ export default function LoginPage() {
         >
           {subscriptionPaid
             ? "Your payment is confirmed. Sign in to open your workspace."
-            : "Your account has been created. Sign in to resume subscription checkout."}{" "}
-          If your email needs confirmation, confirm it first.
+            : "Your account is ready. Sign in to continue setup."}{" "}
+          Confirm your email first if requested.
         </p>
       )}
       {recoverySession?.recoveryCodes?.length ? (
@@ -183,7 +183,8 @@ export default function LoginPage() {
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           {otpStep ? (
-            <MotionForm presentation="default"
+            <MotionForm
+              presentation="default"
               errorToastId={errorToastId}
               key="otp"
               onSubmit={handleVerify}
@@ -315,7 +316,8 @@ export default function LoginPage() {
               </div>
             </MotionForm>
           ) : (
-            <MotionForm presentation="default"
+            <MotionForm
+              presentation="default"
               errorToastId={errorToastId}
               key="credentials"
               onSubmit={handleSubmit}

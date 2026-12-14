@@ -1,3 +1,7 @@
+- **2026-12-14 — Progressive account and billing flows.** Owner requests concise authentication/subscription pages, selections that reveal the next section, and workspace-consistent errors. Use editable plan → billing → review sections with reduced-motion support. Keep card verification, exact prices, trial refund, required legal consent, cancellation and pending payment terms intact.
+
+- **2026-12-14 — Subscription dropdowns and USD checkout.** Use the shared glass Select for billing period and currency controls. Owner confirms Flutterwave USD card collection is enabled; offer USD and NGN through the backend merchant configuration, preserving pending payment currency, verified-card setup and disabled unattended charging pending NOAUTH approval.
+
 - **2026-12-14 — Refine the trial promotion in glass.** Supersedes the offer panel and filled badge: remove the panel above the billing toggle, use “Start for free” for landing signup calls to action, and display a folded glass ribbon on Essentials. Preserve pricing comparison alignment, new-church eligibility and verified-card/refund disclosures in the plan and checkout.
 
 
