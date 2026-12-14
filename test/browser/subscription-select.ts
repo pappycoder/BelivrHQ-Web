@@ -73,6 +73,7 @@ export async function editSubscriptionBilling(
     name: "Billing options",
     exact: true,
   });
+  await section.waitFor({ state: "visible" });
   if (await section.count()) {
     if (await section.isDisabled()) await openSubscriptionReview(page);
     if ((await section.getAttribute("aria-expanded")) !== "true")

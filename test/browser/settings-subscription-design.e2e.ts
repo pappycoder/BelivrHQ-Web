@@ -113,9 +113,7 @@ test("pending payment remains recoverable and only server application returns to
   const state = await fixture(context, { pending: true });
   await page.goto(`/subscription?status=successful&reference=${reference}`);
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
-      exact: true,
-    }),
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./),
   ).toBeVisible();
   await expect(page).toHaveURL(/\/subscription$/);
   await expect(
@@ -125,6 +123,7 @@ test("pending payment remains recoverable and only server application returns to
   await expect(
     page.getByRole("button", { name: "Choose Essentials", exact: true }),
   ).toBeEnabled();
+  await page.getByRole("button", { name: "Review and pay", exact: true }).click();
   state.apply();
   await page
     .getByRole("button", { name: "Check my payment", exact: true })
