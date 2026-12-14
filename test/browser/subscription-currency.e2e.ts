@@ -142,7 +142,7 @@ async function fixture(
   return { checkouts };
 }
 
-test("marketing converts whole totals and registration retains the chosen currency", async ({
+test("the free-trial link preserves the chosen currency and billing period", async ({
   page,
   context,
 }) => {
@@ -165,12 +165,11 @@ test("marketing converts whole totals and registration retains the chosen curren
   await page.getByRole("button", { name: /Yearly Save 5%/ }).click();
   await expect(card.locator("strong").getByText("₦85,507", { exact: true })).toHaveCount(1);
   await expect(card.locator("strong").getByText("₦85,507", { exact: true })).toBeVisible();
-  await page
-    .getByRole("button", { name: "Explore Essentials plan", exact: true })
-    .click();
-  await page
-    .getByRole("link", { name: "Continue to registration", exact: true })
-    .click();
+  const trial = page.getByRole("region", { name: "Start with 1 month free.", exact: true });
+  await expect(trial).toContainText("verified card");
+  await expect(trial).toContainText("refunded in full");
+  await trial.getByRole("link", { name: "Start free trial", exact: true }).click();
+  await expect(page).toHaveURL(/plan=essentials&cycle=annual&currency=NGN/);
   await page.getByLabel("Church Name", { exact: true }).fill("Grace Church");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByLabel("First Name", { exact: true }).fill("Grace");

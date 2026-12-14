@@ -16,6 +16,7 @@ import {
   CheckCheck,
   ChevronDown,
   CircleHelp,
+  Gift,
   LayoutDashboard,
   Menu,
   Plus,
@@ -620,6 +621,19 @@ export function PricingSection() {
           Compare by church size, locations and staff.
         </p>
       </div>
+      <div className={styles.trialOffer} role="region" aria-labelledby="essentials-trial-title">
+        <div>
+          <p className={styles.trialEyebrow}><Gift size={20} aria-hidden="true" /> ESSENTIALS · NEW CHURCHES</p>
+          <h3 id="essentials-trial-title">Start with 1 month free.</h3>
+          <p className={styles.trialOfferNote}>Try Essentials with a verified card. The card verification payment is refunded in full.</p>
+        </div>
+        <Link
+          className={styles.trialCta}
+          href={`/register?plan=essentials&cycle=${annual ? "annual" : "monthly"}&currency=${pricing.currency}`}
+        >
+          Start free trial <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
       <div
         className={styles.billingToggle}
         role="group"
@@ -648,7 +662,7 @@ export function PricingSection() {
           return (
             <article
               key={item.id}
-              className={`${styles.planCard} ${"featured" in item && item.featured ? styles.featuredPlan : ""}`}
+              className={`${styles.planCard} ${item.id === "essentials" ? styles.trialPlan : ""} ${"featured" in item && item.featured ? styles.featuredPlan : ""}`}
               onPointerMove={event => {
                 if (event.pointerType !== "mouse") return;
                 const rect = event.currentTarget.getBoundingClientRect();
@@ -661,7 +675,7 @@ export function PricingSection() {
               }}
             >
               {item.id === "essentials" && (
-                <div className={styles.popularBadge}>1 month free trial</div>
+                <div className={styles.trialBadge}><Gift size={20} aria-hidden="true" /> 1 month free trial</div>
               )}
               {"featured" in item && item.featured && (
                 <div className={styles.popularBadge}>
