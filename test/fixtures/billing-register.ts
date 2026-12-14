@@ -21,22 +21,22 @@ export async function fixture(
     {
       id: "essentials",
       name: "Essentials",
-      monthly: 10,
-      annual: 108,
+      monthly: 5,
+      annual: 57,
       limits: { members: 100, staff: 2, locations: 1 },
     },
     {
       id: "community",
       name: "Community",
-      monthly: 20,
-      annual: 216,
+      monthly: 10,
+      annual: 114,
       limits: { members: 300, staff: 5, locations: 1 },
     },
     {
       id: "network",
       name: "Network",
-      monthly: 40,
-      annual: 432,
+      monthly: 20,
+      annual: 228,
       limits: { members: 1500, staff: 15, locations: 3 },
     },
   ];
@@ -116,6 +116,7 @@ export async function fixture(
         success: true,
         data: {
           currency,
+          currencies: ["USD", "NGN"],
           rateUpdatedAt: "2026-11-09T00:00:00Z",
           plans: catalog.map((plan) => ({
             ...plan,
@@ -142,7 +143,7 @@ export async function fixture(
       data = {
         quoteId: "BHQQUOTE_" + "b".repeat(32),
         currency: body?.currency || "USD",
-        amount: 20,
+        amount: 10,
         intent: "renewal",
         expiresAt: new Date(Date.now() + 900000).toISOString(),
         renewBy: "2026-12-09T00:00:00Z",

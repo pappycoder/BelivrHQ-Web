@@ -25,22 +25,22 @@ async function fixture(
         {
           id: "essentials",
           name: "Essentials",
-          monthly: 10,
-          annual: 108,
+          monthly: 5,
+          annual: 57,
           limits: { members: 100, staff: 2, locations: 1 },
         },
         {
           id: "community",
           name: "Community",
-          monthly: 20,
-          annual: 216,
+          monthly: 10,
+          annual: 114,
           limits: { members: 300, staff: 5, locations: 1 },
         },
         {
           id: "network",
           name: "Network",
-          monthly: 40,
-          annual: 432,
+          monthly: 20,
+          annual: 228,
           limits: { members: 1500, staff: 15, locations: 3 },
         },
       ];

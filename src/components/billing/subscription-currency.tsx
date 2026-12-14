@@ -3,7 +3,6 @@
 import { formatRecordDate } from "@/lib/record-date";
 import { LoadingState } from "@/components/shared/loading-state";
 import {
-  subscriptionCurrencies,
   useSubscriptionPricing,
 } from "@/hooks/use-subscription-pricing";
 export function SubscriptionCurrencySwitcher() {
@@ -18,7 +17,7 @@ export function SubscriptionCurrencySwitcher() {
           value={pricing.currency}
           onChange={(event) => pricing.selectCurrency(event.target.value)}
         >
-          {subscriptionCurrencies.map((currency) => (
+          {pricing.currencies.map((currency) => (
             <option key={currency} value={currency}>
               {currency}
             </option>

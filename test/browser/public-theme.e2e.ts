@@ -11,7 +11,7 @@ async function publicFixture(context: BrowserContext) {
   await context.route("**/api/backend/**", route => {
     if (route.request().method() !== "GET") { writes.push(route.request().method()+" "+new URL(route.request().url()).pathname); return route.abort(); }
     const path = new URL(route.request().url()).pathname;
-    const data = path.endsWith("/billing/registration/subscription") ? {active:false,subscription:null,gateways:[],gatewayCurrencies:{},catalog:[],features:[],usage:{},limits:{},payments:[]} : path.endsWith("/meta") ? form : path.includes("/pricing/subscriptions") ? {currency:"USD",rateUpdatedAt:null,plans:[{id:"essentials",monthly:10,annual:108},{id:"community",monthly:20,annual:216},{id:"network",monthly:40,annual:432}]} : {};
+    const data = path.endsWith("/billing/registration/subscription") ? {active:false,subscription:null,gateways:[],gatewayCurrencies:{},catalog:[],features:[],usage:{},limits:{},payments:[]} : path.endsWith("/meta") ? form : path.includes("/pricing/subscriptions") ? {currency:"USD",rateUpdatedAt:null,plans:[{id:"essentials",monthly:5,annual:57},{id:"community",monthly:10,annual:114},{id:"network",monthly:20,annual:228}]} : {};
     return route.fulfill({json:{success:true,data}});
   });
   return writes;
@@ -59,7 +59,7 @@ for(const width of [390,1440]) for(const kind of ["login","community"] as const)
 test("the selected theme and accent continue between public pages and the workspace",async({page,context})=>{
  await detailDesignFixture(context);await context.addInitScript(()=>localStorage.setItem('belivrhq:paper-brand',JSON.stringify({brand:'#a8495a',brandDark:'#d98a97',soft:'#f2dade',softDark:'#33202a'})));
  await page.setViewportSize({width:1440,height:1000});await page.goto('/');await mode(page,'dark');
- await expect(page.locator('main').getByRole('link',{name:'Get started',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
+ await expect(page.locator('main').getByRole('link',{name:'Start for free',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
  await page.goto('/people/members/member-a');await expect(page.locator('[data-detail-header]')).toBeVisible();await expect(page.locator('html')).toHaveClass(/dark/);await expect(page.getByRole('button',{name:'Edit',exact:true})).toHaveCSS('background-color','rgb(217, 138, 151)');
  await page.getByRole('button',{name:'Toggle theme',exact:true}).click();await expect(page.locator('html')).not.toHaveClass(/dark/);await page.goto('/help');await mode(page,'light');
 });

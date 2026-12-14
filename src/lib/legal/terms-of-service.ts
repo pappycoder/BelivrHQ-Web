@@ -12,7 +12,7 @@ export const termsOfService: LegalDocument = {
     "These Terms include provisions on payment, customer responsibility, suspension, customer indemnity, warranty qualifications and limits of liability. Those provisions allocate commercial risk and should be read before acceptance or payment. They do not exclude any right, duty or remedy that cannot lawfully be excluded.",
   ],
   highlights: [
-    "Subscriptions currently renew manually. Review the plan, billing period, currency and exact checkout amount before authorising payment.",
+    "Automatic renewal requires explicit authorization of the amount, currency and frequency. It can be cancelled from the church billing dashboard.",
     "The customer remains responsible for lawful collection and use of church records, staff access, communications and connected provider accounts.",
     "Liability limitations and the customer indemnity appear in sections 24 and 25, subject to express exceptions for non-excludable liability.",
     "Donations and church event payments are separate from BelivrHQ subscription fees. BelivrHQ is a software provider, not the recipient church or a bank.",
@@ -84,19 +84,19 @@ export const termsOfService: LegalDocument = {
     },
     {
       id: "renewals",
-      title: "8. Manual renewals, upgrades and downgrades",
+      title: "8. Renewals, free trials, upgrades and downgrades",
       paragraphs: [
-        "Standard BelivrHQ subscription renewals are currently manual. Selecting a plan, entering a payment method at a one-off checkout or receiving a reminder does not itself authorise recurring platform subscription debits. A future automatic-renewal arrangement would require appropriate disclosure and payment authorisation before it applies.",
+        "Automatic renewal applies only after the customer explicitly authorizes verified-card recurring payments at checkout. The checkout states the amount, currency, frequency and next charge date. Existing one-time subscriptions remain manual unless separately authorized. If checkout states that automatic payments are not active yet, verified-card setup can still activate the selected plan; renew manually before access ends if automatic payments remain unavailable. No unattended payment is initiated until automatic charging is enabled. A church administrator can cancel future automatic renewal in Settings → Billing; cancellation preserves access for the remainder of the current paid or trial period. A payment already processing may still complete.",
         "The customer must renew in time to avoid interruption. Reminder delivery is not guaranteed, and a missed reminder does not by itself extend a paid period. The dates and status shown by the verified subscription record determine the applicable period, subject to correction of errors and any express Order terms.",
         "An eligible mid-period upgrade may use the prorated calculation shown in the quote and retain the existing renewal date. A downgrade may be scheduled for the next renewal and does not necessarily create an immediate refund or credit. The confirmed quote and resulting subscription record control the specific change; the interface’s displayed action must be reviewed before confirmation.",
-        "Recurring giving is different from platform subscription renewal. A donor’s authorisation to a church and that church’s payment provider may permit recurring donations according to the donor’s separate mandate, even while the church’s BelivrHQ software subscription renews manually.",
+        "Eligible new churches choosing Essentials receive one free calendar month after verified card setup. A disclosed US$1-equivalent verification payment, converted at the locked checkout rate, is refunded in full; bank processing may take time. The first monthly or yearly subscription payment is due after that free month. The offer is available once per eligible new church and does not create a paid upgrade credit. Recurring giving remains subject to a separate donor authorization.",
       ],
     },
     {
       id: "cancellation",
       title: "9. Cancellation, refunds and billing disputes",
       paragraphs: [
-        "You may stop renewing the standard subscription. To request earlier account closure, assistance with cancellation or a refund review, contact our designated email and identify the church and relevant payment. Do not assume there is a self-service cancellation, refund or complete database-deletion button where the product does not provide one.",
+        "A church administrator can cancel automatic subscription renewal from Settings → Billing at any time. This stops future automatic payments; it does not close the church account or erase records. To request earlier account closure or a subscription refund review, contact our designated email and identify the church and relevant payment.",
         "Except where the Order or mandatory law provides otherwise, a voluntary decision to stop using an otherwise properly supplied paid service does not automatically entitle you to a refund for the unused portion. This qualification does not exclude remedies for defective or misdescribed services, duplicate or unauthorised charges, a failure to deliver an agreed service, or any statutory cancellation or refund right.",
         "We will assess genuine billing complaints and provide the remedy required by the circumstances and law, which may include correction, re-performance, a reasonable partial refund or another appropriate outcome. If we permanently discontinue a prepaid service for our convenience and do not provide a reasonably equivalent agreed alternative, we will refund the unused prepaid portion attributable to the discontinued service, subject to any more favourable mandatory right.",
         "Raise a suspected billing error promptly with the reference, date, amount, currency and reason for dispute. A request for prompt notice is not a contractual waiver of a statutory claim period. A chargeback is not a substitute for an unsupported allegation, and you must not knowingly initiate a fraudulent dispute; equally, these Terms do not prohibit a genuine payment dispute or a lawful remedy through your bank, provider, regulator or court.",

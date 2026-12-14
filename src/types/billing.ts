@@ -4,6 +4,24 @@ export type SubscriptionPlan =
 export type BillingCycle = "monthly" | "annual";
 export type SubscriptionGateway = "paystack" | "flutterwave";
 export interface BillingStatus {
+  automaticRenewalAvailable?: boolean;
+  automaticChargingEnabled?: boolean;
+  trialEligible?: boolean;
+  renewal?: {
+    enabled: boolean;
+    state: string;
+    nextChargeAt: string;
+    amount: number;
+    currency: string;
+    card: { brand: string; last4: string; expiry: string };
+    trialStartedAt: string | null;
+    trialEndsAt: string | null;
+    refundState: string;
+    verificationAmount: number;
+    verificationCurrency?: string;
+    cancelledAt: string | null;
+    inFlight: boolean;
+  } | null;
   registrationChurchId?: string;
   verification?: {
     reference: string;
@@ -44,6 +62,7 @@ export interface BillingStatus {
   active: boolean;
   gateways: SubscriptionGateway[];
   latestPayment: {
+    recurring?: boolean;
     reference: string;
     gateway: SubscriptionGateway;
     plan: SubscriptionPlan;
@@ -65,13 +84,20 @@ export interface PlanCatalogEntry {
   limits: PlanLimits;
 }
 export interface BillingQuote {
+  recurring?: {
+    enabled: true;
+    trial: boolean;
+    renewalAmount: number;
+    verificationAmount: number;
+    consentVersion: string;
+  };
   quoteId: string;
   currency: string;
   expiresAt: string;
   exchangeRate: number;
   rateUpdatedAt: string | null;
   usdAmount: number;
-  intent: "renewal" | "upgrade";
+  intent: "renewal" | "upgrade" | "trial_upgrade";
   amount: number;
   effectiveAt: string;
   renewBy: string;

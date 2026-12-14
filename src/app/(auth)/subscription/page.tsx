@@ -7,18 +7,19 @@ import { collectionLabel } from "@/lib/collection-label";
 
 import { retryPage } from "@/lib/retry-page";
 
+import { AutomaticRenewalCard } from "@/components/billing/automatic-renewal-card";
 import { RegistrationCheckout } from "@/components/billing/registration-checkout";
 import {
-SubscriptionCurrencySwitcher,
-SubscriptionPrice,
+  SubscriptionCurrencySwitcher,
+  SubscriptionPrice,
 } from "@/components/billing/subscription-currency";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
 import { launchPlans } from "@/components/marketing/plans";
 import {
-EmptyState,
-ListPaginationFooter,
-ManageHeading,
-RowActions,
+  EmptyState,
+  ListPaginationFooter,
+  ManageHeading,
+  RowActions,
 } from "@/components/paper/primitives";
 import { PageHeader } from "@/components/paper/section";
 import { Tag } from "@/components/paper/stat";
@@ -30,35 +31,35 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useBillingStatus } from "@/hooks/use-billing";
 import {
-subscriptionMoney,
-useSubscriptionPricing,
+  subscriptionMoney,
+  useSubscriptionPricing,
 } from "@/hooks/use-subscription-pricing";
 import { api } from "@/lib/api";
 import { showCheckoutLoading } from "@/lib/checkout-loading";
 import { paymentOutcome } from "@/lib/payment-confirmation";
-import { publishPaymentHint,subscribePaymentHints } from "@/lib/payment-sync";
+import { publishPaymentHint, subscribePaymentHints } from "@/lib/payment-sync";
 import { subscriptionCheckoutUrl } from "@/lib/subscription-checkout";
 import { cn } from "@/lib/utils";
 import type {
-BillingCycle,
-BillingQuote,
-BillingStatus,
-SubscriptionGateway,
-SubscriptionPlan,
+  BillingCycle,
+  BillingQuote,
+  BillingStatus,
+  SubscriptionGateway,
+  SubscriptionPlan,
 } from "@/types/billing";
-import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-AlertCircle,
-ArrowLeft,
-Building2,
-Check,
-CreditCard,
-ReceiptText,
-RefreshCcw,
-ShieldCheck,
-SlidersHorizontal,
-UserRound,
-UsersRound,
+  AlertCircle,
+  ArrowLeft,
+  Building2,
+  Check,
+  CreditCard,
+  ReceiptText,
+  RefreshCcw,
+  ShieldCheck,
+  SlidersHorizontal,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -150,7 +151,13 @@ export default function SubscriptionPage() {
       paymentWindow.current = params.get("payment_window") === "1";
     }
     const ref = params.get("reference") || params.get("tx_ref") || "";
-    setMissingReference(!!(params.has("status") || params.has("tx_ref") || params.has("reference")) && !/^(?:BHQSUB_|COSUB_)[a-f0-9]{32}$/.test(ref));
+    setMissingReference(
+      !!(
+        params.has("status") ||
+        params.has("tx_ref") ||
+        params.has("reference")
+      ) && !/^(?:BHQSUB_|COSUB_)[a-f0-9]{32}$/.test(ref),
+    );
     if (/^(?:BHQSUB_|COSUB_)[a-f0-9]{32}$/.test(ref)) {
       setReference(ref);
       // The originating tab verifies against the server. The returning popup
@@ -313,9 +320,11 @@ export default function SubscriptionPage() {
     order.indexOf(plan) < order.indexOf(data.subscription.plan)
   );
   const samePlan = data?.subscription?.plan === plan;
+  const [autoRenewConsent, setAutoRenewConsent] = React.useState(false);
   const quote = useQuery({
     queryKey: [
       "billing-quote",
+      registration || autoRenewConsent,
       status.churchId,
       paymentCurrency,
       plan,
@@ -329,6 +338,7 @@ export default function SubscriptionPage() {
         cycle,
         gateway,
         currency: paymentCurrency,
+        ...(registration || autoRenewConsent ? { autoRenew: true } : {}),
       }),
     enabled:
       status.allowed &&
@@ -342,6 +352,10 @@ export default function SubscriptionPage() {
     retry: false,
     staleTime: 30000,
   });
+  React.useEffect(
+    () => setAutoRenewConsent(false),
+    [plan, cycle, paymentCurrency],
+  );
   const refreshQuote = quote.refetch;
   const quoteExpiresAt = quote.data?.expiresAt;
   React.useEffect(() => {
@@ -362,6 +376,9 @@ export default function SubscriptionPage() {
           gateway: pending?.gateway || gateway,
           currency: paymentCurrency,
           callbackOrigin: window.location.origin,
+          ...(registration || autoRenewConsent || pending?.recurring
+            ? { autoRenew: true, recurringConsentVersion: "2026-12-13" }
+            : {}),
           ...(!pending ? { quoteId: quote.data?.quoteId } : {}),
         },
       ),
@@ -490,6 +507,7 @@ export default function SubscriptionPage() {
     return (
       <div className="space-y-6">
         {heading}
+        {data && <AutomaticRenewalCard data={data} canPay={status.canPay} />}
         <LoadingState label="Loading your account" variant="detail" />
       </div>
     );
@@ -568,6 +586,8 @@ export default function SubscriptionPage() {
   if (registration && data)
     return (
       <RegistrationCheckout
+        autoRenewConsent={autoRenewConsent || !!pending?.recurring}
+        onAutoRenewConsent={setAutoRenewConsent}
         data={data}
         plan={plan}
         cycle={cycle}
@@ -591,6 +611,8 @@ export default function SubscriptionPage() {
         checkoutBusy={checkout.isPending}
         closing={closeCheckout.isPending}
         checkoutDisabled={
+          (!autoRenewConsent && !pending?.recurring) ||
+          data.automaticRenewalAvailable === false ||
           !status.canPay ||
           !data.gateways.length ||
           !availableCurrencies.length ||
@@ -642,7 +664,16 @@ export default function SubscriptionPage() {
           available. Contact support with the payment reference shown below.
         </div>
       )}
-      {(trackedReference || missingReference) && <PaymentStateCard outcome={missingReference && !trackedReference ? "missing" : outcome} reference={trackedReference} amount={pending?.amount} currency={pending?.currency} plan={pending?.plan} connectionError={verification.isError} />}
+      {(trackedReference || missingReference) && (
+        <PaymentStateCard
+          outcome={missingReference && !trackedReference ? "missing" : outcome}
+          reference={trackedReference}
+          amount={pending?.amount}
+          currency={pending?.currency}
+          plan={pending?.plan}
+          connectionError={verification.isError}
+        />
+      )}
       {message && (
         <p
           role="status"
@@ -693,7 +724,8 @@ export default function SubscriptionPage() {
                   )}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-faint">
-                  Renewals are manual; there are no automatic charges.
+                  Automatic renewals require your explicit card authorization.
+                  You can turn them off in Settings → Billing.
                 </p>
               </div>
               <Button
@@ -838,7 +870,7 @@ export default function SubscriptionPage() {
                     }
                   >
                     <option value="monthly">Monthly</option>
-                    <option value="annual">Yearly · save 10%</option>
+                    <option value="annual">Yearly · save 5%</option>
                   </select>
                 </label>
               </div>
@@ -913,7 +945,7 @@ export default function SubscriptionPage() {
                       )}
                       <p className="mt-4 border-y border-line py-3 text-xs leading-relaxed text-ink-soft">
                         {catalog?.limits
-                          ? `${catalog.limits.members.toLocaleString()} ${collectionLabel(catalog.limits.members, "members")} · ${catalog.limits.locations} location${catalog.limits.locations === 1 ? "" : "s"} · ${catalog.limits.staff} ${collectionLabel(catalog.limits.staff, "staff accounts")}`
+                          ? `${catalog.limits.members === -1 ? "Unlimited members" : `${catalog.limits.members.toLocaleString()} ${collectionLabel(catalog.limits.members, "members")}`} · ${catalog.limits.locations === -1 ? "Unlimited locations" : `${catalog.limits.locations} locations`} · ${catalog.limits.staff === -1 ? "Unlimited staff" : `${catalog.limits.staff} staff accounts`}`
                           : item.capacity}
                       </p>
                       <ul className="mt-4 space-y-2 text-xs leading-relaxed text-ink-soft">
@@ -1094,6 +1126,33 @@ export default function SubscriptionPage() {
                                 ? "Upgrade now"
                                 : "Activate subscription"}
                         </h3>
+                        {!pending &&
+                          data.automaticRenewalAvailable &&
+                          !data.renewal?.enabled && (
+                            <label className="flex items-start gap-3 text-sm">
+                              <input
+                                type="checkbox"
+                                checked={autoRenewConsent}
+                                onChange={(event) =>
+                                  setAutoRenewConsent(event.target.checked)
+                                }
+                              />
+                              <span>
+                                Authorize verified-card automatic renewal at the
+                                quoted amount and currency. Cancel from Settings
+                                → Billing at any time.
+                                {data.automaticChargingEnabled === false && (
+                                  <>
+                                    {" "}
+                                    Automatic payments are currently paused. If
+                                    they remain unavailable before your access
+                                    ends, cancel the saved authorization in
+                                    Billing and renew manually.
+                                  </>
+                                )}
+                              </span>
+                            </label>
+                          )}
                         {pending ? (
                           <p className="text-sm text-ink-soft">
                             Amount due:{" "}
@@ -1118,7 +1177,7 @@ export default function SubscriptionPage() {
                             <p className="text-sm leading-relaxed text-ink-soft">
                               {quote.data.intent === "upgrade"
                                 ? "Prorated upgrade for the remaining paid period. Your renewal deadline stays the same."
-                                : "Full subscription period. No automatic renewal charges."}{" "}
+                                : "Full subscription period. Automatic renewal applies only when explicitly authorized."}{" "}
                               Renew by {date(quote.data.renewBy)}.
                             </p>
                             <p className="text-xs leading-relaxed text-ink-faint">
@@ -1179,7 +1238,7 @@ export default function SubscriptionPage() {
                             period. The Terms of Service include cancellation
                             and refund rules, a customer indemnity and liability
                             limits, subject to mandatory legal rights. Standard
-                            renewals are manual.
+                            automatic renewal is optional for existing accounts.
                           </p>
                           <LegalNavigation label="Checkout legal information" />
                         </div>

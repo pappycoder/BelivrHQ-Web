@@ -28,7 +28,7 @@ import styles from "./landing.module.css";
 const questions = [
   [
     "Is BelivrHQ only for large churches?",
-    "Not at all. The Essentials plan starts at $10 USD per month, with local currency options, while Community and Network add room for more members, staff and locations. Enterprise is designed around the needs of a wider church network. Essentials, Community and Network have yearly options with 10% savings compared with twelve monthly payments. Enterprise pricing and billing terms are negotiated with you.",
+    "Not at all. The Essentials plan starts at $5 USD per month, with local currency options, while Community and Network add room for more members, staff and locations. Enterprise is designed around the needs of a wider church network. Essentials, Community and Network have yearly options with 5% savings compared with twelve monthly payments. Enterprise pricing and billing terms are negotiated with you.",
   ],
   [
     "Can each branch manage its own work?",
@@ -48,7 +48,7 @@ const questions = [
   ],
   [
     "Can we subscribe to these plans today?",
-    "Choose Essentials, Community or Network during registration, then sign in and complete secure checkout to activate your workspace. Yearly billing saves 10%. Renewals are manual. Enterprise pricing and onboarding scope are agreed with BelivrHQ before payment.",
+    "Choose Essentials, Community or Network during registration, review your plan and verify your card securely to activate your workspace. New churches receive one free month of Essentials after card verification. Yearly billing saves 5%. Automatic renewal can be cancelled from Plan & Billing; automatic charging becomes available after merchant approval. Enterprise pricing and onboarding scope are agreed with BelivrHQ before payment.",
   ],
 ] as const;
 
@@ -75,7 +75,7 @@ export function LandingPage() {
             </p>
             <div className={styles.heroActions}>
               <Link href="/register" className={styles.primaryButton}>
-                Get started <ArrowUpRight size={18} />
+                Start for free <ArrowUpRight size={18} />
               </Link>
               <a href="#product" className={styles.secondaryButton}>
                 Explore features <ArrowDownRight size={18} />

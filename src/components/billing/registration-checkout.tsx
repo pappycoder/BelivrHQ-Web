@@ -22,6 +22,8 @@ import type {
 
 type Plan = Exclude<SubscriptionPlan, "enterprise">;
 interface Props {
+  autoRenewConsent: boolean;
+  onAutoRenewConsent: (value: boolean) => void;
   data: BillingStatus;
   plan: Plan;
   cycle: BillingCycle;
@@ -66,7 +68,7 @@ export function RegistrationCheckout(props: Props) {
   return (
     <AuthFormWrapper
       heading="Activate your workspace"
-      subtitle="Your account is ready. Complete payment, then sign in to bring your church together."
+      subtitle="Step 5 of 5 · Verify your card securely, then complete your registration."
       footer={
         <p>
           Need a hand?{" "}
@@ -81,22 +83,37 @@ export function RegistrationCheckout(props: Props) {
     >
       <div className="space-y-5" data-registration-checkout>
         <ol
-          aria-label="Workspace setup progress"
-          className="flex items-center gap-3 text-sm text-muted-foreground"
+          aria-label="Registration progress"
+          className="flex flex-wrap gap-3 text-xs text-muted-foreground"
         >
-          <li className="flex items-center gap-1.5">
-            <Check className="size-3.5 text-primary" /> Account created
-          </li>
-          <li
-            aria-current="step"
-            className="flex items-center gap-1.5 font-semibold text-primary"
-          >
-            <span className="size-1.5 rounded-full bg-primary" /> Payment
-          </li>
-          <li>Sign in</li>
+          {[
+            "Your church",
+            "Your account",
+            "Select plan",
+            "Review",
+            "Verify card",
+          ].map((label, index) => (
+            <li
+              key={label}
+              aria-current={index === 4 ? "step" : undefined}
+              className={index === 4 ? "font-semibold text-primary" : ""}
+            >
+              {index < 4 ? "✓ " : ""}
+              {label}
+            </li>
+          ))}
         </ol>
 
-        {(reference || props.missingReference) && <PaymentStateCard outcome={props.missingReference && !reference ? "missing" : outcome} reference={reference} amount={pending?.amount} currency={pending?.currency} plan={pending?.plan} connectionError={props.verificationError} />}
+        {(reference || props.missingReference) && (
+          <PaymentStateCard
+            outcome={props.missingReference && !reference ? "missing" : outcome}
+            reference={reference}
+            amount={pending?.amount}
+            currency={pending?.currency}
+            plan={pending?.plan}
+            connectionError={props.verificationError}
+          />
+        )}
         {reviewing && !reference && (
           <p
             role="alert"
@@ -153,7 +170,7 @@ export function RegistrationCheckout(props: Props) {
                     </span>
                     <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
                       {limits
-                        ? `${limits.members.toLocaleString()} ${collectionLabel(limits.members, "members")} · ${limits.locations} ${limits.locations === 1 ? "location" : "locations"} · ${limits.staff} staff`
+                        ? `${limits.members === -1 ? "Unlimited members" : `${limits.members.toLocaleString()} ${collectionLabel(limits.members, "members")}`} · ${limits.locations === -1 ? "Unlimited locations" : `${limits.locations} locations`} · ${limits.staff === -1 ? "Unlimited staff" : `${limits.staff} staff`}`
                         : item.capacity}
                     </span>
                   </span>
@@ -186,7 +203,7 @@ export function RegistrationCheckout(props: Props) {
               }
             >
               <option value="monthly">Monthly</option>
-              <option value="annual">Yearly · save 10%</option>
+              <option value="annual">Yearly · save 5%</option>
             </select>
           </label>
           <label className="space-y-1.5 text-sm font-medium">
@@ -285,16 +302,87 @@ export function RegistrationCheckout(props: Props) {
           )}
           <p className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-            Secure checkout with Flutterwave. No automatic renewal charges.
+            Card details are entered on Flutterwave’s secure checkout. BelivrHQ
+            stores an encrypted payment token and masked card details; it never
+            stores your card number or CVV.
           </p>
         </section>
 
+        <section
+          className="space-y-3 rounded-2xl border bg-card/70 p-5"
+          aria-label="Automatic renewal authorization"
+        >
+          {quote?.recurring?.trial ? (
+            <>
+              <h2 className="font-semibold">
+                Your first Essentials month is free
+              </h2>
+              <p className="text-sm">
+                Today: {subscriptionMoney(quote.amount, quote.currency)} for
+                card verification, refunded in full. Bank processing may take
+                time. After one free month:{" "}
+                {subscriptionMoney(
+                  quote.recurring.renewalAmount,
+                  quote.currency,
+                )}{" "}
+                per {cycle === "annual" ? "year" : "month"}.
+              </p>
+            </>
+          ) : (
+            <p className="text-sm">
+              Pay{" "}
+              {total
+                ? subscriptionMoney(total.amount, total.currency)
+                : "the displayed amount"}{" "}
+              today. Your verified card will then be charged{" "}
+              {quote?.recurring
+                ? subscriptionMoney(
+                    quote.recurring.renewalAmount,
+                    quote.currency,
+                  )
+                : "the displayed renewal amount"}{" "}
+              per {cycle === "annual" ? "year" : "month"} until you cancel.
+            </p>
+          )}
+          {data.automaticChargingEnabled === false && (
+            <p className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">
+              You can verify your card and activate your plan now. Automatic
+              renewals are not active yet; no unattended payment will be made
+              until they are enabled. If they remain unavailable when your
+              access ends, renew manually. You can cancel your saved
+              authorization from Billing.
+            </p>
+          )}
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1 size-4"
+              checked={props.autoRenewConsent}
+              onChange={(event) =>
+                props.onAutoRenewConsent(event.target.checked)
+              }
+              disabled={!!pending}
+            />
+            <span>
+              I authorize the displayed payment and future automatic renewals. I
+              can cancel automatic renewal from my church billing dashboard.
+            </span>
+          </label>
+          {data.automaticRenewalAvailable === false && (
+            <p role="alert" className="text-sm">
+              Automatic card billing is not yet enabled. Contact BelivrHQ to
+              complete registration.
+            </p>
+          )}
+        </section>
         <div className="space-y-3">
           <Button
             type="button"
             className="h-12 w-full rounded-xl"
             onClick={props.onCheckout}
             disabled={
+              !props.autoRenewConsent ||
+              data.automaticRenewalAvailable === false ||
               props.checkoutDisabled ||
               !!reviewing ||
               busy ||
@@ -305,7 +393,9 @@ export function RegistrationCheckout(props: Props) {
               ? "Opening secure checkout…"
               : pending
                 ? "Resume secure checkout"
-                : "Continue to payment"}
+                : quote?.recurring?.trial
+                  ? "Verify card & start free month"
+                  : "Verify card & pay"}
           </Button>
           <p className="text-center text-sm leading-relaxed text-muted-foreground">
             Payment opens in a separate window. After confirmation, you’ll be
@@ -354,7 +444,8 @@ export function RegistrationCheckout(props: Props) {
             Before paying, review the exact amount, currency and period. The
             Terms of Service include cancellation and refund rules, a customer
             indemnity and liability limits, subject to mandatory legal rights.
-            Standard renewals are manual.
+            Automatic renewal can be cancelled from Settings → Billing. Your
+            current access continues until its paid or free period ends.
           </p>
         </details>
       </div>

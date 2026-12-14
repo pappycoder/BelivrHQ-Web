@@ -184,7 +184,7 @@ class ApiClient {
         retryAfterSeconds: Number(res.headers.get("retry-after")) || undefined,
         details: errorBody?.error.details,
       };
-      if (typeof window !== "undefined" && generation === authGeneration && ["PLAN_LIMIT_REACHED","PLAN_FEATURE_REQUIRED"].includes(error.code || "")) window.dispatchEvent(new CustomEvent("belivrhq:plan-limit",{detail:error}));
+      if (typeof window !== "undefined" && generation === authGeneration && ["PLAN_LIMIT_REACHED","PLAN_FEATURE_REQUIRED","PLAN_STORAGE_LIMIT_REACHED"].includes(error.code || "")) window.dispatchEvent(new CustomEvent("belivrhq:plan-limit",{detail:error}));
       throw error;
     }
 

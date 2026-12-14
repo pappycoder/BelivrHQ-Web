@@ -78,7 +78,7 @@ export const privacyPolicy: LegalDocument = {
       },
       paragraphs: [
         "Not every category is collected for every person. The enabled features, selected plan, church settings, administrator choices and information actually supplied determine the records involved. Churches should configure forms and imports to collect only what is necessary for a stated purpose.",
-        "Online payment checkout is handled by the applicable payment provider. Our ordinary checkout is not designed to collect or store complete payment-card numbers, card security codes, banking passwords or payment PINs. We may receive transaction references, status, payer or billing details and provider authorisation tokens. Do not enter card credentials into free-text fields, support messages or church records.",
+        "Online payment checkout is handled by the applicable payment provider. Our ordinary checkout is not designed to collect or store complete payment-card numbers, card security codes, banking passwords or payment PINs. We may receive transaction references, status, payer or billing details, masked card brand/last four digits/expiry and provider authorisation tokens. For authorized automatic subscription renewals, we encrypt the provider token at rest, keep a non-reversible token reference for duplicate-token checks, and record consent, cancellation, charge and verification-refund history. Provider tokens do not reliably identify a physical card across different billing emails. Do not enter card credentials into free-text fields, support messages or church records.",
       ],
     },
     {
