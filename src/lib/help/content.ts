@@ -424,7 +424,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
       title: "Compare the published plans",
       paragraphs: [
         "Essentials includes 100 members, 2 staff accounts and 1 location. Community includes 300 members, 5 staff accounts and 1 location. Network includes unlimited member records, staff accounts and locations. Uploaded storage is 100 MB on Essentials, 2 GB on Community and 5 GB on Network. Enterprise limits and pricing are agreed directly with BelivrHQ.",
-        "The published USD base prices are $10, $20 and $40 monthly, or $108, $216 and $432 yearly, respectively. Annual base prices save 10% against twelve monthly payments. Use Plan & Billing for current prices and currency quotes.",
+        "The published USD base prices are $5, $10 and $20 monthly, or $57, $114 and $228 yearly, respectively. Annual base prices save 5% against twelve monthly payments. Use Plan & Billing for current prices and currency quotes.",
       ],
     },
     {

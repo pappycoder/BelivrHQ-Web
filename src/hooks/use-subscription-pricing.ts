@@ -1,7 +1,7 @@
 "use client";
 import { formatMoney } from "@/lib/money";
-import { useSyncExternalStore } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useSyncExternalStore } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { launchPlans } from "@/components/marketing/plans";
 
@@ -53,11 +53,13 @@ export function subscriptionMoney(amount: number, currency: string) {
   return formatMoney(amount, currency);
 }
 interface PricingCatalog {
+  currencies?: string[];
   currency: string;
   rateUpdatedAt: string | null;
   plans: { id: string; monthly: number; annual: number }[];
 }
 export function useSubscriptionPricing() {
+  const queryClient = useQueryClient();
   const currency = useSyncExternalStore(
     subscribe,
     currentCurrency,
@@ -77,6 +79,15 @@ export function useSubscriptionPricing() {
     staleTime: 300000,
     retry: false,
   });
+  const advertised = query.data?.currencies ??
+    queryClient.getQueryData<PricingCatalog>(["subscription-pricing", "USD"])?.currencies;
+  const currencies = subscriptionCurrencies.filter(
+    (code) => code === "USD" || advertised?.includes(code) || (!advertised && code === currency),
+  );
+  useEffect(() => {
+    if (advertised && !advertised.includes(currency) && currency !== "USD")
+      selectSubscriptionCurrency("USD");
+  }, [currency, advertised]);
   function price(plan: string, cycle: "monthly" | "annual") {
     const quoted = query.data?.plans.find((p) => p.id === plan);
     if (quoted) return subscriptionMoney(quoted[cycle], currency);
@@ -88,6 +99,7 @@ export function useSubscriptionPricing() {
   }
   return {
     currency,
+    currencies,
     selectCurrency: selectSubscriptionCurrency,
     price,
     ...query,

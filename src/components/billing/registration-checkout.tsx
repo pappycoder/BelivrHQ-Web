@@ -203,7 +203,7 @@ export function RegistrationCheckout(props: Props) {
               }
             >
               <option value="monthly">Monthly</option>
-              <option value="annual">Yearly · save 10%</option>
+              <option value="annual">Yearly · save 5%</option>
             </select>
           </label>
           <label className="space-y-1.5 text-sm font-medium">

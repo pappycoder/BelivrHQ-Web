@@ -4,8 +4,8 @@ export const launchPlans = [
     id: "essentials",
     name: "Essentials",
     description: "A small beginning. A strong foundation.",
-    monthly: 10,
-    annual: 108,
+    monthly: 5,
+    annual: 57,
     capacity: "100 member records · 1 location · 2 staff accounts · 100 MB storage",
     features: [
       "One month free for new churches after verified card setup",
@@ -23,8 +23,8 @@ export const launchPlans = [
     id: "community",
     name: "Community",
     description: "Everything your church needs to find its rhythm.",
-    monthly: 20,
-    annual: 216,
+    monthly: 10,
+    annual: 114,
     capacity: "300 member records · 1 location · 5 staff accounts · 2 GB storage",
     features: [
       "Everything in Essentials",
@@ -41,8 +41,8 @@ export const launchPlans = [
     id: "network",
     name: "Network",
     description: "Bring more people, teams and places together.",
-    monthly: 40,
-    annual: 432,
+    monthly: 20,
+    annual: 228,
     capacity: "Unlimited members, staff and locations · 5 GB storage",
     featured: true,
     features: [

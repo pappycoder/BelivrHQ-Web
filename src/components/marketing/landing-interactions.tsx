@@ -637,7 +637,7 @@ export function PricingSection() {
           aria-pressed={annual}
           onClick={() => setAnnual(true)}
         >
-          Yearly <span>Save 10%</span>
+          Yearly <span>Save 5%</span>
         </button>
       </div>
       <div className="mb-6">
@@ -660,6 +660,9 @@ export function PricingSection() {
                 event.currentTarget.style.removeProperty("--spot-y");
               }}
             >
+              {item.id === "essentials" && (
+                <div className={styles.popularBadge}>1 month free trial</div>
+              )}
               {"featured" in item && item.featured && (
                 <div className={styles.popularBadge}>
                   MULTI-BRANCH <span>↗</span>

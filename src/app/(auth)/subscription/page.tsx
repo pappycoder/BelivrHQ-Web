@@ -870,7 +870,7 @@ export default function SubscriptionPage() {
                     }
                   >
                     <option value="monthly">Monthly</option>
-                    <option value="annual">Yearly · save 10%</option>
+                    <option value="annual">Yearly · save 5%</option>
                   </select>
                 </label>
               </div>
