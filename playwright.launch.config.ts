@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-const suites = /(?:security-headers|read-only-access|offline-hidden|auth-onboarding|subscription-currency|marketing-landing|legal-pages|cookie-preferences|home-preloader|acquisition)\.e2e\.ts|public-readiness\.audit\.ts/;
+const suites = /(?:security-headers|read-only-access|offline-hidden|auth-onboarding|progressive-subscription|subscription-currency|marketing-landing|legal-pages|cookie-preferences|home-preloader|acquisition)\.e2e\.ts|public-readiness\.audit\.ts/;
 export default defineConfig({
   testDir: "./test/browser", testMatch: suites, timeout: 60000, workers: 2,
   use: { baseURL: "http://127.0.0.1:3107", serviceWorkers: "block", trace: "retain-on-failure" },

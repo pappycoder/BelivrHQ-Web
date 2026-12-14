@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getToastErrorMessage, toast } from "@/lib/toast";
+import { ErrorState } from "@/components/shared/error-state";
 import { notifyFormError } from "@/lib/form-errors";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle } from "lucide-react";
@@ -58,15 +59,6 @@ function ResetPasswordForm() {
   const [confirmPassword, setConfirmPassword] = React.useState("");
   const [validationAttempted, setValidationAttempted] = React.useState(false);
   const errorToastId = "reset-password-error";
-  React.useEffect(() => {
-    if (tokenReady && !token) {
-      toast.error("Reset link unavailable", {
-        id: "reset-link-error",
-        description:
-          "The password reset link is invalid or has expired. Please request a new one.",
-      });
-    }
-  }, [token, tokenReady]);
 
   const strength = getPasswordStrength(password);
   const strengthColors = [
@@ -126,13 +118,9 @@ function ResetPasswordForm() {
     <AuthFormWrapper
       heading={invitation ? "Set your password" : "Reset Password"}
       subtitle={
-        !tokenReady
-          ? "Opening your secure password link…"
-          : !token
-            ? "Invalid or missing reset token"
-            : resetPasswordMutation.isSuccess
-              ? "Your password has been reset successfully"
-              : "Choose a strong password to keep your church workspace secure."
+        tokenReady && token && !resetPasswordMutation.isSuccess
+          ? "Enter your new password."
+          : undefined
       }
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -150,13 +138,15 @@ function ResetPasswordForm() {
             animate="visible"
             className="text-center"
           >
-            <p className="mb-4 text-sm text-muted-foreground">
-              The password reset link is invalid or has expired. Please request
-              a new one.
-            </p>
-            <Button asChild className="w-full" size="lg">
-              <Link href="/forgot-password">Request New Reset Link</Link>
-            </Button>
+            <ErrorState
+              title="Reset link unavailable"
+              description="This link is invalid or has expired."
+              action={
+                <Button asChild>
+                  <Link href="/forgot-password">Request New Reset Link</Link>
+                </Button>
+              }
+            />
             <div className="mt-3 text-center">
               <Link
                 href="/login"

@@ -1,39 +1,46 @@
 "use client";
 
+import { SubscriptionSelect } from "./subscription-select";
 import { formatRecordDate } from "@/lib/record-date";
 import { LoadingState } from "@/components/shared/loading-state";
-import {
-  useSubscriptionPricing,
-} from "@/hooks/use-subscription-pricing";
-export function SubscriptionCurrencySwitcher() {
+import { useSubscriptionPricing } from "@/hooks/use-subscription-pricing";
+export function SubscriptionCurrencySwitcher({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const pricing = useSubscriptionPricing();
   return (
     <div className="space-y-1.5 text-sm">
       <label className="inline-flex items-center gap-2">
         Currency
-        <select
-          aria-label="Subscription currency"
-          className="rounded-md border bg-background px-3 py-2 text-foreground"
+        <SubscriptionSelect
+          label="Subscription currency"
+          className="min-w-28"
           value={pricing.currency}
-          onChange={(event) => pricing.selectCurrency(event.target.value)}
-        >
-          {pricing.currencies.map((currency) => (
-            <option key={currency} value={currency}>
-              {currency}
-            </option>
-          ))}
-        </select>
+          onValueChange={pricing.selectCurrency}
+          options={pricing.currencies.map((currency) => ({
+            value: currency,
+            label: currency,
+          }))}
+        />
       </label>
-      <p className="text-sm text-muted-foreground">
-        USD base prices. Converted totals are rounded up to a whole currency
-        unit. Annual savings apply to the USD base.
-      </p>
+      {!compact && (
+        <p className="text-sm text-muted-foreground">
+          USD base prices. Converted totals are rounded up to a whole currency
+          unit. Annual savings apply to the USD base.
+        </p>
+      )}
       {pricing.currency !== "USD" && (
         <p className="text-sm text-muted-foreground">
           {pricing.isError ? (
             "Conversion unavailable. Try again or select USD. "
           ) : pricing.data?.rateUpdatedAt ? (
-            `Rate updated ${formatRecordDate(new Date(pricing.data.rateUpdatedAt))}. `
+            compact ? (
+              ""
+            ) : (
+              `Rate updated ${formatRecordDate(new Date(pricing.data.rateUpdatedAt))}. `
+            )
           ) : pricing.isPending ? (
             <LoadingState label="Loading conversion" variant="inline" />
           ) : (
@@ -78,7 +85,10 @@ export function SubscriptionPrice({
   plan,
   cycle,
 }: {
-  pricing: Pick<ReturnType<typeof useSubscriptionPricing>, "currency" | "isPending" | "isError" | "data" | "price">;
+  pricing: Pick<
+    ReturnType<typeof useSubscriptionPricing>,
+    "currency" | "isPending" | "isError" | "data" | "price"
+  >;
   plan: string;
   cycle: "monthly" | "annual";
 }) {

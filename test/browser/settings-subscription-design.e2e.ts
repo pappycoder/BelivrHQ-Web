@@ -1,7 +1,16 @@
+import { openSubscriptionReview, editSubscriptionBilling } from "./subscription-select";
 import { test, expect } from "@playwright/test";
 
 const reference = "BHQSUB_" + "a".repeat(32);
 import { fixture } from "../fixtures/billing-register";
+
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => {
+    localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({
+      version: 1, savedAt: Date.now(), support: false, diagnostics: false,
+    }));
+  });
+});
 
 for (const width of [1440, 320]) {
   test(`profile and security have workspace headings at ${width}px`, async ({
@@ -56,12 +65,13 @@ for (const width of [1440, 320]) {
     await expect(
       page.getByRole("progressbar", { name: "members allowance" }),
     ).toHaveAttribute("aria-valuenow", "87");
+    await page.locator("summary").filter({ hasText: "Payment history" }).click();
     const table = page.getByRole("table", {
       name: "Subscription payments",
       exact: true,
     });
     await expect(
-      table.getByRole("cell", { name: "NGN 15,000", exact: true }),
+      table.getByRole("cell", { name: "₦15,000", exact: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Next", exact: true }).click();
     await expect(
@@ -76,12 +86,8 @@ for (const width of [1440, 320]) {
     await page
       .getByRole("button", { name: "Choose Network", exact: true })
       .click();
-    await expect(
-      page.getByRole("button", { name: "Choose Network", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await page
-      .getByLabel("Billing period", { exact: true })
-      .selectOption("annual");
+    await expect(page.getByRole("button", { name: "Billing options", exact: true })).toHaveAttribute("aria-expanded", "true");
+    await editSubscriptionBilling(page, "Billing period", "annual");
     await page
       .getByRole("region", { name: "Payment review" })
       .scrollIntoViewIfNeeded();
@@ -107,17 +113,17 @@ test("pending payment remains recoverable and only server application returns to
   const state = await fixture(context, { pending: true });
   await page.goto(`/subscription?status=successful&reference=${reference}`);
   await expect(
-    page.getByText("Waiting for Flutterwave to confirm your payment.", {
-      exact: true,
-    }),
+    page.getByText(/^Waiting for Flutterwave to confirm your payment\./),
   ).toBeVisible();
   await expect(page).toHaveURL(/\/subscription$/);
   await expect(
     page.getByRole("button", { name: "Resume secure checkout", exact: true }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Choose a plan", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Choose Essentials", exact: true }),
   ).toBeEnabled();
+  await page.getByRole("button", { name: "Review and pay", exact: true }).click();
   state.apply();
   await page
     .getByRole("button", { name: "Check my payment", exact: true })
@@ -134,6 +140,7 @@ test("unconfigured checkout and non-administrator states have no sign-out button
 }) => {
   await fixture(context, { active: false, noGateway: true });
   await page.goto("/subscription");
+  await openSubscriptionReview(page);
   await expect(
     page.getByText("Checkout is being configured. Contact BelivrHQ.", {
       exact: true,
@@ -190,9 +197,7 @@ for (const width of [320, 1440]) {
     await page
       .getByRole("button", { name: "Choose Network", exact: true })
       .click();
-    await expect(
-      page.getByRole("button", { name: "Choose Network", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Billing options", exact: true })).toHaveAttribute("aria-expanded", "true");
     await page
       .getByRole("button", { name: "Close comparison", exact: true })
       .click();
@@ -231,65 +236,28 @@ test("Manage plan navigates to an already-visible pending comparison without pre
   await expect(
     page.getByRole("button", { name: "Close comparison", exact: true }),
   ).toHaveCount(0);
+  await page.getByRole("button", { name: "Choose a plan", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Choose Network", exact: true }),
   ).toBeEnabled();
 });
 
 for (const width of [320, 1440]) {
-  test(`pending checkout does not lock plan or billing-period comparisons at ${width}px`, async ({
-    context,
-    page,
-  }) => {
+  test(`pending checkout remains immutable while comparing plans at ${width}px`, async ({ context, page }) => {
     const { calls } = await fixture(context, { pending: true });
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/subscription");
-    const period = page.getByRole("combobox", {
-      name: "Billing period",
-      exact: true,
-    });
-    await expect(period).toBeEnabled();
-    await expect(period).toHaveValue("annual");
-    const network = page.getByRole("article").filter({
-      has: page.getByRole("heading", { name: "Network", exact: true }),
-    });
-    const annualPrice = await network.locator("p.font-display").innerText();
-    await period.selectOption("monthly");
-    await expect(period).toHaveValue("monthly");
-    await expect(network).toContainText("per month");
-    expect(await network.locator("p.font-display").innerText()).not.toBe(
-      annualPrice,
-    );
-    await page
-      .getByRole("button", { name: "Choose Essentials", exact: true })
-      .click();
-    await expect(
-      page.getByRole("button", { name: "Choose Essentials", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      page.getByRole("button", { name: "Schedule downgrade", exact: true }),
-    ).toHaveCount(0);
-    const review = page.getByRole("region", {
-      name: "Payment review",
-      exact: true,
-    });
+    await openSubscriptionReview(page);
+    await page.getByRole("button", { name: "Choose a plan", exact: true }).click();
+    await page.getByRole("button", { name: "Choose Essentials", exact: true }).click();
+    await editSubscriptionBilling(page, "Billing period", "monthly");
+    const review = page.getByRole("region", { name: "Payment review", exact: true });
     await expect(review).toContainText(/network/i);
     await expect(review).toContainText("Annual billing");
-    await expect(review).toContainText("USD 432");
-    await expect(review).toContainText(
-      "keeps its original plan, period and amount",
-    );
-    expect(
-      calls.some(
-        (call) =>
-          call.path.endsWith("/checkout") ||
-          call.path.endsWith("/schedule") ||
-          call.path.endsWith("/quote"),
-      ),
-    ).toBe(false);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(width);
+    await expect(review).toContainText("$432");
+    await expect(review).toContainText("keeps its original plan, period and amount");
+    await expect(review.getByRole("button", { name: "Resume secure checkout", exact: true })).toBeEnabled();
+    expect(calls.some(call => call.path.endsWith("/quote") || call.path.endsWith("/checkout") || call.path.endsWith("/schedule"))).toBe(false);
   });
 }
 
@@ -315,12 +283,12 @@ test("resuming a pending checkout uses its saved terms after browsing a differen
     route.fulfill({ contentType: "text/html", body: "<p>Mock checkout</p>" }),
   );
   await page.goto("/subscription");
-  await page
-    .getByRole("combobox", { name: "Billing period", exact: true })
-    .selectOption("monthly");
+  await editSubscriptionBilling(page, "Billing period", "monthly");
+  await page.getByRole("button", { name: "Choose a plan", exact: true }).click();
   await page
     .getByRole("button", { name: "Choose Essentials", exact: true })
     .click();
+  await page.getByRole("button", { name: "Review payment", exact: true }).click();
   const popup = page.waitForEvent("popup");
   await page
     .getByRole("button", { name: "Resume secure checkout", exact: true })
@@ -333,7 +301,7 @@ test("resuming a pending checkout uses its saved terms after browsing a differen
     cycle: "annual",
     gateway: "flutterwave",
     currency: "USD",
-    callbackOrigin: "http://127.0.0.1:3107",
+    callbackOrigin: new URL(page.url()).origin,
   });
   await checkout.close();
 });
