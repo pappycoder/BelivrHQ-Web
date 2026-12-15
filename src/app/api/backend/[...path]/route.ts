@@ -22,6 +22,8 @@ const sessionEndpoints = new Set([
   "auth/register",
   "auth/login",
   "auth/login/2fa",
+  "auth/email/verify",
+  "auth/email/resend",
   "auth/refresh",
 ]);
 
@@ -156,6 +158,17 @@ async function proxy(request: NextRequest, context: Context) {
         if (typeof json.data?.registrationCheckoutToken === "string")
           registrationToken = json.data.registrationCheckoutToken;
         delete json.data.registrationCheckoutToken;
+        delete json.data.accessToken;
+        delete json.data.refreshToken;
+        delete json.data.sessionEstablished;
+      }
+      // Pending email/MFA challenges can never establish a workspace cookie.
+      if (
+        json.data &&
+        (endpoint === "auth/email/resend" ||
+          json.data.requiresEmailVerification ||
+          json.data.requiresTwoFactor)
+      ) {
         delete json.data.accessToken;
         delete json.data.refreshToken;
         delete json.data.sessionEstablished;
