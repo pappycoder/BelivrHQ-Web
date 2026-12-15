@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { RecoveryCodesPanel } from "@/components/shared/recovery-codes-panel";
 import type { LoginResponse } from "@/types/auth";
 import {
+  useAuth,
   useCompleteLogin,
   useLogin,
   useVerifyTwoFactor,
@@ -38,25 +39,49 @@ export default function LoginPage() {
     );
   }, []);
   const completeLogin = useCompleteLogin();
+  const { pendingLoginChallenge, setPendingLoginChallenge } = useAuth();
   const [recoverySession, setRecoverySession] = React.useState<LoginResponse>();
   const [useRecovery, setUseRecovery] = React.useState(false);
   const loginMutation = useLogin();
   const verifyMutation = useVerifyTwoFactor();
-  const [email, setEmail] = React.useState("");
+  const [email, setEmail] = React.useState(
+    pendingLoginChallenge?.requiresTwoFactor
+      ? (pendingLoginChallenge.email ?? "")
+      : "",
+  );
   const [password, setPassword] = React.useState("");
-  const [otpStep, setOtpStep] = React.useState(false);
-  const [twoFactorEmail, setTwoFactorEmail] = React.useState("");
-  const [challengeToken, setChallengeToken] = React.useState<string>();
+  const [otpStep, setOtpStep] = React.useState(
+    !!pendingLoginChallenge?.requiresTwoFactor,
+  );
+  const [twoFactorEmail, setTwoFactorEmail] = React.useState(
+    pendingLoginChallenge?.twoFactorEmail ?? "",
+  );
+  const [challengeToken, setChallengeToken] = React.useState<
+    string | undefined
+  >(
+    pendingLoginChallenge?.requiresTwoFactor
+      ? pendingLoginChallenge.challengeToken
+      : undefined,
+  );
   const [setup, setSetup] =
     React.useState<
       import("@/types/auth").LoginResponse["authenticatorSetup"]
     >();
-  const [migration, setMigration] = React.useState(false);
-  const [providerMigration, setProviderMigration] = React.useState(false);
+  const [migration, setMigration] = React.useState(
+    pendingLoginChallenge?.twoFactorMethod === "migration",
+  );
+  const [providerMigration, setProviderMigration] = React.useState(
+    pendingLoginChallenge?.twoFactorMethod === "supabase-migration",
+  );
   const [otpCode, setOtpCode] = React.useState("");
   const captchaReady = useBotProtectionReady(
     otpStep ? "/auth/login/2fa" : "/auth/login",
   );
+
+  React.useEffect(() => {
+    if (!pendingLoginChallenge?.requiresTwoFactor) return;
+    setPendingLoginChallenge(null);
+  }, [pendingLoginChallenge, setPendingLoginChallenge]);
 
   const errorToastId = "login-form-error";
 
@@ -168,7 +193,7 @@ export default function LoginPage() {
           {subscriptionPaid
             ? "Your payment is confirmed. Sign in to open your workspace."
             : "Your account is ready. Sign in to continue setup."}{" "}
-          Confirm your email first if requested.
+          We’ll ask you to verify your email before opening the workspace.
         </p>
       )}
       {recoverySession?.recoveryCodes?.length ? (

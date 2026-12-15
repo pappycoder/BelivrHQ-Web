@@ -14,7 +14,7 @@ export default function AuthRouteShell({
 }) {
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
-  const entry = pathname === "/login" || pathname === "/register";
+  const entry = pathname === "/login" || pathname === "/register" || pathname === "/verify-email";
 
   // Billing keeps one engine and two homes: signed-in users manage their
   // subscription inside the Paper workspace (dock and all); signed-out

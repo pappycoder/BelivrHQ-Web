@@ -3,7 +3,9 @@ import type { BillingCycle, SubscriptionPlan } from "./billing";
 export interface RegisterInput {
   referralSource?: string;
   referralOther?: string;
-  attribution?: Partial<Record<"source" | "medium" | "campaign" | "content" | "term", string>> & { consent: true };
+  attribution?: Partial<
+    Record<"source" | "medium" | "campaign" | "content" | "term", string>
+  > & { consent: true };
 
   termsAccepted?: boolean;
   acceptedTermsVersion?: string;
@@ -53,6 +55,11 @@ export interface LoginResponse {
   userId: string;
   email?: string;
   requiresTwoFactor?: boolean;
+  requiresEmailVerification?: boolean;
+  verificationEmail?: string;
+  verificationCodeLength?: number;
+  verificationExpiresAt?: number;
+  resendAfterSeconds?: number;
   twoFactorEmail?: string;
   challengeToken?: string;
   recoveryCodes?: string[];
