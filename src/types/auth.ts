@@ -57,7 +57,9 @@ export interface LoginResponse {
   requiresTwoFactor?: boolean;
   requiresEmailVerification?: boolean;
   verificationEmail?: string;
-  verificationCodeLength?: number;
+  verificationMethod?: "link";
+  verificationEmailSent?: boolean;
+  verificationDelivery?: "sent" | "rate_limited" | "unavailable";
   verificationExpiresAt?: number;
   resendAfterSeconds?: number;
   twoFactorEmail?: string;

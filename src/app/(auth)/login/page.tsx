@@ -30,6 +30,14 @@ export default function LoginPage() {
   const [registered, setRegistered] = React.useState(false);
   const [subscriptionPaid, setSubscriptionPaid] = React.useState(false);
   React.useEffect(() => {
+    // Confirmation links may return provider tokens. Password/MFA sign-in owns
+    // workspace sessions; do not retain link tokens in the URL or browser storage.
+    if (/(?:^#|&)(?:access_token|refresh_token)=/.test(window.location.hash))
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search,
+      );
     setRegistered(
       new URLSearchParams(window.location.search).get("registered") === "1",
     );
@@ -193,7 +201,7 @@ export default function LoginPage() {
           {subscriptionPaid
             ? "Your payment is confirmed. Sign in to open your workspace."
             : "Your account is ready. Sign in to continue setup."}{" "}
-          We’ll ask you to verify your email before opening the workspace.
+          Open the confirmation link in your email before signing in.
         </p>
       )}
       {recoverySession?.recoveryCodes?.length ? (

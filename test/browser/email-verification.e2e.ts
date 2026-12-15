@@ -4,24 +4,25 @@ const challengeToken = "5d952169-0d95-4f73-bae7-f96b354ac007";
 const pending = () => ({
   userId: "test-user",
   requiresEmailVerification: true,
-  challengeToken,
+  verificationMethod: "link",
   verificationEmail: "gr***@example.org",
+  verificationEmailSent: true,
+  verificationDelivery: "sent",
+  challengeToken,
   verificationExpiresAt: Date.now() + 600000,
-  verificationCodeLength: 6,
   resendAfterSeconds: 60,
 });
 test.beforeEach(async ({ context, page }) => {
   await mockBotChallenges(context);
-  await context.route("**/api/session", (route) =>
-    route.fulfill({ json: { hasSession: false } }),
+  await context.route("**/api/session", (r) =>
+    r.fulfill({ json: { hasSession: false } }),
   );
-  await context.route("**/api/backend/auth/login", (route) =>
-    route.fulfill({ json: { success: true, data: pending() } }),
+  await context.route("**/api/backend/auth/login", (r) =>
+    r.fulfill({ json: { success: true, data: pending() } }),
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
-async function enter(page: Page) {
-  await page.goto("/login");
+async function signIn(page: Page) {
   await page
     .getByLabel("Email Address", { exact: true })
     .fill("grace@example.org");
@@ -30,44 +31,36 @@ async function enter(page: Page) {
     .fill("SyntheticPassword!27");
   await verifyBotForm(page);
   await page.getByRole("button", { name: "Sign In", exact: true }).click();
+}
+async function enter(page: Page) {
+  await page.goto("/login");
+  await signIn(page);
   await expect(page).toHaveURL(/\/verify-email$/);
   await expect(
     page.getByRole("heading", { name: "Verify your email", exact: true }),
   ).toBeVisible();
 }
-test("unverified sign-in uses the shared auth shell and keeps verification errors recoverable", async ({
+test("unverified login automatically sends a confirmation link and shows a notice without OTP fields", async ({
   page,
   context,
 }) => {
-  await context.route("**/api/backend/auth/email/verify", (route) =>
-    route.fulfill({
-      status: 400,
-      json: {
-        success: false,
-        error: {
-          message: "Invalid or expired code. Check your email and try again.",
-        },
-      },
-    }),
-  );
   await enter(page);
   await expect(page.locator("[data-auth-shell]")).toBeVisible();
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
   await expect(
-    page.getByText("Enter the code sent to gr***@example.org."),
+    page.getByText("Confirmation email sent", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: /Resend code in/ }),
-  ).toBeDisabled();
-  await page.getByLabel("Verification code", { exact: true }).fill("000000");
-  await verifyBotForm(page);
-  await page.getByRole("button", { name: "Verify email", exact: true }).click();
-  await expect(
-    page.getByText("Invalid or expired code. Check your email and try again."),
+    page.getByText(
+      "Open the confirmation link sent to gr***@example.org, then return to sign in.",
+    ),
   ).toBeVisible();
-  await expect(page).toHaveURL(/\/verify-email$/);
+  await expect(
+    page.getByLabel("Verification code", { exact: true }),
+  ).toHaveCount(0);
   expect(
     (await context.cookies()).some(
-      (cookie) => cookie.name === "belivrhq_token" && cookie.value,
+      (c) => c.name === "belivrhq_token" && c.value,
     ),
   ).toBe(false);
   await expect(page.locator("body")).toHaveJSProperty(
@@ -75,135 +68,141 @@ test("unverified sign-in uses the shared auth shell and keeps verification error
     await page.evaluate(() => window.innerWidth),
   );
 });
-test("confirmed email continues into the existing authenticator gate", async ({
+test("confirmation-link resend is scoped and waits for the cooldown", async ({
   page,
   context,
 }) => {
-  await context.route("**/api/backend/auth/email/verify", async (route) => {
-    expect(route.request().postDataJSON()).toMatchObject({
-      challengeToken,
-      code: "042819",
-    });
-    await route.fulfill({
+  let calls = 0;
+  await context.route("**/api/backend/auth/email/resend", async (r) => {
+    calls++;
+    const body = r.request().postDataJSON();
+    expect(body.challengeToken).toBe(challengeToken);
+    expect(body).not.toHaveProperty("email");
+    expect(body).not.toHaveProperty("altcha");
+    expect(body).not.toHaveProperty("code");
+    await r.fulfill({ json: { success: true, data: pending() } });
+  });
+  await enter(page);
+  await expect(
+    page.getByRole("button", { name: /Resend link in/ }),
+  ).toBeDisabled();
+  await page.clock.install();
+  await page.clock.fastForward(61000);
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Resend confirmation link", exact: true })
+    .click();
+  await expect(
+    page.getByText("Confirmation email sent", { exact: true }),
+  ).toBeVisible();
+  expect(calls).toBe(1);
+  await expect(
+    page.getByRole("button", { name: /Resend link in/ }),
+  ).toBeDisabled();
+});
+test("delivery failures use the shared error toast and keep the link instructions", async ({
+  page,
+  context,
+}) => {
+  await context.route("**/api/backend/auth/email/resend", (r) =>
+    r.fulfill({
+      status: 503,
+      json: {
+        success: false,
+        error: {
+          message: "Could not send the confirmation email. Please try again.",
+        },
+      },
+    }),
+  );
+  await enter(page);
+  await page.clock.install();
+  await page.clock.fastForward(61000);
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Resend confirmation link", exact: true })
+    .click();
+  await expect(
+    page.getByText("Could not resend confirmation email", { exact: true }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/verify-email$/);
+});
+for (const delivery of ["rate_limited", "unavailable"])
+  test(`login does not claim email was sent when ${delivery}`, async ({
+    page,
+    context,
+  }) => {
+    await context.route("**/api/backend/auth/login", (r) =>
+      r.fulfill({
+        json: {
+          success: true,
+          data: {
+            ...pending(),
+            verificationEmailSent: false,
+            verificationDelivery: delivery,
+          },
+        },
+      }),
+    );
+    await enter(page);
+    await expect(
+      page.getByText("Confirmation email sent", { exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByLabel("Verification code", { exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("status").filter({
+        hasText:
+          delivery === "unavailable"
+            ? "We couldn’t send a new link"
+            : "Check your inbox and spam folder",
+      }),
+    ).toBeVisible();
+  });
+test("after email-link confirmation sign-in still requires the existing authenticator", async ({
+  page,
+  context,
+}) => {
+  await enter(page);
+  await context.route("**/api/backend/auth/login", (r) =>
+    r.fulfill({
       json: {
         success: true,
         data: {
           userId: "test-user",
-          email: "grace@example.org",
           requiresTwoFactor: true,
           twoFactorMethod: "authenticator",
           challengeToken: "mfa-challenge",
         },
       },
-    });
-  });
-  await enter(page);
-  await page.getByLabel("Verification code", { exact: true }).fill("042819");
-  await verifyBotForm(page);
-  await page.getByRole("button", { name: "Verify email", exact: true }).click();
-  await expect(page).toHaveURL(/\/login$/);
+    }),
+  );
+  await page
+    .getByRole("link", { name: "Back to sign in", exact: true })
+    .click();
+  await signIn(page);
   await expect(
     page.getByRole("heading", { name: "Verify Your Identity" }),
   ).toBeVisible();
-  await expect(
-    page.getByText("Two-factor authentication required"),
-  ).toBeVisible();
   expect(
     (await context.cookies()).some(
-      (cookie) => cookie.name === "belivrhq_token" && cookie.value,
+      (c) => c.name === "belivrhq_token" && c.value,
     ),
   ).toBe(false);
 });
-test("resend waits for the cooldown and replaces the pending challenge", async ({
-  page,
-  context,
-}) => {
-  let calls = 0;
-  const replacement = "6d952169-0d95-4f73-bae7-f96b354ac007";
-  await context.route("**/api/backend/auth/email/resend", async (route) => {
-    calls++;
-    expect(route.request().postDataJSON().challengeToken).toBe(challengeToken);
-    await route.fulfill({
-      json: {
-        success: true,
-        data: { ...pending(), challengeToken: replacement },
-      },
-    });
-  });
-  await context.route("**/api/backend/auth/email/verify", async (route) => {
-    expect(route.request().postDataJSON().challengeToken).toBe(replacement);
-    await route.fulfill({
-      status: 400,
-      json: { success: false, error: { message: "Invalid or expired code." } },
-    });
-  });
-  await enter(page);
-  await page.clock.install();
-  await page.clock.fastForward(61000);
-  await verifyBotForm(page);
-  await page.getByRole("button", { name: "Resend code", exact: true }).click();
-  await expect(page.getByText("New code sent", { exact: true })).toBeVisible();
-  expect(calls).toBe(1);
-  await expect(
-    page.getByRole("button", { name: /Resend code in/ }),
-  ).toBeDisabled();
-  await page.getByLabel("Verification code", { exact: true }).fill("123456");
-  await verifyBotForm(page);
-  await page.getByRole("button", { name: "Verify email", exact: true }).click();
-  await expect(
-    page.getByText("Invalid or expired code.", { exact: true }),
-  ).toBeVisible();
-});
-test("opening verification without a challenge asks for sign-in and workspace remains protected", async ({
+test("opening verification without a challenge asks for password sign-in and workspace stays protected", async ({
   page,
 }) => {
   await page.goto("/verify-email");
   await expect(
-    page.getByText("Sign in to request your verification code."),
+    page.getByText("Sign in to receive a confirmation link."),
   ).toBeVisible();
-  await expect(
-    page.getByLabel("Verification code", { exact: true }),
-  ).toHaveCount(0);
   const response = await page.request.get("/home", { maxRedirects: 0 });
   expect(response.status()).toBe(307);
   expect(response.headers().location).toContain("/login");
 });
-test("verified email opens the existing workspace flow without another password prompt", async ({
-  page,
-  context,
-}) => {
-  await context.route("**/api/backend/auth/email/verify", (route) =>
-    route.fulfill({
-      json: {
-        success: true,
-        data: {
-          userId: "test-user",
-          email: "grace@example.org",
-          sessionEstablished: true,
-        },
-      },
-    }),
-  );
-  await context.route("**/api/backend/profiles/me", (route) =>
-    route.fulfill({
-      json: { success: true, data: { status: "active", permissions: [] } },
-    }),
-  );
-  await context.route(
-    (url) => url.pathname === "/home",
-    (route) =>
-      route.fulfill({
-        contentType: "text/html",
-        body: "<html><body>Verified workspace destination</body></html>",
-      }),
-  );
-  await enter(page);
-  await page.getByLabel("Verification code", { exact: true }).fill("042819");
-  await verifyBotForm(page);
-  await page.getByRole("button", { name: "Verify email", exact: true }).click();
-  await expect(page).toHaveURL(/\/home$/);
-});
-test("verification matches the existing light and dark auth designs", async ({
+test("confirmation-link page retains light and dark auth designs", async ({
   page,
 }, testInfo) => {
   await enter(page);
@@ -216,20 +215,35 @@ test("verification matches the existing light and dark auth designs", async ({
       .locator("..")
       .locator(".."),
   ).toHaveCSS("opacity", "1");
-  await expect(
-    page.getByRole("button", { name: "Switch to dark mode" }),
-  ).toBeVisible();
   await page.screenshot({
-    path: `.ops/ci-verification/email-verification-${testInfo.project.name}-light.png`,
+    path: `.ops/ci-verification/email-link-${testInfo.project.name}-light.png`,
     fullPage: true,
   });
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(
-    page.getByRole("button", { name: "Switch to light mode" }),
-  ).toBeVisible();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.screenshot({
-    path: `.ops/ci-verification/email-verification-${testInfo.project.name}-dark.png`,
+    path: `.ops/ci-verification/email-link-${testInfo.project.name}-dark.png`,
     fullPage: true,
   });
+});
+
+test("confirmation-link return tokens do not become browser workspace credentials", async ({
+  page,
+  context,
+}) => {
+  await page.goto(
+    "/login#access_token=provider-link-token&refresh_token=provider-link-refresh",
+  );
+  await expect(page.getByLabel("Email Address", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/login$/);
+  expect(
+    await page.evaluate(() =>
+      JSON.stringify({ ...localStorage, ...sessionStorage }),
+    ),
+  ).not.toContain("provider-link-token");
+  expect(
+    (await context.cookies()).some(
+      (c) => c.name === "belivrhq_token" && c.value,
+    ),
+  ).toBe(false);
 });

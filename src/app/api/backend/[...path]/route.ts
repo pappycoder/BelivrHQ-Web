@@ -22,7 +22,6 @@ const sessionEndpoints = new Set([
   "auth/register",
   "auth/login",
   "auth/login/2fa",
-  "auth/email/verify",
   "auth/email/resend",
   "auth/refresh",
 ]);
@@ -42,6 +41,17 @@ async function proxy(request: NextRequest, context: Context) {
     );
   }
   const endpoint = path.join("/");
+  if (endpoint === "auth/email/verify")
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          message: "Use the confirmation link in your email, then sign in.",
+        },
+      },
+      { status: 410, headers: { "Cache-Control": "no-store" } },
+    );
+
   const headers = new Headers();
   if (process.env.INTERNAL_PROXY_SECRET) {
     headers.set("x-belivrhq-proxy-secret", process.env.INTERNAL_PROXY_SECRET);
