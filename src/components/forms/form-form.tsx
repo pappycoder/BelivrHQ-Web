@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import { PageForm } from "@/components/shared/page-form";
 
 import { collectionLabel } from "@/lib/collection-label";
@@ -465,8 +467,8 @@ export function FormForm({ heading, form, onSubmit, submitLabel, withPreview = f
               <FormActions>
                 <Button type="submit" form={builderId} disabled={saving} loading={saving} className="w-full">{submitLabel}</Button>
               </FormActions>
-              <details className="min-w-0">
-                <summary className="cursor-pointer rounded-xl border border-line bg-card p-3 text-sm font-medium">Preview as a respondent</summary>
+              <GlassDisclosure  className="min-w-0" title="Preview as a respondent">
+
                 <FormBuilderPreview
                   title={formControl.watch("title")}
                   description={formControl.watch("description")}
@@ -474,7 +476,7 @@ export function FormForm({ heading, form, onSubmit, submitLabel, withPreview = f
                   churchName={profile?.church?.name}
                   churchLogoUrl={profile?.church?.logoUrl}
                 />
-              </details>
+              </GlassDisclosure>
             </CreatePreviewSidebar>
           ) : (
             <aside

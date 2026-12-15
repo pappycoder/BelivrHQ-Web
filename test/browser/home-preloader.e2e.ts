@@ -130,7 +130,10 @@ test("reduced motion bypasses the intro without downloading video", async ({
   await expect(
     page.locator("main").getByRole("link", { name: "Start for free", exact: true }),
   ).toBeVisible();
-  await page.goto("/help");
+  await page.goto("/help", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "How can we help?", exact: true }),
+  ).toBeVisible();
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
 });
 
@@ -154,23 +157,24 @@ test("a stalled animation cannot extend the five-second intro", async ({
   context,
 }) => {
   await publicFixtures(context);
-  await freezeIntro(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  let videoRequested = false;
   let release!: () => void;
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
   await context.route("**/brand/motion/*.mp4", async (route) => {
+    videoRequested = true;
     await held;
     await route.abort().catch(() => {});
   });
   try {
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("[data-home-preloader]")).toHaveAttribute(
-      "data-enhanced",
-      "true",
-    );
-    await page.clock.fastForward(5000);
-    await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
+    await expect.poll(() => videoRequested).toBe(true);
+    // Keep real time while hydration and the held request race the intro deadline.
+    // Pausing before navigation can prevent React's enhancement from settling.
+    await expect(page.locator("[data-home-preloader]")).toHaveCount(0, { timeout: 6500 });
+    await expect(page.locator("[data-home-content]")).not.toHaveAttribute("inert", "");
     await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   } finally {
     release();

@@ -13,8 +13,17 @@ for (const width of [390, 1440]) for (const dark of [false, true]) for (const pa
   const calls: string[] = [];
   page.on("request", request => { if (new URL(request.url()).pathname.startsWith("/api/")) calls.push(new URL(request.url()).pathname); });
   await page.setViewportSize({ width, height: 844 });
-  await page.goto(path);
+  await page.goto(path, { waitUntil: "domcontentloaded" });
+  // The home heading is visible behind the intro while its content is inert.
+  // Audit the interactive page after the bounded five-second intro releases it.
+  if (path === "/") {
+    await expect(page.locator("[data-home-preloader]")).toHaveCount(0, { timeout: 10000 });
+    await expect(page.locator("[data-home-content]")).not.toHaveAttribute("inert", "");
+  }
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Next also registers optional system fallback faces (e.g. local Arial),
+  // which may be absent on Linux. Check decoding of the bundled web faces.
+  expect(await page.evaluate(async () => { await document.fonts.ready; return Array.from(document.fonts).filter(font => font.status === "error" && !font.family.endsWith(" Fallback")).map(font => font.family); })).toEqual([]);
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
     const axe = (window as unknown as { axe: typeof import("axe-core") }).axe;
@@ -29,9 +38,6 @@ for (const width of [390, 1440]) for (const dark of [false, true]) for (const pa
   const fonts = await page.locator('link[rel="preload"][as="font"]').evaluateAll(elements => elements.map(element => element.getAttribute("href")));
   expect(fonts.length).toBeGreaterThan(0);
   expect(fonts.every(url => url?.includes(".woff2"))).toBe(true);
-  // Next also registers optional system fallback faces (e.g. local Arial),
-  // which may be absent on Linux. Check decoding of the bundled web faces.
-  expect(await page.evaluate(async () => { await document.fonts.ready; return Array.from(document.fonts).filter(font => font.status === "error" && !font.family.endsWith(" Fallback")).map(font => font.family); })).toEqual([]);
 });
 
 test("public-to-account navigation still restores the verified session", async ({ page, context }) => {

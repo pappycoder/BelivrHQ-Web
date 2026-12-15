@@ -503,3 +503,20 @@ test("sermons without recordings keep metadata and a clear empty state", async (
   ).toBeVisible();
   await expect(page.locator("audio, video, iframe")).toHaveCount(0);
 });
+
+for (const width of [320,1440]) for (const dark of [false,true]) {
+  test(`Glass row summary preserves register visibility at ${width}px ${dark ? 'dark' : 'light'}`,async({page,context})=>{
+    await fixture(context,{dark});
+    await context.addInitScript(()=>localStorage.setItem('belivrhq-cookie-preferences',JSON.stringify({version:1,savedAt:Date.now(),support:false,diagnostics:false})));
+    await page.setViewportSize({width,height:1000});
+    await page.goto('/library/sermons/series');
+    await expect(page.getByRole('heading',{name:'Sermon Series Register',exact:true})).toBeVisible();
+    const summary=page.locator('[data-list-summary]');
+    await expect(summary).toHaveCount(1);
+    await expect(summary).toHaveClass(/glass-disclosure/);
+    await expect(summary.locator('.summary-expand')).toHaveClass(/glass-disclosure-trigger/);
+    // Register layouts intentionally suppress the old metric strip on all sizes.
+    await expect(summary).not.toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+}

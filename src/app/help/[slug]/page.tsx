@@ -1,3 +1,4 @@
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
 import type { Metadata } from "next";
 import { publicPageMetadata } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
@@ -92,10 +93,8 @@ export default async function HelpArticlePage({ params }: Props) {
               reviewed <time dateTime={HELP_REVIEWED_AT}>19 October 2026</time>
             </p>
           </header>
-          <details className="mb-8 rounded-xl border bg-card p-4 xl:hidden">
-            <summary className="cursor-pointer text-sm font-medium">
-              On this page
-            </summary>
+          <GlassDisclosure  className="mb-8 xl:hidden" title="On this page">
+
             <nav aria-label="Article contents" className="mt-3 space-y-2">
               {sections.map((section) => (
                 <a
@@ -107,7 +106,7 @@ export default async function HelpArticlePage({ params }: Props) {
                 </a>
               ))}
             </nav>
-          </details>
+          </GlassDisclosure>
           <div className="space-y-10">
             {sections.map((section) => (
               <section

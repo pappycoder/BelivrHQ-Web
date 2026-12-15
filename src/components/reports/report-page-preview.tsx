@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import { Button } from "@/components/ui/button";
 import { Eye, ZoomIn, ZoomOut } from "lucide-react";
 import type { PdfReportSection } from "@/lib/export-utils";
@@ -22,7 +24,7 @@ export function ReportPagePreview({ sections, blocks, period, branch, church, zo
         {block.metrics.length > 0 && <div className="grid grid-cols-2 gap-4">{block.metrics.map(metric => <div key={metric.label} className="min-w-0"><p className="text-xs text-[var(--report-muted)]">{metric.label}</p><p className="mt-2 break-words font-display text-[clamp(1.4rem,2.8vw,2rem)] leading-tight [overflow-wrap:anywhere]">{metric.value}</p></div>)}</div>}
         {"trend" in block && block.trend && block.trend.length > 0 && <div className="mt-6 flex h-32 items-end gap-2 overflow-x-auto border-b border-[var(--report-line)]" aria-label="Recorded giving trend">{block.trend.slice(-12).map((point,index) => <div key={index} className="flex h-full min-w-10 flex-1 flex-col justify-end gap-2 text-center"><div title={`${point.label}: ${formatMoney(point.value)}`} className="mx-auto w-3/4 rounded-t-sm bg-[var(--brand)]" style={{height:`${Math.max(point.value > 0 ? 3 : 0,point.value / Math.max(1,...block.trend!.slice(-12).map(item => item.value)) * 75)}%`}} /><span className="pb-2 text-[10px] text-[var(--report-muted)]">{point.label}</span></div>)}</div>}
         {block.trend && block.trend.length > 12 && <p className="mt-2 text-[10px] text-[var(--report-muted)]">Latest 12 months shown · full period in the recorded breakdown</p>}
-        {blocks ? <details className="mt-5 text-[var(--report-soft)]"><summary className="cursor-pointer text-xs underline decoration-[var(--report-line)] underline-offset-4">View recorded breakdown</summary>{block.sections.map(dataTable)}</details> : block.sections.map(dataTable)}
+        {blocks ? <GlassDisclosure  className="mt-5" title="View recorded breakdown">{block.sections.map(dataTable)}</GlassDisclosure> : block.sections.map(dataTable)}
       </section>)}
       <footer className="flex flex-wrap justify-between gap-2 pt-5 text-[10px] text-[var(--report-muted)]"><span>Prepared with BelivrHQ · Donor names withheld</span><span>{content.length} {content.length === 1 ? "section" : "sections"}</span></footer>
     </article></div>

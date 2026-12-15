@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import { SUPPORT_EMAIL, supportEmailLink } from "@/lib/support";
 import { observeAcquisition } from "@/lib/acquisition";
 
@@ -267,9 +269,9 @@ export function FaqSection({ questions }: { questions: readonly (readonly [strin
       </div>
       <div className={`${styles.faqList} ${styles.faqFallback}`} hidden={enhanced}>
         {questions.map(([question, answer], index) => (
-          <details key={question} open={index === 0}>
-            <summary>{question}<span><span /><span /></span></summary><p>{answer}</p>
-          </details>
+          <GlassDisclosure key={question} open={index === 0} className="" title={question}>
+            <p>{answer}</p>
+          </GlassDisclosure>
         ))}
       </div>
     </section>

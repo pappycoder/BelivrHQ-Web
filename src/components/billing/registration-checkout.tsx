@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 
 import * as React from "react";
 import { ProgressiveSection } from "@/components/shared/progressive-section";
@@ -427,10 +429,8 @@ export function RegistrationCheckout(props: Props) {
               </div>
             )}
           </div>
-          <details className="text-sm leading-relaxed text-muted-foreground">
-            <summary className="cursor-pointer">
-              Payment and refund terms
-            </summary>
+          <GlassDisclosure  className="" title="Payment and refund terms">
+
             <p className="pt-2">
               Before paying, review the exact amount, currency and period. The
               Terms of Service include cancellation and refund rules, a customer
@@ -438,7 +438,7 @@ export function RegistrationCheckout(props: Props) {
               Automatic renewal can be cancelled from Settings → Billing. Your
               current access continues until its paid or free period ends.
             </p>
-          </details>
+          </GlassDisclosure>
         </ProgressiveSection>
       </div>
     </AuthFormWrapper>

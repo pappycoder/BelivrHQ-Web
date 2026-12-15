@@ -260,3 +260,38 @@ test("shared dropdown arrows have more space from the field edge", async ({
   await page.getByRole("option", { name: "Text Area", exact: true }).click();
   await expect(trigger).toContainText("Text Area");
 });
+
+for (const width of [320,1440]) for (const theme of ['light','dark']) {
+  test(`Glass row form disclosures preserve preview and error expansion at ${width}px ${theme}`,async({page,context},info)=>{
+    const writes=await fixture(context,true);
+    await context.addInitScript(theme=>{
+      const stored = Storage.prototype.getItem;
+      Storage.prototype.getItem = function(key) { return key.startsWith('belivrhq:tour:') ? 'seen' : stored.call(this,key); };
+      localStorage.setItem('theme',theme);
+      localStorage.setItem('belivrhq-cookie-preferences',JSON.stringify({version:1,savedAt:Date.now(),support:false,diagnostics:false}));
+    },theme);
+    await page.setViewportSize({width,height:1000});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/library/forms/form-a/edit');
+    await expect(page.getByLabel('Title',{exact:true})).toHaveValue('Volunteer application');
+    const preview=page.locator('details.glass-disclosure').filter({hasText:'Preview as a respondent'});
+    await preview.locator('summary').focus();await preview.locator('summary').press('Enter');
+    await expect(preview.getByRole('region',{name:'Form preview',exact:true})).toBeVisible();
+    await preview.locator('summary').press('Space');
+    await expect(preview.getByRole('region',{name:'Form preview',exact:true})).not.toBeVisible();
+    await page.getByRole('navigation',{name:'Form sections',exact:true}).getByRole('button',{name:'Questions',exact:true}).click();
+    const field=page.getByRole('region',{name:'Question 1',exact:true});
+    const advanced=field.locator('details.glass-disclosure');
+    await advanced.locator('summary').click();
+    await field.getByLabel('Field Key',{exact:true}).fill('');
+    await advanced.locator('summary').click();
+    await expect(advanced).not.toHaveAttribute('open','');
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await expect(advanced).toHaveAttribute('open','');
+    await expect(field.getByLabel('Field Key',{exact:true})).toBeVisible();
+    expect(writes).toEqual([]);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await field.scrollIntoViewIfNeeded();
+    await page.screenshot({path:info.outputPath('glass-form-error.png')});
+  });
+}

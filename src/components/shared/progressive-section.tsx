@@ -39,7 +39,7 @@ export function ProgressiveSection({
     wasOpen.current = open;
   }, [open, reducedMotion]);
   return (
-    <section className="paper-card min-w-0 overflow-hidden rounded-2xl border border-line">
+    <section className="glass-disclosure min-w-0">
       <h2>
         <button
           ref={trigger}
@@ -49,7 +49,7 @@ export function ProgressiveSection({
           aria-controls={id}
           disabled={disabled}
           onClick={onOpen}
-          className="flex w-full items-center gap-3 px-4 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-50 sm:px-5"
+          className="glass-disclosure-trigger"
         >
           <span
             aria-hidden="true"
@@ -73,8 +73,7 @@ export function ProgressiveSection({
           <ChevronDown
             aria-hidden="true"
             className={cn(
-              "size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none",
-              open && "rotate-180",
+              "glass-disclosure-chevron",
             )}
           />
         </button>
@@ -90,7 +89,7 @@ export function ProgressiveSection({
             transition={{ duration: reducedMotion ? 0 : 0.22 }}
             className="overflow-hidden"
           >
-            <div className="space-y-4 border-t border-line p-4 sm:p-5">
+            <div className="glass-disclosure-body space-y-4">
               {children}
             </div>
           </motion.div>

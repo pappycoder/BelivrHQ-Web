@@ -23,12 +23,12 @@ describe("direct storage uploads", () => {
         url: "/api/backend/media/files/asset",
       });
     const video = file();
-    await directMediaUpload(video, "sermons", "branch-a");
+    await directMediaUpload(video, "uploads", "branch-a");
     expect(api.post).toHaveBeenNthCalledWith(1, "/media/upload/prepare", {
       filename: video.name,
       contentType: video.type,
       size: video.size,
-      folder: "sermons",
+      folder: "uploads",
       branchId: "branch-a",
     });
     expect(fetch).toHaveBeenCalledWith(
@@ -54,8 +54,8 @@ describe("direct storage uploads", () => {
       .mockRejectedValueOnce(new Error("503"))
       .mockResolvedValueOnce({ assetId: "saved" });
     const video = file();
-    await expect(directMediaUpload(video, "sermons")).rejects.toThrow("503");
-    await directMediaUpload(video, "sermons");
+    await expect(directMediaUpload(video, "uploads")).rejects.toThrow("503");
+    await directMediaUpload(video, "uploads");
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(api.post).toHaveBeenLastCalledWith("/media/upload/complete", {
       ticket: "ticket",
@@ -70,7 +70,7 @@ describe("direct storage uploads", () => {
       uploadUrl: "https://storage.example/upload",
       ticket: "ticket",
     });
-    await expect(directMediaUpload(file(), "sermons")).rejects.toThrow(
+    await expect(directMediaUpload(file(), "uploads")).rejects.toThrow(
       "Storage upload failed (503)",
     );
     expect(api.post).toHaveBeenCalledTimes(1);
@@ -79,7 +79,7 @@ describe("direct storage uploads", () => {
     await expect(
       directMediaUpload(
         { ...file(), size: 51 * 1024 * 1024 } as File,
-        "sermons",
+        "uploads",
       ),
     ).rejects.toThrow("50 MB");
     expect(api.post).not.toHaveBeenCalled();
@@ -101,10 +101,10 @@ it("requests a new grant after completion authorization expires", async () => {
     })
     .mockResolvedValueOnce({ assetId: "saved" });
   const video = file();
-  await expect(directMediaUpload(video, "sermons")).rejects.toMatchObject({
+  await expect(directMediaUpload(video, "uploads")).rejects.toMatchObject({
     statusCode: 403,
   });
-  await directMediaUpload(video, "sermons");
+  await directMediaUpload(video, "uploads");
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(api.post).toHaveBeenLastCalledWith("/media/upload/complete", {
     ticket: "new",

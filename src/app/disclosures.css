@@ -1,0 +1,57 @@
+/* One glass material and row geometry for native and controlled disclosures. */
+:root .glass-disclosure {
+  min-width: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  background: var(--glass-sheen), var(--glass-panel);
+  box-shadow: var(--glass-shadow);
+  color: var(--foreground);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+:root :is(.paper-card, [data-paper-form], [data-register-page], .glass-disclosure) .glass-disclosure { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.glass-disclosure-trigger {
+  display: flex; align-items: center; gap: 12px;
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 52px;
+  padding: 16px; border: 0; border-radius: 15px;
+  background: transparent; color: inherit; text-align: left;
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+  list-style: none; cursor: pointer;
+}
+.glass-disclosure-trigger::-webkit-details-marker { display: none; }
+.glass-disclosure-trigger::marker { content: ""; }
+.glass-disclosure-trigger:hover:not(:disabled) { background-color: var(--glass-inner); }
+.glass-disclosure-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: -3px; }
+.glass-disclosure-trigger:disabled { cursor: default; opacity: .5; }
+.glass-disclosure-label { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.glass-disclosure-chevron { flex-shrink: 0; width: 16px; height: 16px; margin-left: auto; color: var(--muted-foreground); transition: transform .2s ease; }
+details[open] > .glass-disclosure-trigger .glass-disclosure-chevron,
+.glass-disclosure-trigger[aria-expanded="true"] .glass-disclosure-chevron { transform: rotate(180deg); }
+.glass-disclosure-body { min-width: 0; padding: 16px; border-top: 1px solid var(--glass-rule); overflow-wrap: anywhere; }
+.glass-disclosure-body-flush { padding: 0; }
+details[open] > .glass-disclosure-body { animation: glass-disclosure-reveal .18s ease-out; }
+@keyframes glass-disclosure-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+/* Report previews own a separate page palette, including in the dark workspace. */
+[data-report-page-preview] .glass-disclosure { color: var(--report-ink); background: var(--report-paper); border-color: var(--report-line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-report-page-preview] .glass-disclosure-chevron { color: var(--report-soft); }
+[data-report-page-preview] .glass-disclosure-body { border-color: var(--report-line); }
+/* Keep register summaries' existing responsive visibility and metric ordering. */
+@media (max-width: 639px) {
+  [data-paper-root] .compact-list-summary.glass-disclosure { padding-right: 0; }
+  [data-paper-root] .compact-list-summary .summary-expand.glass-disclosure-trigger {
+    position: static; inset: auto; grid-column: 1 / -1; width: 100%; min-width: 0;
+    min-height: 48px; flex-direction: row; justify-content: space-between;
+    gap: 12px; padding: 12px 16px; border: 0; border-top: 1px solid var(--glass-rule);
+    border-radius: 0 0 15px 15px; background: var(--glass-inner); font-size: 14px;
+  }
+}
+.glass-disclosure-field-trigger { padding: 8px; }
+.glass-disclosure-plan-trigger { width: auto; }
+@media (max-width: 639px) { .glass-disclosure-plan-trigger { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .glass-disclosure-chevron { transition: none; }
+  details[open] > .glass-disclosure-body { animation: none; }
+}
+@media print {
+  :root .glass-disclosure { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
