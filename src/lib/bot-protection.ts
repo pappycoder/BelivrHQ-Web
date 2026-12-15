@@ -39,7 +39,7 @@ export function subscribeBotForms(listener: () => void) {
 export function requiresBotProtection(method: string, path: string): boolean {
   return (
     (method === "POST" &&
-      /^\/auth\/(login(?:\/2fa)?|email\/(?:verify|resend)|register|forgot-password|accept-invitation)$/.test(
+      /^\/auth\/(login(?:\/2fa)?|register|forgot-password|accept-invitation)$/.test(
         path,
       )) ||
     (method === "PATCH" && path === "/auth/reset-password") ||

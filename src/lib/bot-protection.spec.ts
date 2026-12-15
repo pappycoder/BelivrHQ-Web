@@ -2,6 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import { registerBotForm, withBotProtection } from "./bot-protection";
 
 describe("protected submission transport", () => {
+  it("resends confirmation links without a CAPTCHA controller or proof", async () => {
+    const send = vi.fn().mockResolvedValue("sent");
+    const body = { challengeToken: "password-issued-capability" };
+    await expect(
+      withBotProtection("POST", "/auth/email/resend", body, undefined, send),
+    ).resolves.toBe("sent");
+    expect(send).toHaveBeenCalledWith(body);
+  });
+
   it("attaches proofs, prevents concurrent submits, and resets after failed business requests", async () => {
     let finish!: (value: { altcha: string; website: string }) => void;
     const acquire = vi.fn(

@@ -108,7 +108,7 @@ test("registration preserves edits and opens public billing without signing in w
     return r.fulfill({
       json: {
         success: true,
-        data: { userId: "u", churchId: "c", email: "grace@example.org" },
+        data: { userId: "u", churchId: "c", email: "grace@example.org", requiresEmailConfirmation: true },
       },
     });
   });
@@ -144,6 +144,7 @@ test("registration preserves edits and opens public billing without signing in w
     .getByRole("button", { name: "Continue to card verification", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
+  await expect(page.getByText("Confirmation email sent", { exact: true })).toBeVisible();
   expect(loginCalls).toBe(0);
   expect(payload).toMatchObject({
     termsAccepted: true,

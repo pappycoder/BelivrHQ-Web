@@ -261,6 +261,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       if (res.requiresEmailVerification) {
         setPendingLoginChallenge(res);
+        if (res.verificationEmailSent)
+          toast.success("Confirmation email sent", {
+            id: "confirmation-email-sent",
+            description: "Open the link in your inbox to verify your email.",
+          });
         const destination = new URLSearchParams(window.location.search).get(
           "returnTo",
         );
@@ -310,6 +315,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await api.post<RegisterResponse>("/auth/register", input, {
         skipAuth: true,
       });
+      if (res.requiresEmailConfirmation)
+        toast.success("Confirmation email sent", {
+          id: "confirmation-email-sent",
+          description:
+            "Check your inbox and open the link to verify your email.",
+        });
       sessionGeneration.current++;
       advanceSessionGeneration();
       clearRefreshTimer();
