@@ -13,7 +13,12 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SermonForm } from "@/components/sermons/sermon-form";
 import { usePermissions } from "@/hooks/use-permissions";
-import { useSermon, useUpdateSermon, type UpdateSermonInput, type Sermon } from "@/hooks/use-sermons";
+import {
+  useSermon,
+  useUpdateSermon,
+  type UpdateSermonInput,
+  type Sermon,
+} from "@/hooks/use-sermons";
 
 export default function EditSermonPage({
   params,
@@ -32,7 +37,16 @@ export default function EditSermonPage({
       <EmptyState
         title="Editing sermons needs the update grant"
         description="Your role can listen but not amend the archive."
-        action={<Button asChild variant="outline" size="sm" className="rounded-full border-line text-sm"><Link href="/library/sermons">Back to the archive</Link></Button>}
+        action={
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="rounded-full border-line text-sm"
+          >
+            <Link href="/library/sermons">Back to the archive</Link>
+          </Button>
+        }
       />
     );
   }
@@ -47,21 +61,35 @@ export default function EditSermonPage({
   }
 
   if (sermon.isError && !isMissingRecordError(sermon.error)) {
-    return <RecordQueryError title="Edit sermon" error={sermon.error} backHref="/library/sermons" backLabel="Back to the archive" />;
+    return (
+      <RecordQueryError
+        title="Edit sermon"
+        error={sermon.error}
+        backHref="/library/sermons"
+        backLabel="Back to the archive"
+      />
+    );
   }
 
   if (sermon.isError || !sermon.data) {
     return (
       <EmptyState
-        title="We couldn&apos;t open this sermon"
+        title="We couldn't open this sermon"
         description="It may have been deleted, or the link is old."
-        action={<Button asChild variant="outline" size="sm" className="rounded-full border-line text-sm"><Link href="/library/sermons">Back to the archive</Link></Button>}
+        action={
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="rounded-full border-line text-sm"
+          >
+            <Link href="/library/sermons">Back to the archive</Link>
+          </Button>
+        }
       />
     );
   }
 
-  // Mirrors the legacy editor exactly: details and each recording save
-  // independently through the same update mutation.
   const handleSubmit = async (input: UpdateSermonInput): Promise<Sermon> => {
     try {
       const saved = await update.mutateAsync(input);
@@ -74,21 +102,37 @@ export default function EditSermonPage({
 
   return (
     <div className="space-y-6">
-
-      <SermonForm heading={<PageHeader
-        eyebrow={
-          <Link href={`/library/sermons/${sermonId}`} className="flex items-center gap-1.5 hover:text-ink">
-            <ArrowLeft className="size-3" /> Library · Sermons
-          </Link>
+      <SermonForm
+        heading={
+          <PageHeader
+            eyebrow={
+              <Link
+                href={`/library/sermons/${sermonId}`}
+                className="flex items-center gap-1.5 hover:text-ink"
+              >
+                <ArrowLeft className="size-3" /> Library · Sermons
+              </Link>
+            }
+            title="Amend the record."
+            description="Update the message details and recording links together."
+            actions={
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-9 rounded-full border-line bg-card text-sm"
+              >
+                <Link href={`/library/sermons/${sermonId}`}>
+                  Back to the message
+                </Link>
+              </Button>
+            }
+          />
         }
-        title="Amend the record."
-        description="Details, audio and video each save on their own. A failed upload never loses the sermon."
-        actions={
-          <Button asChild variant="outline" size="sm" className="h-9 rounded-full border-line bg-card text-sm">
-            <Link href={`/library/sermons/${sermonId}`}>Back to the message</Link>
-          </Button>
-        }
-      />} withPreview sermon={sermon.data} onSubmit={handleSubmit} onSaveRecording={handleSubmit} />
+        withPreview
+        sermon={sermon.data}
+        onSubmit={handleSubmit}
+      />
     </div>
   );
 }

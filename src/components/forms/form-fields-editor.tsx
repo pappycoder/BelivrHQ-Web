@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 
 import { cn } from "@/lib/utils";
 import { useId, useState } from "react";
@@ -94,7 +96,7 @@ export function FormFieldsEditor({
           <section
             key={index}
             className={cn(
-              "overflow-hidden rounded-2xl border transition-colors",
+              "glass-disclosure",
               expanded
                 ? "border-brand/40 bg-brand-soft/15"
                 : "border-line bg-card",
@@ -107,7 +109,7 @@ export function FormFieldsEditor({
               <button type="button" draggable={!disabled} disabled={disabled} aria-label={`Drag question ${index + 1}`} onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", String(index)); setDragIndex(index); }} onDragEnd={() => setDragIndex(null)} className="cursor-grab rounded-lg p-1 text-ink-faint active:cursor-grabbing"><GripVertical className="size-4" /></button>
               <button
                 type="button"
-                className="flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                className="glass-disclosure-trigger glass-disclosure-field-trigger min-w-0 flex-1"
                 aria-expanded={expanded}
                 aria-controls={`${prefix}-editor`}
                 onClick={() => setActive(active === index ? -1 : index)}
@@ -118,7 +120,7 @@ export function FormFieldsEditor({
                 <span className="min-w-0 flex-1 break-words font-medium">
                   {field.label || "New question"}
                 </span>
-                <ChevronDown className="size-4 shrink-0" />
+                <ChevronDown className="glass-disclosure-chevron" aria-hidden="true" />
               </button>
               <span className="rounded-full bg-background px-2.5 py-1 text-sm text-ink-soft">
                 {FIELD_TYPE_LABELS[field.type]}
@@ -164,7 +166,7 @@ export function FormFieldsEditor({
             {expanded && (
               <div
                 id={`${prefix}-editor`}
-                className="space-y-4 border-t border-line bg-card p-4"
+                className="glass-disclosure-body space-y-4"
               >
                 <div className="space-y-2">
                   <Label required htmlFor={`${prefix}-label`}>Question label</Label>
@@ -241,15 +243,10 @@ export function FormFieldsEditor({
                     />
                   </div>
                 )}
-                <details
-                  open={
+                <GlassDisclosure open={
                     showErrors && (!field.key || duplicate) ? true : undefined
-                  }
-                  className="text-sm"
-                >
-                  <summary className="cursor-pointer font-medium">
-                    Advanced: answer identifier
-                  </summary>
+                  } className="" title="Advanced: answer identifier">
+
                   <div className="mt-3 space-y-2">
                     <Label required htmlFor={`${prefix}-key`}>Field Key</Label>
                     <Input
@@ -265,7 +262,7 @@ export function FormFieldsEditor({
                       unchanged when editing a live form.
                     </p>
                   </div>
-                </details>
+                </GlassDisclosure>
                 {showErrors && message && (
                   <p role="alert" className="text-sm text-destructive">
                     {message}

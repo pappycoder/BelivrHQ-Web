@@ -26,4 +26,8 @@ describe("media upload permission contract", () => {
     expect(mediaUploadPermissions("form-attachments")).toContain("forms:list:read");
     expect(mediaUploadPermissions("assets")).not.toContain("assets:list:read");
   });
+  it("offers no new sermon upload grants",()=>{
+    for(const folder of ["sermons","Sermons","sermon-audio","sermon-video"]) expect(mediaUploadPermissions(folder)).toEqual([]);
+  });
+
 });

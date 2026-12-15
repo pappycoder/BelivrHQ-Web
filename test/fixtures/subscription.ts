@@ -85,8 +85,9 @@ export async function subscriptionFixture(
             lastName: "Admin",
             permissions: ["billing:read", "billing:update"],
           };
-        else if (path.endsWith("/billing/subscription"))
+        else if (path.endsWith("/billing/subscription") || path.endsWith("/billing/registration/subscription"))
           data = {
+            registrationChurchId: authenticated ? undefined : "registration-fixture",
             catalog: basePlans,
             gatewayCurrencies: {
               flutterwave: usdEnabled ? ["NGN", "USD"] : ["NGN"],
@@ -119,7 +120,7 @@ export async function subscriptionFixture(
               },
             ],
           };
-        else if (path.endsWith("/billing/quote")) {
+        else if (path.endsWith("/billing/quote") || path.endsWith("/billing/registration/quote")) {
           if (failQuote && ++quoteAttempts === 1)
             return Response.json(
               {

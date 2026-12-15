@@ -42,3 +42,7 @@ Build-time installation explicitly includes devDependencies even under productio
 Vercel CLI 65.9.0 forwards an explicit `--token` flag to curl even when placed before the passthrough delimiter. All release CLI calls now use the VERCEL_TOKEN child environment instead; credentials never appear in argv. Readiness uses a 20-second HTTP deadline, a 64 KiB response limit and at most three attempts. It requires HTTP 200 and the existing full health/origin/dependency contract, and reports only safe HTTP status, CLI exit or response-contract categories. Raw response bodies, CLI stderr and credentials remain suppressed.
 
 Verified the exact environment-auth command with CI-style variables against both current staging candidates: HTTP 200 and healthy responses. An explicit-token control probe reproduced curl exit 2 before any health request.
+
+## Linux WebKit browser compatibility
+
+Playwright is pinned exactly to 1.63.0 while Linux WebKit r2370 (bundled with 1.64.x) can stop rendering glass `backdrop-filter` layers on CI runners. See the [upstream regression](https://github.com/microsoft/playwright/issues/43426); newer browser rolls were initially only partially fixed for overlapping blur. Keep the production glass design, normal pointer actionability checks, both browser projects and the full launch suite. Revalidate those checks before changing the pin. Install browsers with the locked CLI (`npm ci`, then `npx playwright install --with-deps chromium webkit`) so runner and binaries match.

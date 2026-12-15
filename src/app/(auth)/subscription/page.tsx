@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import { ProgressiveSection } from "@/components/shared/progressive-section";
 import { ErrorState } from "@/components/shared/error-state";
 import { getToastErrorMessage, toast } from "@/lib/toast";
@@ -51,6 +53,7 @@ import {
   ArrowLeft,
   Building2,
   Check,
+  ChevronDown,
   CreditCard,
   ReceiptText,
   RefreshCcw,
@@ -739,7 +742,7 @@ export default function SubscriptionPage() {
                     </p>
                   </div>
                   <Button
-                    className="h-9 gap-2 rounded-full text-xs"
+                    className="glass-disclosure glass-disclosure-trigger glass-disclosure-plan-trigger"
                     ref={manageTrigger}
                     aria-controls="plan-comparison"
                     aria-expanded={manage || !data.active || !!pending}
@@ -749,7 +752,8 @@ export default function SubscriptionPage() {
                     }}
                   >
                     <SlidersHorizontal className="size-3.5" />
-                    {data.active ? "Manage plan" : "Choose a plan and renew"}
+                    <span>{data.active ? "Manage plan" : "Choose a plan and renew"}</span>
+                    <ChevronDown className="glass-disclosure-chevron" aria-hidden="true" />
                   </Button>
                 </div>
                 {data.subscription?.scheduled_plan && (
@@ -953,10 +957,8 @@ export default function SubscriptionPage() {
                             : item.capacity}
                         </p>
                         {item.features.length > 0 && (
-                          <details className="mt-3 text-xs text-ink-soft">
-                            <summary className="cursor-pointer text-brand">
-                              Plan details
-                            </summary>
+                          <GlassDisclosure  className="mt-3" title="Plan details">
+
                             <ul className="mt-2 space-y-2">
                               {item.features.map((feature) => (
                                 <li
@@ -968,7 +970,7 @@ export default function SubscriptionPage() {
                                 </li>
                               ))}
                             </ul>
-                          </details>
+                          </GlassDisclosure>
                         )}
                         <div className="mt-auto pt-5">
                           {item.id === "enterprise" ? (
@@ -1338,11 +1340,7 @@ export default function SubscriptionPage() {
               </ProgressiveSection>
             </section>
           )}
-          <details
-            aria-label="Subscription payment history"
-            className="paper-card overflow-hidden rounded-2xl"
-          >
-            <summary className="flex cursor-pointer list-none items-center gap-3 border-b border-line px-5 py-4">
+          <GlassDisclosure aria-label="Subscription payment history" className="" title={<>
               <ReceiptText className="size-5 text-brand" />
               <div>
                 <h2 className="font-display text-lg font-semibold">
@@ -1352,7 +1350,8 @@ export default function SubscriptionPage() {
                   Previous subscription payments.
                 </p>
               </div>
-            </summary>
+             </>} contentClassName="glass-disclosure-body-flush">
+
             {!payments.length ? (
               <EmptyState
                 icon={<ReceiptText />}
@@ -1443,7 +1442,7 @@ export default function SubscriptionPage() {
                 />
               </>
             )}
-          </details>
+          </GlassDisclosure>
           {data.active && (!trackedReference || outcome === "applied") && (
             <Link
               href="/home"

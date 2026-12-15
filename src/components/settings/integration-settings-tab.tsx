@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 import { confirmDiscardChanges } from "@/hooks/use-unsaved-changes";
 import { FormActions } from "@/components/shared/form-actions";
 import { PageForm } from "@/components/shared/page-form";
@@ -555,14 +557,14 @@ function ProviderAccounts({
                     ))}
                 </div>
                 {["termii", "twilio", "meta"].includes(account.provider) && (
-                  <details className="mt-3 text-sm text-ink-soft">
-                    <summary className="cursor-pointer">Callback setup</summary>
+                  <GlassDisclosure  className="mt-3" title="Callback setup">
+
                     <p className="mt-2 break-all rounded-lg bg-muted/40 p-3">
                       Messaging callback path:
                       <br />
                       <code>/api/v1/integrations/webhooks/{account.id}</code>
                     </p>
-                  </details>
+                  </GlassDisclosure>
                 )}
               </div>
             </div>

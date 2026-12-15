@@ -566,16 +566,16 @@ export const NAVIGATION_TOURS: Record<string, NavigationTourDefinition> = {
     page: "New sermon",
     introduction: "Prepare a sermon record with its details and media.",
     steps: [
-      step('[aria-label="Sermon sections"]', "Work through the sermon", "Complete Details first. Saving creates the sermon and opens its editor; Audio and Video then become available and each saves independently."),
+      step('[data-sermon-editor]', "Prepare the message", "Enter the sermon details and optional audio or video links in one form. Files are not uploaded."),
       fields("Complete the required details, including title and the relevant sermon information. Review speaker, series and dates for consistency."),
-      actions("Review the title, branch and sermon details before Save Details creates the record. Cancel leaves without creating a sermon. Recordings can be added afterwards.")
+      actions("Review the details and recording links, then choose Create sermon to save everything together. Cancel leaves without creating a sermon.")
     ],
   },
   "/library/sermons/[sermonId]/edit": {
     page: "Edit sermon",
     introduction: "Review and amend this sermon record.",
     steps: [
-      step('[aria-label="Sermon sections"]', "Work through the sermon", "Move through the available form sections to add message details and media."),
+      step('[data-sermon-editor]', "Update the message", "Edit details and recording links together. Clear a link to remove it from this sermon."),
       fields("Complete the required details, including title and the relevant sermon information. Review speaker, series and dates for consistency."),
       actions("Review the message details and media before saving. Cancel returns without publishing your draft changes.")
     ],

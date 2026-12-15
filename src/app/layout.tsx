@@ -5,6 +5,7 @@ import "./globals.css";
 import "./modern-ui.css";
 import "./form-system.css";
 import "./glass-system.css";
+import "./disclosures.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { QueryProvider } from "@/components/providers/query-provider";

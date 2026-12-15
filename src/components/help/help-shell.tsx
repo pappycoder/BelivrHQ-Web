@@ -1,4 +1,6 @@
 "use client";
+import { GlassDisclosure } from "@/components/shared/glass-disclosure";
+
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -67,12 +69,12 @@ export function HelpShell({ children }: { children: React.ReactNode }) {
         <TopicNavigation />
       </aside>
       <div className="min-w-0 space-y-6">
-        <details className="paper-card rounded-2xl p-4 lg:hidden">
-          <summary className="cursor-pointer font-display text-sm font-semibold">Browse help topics</summary>
+        <GlassDisclosure  className="lg:hidden" title="Browse help topics">
+
           <div className="mt-5">
             <TopicNavigation />
           </div>
-        </details>
+        </GlassDisclosure>
         {children}
       </div>
     </div>
