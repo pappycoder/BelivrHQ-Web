@@ -46,6 +46,7 @@ test("unverified login automatically sends a confirmation link and shows a notic
 }) => {
   await enter(page);
   await expect(page.locator("[data-auth-shell]")).toBeVisible();
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
   await expect(
     page.getByText("Confirmation email sent", { exact: true }),
   ).toBeVisible();
@@ -77,6 +78,7 @@ test("confirmation-link resend is scoped and waits for the cooldown", async ({
     const body = r.request().postDataJSON();
     expect(body.challengeToken).toBe(challengeToken);
     expect(body).not.toHaveProperty("email");
+    expect(body).not.toHaveProperty("altcha");
     expect(body).not.toHaveProperty("code");
     await r.fulfill({ json: { success: true, data: pending() } });
   });
@@ -86,7 +88,7 @@ test("confirmation-link resend is scoped and waits for the cooldown", async ({
   ).toBeDisabled();
   await page.clock.install();
   await page.clock.fastForward(61000);
-  await verifyBotForm(page);
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Resend confirmation link", exact: true })
     .click();
@@ -116,7 +118,7 @@ test("delivery failures use the shared error toast and keep the link instruction
   await enter(page);
   await page.clock.install();
   await page.clock.fastForward(61000);
-  await verifyBotForm(page);
+  await expect(page.locator("[data-bot-protection]")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Resend confirmation link", exact: true })
     .click();

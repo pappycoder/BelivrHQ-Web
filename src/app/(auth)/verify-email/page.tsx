@@ -3,9 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AuthFormWrapper } from "@/components/shared/auth-form-wrapper";
-import { BotProtection } from "@/components/shared/bot-protection";
 import { Button } from "@/components/ui/button";
-import { useBotProtectionReady } from "@/hooks/use-bot-protection";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api";
 import { toast } from "@/lib/toast";
@@ -19,7 +17,6 @@ export default function VerifyEmailPage() {
   const [resendAt, setResendAt] = React.useState(
     () => Date.now() + (challenge?.resendAfterSeconds ?? 60) * 1000,
   );
-  const ready = useBotProtectionReady("/auth/email/resend");
   React.useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
@@ -87,11 +84,10 @@ export default function VerifyEmailPage() {
                   ? "Confirmation email sent. Check your inbox and spam folder."
                   : "Check your inbox and spam folder. You can request another link shortly."}
           </p>
-          <BotProtection path="/auth/email/resend" />
           <Button
             type="submit"
             className="h-12 w-full rounded-xl"
-            disabled={busy || expired || remaining > 0 || !ready}
+            disabled={busy || expired || remaining > 0}
             loading={busy}
           >
             {remaining
