@@ -1,3 +1,6 @@
+// Playwright stays pinned to 1.63.0: Linux WebKit r2370 stalls on glass blur layers.
+// Keep normal pointer checks and styles; retest before lifting the pin.
+// https://github.com/microsoft/playwright/issues/43426
 import { defineConfig } from "@playwright/test";
 const suites = /(?:security-headers|read-only-access|offline-hidden|auth-onboarding|glass-disclosures|sermon-media|progressive-subscription|subscription-currency|marketing-landing|legal-pages|cookie-preferences|home-preloader|acquisition)\.e2e\.ts|public-readiness\.audit\.ts/;
 export default defineConfig({
