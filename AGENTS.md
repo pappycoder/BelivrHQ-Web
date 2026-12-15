@@ -1429,3 +1429,5 @@ All notable changes to this project are documented below. Update this section wi
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+- **2026-12-15 — WebKit launch checks.** Keep no-JavaScript FAQ coverage on the actual questions section with document readiness, native Enter/Space transitions, mounted-content checks and a hit-tested real mouse event. Avoid WebKit's stalled locator pointer RAF wait after this long no-JS navigation. Help waits for DOMContentLoaded plus its rendered heading. Accessibility audits settle fonts and await intro removal/inert release before testing interactive content. Keep all browser projects, cases, accessibility rules and global timeouts intact; use synthetic local fixtures.

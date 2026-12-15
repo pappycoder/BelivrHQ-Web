@@ -130,7 +130,10 @@ test("reduced motion bypasses the intro without downloading video", async ({
   await expect(
     page.locator("main").getByRole("link", { name: "Start for free", exact: true }),
   ).toBeVisible();
-  await page.goto("/help");
+  await page.goto("/help", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "How can we help?", exact: true }),
+  ).toBeVisible();
   await expect(page.locator("[data-home-preloader]")).toHaveCount(0);
 });
 

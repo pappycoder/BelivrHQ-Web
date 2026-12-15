@@ -69,12 +69,33 @@ test('native help and FAQ disclosures remain usable without JavaScript',async({b
   const page=await context.newPage();
   await page.goto('/privacy-policy');
   await toggleWithKeyboard(page.locator('details.glass-disclosure').filter({hasText:'On this page'}));
-  await page.goto('/#faq');
-  const faq=page.locator('details.glass-disclosure').first();
+  // Navigate first, then focus the actual FAQ control. The old #faq fragment
+  // does not name a section on the landing page.
+  await page.goto('/', {waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await expect(page.locator('[data-home-preloader]')).toBeHidden();
+  const faq=page.locator('#questions details.glass-disclosure').first();
+  const summary=faq.locator('summary');
+  const body=faq.locator('.glass-disclosure-body');
   await expect(faq).toBeVisible();
-  await faq.locator('summary').click();
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  // Exercise the native no-JS keyboard contract on both documents.
+  await summary.press('Enter');
   await expect(faq).not.toHaveAttribute('open','');
-  await faq.locator('summary').press('Enter');
-  await expect(faq.locator('.glass-disclosure-body')).toBeVisible();
+  await expect(body).not.toBeVisible();
+  await summary.press('Space');
+  await expect(faq).toHaveAttribute('open','');
+  await expect(body).toBeVisible();
+  // Retain real pointer coverage without WebKit's stalled no-JS RAF wait.
+  // Hit-test the visible, focused native summary before sending mouse input.
+  const box=await summary.boundingBox();
+  expect(box).not.toBeNull();
+  const point={x:box!.x+box!.width/2,y:box!.y+box!.height/2};
+  expect(await summary.evaluate((el,point)=>el.contains(document.elementFromPoint(point.x,point.y)),point)).toBe(true);
+  await page.mouse.click(point.x,point.y);
+  await expect(faq).not.toHaveAttribute('open','');
+  await expect(body).not.toBeVisible();
+  await expect(body).toHaveCount(1);
   await context.close();
 });
