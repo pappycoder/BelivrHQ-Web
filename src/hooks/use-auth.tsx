@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { isPublicContentPath, isStaticPublicPage } from "@/lib/public-content-path";
+import {
+  isPublicContentPath,
+  isStaticPublicPage,
+} from "@/lib/public-content-path";
 import { usePathname, useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
@@ -35,6 +38,8 @@ interface AuthContextValue {
     code: string;
     challengeToken?: string;
   }) => Promise<LoginResponse>;
+  pendingLoginChallenge: LoginResponse | null;
+  setPendingLoginChallenge: (response: LoginResponse | null) => void;
   completeLogin: (response: LoginResponse) => Promise<void>;
   register: (input: RegisterInput) => Promise<RegisterResponse>;
   logout: () => Promise<void>;
@@ -43,6 +48,8 @@ interface AuthContextValue {
 const AuthContext = React.createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [pendingLoginChallenge, setPendingLoginChallenge] =
+    React.useState<LoginResponse | null>(null);
   const [user, setUser] = React.useState<AuthUser | null>(null);
   const [token, setTokenState] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
@@ -80,6 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       setIsLoading(false);
       setRestoredForAccount(true);
+      setPendingLoginChallenge(null);
       setTokenState(null);
       setUser(null);
       queryClient.clear();
@@ -106,7 +114,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Public static pages need no session function call. Account/workspace entry
   // still restores through the verified backend, including cookie refresh.
   React.useEffect(() => {
-    if (deferRestore) { setRestoredForAccount(false); setIsLoading(false); return; }
+    if (deferRestore) {
+      setRestoredForAccount(false);
+      setIsLoading(false);
+      return;
+    }
     let active = true;
     const generation = sessionGeneration.current;
     async function restore() {
@@ -125,6 +137,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               "/",
               "/login",
               "/register",
+              "/verify-email",
               "/forgot-password",
               "/reset-password",
               "/subscription",
@@ -153,6 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 "/",
                 "/login",
                 "/register",
+                "/verify-email",
                 "/forgot-password",
                 "/reset-password",
                 "/subscription",
@@ -199,6 +213,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const finalizeLogin = React.useCallback(
     async (res: LoginResponse) => {
       if (!res.sessionEstablished) return;
+      setPendingLoginChallenge(null);
       sessionGeneration.current++;
       advanceSessionGeneration();
       loggingOutRef.current = false;
@@ -244,6 +259,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await api.post<LoginResponse>("/auth/login", input, {
         skipAuth: true,
       });
+      if (res.requiresEmailVerification) {
+        setPendingLoginChallenge(res);
+        const destination = new URLSearchParams(window.location.search).get(
+          "returnTo",
+        );
+        router.push(
+          destination
+            ? `/verify-email?returnTo=${encodeURIComponent(destination)}`
+            : "/verify-email",
+        );
+        return res;
+      }
       if (res.requiresTwoFactor) {
         // Keep the password session withheld until authenticator verification.
         return res;
@@ -251,7 +278,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await finalizeLogin(res);
       return res;
     },
-    [finalizeLogin],
+    [finalizeLogin, router],
   );
 
   const verifyTwoFactor = React.useCallback(
@@ -316,6 +343,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading: !deferRestore && (isLoading || !restoredForAccount),
         login,
         verifyTwoFactor,
+        pendingLoginChallenge,
+        setPendingLoginChallenge,
         completeLogin: finalizeLogin,
         register,
         logout,
