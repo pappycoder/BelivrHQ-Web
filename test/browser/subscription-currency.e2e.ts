@@ -262,62 +262,91 @@ test("a saved currency disabled for the merchant returns to USD base display", a
     "USD",
     "NGN",
   ]);
-  const essentials = page
-    .getByRole("article")
-    .filter({
-      has: page.getByRole("heading", { name: "Essentials", exact: true }),
-    });
+  const essentials = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "Essentials", exact: true }),
+  });
   await expect(essentials.getByText("$5", { exact: true })).toBeVisible();
   await expect(
     essentials.getByText("1 month free trial", { exact: true }),
   ).toBeVisible();
 });
 
-test("USD and NGN stay available in select plan and review during a catalog outage", async ({
-  page,
-  context,
-}) => {
-  await fixture(context, false, false, true, false, true);
-  await mockBotChallenges(context);
-  await page.goto("/register");
-  await page
-    .getByLabel("Church Name", { exact: true })
-    .fill("Grace Preview Church");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByLabel("First Name", { exact: true }).fill("Grace");
-  await page.getByLabel("Last Name", { exact: true }).fill("Admin");
-  await page
-    .getByLabel("Email Address", { exact: true })
-    .fill("grace@example.test");
-  await page
-    .getByLabel("Password", { exact: true })
-    .fill("StrongPassword!2026");
-  await page
-    .getByLabel("Confirm Password", { exact: true })
-    .fill("StrongPassword!2026");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expectSubscriptionOptions(page, "Subscription currency", [
-    "USD",
-    "NGN",
-  ]);
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Review your details", exact: true }),
-  ).toBeVisible();
-  await expectSubscriptionOptions(page, "Subscription currency", [
-    "USD",
-    "NGN",
-  ]);
-  await selectSubscriptionOption(page, "Subscription currency", "NGN");
-  await expect(
-    page.getByText("Conversion unavailable. Try again or select USD."),
-  ).toBeVisible();
-  await verifyBotForm(page);
-  const next = page.getByRole("button", {
-    name: "Continue to card verification",
-    exact: true,
+for (const holdExit of [false, true])
+  test(`USD and NGN stay available in select plan and review during a catalog outage${holdExit ? " while the previous step exits" : ""}`, async ({
+    page,
+    context,
+  }) => {
+    await fixture(context, false, false, true, false, true);
+    await mockBotChallenges(context);
+    await page.goto("/register");
+    await page
+      .getByLabel("Church Name", { exact: true })
+      .fill("Grace Preview Church");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByLabel("First Name", { exact: true }).fill("Grace");
+    await page.getByLabel("Last Name", { exact: true }).fill("Admin");
+    await page
+      .getByLabel("Email Address", { exact: true })
+      .fill("grace@example.test");
+    await page
+      .getByLabel("Password", { exact: true })
+      .fill("StrongPassword!2026");
+    await page
+      .getByLabel("Confirm Password", { exact: true })
+      .fill("StrongPassword!2026");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expectSubscriptionOptions(page, "Subscription currency", [
+      "USD",
+      "NGN",
+    ]);
+    if (holdExit) {
+      // Freeze the exit after submitting, so the old panel cannot disappear before
+      // we verify it has stopped exposing controls. Real clicks remain covered below.
+      await page.clock.install();
+      await page.clock.pauseAt(
+        new Date((await page.evaluate(() => Date.now())) + 1000),
+      );
+      await page
+        .getByRole("button", { name: "Continue", exact: true })
+        .press("Enter");
+      await expect(
+        page.getByRole("combobox", {
+          name: "Subscription currency",
+          exact: true,
+        }),
+      ).toHaveCount(0);
+      const outgoing = page.getByRole("group", {
+        name: "Select your plan",
+        exact: true,
+        includeHidden: true,
+      });
+      await expect(outgoing).toHaveAttribute("inert", "");
+      await expect(outgoing).toHaveAttribute("aria-hidden", "true");
+      await page.clock.resume();
+    } else {
+      await page.getByRole("button", { name: "Continue", exact: true }).click();
+    }
+
+    await expect(
+      page.getByRole("heading", { name: "Review your details", exact: true }),
+    ).toBeVisible();
+    await expectSubscriptionOptions(page, "Subscription currency", [
+      "USD",
+      "NGN",
+    ]);
+    // The held-animation case ends at the transition boundary. The original
+    // real-time case below covers conversion errors, verification and recovery.
+    if (holdExit) return;
+    await selectSubscriptionOption(page, "Subscription currency", "NGN");
+    await expect(
+      page.getByText("Conversion unavailable. Try again or select USD."),
+    ).toBeVisible();
+    await verifyBotForm(page);
+    const next = page.getByRole("button", {
+      name: "Continue to card verification",
+      exact: true,
+    });
+    await expect(next).toBeDisabled();
+    await selectSubscriptionOption(page, "Subscription currency", "USD");
+    await expect(next).toBeEnabled();
   });
-  await expect(next).toBeDisabled();
-  await selectSubscriptionOption(page, "Subscription currency", "USD");
-  await expect(next).toBeEnabled();
-});

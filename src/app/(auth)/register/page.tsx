@@ -21,7 +21,7 @@ import {
 } from "@/hooks/use-subscription-pricing";
 import * as React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -63,6 +63,40 @@ const subtitles = [
   "Confirm your details before card verification.",
 ];
 const plans = launchPlans.filter((p) => p.id !== "enterprise");
+/** Keep the animated exit visible without allowing stale controls to receive input. */
+function RegistrationStep({
+  children,
+  direction,
+  label,
+}: {
+  children: React.ReactNode;
+  direction: number;
+  label: string;
+}) {
+  const present = useIsPresent();
+  return (
+    <motion.div
+      role="group"
+      aria-label={label}
+      aria-hidden={present ? undefined : true}
+      inert={!present}
+      custom={direction}
+      variants={{
+        enter: (d: number) => ({ opacity: 0, x: d * 16 }),
+        visible: { opacity: 1, x: 0 },
+        exit: (d: number) => ({ opacity: 0, x: d * -12 }),
+      }}
+      initial="enter"
+      animate="visible"
+      exit="exit"
+      transition={{ duration: 0.2, ease: AUTH_EASE }}
+      className="space-y-4"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function RegisterPage() {
   const pricing = useSubscriptionPricing();
   const register = useRegister();
@@ -317,19 +351,10 @@ export default function RegisterPage() {
           </p>
         </div>
         <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.div
+          <RegistrationStep
             key={step}
-            custom={direction}
-            variants={{
-              enter: (d: number) => ({ opacity: 0, x: d * 16 }),
-              visible: { opacity: 1, x: 0 },
-              exit: (d: number) => ({ opacity: 0, x: d * -12 }),
-            }}
-            initial="enter"
-            animate="visible"
-            exit="exit"
-            transition={{ duration: 0.2, ease: AUTH_EASE }}
-            className="space-y-4"
+            direction={direction}
+            label={titles[step]}
           >
             {step === 0 && (
               <>
@@ -676,7 +701,7 @@ export default function RegisterPage() {
                 </div>
               </>
             )}
-          </motion.div>
+          </RegistrationStep>
         </AnimatePresence>
         {step === 3 && (
           <BotProtection path="/auth/register" followUpPath="/auth/login" />
