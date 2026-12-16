@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { fixture } from "../fixtures/billing-register";
 
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+});
+
 for (const width of [1440, 375, 320]) {
   test(`saved card and confirmed renewal switch at ${width}px`, async ({
     page,
@@ -77,9 +81,11 @@ for (const width of [1440, 375, 320]) {
     await expect(toggle).toBeChecked();
     expect(cancellations).toBe(0);
     await page.getByRole("button", { name: "Keep automatic renewal" }).click();
+    await expect(page.getByRole("dialog")).not.toBeVisible();
     await expect(toggle).toBeChecked();
     await toggle.click();
     await page.getByRole("button", { name: "Confirm cancellation" }).click();
+    await expect(page.getByRole("dialog")).not.toBeVisible();
     await expect(toggle).not.toBeChecked();
     expect(cancellations).toBe(1);
     await toggle.click();
