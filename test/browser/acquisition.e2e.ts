@@ -29,7 +29,9 @@ test("public support and Enterprise enquiries provide the email without sign-in"
   await page.getByRole("button", { name: "Explore Enterprise plan", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("link", { name: /Email support@belivrhq.com/ })).toHaveAttribute("href", /^mailto:support@belivrhq.com/);
   await page.goto("/register");
-  await expect(page.getByRole("link", { name: "support@belivrhq.com", exact: true })).toBeVisible();
+  const accountSupport = page.getByRole("link", { name: "Contact us support@belivrhq.com", exact: true });
+  await expect(accountSupport).toBeVisible();
+  await expect(accountSupport).toHaveAttribute("href", "mailto:support@belivrhq.com?subject=BelivrHQ%20account%20help");
   await page.getByLabel("How did you hear about BelivrHQ?", { exact: false }).selectOption("other");
   await expect(page.getByLabel("Tell us more (optional)", { exact: true })).toBeVisible();
 });
