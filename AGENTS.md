@@ -1,3 +1,5 @@
+- **2026-12-16 — Release dependency audit repair.** Patch existing semver 6.x/7.x consumers to publisher-fixed 6.3.2/7.8.6 or later within their major versions for GHSA-rfgr-cjwv-66j6. Preserve Serwist and all security/release gates; no vulnerability exceptions or deployment bypass.
+
 - **2026-12-16 — Authentication support visibility.** Replace the bare support email with an emphasized Contact us email link, mail icon and brief account-help prompt across the shared authentication wrapper. Preserve the account-help mail subject, keyboard focus and mobile wrapping.
 
 - **2026-12-16 — Workspace saved-card presentation.** Show the verified card brand, masked number and expiry on a responsive virtual card. Replace renewal buttons with a controlled accessible switch; cancellation still requires confirmation and a successful API response. Switching on opens confirmation before the existing secure authorization checkout. Keep concise paused-payment, trial and refund-review status, payment permissions and cancellation errors. No new card data or payment API changes.
