@@ -1,6 +1,7 @@
 "use client";
 import { LegalNavigation } from "@/components/legal/legal-navigation";
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { SUPPORT_EMAIL, supportEmailLink } from "@/lib/support";
 import { motion } from "motion/react";
 import { BrandLogo } from "@/components/shared/brand-logo";
@@ -47,14 +48,21 @@ export function AuthFormWrapper({
           {footer}
         </div>
       )}
-      <p className="text-center text-sm text-muted-foreground">
+      <div className="text-center">
+        <p className="mb-2 text-xs text-muted-foreground">
+          Need help with your account?
+        </p>
         <a
-          className="underline underline-offset-4"
+          className="inline-flex min-h-11 max-w-full items-center justify-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-left text-primary transition-colors hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           href={supportEmailLink("BelivrHQ account help")}
         >
-          {SUPPORT_EMAIL}
+          <Mail aria-hidden="true" className="size-5 shrink-0" />
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold">Contact us</span>
+            <span className="block break-all text-xs">{SUPPORT_EMAIL}</span>
+          </span>
         </a>
-      </p>
+      </div>
       <LegalNavigation className="justify-center pt-3 text-muted-foreground" />
     </motion.div>
   );

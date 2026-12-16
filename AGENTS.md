@@ -1,3 +1,7 @@
+- **2026-12-16 — Authentication support visibility.** Replace the bare support email with an emphasized Contact us email link, mail icon and brief account-help prompt across the shared authentication wrapper. Preserve the account-help mail subject, keyboard focus and mobile wrapping.
+
+- **2026-12-16 — Workspace saved-card presentation.** Show the verified card brand, masked number and expiry on a responsive virtual card. Replace renewal buttons with a controlled accessible switch; cancellation still requires confirmation and a successful API response. Switching on opens confirmation before the existing secure authorization checkout. Keep concise paused-payment, trial and refund-review status, payment permissions and cancellation errors. No new card data or payment API changes.
+
 - **2026-12-15 — No verification-page CAPTCHA.** Owner removes CAPTCHA from confirmation-link resend only. Keep login/registration CAPTCHA, password-issued account-bound resend capabilities, active-account checks, and fixed sixty-second/hourly send budgets. Resend never establishes a workspace session.
 
 - **2026-12-15 — Owner restores confirmation-link verification.** Keep the glass auth shell and replace email OTP entry with confirmation-link instructions. Automatically request a link after correct-password unverified login; show initial signup/login delivery notifications accurately and retain bounded manual resend. Strip link-return tokens from the login URL, retire the OTP approval proxy, and preserve password/MFA, billing, and HttpOnly session checks.
