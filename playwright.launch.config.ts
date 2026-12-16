@@ -2,7 +2,7 @@
 // Keep normal pointer checks and styles; retest before lifting the pin.
 // https://github.com/microsoft/playwright/issues/43426
 import { defineConfig } from "@playwright/test";
-const suites = /(?:email-verification|security-headers|read-only-access|offline-hidden|auth-onboarding|glass-disclosures|sermon-media|progressive-subscription|subscription-currency|marketing-landing|legal-pages|cookie-preferences|home-preloader|acquisition)\.e2e\.ts|public-readiness\.audit\.ts/;
+const suites = /(?:email-verification|billing-card-support|security-headers|read-only-access|offline-hidden|auth-onboarding|glass-disclosures|sermon-media|progressive-subscription|subscription-currency|marketing-landing|legal-pages|cookie-preferences|home-preloader|acquisition)\.e2e\.ts|public-readiness\.audit\.ts/;
 export default defineConfig({
   testDir: "./test/browser", testMatch: suites, timeout: 60000, workers: 2,
   use: { baseURL: "http://127.0.0.1:3107", serviceWorkers: "block", trace: "retain-on-failure" },

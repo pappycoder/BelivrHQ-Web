@@ -176,8 +176,14 @@ describe("billing payment history presentation", () => {
       inFlight: false,
     };
     const html = render();
-    expect(html).toContain("Authorized · payments paused");
-    expect(html).toContain("Automatic payments are not active yet");
+    expect(html).toContain("Payments paused");
+    expect(html).toContain(
+      "Renew manually while automatic payments are paused",
+    );
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('aria-checked="true"');
+    expect(html).toContain("VISA ending in 4242");
+    expect(html).toContain("12/30");
     expect(html).not.toContain("Next automatic payment");
   });
 });
