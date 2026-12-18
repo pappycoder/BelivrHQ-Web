@@ -16,7 +16,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<SettingsContextValue>(() => ({
     settings: { theme: resolvedTheme === "dark" ? "dark" : "light" },
     updateSetting: (_key, theme) => setTheme(theme),
-    resetSettings: () => setTheme("light"),
+    resetSettings: () => setTheme("dark"),
   }), [resolvedTheme, setTheme]);
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

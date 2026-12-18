@@ -83,7 +83,7 @@ export default function RootLayout({
         inter.variable,
         fraunces.variable,
         interTight.variable,
-        "light h-full antialiased",
+        "dark h-full antialiased",
       )}
       suppressHydrationWarning
     >
@@ -106,7 +106,7 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
