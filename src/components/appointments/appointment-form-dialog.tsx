@@ -40,7 +40,6 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ContactCombobox } from "@/components/shared/contact-combobox";
-import { VisitorCombobox } from "@/components/visitors/visitor-combobox";
 import { useCreateVisitor } from "@/hooks/use-visitors";
 import {
   useCreateAppointment,
@@ -148,12 +147,14 @@ export function AppointmentFormDialog({
   });
 
   const visitorId = form.watch("visitorId");
+  const [visitorName, setVisitorName] = React.useState<string | undefined>();
 
   React.useEffect(() => {
     if (open) {
-      setWhoTab("profile");
+      setWhoTab(appointment?.whoKind === "visitor" ? "visitor" : "profile");
       setNewVisitor({ firstName: "", lastName: "", phone: "", email: "" });
       form.reset(toFormValues(appointment));
+      setVisitorName(appointment?.visitorName);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, appointment]);
@@ -214,6 +215,9 @@ export function AppointmentFormDialog({
       {
         onSuccess: (visitor) => {
           pickWhoVisitor(visitor.id);
+          setVisitorName(
+            `${visitor.firstName} ${visitor.lastName ?? ""}`.trim(),
+          );
           setWhoTab("visitor");
           setNewVisitor({ firstName: "", lastName: "", phone: "", email: "" });
           toast.success(
@@ -303,7 +307,11 @@ export function AppointmentFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <FormDialogContent isDirty={form.formState.isDirty} isPending={pending} className="sm:max-w-[620px] max-h-[90vh] overflow-y-auto">
+      <FormDialogContent
+        isDirty={form.formState.isDirty}
+        isPending={pending}
+        className="sm:max-w-[620px] max-h-[90vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Edit Appointment" : "New Appointment"}
@@ -316,10 +324,15 @@ export function AppointmentFormDialog({
         </DialogHeader>
 
         <Form {...form}>
-          <ValidatedForm schemaValidation onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <ValidatedForm
+            schemaValidation
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="space-y-4"
+          >
             {/* With pastor picker */}
             <WorkspaceFormSection title="People">
-              <FormField required
+              <FormField
+                required
                 control={form.control}
                 name="withId"
                 render={({ field }) => (
@@ -333,7 +346,9 @@ export function AppointmentFormDialog({
                         placeholder="Search branch or senior pastors…"
                       />
                     </FormControl>
-                    <FormDescription>Choose a branch pastor or senior pastor.</FormDescription>
+                    <FormDescription>
+                      Choose a branch pastor or senior pastor.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -345,7 +360,13 @@ export function AppointmentFormDialog({
                 name="whoId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel {...(whoTab === "new" ? { htmlFor: "apmt-new-first" } : {})}>Who (Person / Visitor) *</FormLabel>
+                    <FormLabel
+                      {...(whoTab === "new"
+                        ? { htmlFor: "apmt-new-first" }
+                        : {})}
+                    >
+                      Who (Person / Visitor) *
+                    </FormLabel>
                     <Tabs
                       value={whoTab}
                       onValueChange={(v) => {
@@ -355,11 +376,29 @@ export function AppointmentFormDialog({
                         }
                       }}
                     >
-                      <TabsList style={{ height: "auto" }} className={`grid w-full ${isEdit ? "grid-cols-2" : "grid-cols-3"}`}>
-                        <TabsTrigger className="min-w-0 whitespace-normal px-1" value="profile">Person</TabsTrigger>
-                        <TabsTrigger className="min-w-0 whitespace-normal px-1" value="visitor">Visitor</TabsTrigger>
+                      <TabsList
+                        style={{ height: "auto" }}
+                        className={`grid w-full ${isEdit ? "grid-cols-2" : "grid-cols-3"}`}
+                      >
+                        <TabsTrigger
+                          className="min-w-0 whitespace-normal px-1"
+                          value="profile"
+                        >
+                          Person
+                        </TabsTrigger>
+                        <TabsTrigger
+                          className="min-w-0 whitespace-normal px-1"
+                          value="visitor"
+                        >
+                          Visitor
+                        </TabsTrigger>
                         {!isEdit && (
-                          <TabsTrigger className="min-w-0 whitespace-normal px-1" value="new">New Visitor</TabsTrigger>
+                          <TabsTrigger
+                            className="min-w-0 whitespace-normal px-1"
+                            value="new"
+                          >
+                            New Visitor
+                          </TabsTrigger>
                         )}
                       </TabsList>
 
@@ -376,9 +415,15 @@ export function AppointmentFormDialog({
 
                       <TabsContent value="visitor" className="pt-3 space-y-2">
                         <FormControl>
-                          <VisitorCombobox
+                          <ContactCombobox
+                            kind="who"
+                            visitorOnly
                             value={visitorId ?? ""}
-                            onChange={(id) => handleVisitorChange(id)}
+                            onSelect={(contact) => {
+                              setVisitorName(contact.id ? contact.name : undefined);
+                              handleVisitorChange(contact.id);
+                            }}
+                            selectedName={visitorName}
                             placeholder="Search existing visitors…"
                           />
                         </FormControl>
@@ -472,7 +517,8 @@ export function AppointmentFormDialog({
               {/* Title */}
             </WorkspaceFormSection>
             <WorkspaceFormSection title="Appointment details">
-              <FormField required
+              <FormField
+                required
                 control={form.control}
                 name="title"
                 render={({ field }) => (
@@ -487,7 +533,8 @@ export function AppointmentFormDialog({
               />
 
               {/* Scheduled date/time */}
-              <FormField required
+              <FormField
+                required
                 control={form.control}
                 name="scheduledAt"
                 render={({ field }) => (

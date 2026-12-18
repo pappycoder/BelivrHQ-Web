@@ -156,7 +156,7 @@ return (<div className="flex min-w-0 items-center gap-2"><div className="w-14 sh
 return (<div className="flex min-w-0 items-center gap-2"><AppointmentStatusBadge status={appointment.status} /></div>); } },
 { id: "actions", label: "Actions", fixed: "right", cell: (appointment) => {
 return (<div className="flex min-w-0 items-center gap-2">{canUpdate && !appointment.archivedAt ? (
-                          <button type="button" onClick={() => { setTarget(appointment); setDetailOpen(true); }} className="shrink-0 rounded-full px-2 py-1 text-xs text-brand hover:underline">
+                          <button type="button" onClick={() => { setTarget(appointment); setFormOpen(true); }} className="shrink-0 rounded-full px-2 py-1 text-xs text-brand hover:underline">
                             Manage
                           </button>
                         ) : null}</div>); } }]} />

@@ -8,7 +8,7 @@ export const launchPlans = [
     annual: 57,
     capacity: "100 member records · 1 location · 2 staff accounts · 100 MB storage",
     features: [
-      "One month free for new churches after verified card setup",
+      "Free trial available at registration; no card needed",
       "Member and visitor directory",
       "Services and attendance",
       "Cash, bank and online giving",

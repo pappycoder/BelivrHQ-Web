@@ -364,7 +364,7 @@ test("FAQs and section links work", async ({ page }) => {
   await page.goto("/");
   const faq = page.locator("#questions");
   await faq.getByRole("tab", { name: "Can we subscribe to these plans today?", exact: true }).click();
-  await expect(faq.getByRole("tabpanel")).toContainText("verify your card securely");
+  await expect(faq.getByRole("tabpanel")).toContainText("no card or payment required");
   const missing = await page
     .locator('a[href^="#"]')
     .evaluateAll((anchors) =>
@@ -453,7 +453,7 @@ test("FAQ answers stay accessible without JavaScript", async ({ browser }) => {
     await expect(faq.getByRole('tablist')).toHaveCount(0);
     await faq.locator('summary').filter({ hasText: "Can we subscribe to these plans today?" }).click();
     await expect(faq.locator('details').last().locator('p')).toBeVisible();
-    await expect(faq.locator('details').last()).toContainText("verify your card securely");
+    await expect(faq.locator('details').last()).toContainText("no card or payment required");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally { await context.close(); }
 });

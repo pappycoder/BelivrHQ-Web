@@ -67,10 +67,10 @@ export default function RoleMatrixPage({
   const isOwned = !!role.data?.isChurchOwned;
   const locked = roleName === "super_admin";
   const blockedFromRemovalIds = React.useMemo(() => {
-    if (roleName !== "church_admin") return undefined;
+    if (roleName !== "church_admin") return new Set(role.data?.baselinePermissionIds ?? []);
     const names = new Set(PROTECTED_ADMIN_PERMISSIONS);
-    return new Set((all.data ?? []).filter((p) => names.has(p.name)).map((p) => p.id));
-  }, [all.data, roleName]);
+    return new Set([...(role.data?.baselinePermissionIds ?? []), ...(all.data ?? []).filter((p) => names.has(p.name)).map((p) => p.id)]);
+  }, [all.data, roleName, role.data]);
 
   const current = selectedIds ?? new Set<string>();
   const addedCount = [...current].filter((id) => !grantedIds.has(id)).length;
@@ -88,12 +88,12 @@ export default function RoleMatrixPage({
       return;
     }
     // Templates are additive-only: global defaults cannot be revoked here.
-    if (!next && !isOwned && grantedIds.has(permission.id)) {
+    if (!next && !isOwned && role.data?.defaultPermissionIds?.includes(permission.id)) {
       toast(`${permission.name} comes from the global role defaults; custom roles can change it.`);
       return;
     }
     if (!next && blockedFromRemovalIds?.has(permission.id)) {
-      toast("A church admin must keep this permission to retain access to the console.");
+      toast("This permission is required for shared workspace and account access.");
       return;
     }
     setSelectedIds((prev) => {
@@ -180,7 +180,7 @@ export default function RoleMatrixPage({
       </div>
 
       <SectionCard title="Permission matrix" description={locked?"The platform admin role is read-only.":!canManage?"Your role can view this matrix. Changes require the roles update grant.":isOwned?"This role owns its permission set. Changes apply when saved.":"Additions apply to this church; inherited global defaults remain protected."}>
-        <div data-tour-role-matrix><PermissionMatrixEditor allPermissions={all.data??[]} grantedIds={grantedIds} selectedIds={current} locked={locked||!canManage} blockedFromRemovalIds={new Set([...(blockedFromRemovalIds??[]),...(!isOwned?grantedIds:[])])} onToggle={handleToggle}/></div>
+        <p className="mb-4 text-sm text-muted-foreground">Every active staff role includes workspace access, its own account, notification settings and branch details within the person’s existing scope. These protected permissions cannot be removed. Members, giving and administration still need separate grants.</p><div data-tour-role-matrix><PermissionMatrixEditor allPermissions={all.data??[]} grantedIds={grantedIds} selectedIds={current} locked={locked||!canManage} blockedFromRemovalIds={new Set([...(blockedFromRemovalIds??[]),...(!isOwned?(role.data.defaultPermissionIds??[]):[])])} onToggle={handleToggle}/></div>
       </SectionCard>
 
       <ResetRoleDialog open={resetOpen} onOpenChange={setResetOpen} roleName={roleName} isPending={reset.isPending} onConfirm={()=>reset.mutate(undefined,{onSuccess:()=>{setResetOpen(false);setSelectedIds(null);toast.success("Role restored to the global template.");},onError:e=>toast.error(getToastErrorMessage(e,"Couldn't reset the role."))})}/>

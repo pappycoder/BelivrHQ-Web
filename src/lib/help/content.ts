@@ -24,7 +24,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
         "Choose Create account from the BelivrHQ sign-in page and enter your church’s details.",
         "Enter the administrator’s name and email, then choose a strong password. Each staff member should have their own account.",
         "Compare the monthly or yearly plans. You can change the display currency before reviewing your selection.",
-        "Review your church, account and plan, then continue to verified-card checkout. Authorize automatic renewal and verify your card securely with Flutterwave. New Essentials accounts receive one calendar month free after a US$1-equivalent verification payment, fully refunded. After server verification, continue to sign in.",
+        "Review your church, account and plan. Free trial is selected by default and provides one calendar month of Essentials for 0, without a card or payment. Confirm your email, then sign in. Choosing paid Essentials, Community or Network requires the displayed fee through Flutterwave before activation; review any recurring-payment authorization separately. NGN is the default display currency.",
       ],
     },
     {
@@ -464,7 +464,7 @@ export const helpContent: Record<HelpSlug, HelpSection[]> = {
       id: "renewals",
       title: "Renewals and pending checkout",
       paragraphs: [
-        "Verified-card subscriptions renew automatically at the amount, currency and interval you authorized. Turn off automatic renewal in Plan & Billing at any time; your current paid or free period remains available until its end. An already processing payment may finish. Existing subscriptions remain manual unless you explicitly authorize automatic renewal. New Essentials users get one free calendar month, including on annual billing. A US$1-equivalent card-verification payment is fully refunded; banks may take time to post it. The first paid month or year begins after the free month. After the current paid period ends, existing records remain available for viewing and exports within your role and previous paid plan. Billing remains available for renewal; other changes are blocked. An existing pending checkout keeps its stored amount and currency even after the original quote expires; review that pending amount before resuming it.",
+        "Verified-card subscriptions renew automatically at the amount, currency and interval you authorized. Turn off automatic renewal in Plan & Billing at any time; your current paid or free period remains available until its end. An already processing payment may finish. Existing subscriptions remain manual unless you explicitly authorize automatic renewal. Free trial is available only during new registration and gives one month of Essentials without payment or automatic renewal. Select a paid plan and complete checkout to continue after the trial. The free period creates no paid upgrade credit. Existing verified-card trials and verification refunds retain their original checkout terms. After the current paid period ends, existing records remain available for viewing and exports within your role and previous paid plan. Billing remains available for renewal; other changes are blocked. An existing pending checkout keeps its stored amount and currency even after the original quote expires; review that pending amount before resuming it.",
       ],
       note: "BelivrHQ subscription payments are separate from donations and event payments collected through your church’s own provider accounts.",
     },

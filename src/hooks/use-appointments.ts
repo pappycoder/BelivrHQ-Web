@@ -148,12 +148,14 @@ export function useAppointmentContacts(
     kind: "with" | "who";
     search?: string;
     includeVisitors?: boolean;
+    role?: string;
   } = { kind: "with" }
 ) {
   const query = new URLSearchParams();
   query.set("kind", params.kind);
   if (params.search) query.set("search", params.search);
   if (params.includeVisitors) query.set("includeVisitors", "true");
+  if (params.role) query.set("role", params.role);
   const qs = query.toString();
   return useQuery({
     queryKey: ["appointment-contacts", params],

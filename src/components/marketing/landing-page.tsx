@@ -48,7 +48,7 @@ const questions = [
   ],
   [
     "Can we subscribe to these plans today?",
-    "Choose Essentials, Community or Network during registration, review your plan and verify your card securely to activate your workspace. New churches receive one free month of Essentials after card verification. Yearly billing saves 5%. Automatic renewal can be cancelled from Plan & Billing; automatic charging becomes available after merchant approval. Enterprise pricing and onboarding scope are agreed with BelivrHQ before payment.",
+    "Start with the Free trial option during registration: one month of Essentials, no card or payment required. Or choose a paid Essentials, Community or Network plan and pay its displayed fee. Yearly billing saves 5%. A trial never charges you automatically. Paid checkout explains any renewal authorization. Enterprise pricing and onboarding are agreed directly with BelivrHQ.",
   ],
 ] as const;
 

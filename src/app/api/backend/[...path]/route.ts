@@ -23,6 +23,7 @@ const sessionEndpoints = new Set([
   "auth/login",
   "auth/login/2fa",
   "auth/email/resend",
+  "auth/email/confirm",
   "auth/refresh",
 ]);
 
@@ -165,7 +166,10 @@ async function proxy(request: NextRequest, context: Context) {
       responseHeaders.delete("content-length");
       if (endpoint === "auth/register" && json.success) {
         registered = true;
-        if (typeof json.data?.registrationCheckoutToken === "string")
+        if (
+          json.data?.freeTrial !== true &&
+          typeof json.data?.registrationCheckoutToken === "string"
+        )
           registrationToken = json.data.registrationCheckoutToken;
         delete json.data.registrationCheckoutToken;
         delete json.data.accessToken;
@@ -176,6 +180,7 @@ async function proxy(request: NextRequest, context: Context) {
       if (
         json.data &&
         (endpoint === "auth/email/resend" ||
+          endpoint === "auth/email/confirm" ||
           json.data.requiresEmailVerification ||
           json.data.requiresTwoFactor)
       ) {
@@ -209,7 +214,10 @@ async function proxy(request: NextRequest, context: Context) {
       saveSession(response, session);
       expireRegistrationCheckout(response);
     }
-    if (registered) expireSession(response);
+    if (registered) {
+      expireSession(response);
+      if (!registrationToken) expireRegistrationCheckout(response);
+    }
     if (registrationToken)
       saveRegistrationCheckout(response, registrationToken);
     if (endpoint === "auth/logout" && request.method === "POST")

@@ -169,11 +169,11 @@ return (<div className="flex min-w-0 items-center gap-2">{canDelete ? (
       <ConfirmDeleteDialog
         open={!!deleteTarget}
         onOpenChange={(value) => !value && setDeleteTarget(null)}
-        title="Remove this milestone?"
-        description={deleteTarget ? `${deleteTarget.type.replace(/[_-]/g, " ")} for ${deleteTarget.memberFirstName} ${deleteTarget.memberLastName} will leave the care calendar. The record itself is kept.` : ""}
-        confirmLabel="Remove"
+        title="Permanently delete this milestone?"
+        description={deleteTarget ? `${deleteTarget.type.replace(/[_-]/g, " ")} for ${deleteTarget.memberFirstName} ${deleteTarget.memberLastName} will be permanently deleted from the register and care calendar. This cannot be undone.` : ""}
+        confirmLabel="Delete permanently"
         pending={deleteEvent.isPending}
-        pendingLabel="Removing…"
+        pendingLabel="Deleting…"
         onConfirm={() => {
           if (!deleteTarget) return;
           deleteEvent.mutate(deleteTarget.id, {
