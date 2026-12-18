@@ -7,6 +7,7 @@ export async function subscriptionFixture(
   usdEnabled = true,
   failQuote = false,
   failCatalog = false,
+  displayCurrency = "USD",
 ) {
   const checkouts: Record<string, unknown>[] = [];
   await context.exposeBinding(
@@ -24,7 +25,9 @@ export async function subscriptionFixture(
       },
     ]);
   await context.addInitScript(
-    ({ authenticated, failFx, usdEnabled, failQuote, failCatalog }) => {
+    ({ authenticated, failFx, usdEnabled, failQuote, failCatalog, displayCurrency }) => {
+      // These checkout scenarios choose USD explicitly; registration separately checks the NGN default.
+      if (!localStorage.getItem("belivrhq:subscription-currency")) localStorage.setItem("belivrhq:subscription-currency", displayCurrency);
       localStorage.setItem("belivrhq-cookie-preferences", JSON.stringify({
         version: 1, savedAt: Date.now(), support: false, diagnostics: false,
       }));
@@ -162,7 +165,7 @@ export async function subscriptionFixture(
         return Response.json({ success: true, data });
       };
     },
-    { authenticated, failFx, usdEnabled, failQuote, failCatalog },
+    { authenticated, failFx, usdEnabled, failQuote, failCatalog, displayCurrency },
   );
   return { checkouts };
 }

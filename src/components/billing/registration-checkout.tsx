@@ -1,7 +1,6 @@
 "use client";
 import { GlassDisclosure } from "@/components/shared/glass-disclosure";
 
-
 import * as React from "react";
 import { ProgressiveSection } from "@/components/shared/progressive-section";
 import { ErrorState } from "@/components/shared/error-state";
@@ -74,12 +73,10 @@ export function RegistrationCheckout(props: Props) {
   return (
     <AuthFormWrapper
       heading="Activate your workspace"
-      subtitle="Verify your card to complete setup."
+      subtitle="Pay for your selected plan to complete setup."
     >
       <div className="space-y-5" data-registration-checkout>
-        <p className="text-xs text-muted-foreground">
-          Step 5 of 5 · Verify card
-        </p>
+        <p className="text-xs text-muted-foreground">Step 5 of 5 · Payment</p>
 
         {(reference || props.missingReference) && (
           <PaymentStateCard
@@ -396,7 +393,7 @@ export function RegistrationCheckout(props: Props) {
                   ? "Resume secure checkout"
                   : quote?.recurring?.trial
                     ? "Verify card & start free month"
-                    : "Verify card & pay"}
+                    : "Pay and activate"}
             </Button>
             <p className="text-center text-sm leading-relaxed text-muted-foreground">
               Flutterwave opens securely in a separate window.
@@ -429,8 +426,7 @@ export function RegistrationCheckout(props: Props) {
               </div>
             )}
           </div>
-          <GlassDisclosure  className="" title="Payment and refund terms">
-
+          <GlassDisclosure className="" title="Payment and refund terms">
             <p className="pt-2">
               Before paying, review the exact amount, currency and period. The
               Terms of Service include cancellation and refund rules, a customer

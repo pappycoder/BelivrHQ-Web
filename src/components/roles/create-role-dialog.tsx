@@ -102,7 +102,7 @@ export function CreateRoleDialog({ open, onOpenChange, onCreated }: CreateRoleDi
             Add Custom Role
           </DialogTitle>
           <DialogDescription>
-            Create a role owned by your church. It starts without permissions. You&apos;ll configure them right after.
+            Create a role owned by your church. It includes protected access to each person’s own account, notifications and assigned branch details. Add church-record permissions next.
           </DialogDescription>
         </DialogHeader>
 

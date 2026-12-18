@@ -112,7 +112,7 @@ test("registration preserves edits and opens public billing without signing in w
       },
     });
   });
-  await page.goto("/register?plan=network&cycle=annual");
+  await page.goto("/register?plan=network&cycle=annual&currency=USD");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByLabel("Church Name", { exact: true })).toBeFocused();
   await page.getByLabel("How did you hear about BelivrHQ?", { exact: false }).selectOption("recommendation");
@@ -141,7 +141,7 @@ test("registration preserves edits and opens public billing without signing in w
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Continue to card verification", exact: true })
+    .getByRole("button", { name: "Continue to payment", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
   await expect(page.getByText("Confirmation email sent", { exact: true })).toBeVisible();
@@ -204,7 +204,7 @@ test("registration failure retains data for a safe retry", async ({
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Continue to card verification", exact: true })
+    .getByRole("button", { name: "Start free trial", exact: true })
     .click();
   await expect(
     page.locator('[data-sonner-toast][data-type="error"]').filter({ hasText: /unavailable/i }),
@@ -245,6 +245,7 @@ async function billingSession(
     ]);
   await context.addInitScript(
     ({ reference, options }) => {
+      localStorage.setItem("belivrhq:subscription-currency", "USD");
       const original = window.fetch;
       let active = options.active ?? false;
       let authenticated = !options.registration;
@@ -433,14 +434,14 @@ test("registration opens the selected subscription for payment without signing i
       body: "<h1>Secure Flutterwave checkout</h1>",
     }),
   );
-  await page.goto("/register?plan=network&cycle=annual");
+  await page.goto("/register?plan=network&cycle=annual&currency=USD");
   await churchStep(page);
   await accountStep(page);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("checkbox", { name: /I am at least 18/ }).check();
   await verifyBotForm(page);
   await page
-    .getByRole("button", { name: "Continue to card verification", exact: true })
+    .getByRole("button", { name: "Continue to payment", exact: true })
     .click();
   await expect(page).toHaveURL(/\/subscription$/);
   await page.getByRole("button", { name: "Billing options", exact: true }).click();
@@ -452,7 +453,7 @@ test("registration opens the selected subscription for payment without signing i
   await expect(
     page.getByRole("heading", { name: "Activate your workspace" }),
   ).toBeVisible();
-  const verifyCard = page.getByRole("button", { name: "Verify card & pay", exact: true });
+  const verifyCard = page.getByRole("button", { name: "Pay and activate", exact: true });
   await expect(verifyCard).toBeDisabled();
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   await expect(verifyCard).toBeEnabled();
@@ -487,7 +488,7 @@ test("registration opens the selected subscription for payment without signing i
   ).not.toContain("LongUniquePassword");
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "Verify card & pay", exact: true })
+    .getByRole("button", { name: "Pay and activate", exact: true })
     .click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL(
@@ -1070,7 +1071,7 @@ test("registration payment closes its tab and returns the initial tab to sign-in
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "Verify card & pay", exact: true })
+    .getByRole("button", { name: "Pay and activate", exact: true })
     .click();
   const popup = await popupPromise;
   await expect(popup).toHaveURL(
@@ -1114,7 +1115,7 @@ test("registration closes a delayed returning tab after the hidden original tab 
   await openSubscriptionReview(page);
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
-  await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
+  await page.getByRole("button", { name: "Pay and activate", exact: true }).click();
   const popup = await opened;
   await expect(popup).toHaveURL("https://checkout.flutterwave.com/registration-fixture");
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
@@ -1146,7 +1147,7 @@ test("closing a successful provider return does not confirm registration without
   await openSubscriptionReview(page);
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   const opened = page.waitForEvent("popup");
-  await page.getByRole("button", { name: "Verify card & pay", exact: true }).click();
+  await page.getByRole("button", { name: "Pay and activate", exact: true }).click();
   const popup = await opened;
   await expect(popup).toHaveURL("https://checkout.flutterwave.com/registration-fixture");
   await popup.goto(`/subscription?payment_window=1&tx_ref=${reference}&status=successful`)
@@ -1191,7 +1192,7 @@ for (const width of [320, 1440]) {
     ).toContainText("₦228,000");
     await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
     await expect(
-      page.getByRole("button", { name: "Verify card & pay", exact: true }),
+      page.getByRole("button", { name: "Pay and activate", exact: true }),
     ).toBeEnabled();
     const review = page.getByRole("region", { name: "Payment review" });
     const totalRight = await review
@@ -1219,7 +1220,7 @@ for (const width of [320, 1440]) {
       document.documentElement.classList.add("dark");
     });
     await expect(
-      page.getByRole("button", { name: "Verify card & pay", exact: true }),
+      page.getByRole("button", { name: "Pay and activate", exact: true }),
     ).toBeEnabled();
     await page.screenshot({
       path: `/tmp/belivrhq-registration-billing-dark-${width}.png`,
@@ -1260,7 +1261,7 @@ test("registration keeps pending terms until checkout is explicitly closed", asy
   await expect(review).toContainText("₦228,000");
   await page.getByRole("checkbox", { name: /I authorize the displayed payment/ }).check();
   await expect(
-    page.getByRole("button", { name: "Verify card & pay", exact: true }),
+    page.getByRole("button", { name: "Pay and activate", exact: true }),
   ).toBeEnabled();
   const calls = await page.evaluate(
     () =>
@@ -1288,6 +1289,29 @@ test("registration checkout explains an unavailable gateway without offering pay
     page.getByText("Checkout is being configured. Contact BelivrHQ."),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Verify card & pay", exact: true }),
+    page.getByRole("button", { name: "Pay and activate", exact: true }),
   ).toBeDisabled();
+});
+
+test("new registration defaults to a zero-cost NGN Essentials trial without checkout", async ({page,context})=>{
+  await publicSession(context);
+  await page.route("**/api/backend/pricing/subscriptions?*",r=>r.fulfill({status:503,json:{success:false,error:{message:"Conversion unavailable"}}}));
+  let payload: Record<string,unknown> | undefined;
+  let billingCalls=0;
+  await page.route("**/api/backend/billing/**",r=>{billingCalls++;return r.fulfill({status:500,json:{success:false}})});
+  await page.route("**/api/backend/auth/register",r=>{payload=r.request().postDataJSON();return r.fulfill({status:201,json:{success:true,data:{freeTrial:true,trialEndsAt:"2027-01-18T12:00:00Z",requiresEmailConfirmation:true,userId:"naomi",churchId:"willow-creek",email:"naomi@willowcreek.church"}}})});
+  await page.goto("/register");await churchStep(page);await accountStep(page);
+  await expect(page.getByRole("radio",{name:/Free trial/})).toBeChecked();
+  await expect(page.getByRole("combobox",{name:"Subscription currency",exact:true})).toHaveText("NGN");
+  await expect(page.getByText("NGN 0",{exact:false}).first()).toBeVisible();
+  await page.getByRole("radio",{name:/^Essentials/}).check();
+  await expect(page.getByRole("button",{name:"Continue",exact:true})).toBeDisabled();
+  await page.getByRole("radio",{name:/Free trial/}).check();
+  await page.getByRole("button",{name:"Continue",exact:true}).click();
+  await expect(page.getByText("NGN 0",{exact:true})).toBeVisible();
+  await page.getByRole("checkbox",{name:/I am at least 18/}).check();await verifyBotForm(page);
+  await page.getByRole("button",{name:"Start free trial",exact:true}).click();
+  await expect(page).toHaveURL(/\/login\?registered=trial$/);
+  expect(payload).toMatchObject({plan:"free_trial",billingCycle:"monthly",acceptedTermsVersion:LEGAL_VERSION});
+  expect(billingCalls).toBe(0);
 });

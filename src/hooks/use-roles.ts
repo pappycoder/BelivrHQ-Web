@@ -25,6 +25,7 @@ export interface RoleWithPermissions {
   /** Whether the role is owned by this church rather than a global template. */
   isChurchOwned?: boolean;
   defaultPermissionIds?: string[];
+  baselinePermissionIds?: string[];
 }
 
 export interface CreateRoleInput {

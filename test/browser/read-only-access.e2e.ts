@@ -45,7 +45,7 @@ async function installReadOnlySession(context: BrowserContext, grants: string[],
       let data: unknown = { data: [], total: 0, meta: { total: 0, page: 1, limit: 20, totalPages: 1 } };
       if (path.endsWith("/auth/session")) data = { userId: "user-a", email: "test@example.com" };
       else if (path.endsWith("/attendance-sessions")) data={data:[],meta:{total:0,page:1,limit:20,totalPages:0}};
-      else if (path.endsWith("/profiles/me")) data = { profileId: "profile-a", userId: "user-a", churchId: "church-a", branchId: "branch-a", role: ["custom_readonly"], status: "active", isAdminHq: hq, firstName: "Read", lastName: "Only", permissions: grants, planFeatures: ["giving","assets","forms","tickets","events","staff_roles","custom_roles"], branch: { branchId: "branch-a", name: "Branch A" } };
+      else if (path.endsWith("/profiles/me")) data = { profileId: "profile-a", userId: "user-a", churchId: "church-a", branchId: "branch-a", role: ["custom_readonly"], status: "active", isAdminHq: hq, firstName: "Read", lastName: "Only", permissions: grants, planFeatures: ["giving","assets","forms","tickets","events","staff_roles","custom_roles","pastoral"], branch: { branchId: "branch-a", name: "Branch A" } };
       else if (path.endsWith("/events/event-a/tiers")) data = [{ id: "tier-a", name: "Standard", price: 1000, capacity: 100, ticketsSold: 0, isActive: true }];
       else if (path.endsWith("/events")) data = { data: [{ eventId: "event-a", title: "Paid Event", isFree: false, startDate: "2030-10-01T10:00:00Z", recurrence: "one_time", type: "conference" }], total: 1 };
       else if (path.endsWith("/profiles/profile-b")) data = user;
@@ -416,4 +416,72 @@ test("asset editors may archive without permanent-delete permission", async ({ p
   await expect(page.getByRole("button", { name: "Delete", exact: true })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "Archive asset", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("appointment-only staff can edit a named visitor without Visitors module access", async ({ page, context }) => {
+  await installReadOnlySession(context, ["appointments:read", "appointments:create", "appointments:update", "branches:read"]);
+  await context.addInitScript(() => {
+    const original = window.fetch.bind(window);
+    const state = window as unknown as { appointmentRequests: string[]; appointmentSave?: Record<string, unknown> };
+    state.appointmentRequests = [];
+    const appointment = { id: "appointment-a", title: "Welcome conversation", scheduledAt: "2026-12-23T12:00:00Z", pastorId: "pastor-a", pastorName: "Samuel Adebayo", personId: "profile-a", whoKind: "visitor", visitorId: "visitor-a", visitorName: "Grace Mensah", location: "Care room", status: "pending", createdAt: "2026-12-18T09:00:00Z" };
+    window.fetch = async (input, options) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.origin);
+      if (url.pathname.startsWith("/api/backend/visitors")) { state.appointmentRequests.push(url.pathname); return new Response("Forbidden", { status: 403 }); }
+      if (!url.pathname.startsWith("/api/backend/appointments")) return original(input, options);
+      state.appointmentRequests.push(url.pathname + url.search);
+      let data: unknown;
+      if (url.pathname.endsWith("/contacts")) {
+        const visitor = url.searchParams.get("role") === "visitor";
+        data = { data: [{ id: visitor ? "visitor-a" : "pastor-a", name: visitor ? "Grace Mensah" : "Samuel Adebayo", kind: visitor ? "who" : "with", role: visitor ? "visitor" : "branch_pastor", isPastor: !visitor }], total: 1 };
+      } else if (options?.method === "PATCH") {
+        state.appointmentSave = JSON.parse(String(options.body));
+        Object.assign(appointment, state.appointmentSave);
+        data = { appointment };
+      } else data = { data: [appointment], total: 1, summary: { pending: 1 } };
+      return new Response(JSON.stringify({ success: true, data }), { headers: { "Content-Type": "application/json" } });
+    };
+  });
+  await page.goto("/connect/appointments");
+  await page.getByRole("button", { name: "Row actions", exact: true }).click();
+  await page.getByRole("button", { name: "Manage", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Edit Appointment", exact: true })).toBeVisible();
+  await expect(dialog.getByRole("tab", { name: "Visitor", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(dialog.getByRole("combobox").filter({ hasText: "Grace Mensah" })).toBeVisible();
+  await dialog.getByLabel(/^Title/).fill("Welcome and next steps");
+  await dialog.getByRole("button", { name: "Save Changes", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  const evidence = await page.evaluate(() => { const state = window as unknown as { appointmentRequests: string[]; appointmentSave: Record<string, unknown> }; return { appointmentRequests: state.appointmentRequests, appointmentSave: state.appointmentSave }; });
+  expect(evidence.appointmentSave.title).toBe("Welcome and next steps");
+  expect(evidence.appointmentRequests.some(path => path.includes("/contacts?") && path.includes("role=visitor"))).toBe(true);
+  expect(evidence.appointmentRequests.some(path => path.startsWith("/api/backend/visitors"))).toBe(false);
+  await page.getByRole("button", { name: "Book a time", exact: false }).click();
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "New Visitor", exact: true })).toHaveCount(0);
+});
+
+test("staff role filters work without role-administration access", async ({ page, context }) => {
+  await installReadOnlySession(context, ["users:read", "profiles:read", "branches:read"]);
+  await context.addInitScript(() => {
+    const original = window.fetch.bind(window);
+    const state = window as unknown as { staffQueries: string[] };
+    state.staffQueries = [];
+    window.fetch = async (input, options) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.origin);
+      let data: unknown;
+      if (url.pathname === "/api/backend/profiles/role-options") data = [{ value: "church_admin", label: null }, { value: "people_coordinator", label: "People Coordinator" }];
+      else if (url.pathname === "/api/backend/profiles") {
+        state.staffQueries.push(url.search);
+        data = { data: [{ profileId: "miriam", userId: "miriam-user", churchId: "church-a", branchId: "branch-a", firstName: "Miriam", lastName: "Ogunleye", email: "miriam@cedarbrook.test", role: ["people_coordinator"], status: "active", isAdminHq: false, mfaEnabled: false, branch: { name: "Branch A" }, createdAt: "2026-12-18T09:00:00Z" }], meta: { page: 1, limit: 12, total: 1, totalPages: 1 } };
+      } else return original(input, options);
+      return new Response(JSON.stringify({ success: true, data }), { headers: { "Content-Type": "application/json" } });
+    };
+  });
+  await page.goto("/admin/team");
+  await expect(page.getByText("Miriam Ogunleye", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Filter staff by role").getByRole("option", { name: "Church Admin", exact: true })).toHaveCount(1);
+  await page.getByLabel("Filter staff by role").selectOption("people_coordinator");
+  await page.getByLabel("Filter staff by branch").selectOption("branch-a");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { staffQueries: string[] }).staffQueries.some(query => { const p = new URLSearchParams(query); return p.get("role") === "people_coordinator" && p.get("branchId") === "branch-a"; }))).toBe(true);
+  expect(await page.evaluate(() => (window as unknown as { auditCalls: string[] }).auditCalls.some(path => path.includes("/church/roles")))).toBe(false);
 });

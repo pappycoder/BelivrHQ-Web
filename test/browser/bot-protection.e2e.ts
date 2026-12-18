@@ -481,6 +481,7 @@ test("staff invitations use the authenticated challenge and retain branch assign
         ],
       };
     else if (current === "/church/roles/all") data = [];
+    else if (current === "/profiles/role-options") data = [{value: "secretary", label: "Secretary"}];
     else if (current === "/profiles/invite") {
       const body = route.request().postDataJSON();
       expect(await valid(body, "POST", "/profiles/invite")).toBe(true);

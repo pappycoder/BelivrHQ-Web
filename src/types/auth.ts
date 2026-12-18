@@ -17,7 +17,7 @@ export interface RegisterInput {
   churchName: string;
   denomination?: string;
   churchAddress?: string;
-  plan?: Exclude<SubscriptionPlan, "enterprise">;
+  plan?: Exclude<SubscriptionPlan, "enterprise"> | "free_trial";
   billingCycle?: BillingCycle;
 }
 
@@ -36,6 +36,8 @@ export interface ResetPasswordInput {
 }
 
 export interface RegisterResponse {
+  freeTrial?: boolean;
+  trialEndsAt?: string;
   /** Registration never establishes a workspace session. */
   sessionEstablished?: false;
   requiresEmailConfirmation?: boolean;
