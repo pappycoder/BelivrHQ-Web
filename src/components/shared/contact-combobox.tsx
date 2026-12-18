@@ -44,6 +44,8 @@ interface ContactComboboxProps extends Pick<React.ComponentProps<"button">, "id"
   value: string;
   onSelect: (contact: AppointmentContact) => void;
   placeholder?: string;
+  visitorOnly?: boolean;
+  selectedName?: string;
 }
 
 /**
@@ -56,6 +58,8 @@ export function ContactCombobox({
   value,
   onSelect,
   placeholder,
+  visitorOnly = false,
+  selectedName,
   ...accessibilityProps
 }: ContactComboboxProps) {
   const [open, setOpen] = React.useState(false);
@@ -64,6 +68,8 @@ export function ContactCombobox({
 
   const { data, isLoading, isFetching } = useAppointmentContacts({
     kind,
+    includeVisitors: visitorOnly,
+    role: visitorOnly ? "visitor" : undefined,
     search: searchTerm.trim() || undefined,
   });
 
@@ -77,7 +83,8 @@ export function ContactCombobox({
     if (selected) setFallback(selected);
   }, [selected]);
 
-  const display = selected ?? fallback;
+  const display = value ? selected ?? (fallback?.id === value ? fallback : undefined) : undefined;
+  const displayName = display?.name ?? (value ? selectedName : undefined);
   const options = contacts.filter((c) => c.id !== value);
 
   const handleSelect = (contact: AppointmentContact) => {
@@ -107,8 +114,8 @@ export function ContactCombobox({
               </AvatarFallback>
             </Avatar>
           )}
-          <span className={cn("truncate flex-1 text-left", !display && "text-muted-foreground")}>
-            {display ? display.name : placeholder}
+          <span className={cn("truncate flex-1 text-left", !displayName && "text-muted-foreground")}>
+            {displayName || placeholder}
           </span>
           <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </button>
@@ -117,7 +124,7 @@ export function ContactCombobox({
         <Command shouldFilter={false}>
           <CommandInput
             placeholder={
-              kind === "with"
+              visitorOnly ? "Search visitors by name…" : kind === "with"
                 ? "Search by name, role, or branch…"
                 : "Search staff or members…"
             }
@@ -132,7 +139,7 @@ export function ContactCombobox({
                 <Skeleton className="h-8 w-full" />
               </div>
             ) : options.length === 0 ? (
-              <CommandEmpty>No {kind === "with" ? "pastors" : "people"} found.</CommandEmpty>
+              <CommandEmpty>No {visitorOnly ? "visitors" : kind === "with" ? "pastors" : "people"} found.</CommandEmpty>
             ) : (
               <CommandGroup>
                 {options.map((c) => (

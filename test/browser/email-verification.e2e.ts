@@ -247,3 +247,21 @@ test("confirmation-link return tokens do not become browser workspace credential
     ),
   ).toBe(false);
 });
+
+test("confirmation displays success only after the provider credential is validated", async({page,context})=>{
+  let confirmation:unknown;
+  await page.route("**/api/backend/auth/email/confirm",r=>{confirmation=r.request().postDataJSON();return r.fulfill({json:{success:true,data:{verified:true}}})});
+  await page.goto("/confirm-email#access_token=signup-confirmation-credential&type=signup");
+  await expect(page).toHaveURL(/\/confirm-email$/);
+  await page.getByRole("button",{name:"Confirm email",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Email confirmed",exact:true})).toBeVisible();
+  expect(confirmation).toEqual({token:"signup-confirmation-credential"});
+  expect((await context.cookies()).find(c=>c.name==="belivrhq_token")).toBeUndefined();
+});
+test("an expired confirmation cannot show a successful verification",async({page})=>{
+  await page.route("**/api/backend/auth/email/confirm",r=>r.fulfill({status:400,json:{success:false,error:{message:"This confirmation link is invalid or expired."}}}));
+  await page.goto("/confirm-email#access_token=expired-confirmation-credential&type=signup");
+  await page.getByRole("button",{name:"Confirm email",exact:true}).click();
+  await expect(page.getByRole("status")).toContainText("invalid or expired");
+  await expect(page.getByRole("heading",{name:"Email confirmed",exact:true})).toHaveCount(0);
+});

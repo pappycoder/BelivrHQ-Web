@@ -220,7 +220,10 @@ function ChurchSection({ church }: { church: ChurchProfile }) {
     if (Object.keys(payload).length === 0) return;
 
     updateMutation.mutate(payload, {
-      onSuccess: () => toast.success("Church information updated."),
+      onSuccess: (saved) => {
+        form.reset(churchDefaults(saved));
+        toast.success("Church information saved.");
+      },
       onError: (err: Error) => toast.error(err.message),
     });
   };
@@ -300,6 +303,7 @@ function ChurchSection({ church }: { church: ChurchProfile }) {
           </div>
           {canManage && (
             <FormActions className="mt-6 flex items-center justify-end gap-2">
+              {!form.formState.isDirty && !updateMutation.isPending && <span role="status" className="mr-auto text-sm text-muted-foreground">All changes saved</span>}
               <Button
                 type="button"
                 variant="outline"

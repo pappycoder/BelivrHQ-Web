@@ -3,7 +3,11 @@
 import * as React from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Command,
   CommandEmpty,
@@ -14,9 +18,21 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useVisitorsList, useSearchVisitors, type Visitor } from "@/hooks/use-visitors";
+import {
+  useVisitorsList,
+  useSearchVisitors,
+  type Visitor,
+} from "@/hooks/use-visitors";
 
-interface VisitorComboboxProps extends Pick<React.ComponentProps<"button">, "id" | "aria-label" | "aria-labelledby" | "aria-describedby" | "aria-invalid" | "aria-required"> {
+interface VisitorComboboxProps extends Pick<
+  React.ComponentProps<"button">,
+  | "id"
+  | "aria-label"
+  | "aria-labelledby"
+  | "aria-describedby"
+  | "aria-invalid"
+  | "aria-required"
+> {
   value: string;
   onChange: (visitorId: string, visitor?: Visitor) => void;
   selectedName?: string;
@@ -35,6 +51,9 @@ export function VisitorCombobox({
   const [open, setOpen] = React.useState(false);
   const listId = React.useId();
   const [searchTerm, setSearchTerm] = React.useState("");
+  const [pickedVisitor, setPickedVisitor] = React.useState<Visitor | null>(
+    null,
+  );
 
   const initialQuery = useVisitorsList({ limit: 20 });
   const searchQuery = useSearchVisitors(searchTerm.trim());
@@ -50,6 +69,7 @@ export function VisitorCombobox({
   }, [searchTerm, searchQuery.data, initialQuery.data, excluded]);
 
   const handleSelect = (visitor: Visitor) => {
+    setPickedVisitor(visitor);
     onChange(visitor.id, visitor);
     setOpen(false);
   };
@@ -66,16 +86,32 @@ export function VisitorCombobox({
           className={cn(
             "flex h-10 min-w-0 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 py-2 text-sm",
             "hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-            "disabled:cursor-not-allowed disabled:opacity-50"
+            "disabled:cursor-not-allowed disabled:opacity-50",
           )}
         >
           <span className={cn("truncate", !value && "text-muted-foreground")}>
-            {value && selectedName ? selectedName : value ? value : placeholder}
+            {value
+              ? pickedVisitor?.id === value
+                ? `${pickedVisitor.firstName} ${pickedVisitor.lastName ?? ""}`.trim()
+                : selectedName ||
+                  (() => {
+                    const visitor = [
+                      ...(initialQuery.data?.data ?? []),
+                      ...(searchQuery.data?.data ?? []),
+                    ].find((v) => v.id === value);
+                    return visitor
+                      ? `${visitor.firstName} ${visitor.lastName ?? ""}`.trim()
+                      : "Selected visitor";
+                  })()
+              : placeholder}
           </span>
           <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+      <PopoverContent
+        className="w-[--radix-popover-trigger-width] p-0"
+        align="start"
+      >
         <Command shouldFilter={false}>
           <CommandInput
             placeholder="Search visitors by name..."
@@ -101,7 +137,7 @@ export function VisitorCombobox({
                     <Check
                       className={cn(
                         "mr-2 h-4 w-4",
-                        value === visitor.id ? "opacity-100" : "opacity-0"
+                        value === visitor.id ? "opacity-100" : "opacity-0",
                       )}
                     />
                     <span>

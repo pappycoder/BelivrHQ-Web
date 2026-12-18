@@ -138,6 +138,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               "/login",
               "/register",
               "/verify-email",
+              "/confirm-email",
               "/forgot-password",
               "/reset-password",
               "/subscription",
@@ -167,6 +168,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 "/login",
                 "/register",
                 "/verify-email",
+                "/confirm-email",
                 "/forgot-password",
                 "/reset-password",
                 "/subscription",
@@ -329,7 +331,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       setTokenState(null);
       setIsLoading(false);
-      router.replace("/subscription");
+      router.replace(
+        res.freeTrial ? "/login?registered=trial" : "/subscription",
+      );
       return res;
     },
     [clearRefreshTimer, queryClient, router],

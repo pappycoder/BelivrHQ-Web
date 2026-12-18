@@ -283,3 +283,14 @@ export function useForceSignout() {
       api.post<{ success: boolean }>(`/profiles/${profileId}/force-signout`),
   });
 }
+
+/** Staff filter labels use the same read grant as the register, not role administration. */
+export function useStaffRoleOptions() {
+  const { can, ready } = usePermissions();
+  return useQuery({
+    queryKey: ["staff-role-options"],
+    enabled: ready && can("profiles", "read"),
+    queryFn: ({ signal }) => api.get<{value: string; label: string | null}[]>("/profiles/role-options", { signal }),
+    staleTime: 60_000,
+  });
+}

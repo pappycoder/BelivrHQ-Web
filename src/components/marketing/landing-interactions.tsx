@@ -796,10 +796,10 @@ export function PricingSection() {
                     href={`/register?plan=${plan.id}&cycle=${annual ? "annual" : "monthly"}&currency=${pricing.currency}`}
                     className={styles.primaryButton}
                   >
-                    Continue to registration <ArrowRight size={17} />
+                    {plan.id === "essentials" ? "Choose paid Essentials" : "Continue to registration"} <ArrowRight size={17} />
                   </Link>
                   <p className={styles.dialogFinePrint}>
-                    Provider usage fees are separate. Renewals are manual.
+                    Provider usage fees are separate. Free trial is a separate option during registration.
                   </p>
                 </>
               )}

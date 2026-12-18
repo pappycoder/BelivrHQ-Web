@@ -8,7 +8,7 @@ import {
 } from "./subscription-select";
 import { test, expect } from "@playwright/test";
 
-test("Essentials trial registration preserves the chosen currency and billing period", async ({
+test("Paid Essentials registration preserves the chosen currency and billing period", async ({
   page,
   context,
 }) => {
@@ -43,7 +43,7 @@ test("Essentials trial registration preserves the chosen currency and billing pe
     .getByRole("button", { name: "Explore Essentials plan", exact: true })
     .click();
   await page
-    .getByRole("link", { name: "Continue to registration", exact: true })
+    .getByRole("link", { name: "Choose paid Essentials", exact: true })
     .click();
   await expect(page).toHaveURL(/plan=essentials&cycle=annual&currency=NGN/);
   await page.getByLabel("Church Name", { exact: true }).fill("Grace Church");
@@ -207,6 +207,7 @@ test("failed conversions show no invented local price and can return to USD", as
   page,
   context,
 }) => {
+  await context.addInitScript(()=>localStorage.setItem("belivrhq:subscription-currency","USD"));
   await fixture(context, false, true);
   await page.goto("/#pricing");
   await selectSubscriptionOption(page, "Subscription currency", "NGN");
@@ -278,7 +279,7 @@ for (const holdExit of [false, true])
   }) => {
     await fixture(context, false, false, true, false, true);
     await mockBotChallenges(context);
-    await page.goto("/register");
+    await page.goto("/register?plan=essentials&currency=USD");
     await page
       .getByLabel("Church Name", { exact: true })
       .fill("Grace Preview Church");
@@ -343,7 +344,7 @@ for (const holdExit of [false, true])
     ).toBeVisible();
     await verifyBotForm(page);
     const next = page.getByRole("button", {
-      name: "Continue to card verification",
+      name: "Continue to payment",
       exact: true,
     });
     await expect(next).toBeDisabled();

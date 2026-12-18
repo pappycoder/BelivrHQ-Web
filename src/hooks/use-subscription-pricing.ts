@@ -26,9 +26,9 @@ function currentCurrency(): SubscriptionCurrency {
     const value = localStorage.getItem(storageKey);
     return subscriptionCurrencies.includes(value as SubscriptionCurrency)
       ? (value as SubscriptionCurrency)
-      : "USD";
+      : "NGN";
   } catch {
-    return "USD";
+    return "NGN";
   }
 }
 function subscribe(callback: () => void) {
@@ -63,7 +63,7 @@ export function useSubscriptionPricing() {
   const currency = useSyncExternalStore(
     subscribe,
     currentCurrency,
-    () => "USD" as const,
+    () => "NGN" as const,
   );
   const query = useQuery({
     queryKey: ["subscription-pricing", currency],

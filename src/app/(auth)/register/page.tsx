@@ -43,12 +43,11 @@ import { useRegister } from "@/hooks/use-auth";
 import { launchPlans } from "@/components/marketing/plans";
 import { cn } from "@/lib/utils";
 import { AUTH_EASE } from "@/lib/auth-motion";
-const steps = [
+const registrationSteps = [
   "Your church",
   "Your account",
   "Select plan",
   "Review",
-  "Verify card",
 ];
 const titles = [
   "Your church",
@@ -59,10 +58,17 @@ const titles = [
 const subtitles = [
   "Enter your church details.",
   "Create your administrator account.",
-  "Essentials includes one month free.",
-  "Confirm your details before card verification.",
+  "Choose a free trial or a paid plan.",
+  "Confirm your details before creating your account.",
 ];
-const plans = launchPlans.filter((p) => p.id !== "enterprise");
+const plans = [
+  {
+    id: "free_trial" as const,
+    name: "Free trial",
+    description: "One month of Essentials. No card or payment required.",
+  },
+  ...launchPlans.filter((p) => p.id !== "enterprise"),
+];
 /** Keep the animated exit visible without allowing stale controls to receive input. */
 function RegistrationStep({
   children,
@@ -115,8 +121,12 @@ export default function RegisterPage() {
     confirmPassword: "",
   });
   const [plan, setPlan] = React.useState<
-    "essentials" | "community" | "network"
-  >("essentials");
+    "free_trial" | "essentials" | "community" | "network"
+  >("free_trial");
+  const steps =
+    plan === "free_trial"
+      ? registrationSteps
+      : [...registrationSteps, "Payment"];
   const [cycle, setCycle] = React.useState<"monthly" | "annual">("monthly");
   const errorToastId = "registration-form-error";
   const [validationAttempted, setValidationAttempted] = React.useState(false);
@@ -139,13 +149,18 @@ export default function RegisterPage() {
     if (params.get("cycle") === "annual") setCycle("annual");
   }, []);
   React.useEffect(() => {
-    if (step >= 2 && pricing.currency !== "USD" && pricing.isError) {
+    if (
+      plan !== "free_trial" &&
+      step >= 2 &&
+      pricing.currency !== "USD" &&
+      pricing.isError
+    ) {
       notifyFormError(
         ["Currency conversion is unavailable. Retry or select USD."],
         "registration-pricing-error",
       );
     }
-  }, [step, pricing.currency, pricing.isError, pricing.errorUpdatedAt]);
+  }, [plan, step, pricing.currency, pricing.isError, pricing.errorUpdatedAt]);
   const selected = plans.find((p) => p.id === plan)!;
   const field = (key: keyof typeof details) => ({
     value: details[key],
@@ -224,7 +239,7 @@ export default function RegisterPage() {
         denomination: details.denomination || undefined,
         churchAddress: details.churchAddress || undefined,
         plan,
-        billingCycle: cycle,
+        billingCycle: plan === "free_trial" ? "monthly" : cycle,
       });
       setDetails((v) => ({ ...v, password: "", confirmPassword: "" }));
       setCreated(true);
@@ -244,11 +259,19 @@ export default function RegisterPage() {
     return (
       <AuthFormWrapper
         heading="Your church has a home."
-        subtitle="Your account is ready. Continue to your subscription."
+        subtitle={
+          plan === "free_trial"
+            ? "Your free month is ready. Confirm your email, then sign in."
+            : "Your account is ready. Continue to your subscription."
+        }
       >
         <div className="space-y-5 rounded-2xl border bg-card/70 p-6">
           <LoadingState
-            label="Opening your subscription checkout"
+            label={
+              plan === "free_trial"
+                ? "Preparing your free trial"
+                : "Opening your subscription checkout"
+            }
             variant="form"
             rows={2}
             className="p-0 sm:p-0"
@@ -259,11 +282,16 @@ export default function RegisterPage() {
             <strong>{details.email}</strong>.
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Your workspace activates after card verification.
+            {plan === "free_trial"
+              ? "No card or payment is required. Confirm your email before signing in."
+              : "Your workspace activates after payment."}
           </p>
           <Button asChild size="lg" className="w-full rounded-xl">
-            <Link href="/subscription">
-              Continue to secure checkout <ArrowRight className="size-4" />
+            <Link href={plan === "free_trial" ? "/login" : "/subscription"}>
+              {plan === "free_trial"
+                ? "Continue to sign in"
+                : "Continue to secure checkout"}{" "}
+              <ArrowRight className="size-4" />
             </Link>
           </Button>
         </div>
@@ -337,7 +365,7 @@ export default function RegisterPage() {
       >
         <div>
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">
-            Step {step + 1} of 5
+            Step {step + 1} of {steps.length}
           </p>
           <h2
             ref={heading}
@@ -541,13 +569,22 @@ export default function RegisterPage() {
                         <span className="flex items-center justify-between gap-2 text-sm">
                           <strong className="font-semibold">{p.name}</strong>
                           <span className="whitespace-nowrap font-semibold">
-                            <SubscriptionPrice
-                              pricing={pricing}
-                              plan={p.id}
-                              cycle={cycle}
-                            />
+                            {p.id === "free_trial" ? (
+                              `${pricing.currency} 0`
+                            ) : (
+                              <SubscriptionPrice
+                                pricing={pricing}
+                                plan={p.id}
+                                cycle={cycle}
+                              />
+                            )}
                             <span className="font-normal text-muted-foreground">
-                              /{cycle === "annual" ? "yr" : "mo"}
+                              /
+                              {p.id === "free_trial"
+                                ? "first month"
+                                : cycle === "annual"
+                                  ? "yr"
+                                  : "mo"}
                             </span>
                           </span>
                         </span>
@@ -590,12 +627,18 @@ export default function RegisterPage() {
                     <div>
                       <p className="text-sm font-semibold">
                         {selected.name} ·{" "}
-                        {cycle === "annual" ? "Yearly" : "Monthly"}
+                        {plan === "free_trial"
+                          ? "One month free"
+                          : cycle === "annual"
+                            ? "Yearly"
+                            : "Monthly"}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {cycle === "annual"
-                          ? "5% yearly savings"
-                          : "Billed for one month"}
+                        {plan === "free_trial"
+                          ? "Essentials access. No automatic charge."
+                          : cycle === "annual"
+                            ? "5% yearly savings"
+                            : "Billed for one month"}
                       </p>
                     </div>
                     <button
@@ -608,31 +651,36 @@ export default function RegisterPage() {
                   </div>
                   <div className="flex items-end justify-between bg-accent/40 p-4">
                     <span className="text-xs text-muted-foreground">
-                      {plan === "essentials"
-                        ? "After your free month"
-                        : "Plan price"}
+                      {plan === "free_trial" ? "Due today" : "Plan price"}
                     </span>
                     <strong className="text-2xl tracking-tight">
-                      <SubscriptionPrice
-                        pricing={pricing}
-                        plan={selected.id}
-                        cycle={cycle}
-                      />
+                      {plan === "free_trial" ? (
+                        `${pricing.currency} 0`
+                      ) : (
+                        <SubscriptionPrice
+                          pricing={pricing}
+                          plan={selected.id}
+                          cycle={cycle}
+                        />
+                      )}
                     </strong>
                   </div>
                 </div>
-                {plan === "essentials" && (
+                {plan === "free_trial" && (
                   <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm">
                     <strong>One month free for new churches</strong>
                     <p className="mt-2">
-                      A US$1-equivalent card verification payment is fully
-                      refunded. Your subscription begins after one free month.
+                      Start using Essentials without paying. After one month,
+                      choose a paid plan to continue making changes. You will
+                      not be charged automatically.
                     </p>
                   </div>
                 )}
                 <p className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-                  Next: verify your card securely with Flutterwave.
+                  {plan === "free_trial"
+                    ? "Next: create your account and confirm your email."
+                    : "Next: pay securely with Flutterwave."}
                 </p>
                 <div className="space-y-4 rounded-xl border bg-card/70 p-4 text-xs leading-6">
                   <p id="registration-risk-notice" className="font-medium">
@@ -727,13 +775,18 @@ export default function RegisterPage() {
             loading={register.isPending}
             disabled={
               register.isPending ||
-              (step >= 2 &&
+              (plan !== "free_trial" &&
+                step >= 2 &&
                 pricing.currency !== "USD" &&
                 (!pricing.data || pricing.isError)) ||
               (step === 3 && !captchaReady)
             }
           >
-            {step === 3 ? "Continue to card verification" : "Continue"}
+            {step === 3
+              ? plan === "free_trial"
+                ? "Start free trial"
+                : "Continue to payment"
+              : "Continue"}
             <ArrowRight className="size-4" />
           </Button>
         </div>

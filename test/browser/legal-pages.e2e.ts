@@ -74,13 +74,13 @@ test("registration requires an explicit agreement before any signup request", as
   const agreement = page.getByRole("checkbox", { name: /I am at least 18/ });
   await expect(agreement).not.toBeChecked();
   await verifyBotForm(page);
-  await page.getByRole("button", { name: "Continue to card verification", exact: true }).click();
+  await page.getByRole("button", { name: "Start free trial", exact: true }).click();
   expect(registrations).toBe(0);
   await expect(agreement).toBeFocused();
   await expect(page.getByText(/customer indemnity and limits on our/)).toBeVisible();
   await agreement.check();
   await verifyBotForm(page);
-  await page.getByRole("button", { name: "Continue to card verification", exact: true }).click();
+  await page.getByRole("button", { name: "Start free trial", exact: true }).click();
   await expect.poll(() => registrations).toBe(1);
 });
 

@@ -142,7 +142,7 @@ export function SermonForm({
     if (t && !tags.includes(t)) {
       const next = [...tags, t];
       setTags(next);
-      form.setValue("tags", next);
+      form.setValue("tags", next, { shouldDirty: true });
     }
     setTagInput("");
   };
@@ -150,7 +150,7 @@ export function SermonForm({
   const removeTag = (t: string) => {
     const next = tags.filter((x) => x !== t);
     setTags(next);
-    form.setValue("tags", next);
+    form.setValue("tags", next, { shouldDirty: true });
   };
 
   const handleSubmit = async (values: SermonFormValues) => {
@@ -184,6 +184,24 @@ export function SermonForm({
       };
       const saved = await onSubmit(input);
       setSavedDetails(saved);
+      const duration = saved.durationSeconds ?? 0;
+      form.reset({
+        audioUrl: saved.audioUrl ?? "",
+        videoUrl: saved.videoUrl ?? "",
+        title: saved.title,
+        speaker: saved.speaker ?? "",
+        sermonDate: saved.sermonDate.slice(0, 10),
+        scriptureReference: saved.scriptureReference ?? "",
+        seriesName: saved.seriesName ?? "",
+        tags: saved.tags,
+        durationMinutes: Math.floor(duration / 60)
+          ? String(Math.floor(duration / 60))
+          : "",
+        durationSeconds: duration % 60 ? String(duration % 60) : "",
+        description: saved.description ?? "",
+      });
+      setTags(saved.tags);
+      setTagInput("");
       toast.success(sermon ? "Sermon updated" : "Sermon created");
     } catch (error) {
       const message = getToastErrorMessage(
@@ -219,7 +237,14 @@ export function SermonForm({
   );
 
   return (
-    <PageForm heading={heading}>
+    <PageForm
+      heading={heading}
+      isDirty={
+        form.formState.isDirty ||
+        (!!savedDetails &&
+          branchAssignment.value !== (savedDetails.branchId ?? ""))
+      }
+    >
       <Form {...form}>
         <ValidatedForm
           schemaValidation
