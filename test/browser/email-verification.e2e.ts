@@ -203,8 +203,12 @@ test("opening verification without a challenge asks for password sign-in and wor
   expect(response.headers().location).toContain("/login");
 });
 test("confirmation-link page retains light and dark auth designs", async ({
+  context,
   page,
 }, testInfo) => {
+  await context.addInitScript(() => {
+    localStorage.setItem("theme", "light");
+  });
   await enter(page);
   await page
     .getByRole("button", { name: "Reject optional", exact: true })
@@ -215,6 +219,7 @@ test("confirmation-link page retains light and dark auth designs", async ({
       .locator("..")
       .locator(".."),
   ).toHaveCSS("opacity", "1");
+  await expect(page.locator("html")).toHaveClass(/light/);
   await page.screenshot({
     path: `.ops/ci-verification/email-link-${testInfo.project.name}-light.png`,
     fullPage: true,
