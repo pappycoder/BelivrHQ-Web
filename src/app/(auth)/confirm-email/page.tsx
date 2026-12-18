@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AuthFormWrapper } from "@/components/shared/auth-form-wrapper";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { getToastErrorMessage } from "@/lib/toast";
 
 export default function ConfirmEmailPage() {
   const [token, setToken] = React.useState("");
@@ -35,9 +36,7 @@ export default function ConfirmEmailPage() {
     } catch (error) {
       setState("error");
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Confirmation failed. Please request a new link.",
+        getToastErrorMessage(error, "Confirmation failed. Please request a new link."),
       );
     }
   }

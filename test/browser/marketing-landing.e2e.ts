@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
+  // Price comparison cases intentionally use the USD base display.
+  await page.addInitScript(() => localStorage.setItem("belivrhq:subscription-currency", "USD"));
   await page.route("**/api/session", (route) =>
     route.fulfill({ json: { hasSession: false } }),
   );

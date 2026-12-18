@@ -41,6 +41,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ContactCombobox } from "@/components/shared/contact-combobox";
 import { useCreateVisitor } from "@/hooks/use-visitors";
+import { usePermissions } from "@/hooks/use-permissions";
 import {
   useCreateAppointment,
   useUpdateAppointment,
@@ -127,6 +128,8 @@ export function AppointmentFormDialog({
   onSaved,
 }: AppointmentFormDialogProps) {
   const isEdit = !!appointment;
+  const { can, ready } = usePermissions();
+  const canCreateVisitor = ready && can("visitors", "create");
   const createMutation = useCreateAppointment();
   const updateMutation = useUpdateAppointment();
   const createVisitor = useCreateVisitor();
@@ -201,6 +204,7 @@ export function AppointmentFormDialog({
   };
 
   const submitNewVisitor = () => {
+    if (!canCreateVisitor) return;
     if (!newVisitor.firstName.trim()) {
       toast.error("First name is required");
       return;
@@ -378,7 +382,7 @@ export function AppointmentFormDialog({
                     >
                       <TabsList
                         style={{ height: "auto" }}
-                        className={`grid w-full ${isEdit ? "grid-cols-2" : "grid-cols-3"}`}
+                        className={`grid w-full ${isEdit || !canCreateVisitor ? "grid-cols-2" : "grid-cols-3"}`}
                       >
                         <TabsTrigger
                           className="min-w-0 whitespace-normal px-1"
@@ -392,7 +396,7 @@ export function AppointmentFormDialog({
                         >
                           Visitor
                         </TabsTrigger>
-                        {!isEdit && (
+                        {!isEdit && canCreateVisitor && (
                           <TabsTrigger
                             className="min-w-0 whitespace-normal px-1"
                             value="new"
@@ -429,7 +433,7 @@ export function AppointmentFormDialog({
                         </FormControl>
                       </TabsContent>
 
-                      {!isEdit && (
+                      {!isEdit && canCreateVisitor && (
                         <TabsContent value="new" className="pt-3 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-2">

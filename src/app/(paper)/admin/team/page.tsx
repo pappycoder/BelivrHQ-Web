@@ -1,6 +1,6 @@
 "use client";
 import { useBranchesList } from "@/hooks/use-branches";
-import { useAssignableRoles } from "@/hooks/use-roles";
+import { useStaffRoleOptions } from "@/hooks/use-users";
 import { CompactListSummary } from "@/components/shared/compact-list-summary";
 import { useListFilterState } from "@/hooks/use-list-filter-state";
 
@@ -91,7 +91,7 @@ export default function AdminTeamPage() {
   const [search, setSearch] = useListFilterState("search", "");
   const [role, setRole] = useListFilterState("role", "");
   const [branchId, setBranchId] = useListFilterState("branchId", "");
-  const roles = useAssignableRoles();
+  const roles = useStaffRoleOptions();
   const branches = useBranchesList({limit:100}, {enabled: ready && can("branches", "read")});
   const [status, setStatus] = useListFilterState("status", "");
   const [view, setView] = useListFilterState<"table" | "cards">("view", "table");
@@ -207,7 +207,7 @@ export default function AdminTeamPage() {
           />
 </>}
 >
-<label className="flex items-center gap-2 text-sm">Role<select aria-label="Filter staff by role" className="h-9 rounded-full border border-line bg-card px-3" value={role} onChange={(e)=>{setRole(e.target.value);setPage(1);}}><option value="">All roles</option>{roles.map(r=><option key={r.value} value={r.value}>{r.label}</option>)}</select></label>
+<label className="flex items-center gap-2 text-sm">Role<select aria-label="Filter staff by role" className="h-9 rounded-full border border-line bg-card px-3" value={role} onChange={(e)=>{setRole(e.target.value);setPage(1);}}><option value="">All roles</option>{(roles.data ?? []).map(r=><option key={r.value} value={r.value}>{r.label || resolveRoleLabel(r.value, labelMap)}</option>)}</select></label>
 {branches.data && <label className="flex items-center gap-2 text-sm">Branch<select aria-label="Filter staff by branch" className="h-9 rounded-full border border-line bg-card px-3" value={branchId} onChange={(e)=>{setBranchId(e.target.value);setPage(1);}}><option value="">All branches</option>{branches.data.data.map(b=><option key={b.branchId} value={b.branchId}>{b.name}</option>)}</select></label>}
 <FilterChip active={status === ""} onClick={() => { setStatus(""); setPage(1); }}>All</FilterChip>
 <FilterChip active={status === "active"} onClick={() => { setStatus("active"); setPage(1); }}>Active</FilterChip>
