@@ -16,18 +16,19 @@ export async function selectSubscriptionOption(
         : value;
   const option = page.getByRole("option", { name, exact: true });
   await expect(option).toBeVisible();
-  // Send a real pointer event without WebKit's stalled RAF wait over the
-  // blurred glass popper. Hit-test first so the click stays on the option.
   const box = await option.boundingBox();
   expect(box).not.toBeNull();
   const point = { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 };
-  expect(
-    await option.evaluate(
-      (el, p) => el.contains(document.elementFromPoint(p.x, p.y)),
-      point,
-    ),
-  ).toBe(true);
-  await page.mouse.click(point.x, point.y);
+  const isWebKit = await page.evaluate(
+    () => /AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent),
+  );
+  if (isWebKit) {
+    // Send a real pointer event without WebKit's stalled RAF wait over the
+    // blurred glass popper. The combobox text assertion confirms selection.
+    await page.mouse.click(point.x, point.y);
+  } else {
+    await option.click();
+  }
   await expect(
     page.getByRole("combobox", { name: label, exact: true }),
   ).toHaveText(name);
